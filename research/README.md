@@ -15,7 +15,7 @@ This is the entry point for the independent downstream research program. We are 
 - [Physical existence atlas](methodology/SCIENTIFIC_KNOWLEDGE_ATLAS_PHYSICAL_EXISTENCE_PILOT.md) and [machine-readable pilot](methodology/SCIENTIFIC_KNOWLEDGE_ATLAS_PHYSICAL_EXISTENCE_PILOT.json).
 - [Historical monograph theorem atlas](../contributions/bfss-kotler/internal-monograph/THEOREM_ATLAS.json).
 - [Original gate registry](../BFSS_GATE_STATE.json): preserved pending reconciliation; dated records must be read in their original scope.
-- [Archived original workflows](../archive/ci-workflows/README.md) and [historical roadmap](https://github.com/etblink/math/blob/3f38e7d79ef7e49f5c8a5dcf37276d7b4d1e77bd/BFSS_ACTIVE_ROADMAP.md).
+- [Archived workflow provenance catalogue](../archive/ci-workflows/README.md) and [historical roadmap](https://github.com/etblink/math/blob/3f38e7d79ef7e49f5c8a5dcf37276d7b4d1e77bd/BFSS_ACTIVE_ROADMAP.md).
 
 ## Research tracks (pre-consolidation file counts)
 
@@ -34,3 +34,5 @@ This is the entry point for the independent downstream research program. We are 
 | Theory bridges | 1 | [theory-bridges](theory-bridges/) |
 
 Counts include evidence and code; they are not theorem counts. No research or Lean files were moved. Navigation and status indexing come first. The original [BFSS Lean source](../lean/OAI/MathematicalPhysics/BFSS/) and [contributions](../contributions/) remain at their existing paths.
+
+- [Canonical provenance-preserving cleanup adoption](maintenance/PROVENANCE_GC_ADOPTION_2026_11_28.md) and [historical evidence retrieval](maintenance/artifact-audit/EVIDENCE_PROVENANCE_INDEX.json).
