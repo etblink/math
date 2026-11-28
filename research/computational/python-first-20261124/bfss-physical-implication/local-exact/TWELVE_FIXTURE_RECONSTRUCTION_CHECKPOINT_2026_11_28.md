@@ -1,0 +1,18 @@
+# Twelve-fixture reconstruction and global polynomial identity audit — 2026-11-28
+
+Baseline 23827dcf39df903c56faf795d7721a68c64dbf28. SURVIVED_FINITE_TESTS. Twelve complete fit fixtures; zero independent holdouts. No physical existence promotion, native gate or CI.
+
+## Fixture 125
+Verified unchanged seven computational input pins (including frozen seed and trial), 134 audit and eleven-fit reconstruction. Executed full_sections.py 125 00 01 02 03 10 11 and, after the static receipt was complete, full_sections.py 125 12 13 20 21 22 23 using the same pinned files; both exit 0. All twelve representatives complete: three literal and nine tangent routes, transverse multiplicity six. [Audit](full_audit_125.json) blob 0b2d10652f69c4e9eed63a77f4715d243a2a8dab. Five canonical hashes match frozen reference; 408 static, 1536 diagonal, 392 aggregate comparisons exact. Structural checks 256 Euler, 256 trace, 768 skew and 2304 offdiagonal nu. Sixteen new limb self-dot checks; previous fit predicted 404/404 identifiable static entries. Maximum primitive bound 17886775413145600. Cumulative 28032 kernel comparisons and 47496 structural/overlap checks, zero discrepancies.
+
+## Reconstruction
+Twelve-fit output blob 078a66772154a21f21169239735493b3ea95b75d; 652/656 allowed kernels identified, 656 parity zeros. All 1288 prior records unchanged. 13872 fit and 14016 parity checks, zero holdouts. Scalar through degree 18 and tensor through degree 16 fully identified. Remaining four records are the degree-18 t tensor pairs at homogeneous degree 8; common design rank 29/30. [Deficient consistency](deficient_consistency_12fit.json) passes 28 left-null residual checks and one detecting perturbation. Exact design-nullspace calculation gives one null direction, trace zero, with nonzero evaluation on 114; no missing coefficient filled. [Clean-scratch preflight](receipt_preflight_12fit_0hold.json) rechecks 142 raw pins, 60 canonical files, 12 audits and reproduces fit byte-identically.
+
+## Global coefficient identities
+New [audit_global_polynomial_identities.py](audit_global_polynomial_identities.py) blob 6fadefa6d9d5a515512e87d29b693b2e298711c8. Verify identities in Q[s,u,v,G]/(G^3-sG^2+uG-vI), with s,u,v elementary invariants of G, using coefficient equality rather than point evaluation. The ordered mass derivative identity follows by differentiating the real inner product: nu_ab + nu_ba = 2 G (partial_s M_ab) + 2(sG-G^2)(partial_u M_ab) + 2v I(partial_v M_ab). Check trace(nu_ab)=degree(b) M_ab, trace(t_ab)=0 and t_ab+t_ba=0. Omit unresolved records explicitly, and reject a deliberate perturbation of nu via trace and product rule. [Eleven-fit receipt](global_polynomial_identities_11fit_0hold.json) 984 checks. [Twelve-fit receipt](global_polynomial_identities_12fit_0hold.json) 1016 checks (256+256+252+252), zero discrepancies. The audit is an additional internal consistency check, not an independent occupation calculation, and does not certify all analytical premises.
+
+## Preservation
+Supplementary BFSS_full_section_replay_125_2026-11-28.zip, 47 entries, 305285 bytes, SHA256 f0f55c359298f1ca4405be599e44cca46c18ba6586b0d49b240bbb96b9edc4f6. All 46 manifest entries verified by Git blob and SHA256, ZIP CRC passed. Raw/canonical receipts, source files, both logs, fit and diagnostics preserved; earlier archives required for earlier raw inputs and seed. Archive not uploaded to GitHub. No computations remain running.
+
+## Next
+Complete 114 (last fit), then excluded holdouts 124 and 223. Repeat coefficient identities and clean-scratch preflight on final complete fit with both holdouts; perform grouped integral and analytical premise audit. No independent weighted-energy or physical fidelity conclusion yet.
