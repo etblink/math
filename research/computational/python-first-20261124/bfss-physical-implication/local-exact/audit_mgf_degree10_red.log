@@ -1,0 +1,17 @@
+MGF coefficients 2254
+section pairs 64
+Traceback (most recent call last):
+  File "/mnt/data/final_audit/replay/audit_mgf_integral.py", line 158, in <module>
+    calc('mass',which='mass');calc('mass',F(1,2),'BA',padd=1);calc('mass',shift=(0,1,0));calc('y');calc('tau',F(1,2));calc('nu',F(-1,2),'A');calc('nu',F(-1,2),'B',a=right,b=left);calc('t',F(1,8),'B',which='aux');calc('beta',F(-1,8),which='aux');calc('v',F(-1,8),which='aux');count+=1
+                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/final_audit/replay/audit_mgf_integral.py", line 157, in calc
+    B['H']+=co*moment(w1,w2,e,p,tag);B['aux']+=co*moment(w1,w2,(e[0]+1,e[1],e[2]),p,tag)
+                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/final_audit/replay/audit_mgf_integral.py", line 131, in moment
+    P=covmoment(e,p)
+  File "/mnt/data/final_audit/replay/audit_mgf_integral.py", line 86, in covmoment
+    P=poly_expect(e,p);out={}
+  File "/mnt/data/final_audit/replay/audit_mgf_integral.py", line 60, in poly_expect
+    P=mul(mul(power(s,e[0],6),power(u,e[1],6)),power(v,e[2],6));P=mul(P,[one,G00,G200][p]);assert max(map(sum,P),default=0)<=cap
+                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
