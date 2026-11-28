@@ -16,7 +16,7 @@ def check_bound(n):
  stats['max_bound']=max(stats['max_bound'],n)
 def arg(v):return [x.ctypes.data for x in v]+[len(v[0])]
 sparse=ct.CDLL(str(D/'sparse_kernels.so'));sparse.accum.argtypes=[ptr,ptr,ptr,ii,ptr,ptr,ptr,ptr,ii,ptr,ptr,ptr,ptr,ii];sparse.accum.restype=ii
-sparse.finish.argtypes=[ptr,ptr,ptr,ii,ptr,ptr,ptr];sparse.finish.restype=ii
+sparse.finish.argtypes=[ptr,ptr,ptr,ptr,ii,ptr,ptr,ptr];sparse.finish.restype=ii
 seen=np.zeros(dim,np.uint8);touched=np.empty(dim,np.int32)
 def accum(T,V,count):
  if not T or not len(V[0]):return count
