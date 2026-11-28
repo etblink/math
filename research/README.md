@@ -2,7 +2,7 @@
 
 This is the entry point for the independent downstream research program. We are seeking truth, not validating a particular framework. Mathematical theorems, finite calculations, conditional arguments and empirical claims have different evidence standards.
 
-**Current state: maintenance freeze.** Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
+**Current state: scoped analytical and local computational research release.** See the [maintenance exit decision](maintenance/MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
 
 ## Find existing knowledge before starting research
 
@@ -33,6 +33,6 @@ This is the entry point for the independent downstream research program. We are 
 | Incidence Before Identity | 18 | [incidence-before-identity](incidence-before-identity/) |
 | Theory bridges | 1 | [theory-bridges](theory-bridges/) |
 
-Counts include evidence and code; they are not theorem counts. No research or Lean files were moved. Navigation and status indexing come first. The original [BFSS Lean source](../lean/OAI/MathematicalPhysics/BFSS/) and [contributions](../contributions/) remain at their existing paths.
+Counts include evidence and code; they are not theorem counts. These are historical counts, not current working-tree totals. Provenance-preserving cleanup removed duplicate archival payloads; the scientific sources and active computational data remain in place. The original [BFSS Lean source](../lean/OAI/MathematicalPhysics/BFSS/) and [contributions](../contributions/) remain at their existing paths.
 
 - [Canonical provenance-preserving cleanup adoption](maintenance/PROVENANCE_GC_ADOPTION_2026_11_28.md) and [historical evidence retrieval](maintenance/artifact-audit/EVIDENCE_PROVENANCE_INDEX.json).

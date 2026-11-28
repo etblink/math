@@ -140,3 +140,7 @@ Owner imported 18 exact original FCP archives in [commit 634065bb9a5f](https://g
 ### Canonical cleanup adoption (2026-11-28)
 
 [Adoption decision](PROVENANCE_GC_ADOPTION_2026_11_28.md) concludes the bounded two-phase pilot: 1,094 historical working-tree files (17,767,878 bytes) retained at exact immutable checkpoint paths and catalogued. All original qualification receipts, scientific source, active computational data and V7/RSKA inputs retained. The 370/372 custody count remains unchanged. Historical pilot-only statements are superseded by this decision; verification scope unchanged. No further removals or CI; maintenance freeze remains.
+
+### Maintenance exit and scoped release (2026-11-28)
+
+[Current decision](MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md): general freeze explicitly ended for analytical and bounded local exact computational research. Prior dated freeze statements are historical. 178/178 atlas source paths, 8/8 evidence-record paths, 35/35 RSKA replay pins resolve/match; editorial graph acyclic, reviewed live navigation resolved. Native gate staging and CI remain separately gated; no active workflows, no upstream merge. Residual evidence/technical obligations explicitly retained. First scientific priority: compact-plane source-to-domain/Hardy premise audit, then independent reduced witness exact work. No scientific status promotion or new experiment in this release review.
