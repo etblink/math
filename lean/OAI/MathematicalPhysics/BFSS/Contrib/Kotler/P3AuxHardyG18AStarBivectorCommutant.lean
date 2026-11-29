@@ -13,6 +13,8 @@ variable (G : Space → Mat)
 variable (hG : ∀ i j, G i * G j + G j * G i =
   (if i = j then 2 else 0) • (1 : Mat))
 
+include hG
+
 /-- Commutation with the star bivectors equates all single-gamma conjugations. -/
 theorem star_conjugations_equal (T : Mat)
     (hc : ∀ i : Space, T * (G i * G 8) = (G i * G 8) * T)
@@ -58,7 +60,7 @@ theorem star_commutant_scalar (T : Mat)
         _ = Matrix.trace (G k * (word G s * T) * G k) :=
           (trace_conj G hG k _).symm
         _ = _ := by
-          rw [conj_mul G hG k, word_conj G hG k, smul_mul_assoc,
+          rw [OAI.BFSSGamma.conj_mul G hG k, word_conj G hG k, smul_mul_assoc,
             Matrix.trace_smul, smul_eq_mul]
     have hsign : wordSign i s = -wordSign j s := by
       simp [wordSign_eq, hi, hj]
