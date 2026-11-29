@@ -48,8 +48,9 @@ jobs:
           s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16OrderedWordAdapter.lean"
           t = "lean/diagnostics/P3AuxHardyG16OrderedWordIndependentAudit.lean"
           pins = {
-              s: "eee3498103a49b7fb2505363bf1a10cc5f4356e4",
+              s: "bc62e6c8cdb0d50527f5f95993c94ae802489780",
               t: "577614de273efd74a46d3e81bcce7f5d6baecfa6",
+              "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B1_R1_RED_R2_REPAIR_2026_11_28.md": "5c99be25ecb0ff1b77f355f15316c97e111d5dc4",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean": "a4e71f5d41e505a93e4e7cb70494d4c0a8e774cd",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TripleSupportDiagnostic.lean": "c5d12678d7916db42c8c8e009118c57e609002d5",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16SourceGammaWordFrobenius.lean": "3956f0a3f62164a0ae1245beb0c0f07e034e60cb",
@@ -113,7 +114,8 @@ jobs:
             "Mathlib/Analysis/InnerProductSpace/Continuous.lean":"9a1da37f54de0e26c844c4feaed411470d5b2c7f",
             "Mathlib/Analysis/Complex/Norm.lean":"0e2b6317a777c4d168a9098fb17ad33323efd4c3",
             "Mathlib/Analysis/Normed/Lp/PiLp.lean":"7592849e10e9f274cce1fff345663ebcf9fe2125",
-            "Mathlib/Analysis/InnerProductSpace/PiL2.lean":"2b67b8cc8a3eab5000f6646b8c9115c5b55a963f"}
+            "Mathlib/Analysis/InnerProductSpace/PiL2.lean":"2b67b8cc8a3eab5000f6646b8c9115c5b55a963f",
+            "Mathlib/Data/Finset/Sort.lean":"7b0a4c48f708fe480d641bb9df04e8861bca3c39"}
           for p,v in pins.items():
               got=subprocess.check_output(["git","-C",".lake/packages/mathlib","hash-object",p],text=True).strip()
               assert got==v,(p,got,v)
