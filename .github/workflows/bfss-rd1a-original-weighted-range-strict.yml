@@ -48,8 +48,9 @@ jobs:
           s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1AOriginalWeightedRange.lean"
           t = "lean/diagnostics/BFSSRD1AOriginalWeightedRangeIndependentAudit.lean"
           pins = {
-              s: "18585d104a9fbe07a9894747306585f899b3a72c",
+              s: "c29dd8b147b3918205e411ed9afd0a78d1707e4c",
               t: "c4bd4debe3c4930f8f6bc4cf9915dd9f1d41e6c1",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD1A_R2_RED_R3_REPAIR_2026_11_28.md": "b8afd8ba1c7036a0306ae02b327f7c37ac459e26",
               "research/computational/python-first-20261124/bfss-physical-implication/RD1A_R1_RED_R2_REPAIR_2026_11_28.md": "c9bb51014133551195940620a1a82e1ef69e52b3",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD0RangeDuality.lean": "543d9e5ce9f757bbc0684bce4a5e6b95d2b4c687",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF2OriginalCommonSquare.lean": "ca2776b68a78a9306d3143743316bc258b7b889c",
@@ -70,7 +71,7 @@ jobs:
               assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
           donor = "cab6a648457fbedfbb2451fd4b148323ec5a08ec:archive/ci-workflows/2026-11-28/bfss-csqf2-original-common-square-strict.yml"
           assert subprocess.check_output(["git","rev-parse",donor],text=True).strip()=="335baf125078bad15b61b80cf533b9b1982b79a2"
-          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD0RangeDuality","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF2OriginalCommonSquare","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxCertP0OriginalReciprocalHilbertPairing"],["originalHamiltonianChargeInput","original_weighted_range_pairing","original_kernel_of_weighted_hardy"]),
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD0RangeDuality","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF2OriginalCommonSquare","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxCertP0OriginalReciprocalHilbertPairing"],["kernel_of_reduced_range_pairing","originalHamiltonianChargeInput","original_weighted_range_pairing","original_kernel_of_weighted_hardy"]),
                       t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD1AOriginalWeightedRange"],["pairedNonzeroKernelFromWeightedHardy"])}
           for p,(imports, roots) in expected.items():
               text=Path(p).read_text()
@@ -131,7 +132,7 @@ jobs:
           import os,re
           from pathlib import Path
           e=Path(os.environ["RUNNER_TEMP"])/"bfss-rd1a"
-          expected={"native-source.log":["FCP.BFSSRD1A.originalHamiltonianChargeInput","FCP.BFSSRD1A.original_weighted_range_pairing","FCP.BFSSRD1A.original_kernel_of_weighted_hardy"],
+          expected={"native-source.log":["FCP.BFSSRD1A.kernel_of_reduced_range_pairing","FCP.BFSSRD1A.originalHamiltonianChargeInput","FCP.BFSSRD1A.original_weighted_range_pairing","FCP.BFSSRD1A.original_kernel_of_weighted_hardy"],
                     "strict-axioms.log":["FCP.BFSSRD1AIndependent.pairedNonzeroKernelFromWeightedHardy"]}
           for fn,names in expected.items():
               log=(e/fn).read_text()
