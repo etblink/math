@@ -27,29 +27,6 @@ theorem euclidean_scale (n : ℕ) (K : EuclideanOp n)
   FCP.BFSSP3AuxHardyG18HA.scale_commutator_op
     (H := EuclideanSpace ℂ (Fin n)) (ι := Source48Label) K g c t q h
 
-/-- Convert the native real coefficient action and scale the commutator before
-specializing to the original Fock dimension. -/
-private theorem euclidean_scale_real_matrix (n : ℕ) (K : EuclideanOp n)
-    (g : Source48Label → EuclideanOp n) (C : Matrix Source48Label Source48Label ℝ)
-    (t : ℝ) (q : Source48Label)
-    (h : K * g q - g q * K = ∑ p : Source48Label, C p q • g p) :
-    ((t : ℂ) • K) * g q - g q * ((t : ℂ) • K) =
-      ∑ p : Source48Label, ((t : ℂ) • C.map Complex.ofReal) p q • g p := by
-  have hComplex : K * g q - g q * K =
-      ∑ p : Source48Label, (C p q : ℂ) • g p := by
-    refine h.trans ?_
-    apply Finset.sum_congr rfl
-    intro p _
-    apply ContinuousLinearMap.ext
-    intro v
-    apply PiLp.ext
-    intro a
-    change (C p q : ℝ) • (g p v) a = (C p q : ℂ) • (g p v) a
-    exact (Complex.coe_smul (C p q) ((g p v) a)).symm
-  change ((t : ℂ) • K) * g q - g q * ((t : ℂ) • K) =
-    ∑ p : Source48Label, ((t : ℂ) * (C p q : ℂ)) • g p
-  exact euclidean_scale n K g (fun p => (C p q : ℂ)) (t : ℂ) q hComplex
-
 /-- As in G18G R3, invoke native PiLp completeness at symbolic dimension.
 The G18HA operator adapter supplies native CLM completeness. -/
 theorem euclidean_intertwine (n : ℕ) (K : EuclideanOp n)
@@ -63,6 +40,25 @@ theorem euclidean_intertwine (n : ℕ) (K : EuclideanOp n)
     PiLp.completeSpace 2 (fun _ : Fin n => ℂ)
   exact FCP.BFSSP3AuxHardyG18HA.finite_exponential_intertwine_op
     (H := EuclideanSpace ℂ (Fin n)) (ι := Source48Label) K g C h q
+
+/-- Scale a real commutator column on the native original Fock operator type,
+keeping the operator family abstract during the scalar calculation. -/
+private theorem original_scale_real_matrix (K : Op) (g : Source48Label → Op)
+    (C : Matrix Source48Label Source48Label ℝ) (t : ℝ) (q : Source48Label)
+    (h : K * g q - g q * K = ∑ p : Source48Label, C p q • g p) :
+    ((t : ℂ) • K) * g q - g q * ((t : ℂ) • K) =
+      ∑ p : Source48Label, ((t : ℂ) • C.map Complex.ofReal) p q • g p := by
+  have hComplex : K * g q - g q * K =
+      ∑ p : Source48Label, (C p q : ℂ) • g p := by
+    refine h.trans ?_
+    apply Finset.sum_congr rfl
+    intro p _
+    exact FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul
+      (C p q) (g p)
+  change ((t : ℂ) • K) * g q - g q * ((t : ℂ) • K) =
+    ∑ p : Source48Label, ((t : ℂ) * (C p q : ℂ)) • g p
+  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, hComplex, Finset.smul_sum]
+  simp only [smul_smul]
 
 /-- Preserve the original complex scalar embedding and source label order. -/
 def planeCoefficients (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ) :
@@ -81,8 +77,8 @@ theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
       sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
       ∑ p : Source48Label, planeCoefficients M i t p q • sourceNormalizedGamma p :=
-  euclidean_scale_real_matrix (2 ^ (8 * colorDim 2)) (planeK M i)
-    sourceNormalizedGamma (planeMatrix M i) t q (planeK_commutator M i q)
+  original_scale_real_matrix (planeK M i) sourceNormalizedGamma
+    (planeMatrix M i) t q (planeK_commutator M i q)
 
 set_option maxRecDepth 4096 in
 set_option diagnostics true in
