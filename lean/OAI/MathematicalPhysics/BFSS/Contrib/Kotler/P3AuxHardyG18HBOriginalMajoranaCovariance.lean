@@ -46,33 +46,35 @@ def planeCoefficients (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ) :
     Matrix Source48Label Source48Label ℂ :=
   (t : ℂ) • (planeMatrix M i).map Complex.ofReal
 
--- The symbolic adapter is already clean; allow a bounded extra
--- definitional-equality depth only when instantiating the concrete carrier.
+-- Keep the previously bounded depth, but prevent the concrete application
+-- from unfolding the source operators. Elaborate its premise separately.
 set_option maxRecDepth 4096 in
+set_option diagnostics true in
 theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
     ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
       sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
       ∑ p : Source48Label, planeCoefficients M i t p q • sourceNormalizedGamma p := by
-  have h : planeK M i * sourceNormalizedGamma q -
-      sourceNormalizedGamma q * planeK M i =
-      ∑ p : Source48Label, (↑(planeMatrix M i p q) : ℂ) • sourceNormalizedGamma p := by
+  let K : Op := planeK M i
+  let g : Source48Label → Op := sourceNormalizedGamma
+  let c : Source48Label → ℂ := fun p => (↑(planeMatrix M i p q) : ℂ)
+  have h : K * g q - g q * K = ∑ p : Source48Label, c p • g p := by
     calc
-      _ = ∑ p : Source48Label, (planeMatrix M i p q : ℝ) • sourceNormalizedGamma p :=
+      _ = ∑ p : Source48Label, (planeMatrix M i p q : ℝ) • g p :=
         planeK_commutator M i q
       _ = _ := by
         apply Finset.sum_congr rfl
         intro p _
         exact FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul
-          (planeMatrix M i p q) (sourceNormalizedGamma p)
-  change ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
-    sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
-      ∑ p : Source48Label, ((t : ℂ) * (↑(planeMatrix M i p q) : ℂ)) •
-        sourceNormalizedGamma p
-  exact euclidean_scale (2 ^ (8 * colorDim 2)) (planeK M i)
-    sourceNormalizedGamma (fun p => (↑(planeMatrix M i p q) : ℂ)) (t : ℂ) q h
+          (planeMatrix M i p q) (g p)
+  change ((t : ℂ) • K) * g q - g q * ((t : ℂ) • K) =
+    ∑ p : Source48Label, ((t : ℂ) * c p) • g p
+  with_reducible
+    refine euclidean_scale (2 ^ (8 * colorDim 2)) K g c (t : ℂ) q ?_
+  exact h
 
 set_option maxRecDepth 4096 in
+set_option diagnostics true in
 /-- Finite Majorana covariance on the literal original unitary. -/
 theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
@@ -80,17 +82,18 @@ theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
       (∑ p : Source48Label, (NormedSpace.exp (planeCoefficients M i t)) p q •
         sourceNormalizedGamma p) * (planeUnitary M i t : Op) := by
   let K : Op := (t : ℂ) • planeK M i
+  let g : Source48Label → Op := sourceNormalizedGamma
   let C : Matrix Source48Label Source48Label ℂ := planeCoefficients M i t
-  have h : ∀ b : Source48Label, K * sourceNormalizedGamma b -
-      sourceNormalizedGamma b * K =
-        ∑ p : Source48Label, C p b • sourceNormalizedGamma p := by
+  have h : ∀ b : Source48Label, K * g b - g b * K =
+      ∑ p : Source48Label, C p b • g p := by
     intro b
     exact scaled_plane_commutator M i t b
-  change NormedSpace.exp K * sourceNormalizedGamma q =
-    (∑ p : Source48Label, (NormedSpace.exp C) p q • sourceNormalizedGamma p) *
+  change NormedSpace.exp K * g q =
+    (∑ p : Source48Label, (NormedSpace.exp C) p q • g p) *
       NormedSpace.exp K
-  exact euclidean_intertwine (2 ^ (8 * colorDim 2))
-    K sourceNormalizedGamma C h q
+  with_reducible
+    refine euclidean_intertwine (2 ^ (8 * colorDim 2)) K g C ?_ q
+  exact h
 
 theorem planeMajorana_conjugation (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
