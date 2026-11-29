@@ -24,16 +24,16 @@ local notation "H₀" => originalMinimalPhysicalNormalizedHamiltonian M G
 local notation "T₀" => originalMinimalPhysicalHilbertChargeColumn M G
 
 /-- Reuse the native inclusion of the natural Hamiltonian domain. -/
-def originalHamiltonianChargeInput (u : H₀.domain) : T₀.domain :=
+def originalHamiltonianChargeInput (u : (H₀).domain) : (T₀).domain :=
   ⟨(u : G.physicalSpace), source_hamiltonian_domain_le M G u.property⟩
 
 /-- The actual weighted graph and normalized weak form give the exact
 range pairing bound at any input satisfying the aggregate Hardy bound. -/
 theorem original_weighted_range_pairing {ε : ℝ} (hε : 0 < ε)
-    (t : T₀.domain) (z : PiLp 2 (fun _ : SpinIndex => FullL2 2))
+    (t : (T₀).domain) (z : PiLp 2 (fun _ : SpinIndex => FullL2 2))
     (hz : ((t : G.physicalSpace), z) ∈
       (originalWeightedPhysicalChargeColumn M G hε).graph)
-    (K : ℝ) (u : H₀.domain)
+    (K : ℝ) (u : (H₀).domain)
     (hb : ‖originalReciprocalHilbertOutputCLM hε
       (T₀ (originalHamiltonianChargeInput M G u))‖ ^ 2 ≤
         16 * K * ‖H₀ u‖ ^ 2) :
@@ -70,7 +70,7 @@ theorem original_weighted_range_pairing {ε : ℝ} (hε : 0 < ε)
 actual reducing map, fixed normalized trial and aggregate Hardy bound.
 No spectral calculus or assumed normalized pairing. -/
 theorem original_kernel_of_weighted_hardy {ε : ℝ} (hε : 0 < ε)
-    (t : T₀.domain) (ht : ‖(t : G.physicalSpace)‖ = 1)
+    (t : (T₀).domain) (ht : ‖(t : G.physicalSpace)‖ = 1)
     (z : PiLp 2 (fun _ : SpinIndex => FullL2 2))
     (hz : ((t : G.physicalSpace), z) ∈
       (originalWeightedPhysicalChargeColumn M G hε).graph)
@@ -79,14 +79,14 @@ theorem original_kernel_of_weighted_hardy {ε : ℝ} (hε : 0 < ε)
     (hidem : ∀ x, P (P x) = P x)
     (hsymm : ∀ x y, inner ℂ (P x) y = inner ℂ x (P y))
     (hcontract : ∀ x, ‖P x‖ ≤ ‖x‖)
-    (hreduce : ∀ u : H₀.domain, ∃ v : H₀.domain,
+    (hreduce : ∀ u : (H₀).domain, ∃ v : (H₀).domain,
       (v : G.physicalSpace) = P (u : G.physicalSpace) ∧ H₀ v = P (H₀ u))
     (K : ℝ) (hK : 0 ≤ K)
-    (hHardy : ∀ v : H₀.domain, P (v : G.physicalSpace) = (v : G.physicalSpace) →
+    (hHardy : ∀ v : (H₀).domain, P (v : G.physicalSpace) = (v : G.physicalSpace) →
       ‖originalReciprocalHilbertOutputCLM hε
         (T₀ (originalHamiltonianChargeInput M G v))‖ ^ 2 ≤
           16 * K * ‖H₀ v‖ ^ 2) :
-    ∃ k : H₀.domain, H₀ k = 0 ∧
+    ∃ k : (H₀).domain, H₀ k = 0 ∧
       1 - K * (‖z‖ ^ 2 / 16) ≤ ‖(k : G.physicalSpace)‖ ^ 2 := by
   let : CompleteSpace G.physicalSpace := G.physicalSpace_closed.isComplete.completeSpace_coe
   have hc : 0 ≤ K * (‖z‖ ^ 2 / 16) := by positivity
