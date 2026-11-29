@@ -46,8 +46,7 @@ theorem sixteen_column_bound {F : Type*} [NormedAddCommGroup F]
   calc
     _ ≤ ∑ _a : Fin 16, b := Finset.sum_le_sum (fun a _ => hb a)
     _ = 16 * b := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      norm_num
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] <;> norm_num
 
 end Abstract
 
