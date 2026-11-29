@@ -66,18 +66,26 @@ theorem planeK_commutator (M : AlgebraData 2) (i : SpaceIndex) (q : Source48Labe
   originalSource48BivectorK_skew_commutator_gamma (planeMatrix M i)
     (planeMatrix_skew M i) q
 
-/-- Resolve completeness at a symbolic Euclidean dimension, before the
-source Fock dimension is instantiated. This uses the native CLM instance. -/
+/-- Invoke the native CLM completeness instance on an abstract complete
+normed space, without searching for completeness on a concrete carrier. -/
+private theorem completeOp (H : Type*) [NormedAddCommGroup H]
+    [NormedSpace ℂ H] [CompleteSpace H] :
+    CompleteSpace (H →L[ℂ] H) :=
+  ContinuousLinearMap.instCompleteSpace
+
+/-- Supply the native PiLp completeness proof explicitly at symbolic dimension. -/
 private theorem euclideanOp_complete (n : ℕ) :
-    CompleteSpace (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) :=
-  inferInstance
+    CompleteSpace (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) := by
+  let : CompleteSpace (EuclideanSpace ℂ (Fin n)) :=
+    PiLp.completeSpace 2 (fun _ : Fin n => ℂ)
+  exact completeOp (EuclideanSpace ℂ (Fin n))
 
 /-- Exponentiate the same bounded skew Fock generator at real angle t.
 The scalar is embedded in complex scalars to use the native StarModule. -/
 def planeUnitary (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ) : unitary Op :=
   ⟨NormedSpace.exp ((t : ℂ) • planeK M i), by
     let +nondep : NormedAlgebra ℚ Op := NormedAlgebra.restrictScalars ℚ ℂ Op
-    letI : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
+    let : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
     apply NormedSpace.exp_mem_unitary_of_mem_skewAdjoint
     apply skewAdjoint.mem_iff.mpr
     rw [star_smul, Complex.star_def, Complex.conj_ofReal, planeK_skew, smul_neg]⟩
