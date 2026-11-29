@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 strict; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
+  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 strict; G16 D1B2 R1 staged untested; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -168,7 +168,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B1_R3_GREEN_QUALIFIED_2026_11_28.md",
       "evidence_blob": "b0180b3ded310f659806502d0c6cee27bd326cbc",
       "candidate_revision": "R3",
-      "dependents": [],
+      "dependents": [
+        "PE-G16-D1B2"
+      ],
       "red_history": [
         {
           "run_id": 46218674766,
@@ -187,6 +189,35 @@
       ],
       "run_id": 46222508724,
       "tested_commit": "268308e23dcb1e6254912e37b501a6108a486bc9"
+    },
+    {
+      "id": "PE-G16-D1B2",
+      "title": "Literal four-plane Hardy Y Frobenius coefficient refolding",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G16-D1B1",
+        "E08-G16D0",
+        "E08-G16D1A",
+        "PE-G16-D1B0"
+      ],
+      "scope": "36 distinct word supports, generic finite orthogonal-word trace refolding, exact literal Y expansion and per-axis incidence weighting (61/784 on axes 0–7, 16/784 on axis 8). Independent actual pairedAlgebraData consumer. No G15 half-CAR join, Hardy or physical existence promotion.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean",
+        "lean/diagnostics/P3AuxHardyG16FrobeniusIndependentAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG16FrobeniusRefolding.labelSupport_injective",
+        "FCP.BFSSP3AuxHardyG16FrobeniusRefolding.labelSupport_card_le",
+        "FCP.BFSSP3AuxHardyG16FrobeniusRefolding.word_sum_frobenius",
+        "FCP.BFSSP3AuxHardyG16FrobeniusRefolding.originalHardyY_plane_label_sum",
+        "FCP.BFSSP3AuxHardyG16FrobeniusRefolding.labelCoeff_axis_sum",
+        "FCP.BFSSP3AuxHardyG16FrobeniusRefolding.originalHardyY_fourPlane_frobenius",
+        "FCP.BFSSP3AuxHardyG16FrobeniusIndependent.pairedHardyYFourPlaneFrobeniusAudit"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B2_R1_CANDIDATE_CONTRACT_2026_11_28.md",
+      "evidence_blob": "7c3b1aba1a4261547dc979bb857a369fd1f81f4e",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -201,6 +232,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1BOriginalIndividualHardy.lean": "bd8ad800340dc41e643746700660dc67df052f7d",
     "lean/diagnostics/BFSSRD1BOriginalIndividualHardyIndependentAudit.lean": "d567414f6aea5ea40383db11beced57cbeeecb83",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16OrderedWordAdapter.lean": "c646e44e8bd3a0f403cf929c5f08718bc05619fd",
-    "lean/diagnostics/P3AuxHardyG16OrderedWordIndependentAudit.lean": "577614de273efd74a46d3e81bcce7f5d6baecfa6"
+    "lean/diagnostics/P3AuxHardyG16OrderedWordIndependentAudit.lean": "577614de273efd74a46d3e81bcce7f5d6baecfa6",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean": "dff07ad2b0b05e07a1b83dc1314055bddb4580f3",
+    "lean/diagnostics/P3AuxHardyG16FrobeniusIndependentAudit.lean": "331c5b3ab1f6e93492536959b140913e9c643d90"
   }
 }
