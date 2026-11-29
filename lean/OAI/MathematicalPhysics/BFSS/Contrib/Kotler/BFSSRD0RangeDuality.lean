@@ -21,7 +21,9 @@ theorem kernel_member_of_range_pairing (H : E →ₗ.[ℂ] E)
     (hb : ∀ u : H.domain, ‖inner ℂ psi (H u)‖ ^ 2 ≤ c * ‖H u‖ ^ 2) :
     ∃ k : H.domain, H k = 0 ∧ 1 - c ≤ ‖(k : E)‖ ^ 2 := by
   let L : Submodule ℂ E := H.toFun.range.topologicalClosure
-  letI : CompleteSpace L := H.toFun.range.topologicalClosure.completeSpace
+  letI : CompleteSpace L := by
+    dsimp [L]
+    infer_instance
   have hleft : Continuous (fun x : E => ‖inner ℂ psi x‖ ^ 2) := by
     fun_prop
   have hright : Continuous (fun x : E => c * ‖x‖ ^ 2) := by
@@ -47,7 +49,7 @@ theorem kernel_member_of_range_pairing (H : E →ₗ.[ℂ] E)
   have hrle : ‖r‖ ^ 2 ≤ c := by
     by_cases hz : ‖r‖ = 0
     · simpa [hz] using hc
-    · have hp : 0 < ‖r‖ ^ 2 := by positivity
+    · have hp : 0 < ‖r‖ ^ 2 := sq_pos_of_ne_zero hz
       have hh : (‖r‖ ^ 2) * (‖r‖ ^ 2) ≤ c * (‖r‖ ^ 2) := by
         simpa only [pow_two] using hrbound
       exact (mul_le_mul_right₀ hp).mp hh
