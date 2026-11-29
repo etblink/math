@@ -104,8 +104,9 @@ private theorem labelCoeff_sq (x : SpaceIndex → ℝ) (p : PlaneAxisLabel) :
   · by_cases hr : p.2 = planeRight p.1
     · rw [labelCoeff, ite_eq_right hl, ite_eq_left hr, ite_eq_left (Or.inr hr)]
       ring
-    · rw [labelCoeff, ite_eq_right hl, ite_eq_right hr,
-        ite_eq_right (fun h => h.elim hl hr)]
+    · have hn : ¬ (p.2 = planeLeft p.1 ∨ p.2 = planeRight p.1) :=
+        fun h => h.elim hl hr
+      rw [labelCoeff, ite_eq_right hl, ite_eq_right hr, ite_eq_right hn]
       ring
 
 private theorem axis_weight_sum (k : SpaceIndex) :
