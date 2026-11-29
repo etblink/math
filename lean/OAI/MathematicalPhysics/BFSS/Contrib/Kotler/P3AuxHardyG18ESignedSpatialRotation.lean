@@ -52,7 +52,7 @@ theorem halfSpatial_apply (i k : SpaceIndex) (X : Boson 2) (A : ColorIndex 2) :
       else if k = i ∨ k = 8 then -X (k, A) else X (k, A) := by
   by_cases hi : i = 8
   · simp [halfSpatial, hi]
-  · rw [halfSpatial, if_neg hi, if_neg hi, signSpatial_apply]
+  · rw [halfSpatial, ite_eq_right hi, ite_eq_right hi, signSpatial_apply]
     simp only [Finset.mem_insert, Finset.mem_singleton]
 
 /-- Exact positive quarter-turn coordinates in the row-storage convention. -/
@@ -62,7 +62,7 @@ theorem quarterSpatial_apply (i k : SpaceIndex) (X : Boson 2) (A : ColorIndex 2)
       else if k = i then -X (8, A) else if k = 8 then X (i, A) else X (k, A) := by
   by_cases hi : i = 8
   · simp [quarterSpatial, hi]
-  · rw [quarterSpatial, if_neg hi, if_neg hi]
+  · rw [quarterSpatial, ite_eq_right hi, ite_eq_right hi]
     change signSpatial {i} (swapSpatial i X) (k, A) = _
     rw [signSpatial_apply]
     simp only [Finset.mem_singleton, swapSpatial_apply]
@@ -71,7 +71,7 @@ theorem quarterSpatial_apply (i k : SpaceIndex) (X : Boson 2) (A : ColorIndex 2)
       simp
     · by_cases hk8 : k = 8
       · subst k
-        simp [hi.symm]
+        simp [hki]
       · simp [hki, hk8, Equiv.swap_apply_of_ne_of_ne hki hk8]
 
 /-- A half-turn preserves every squared spatial axis moment. -/
