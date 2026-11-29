@@ -57,7 +57,7 @@ theorem word_sum_frobenius {I : Type*} [Fintype I]
         rw [originalGamma_frobenius_self M (s i) (hcard i)]
         simp <;> ring
       · have hne : s i ≠ s j := fun hh => h (hinj hh).symm
-        rw [originalGamma_frobenius_cross M (s i) (s j) (hcard i) (hcard j) hne]
+        rw [originalGamma_frobenius_cross M (s j) (s i) (hcard j) (hcard i) (Ne.symm hne)]
         simp [h]
     _ = _ := by simp
 
@@ -92,14 +92,21 @@ theorem originalHardyY_plane_label_sum (M : AlgebraData 2)
   simp_rw [hterm]
   simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [← Finset.sum_filter, originalHardyY_plane_word_expansion]
-  simp only [smul_sub, smul_smul, Finset.smul_sum, sub_eq_add_neg]
+  simp only [sub_eq_add_neg, smul_add, smul_neg, smul_smul, Finset.smul_sum]
 
 private theorem labelCoeff_sq (x : SpaceIndex → ℝ) (p : PlaneAxisLabel) :
     (labelCoeff x p)^2 =
       (if p.2 = planeLeft p.1 ∨ p.2 = planeRight p.1 then
         (1 / 16 : ℝ)^2 else (1 / 56 : ℝ)^2) * (x p.2)^2 := by
-  unfold labelCoeff
-  split_ifs <;> ring
+  by_cases hl : p.2 = planeLeft p.1
+  · rw [labelCoeff, ite_eq_left hl, ite_eq_left (Or.inl hl)]
+    ring
+  · by_cases hr : p.2 = planeRight p.1
+    · rw [labelCoeff, ite_eq_right hl, ite_eq_left hr, ite_eq_left (Or.inr hr)]
+      ring
+    · rw [labelCoeff, ite_eq_right hl, ite_eq_right hr,
+        ite_eq_right (fun h => h.elim hl hr)]
+      ring
 
 private theorem axis_weight_sum (k : SpaceIndex) :
     (∑ t : Fin 4, if k = planeLeft t ∨ k = planeRight t then
