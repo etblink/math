@@ -46,7 +46,7 @@ theorem tripleSupport_sort_literal : ∀ x : TripleLabel,
     have hs : tripleSupport x =
         {x.1.2, planeLeft x.1.1, planeRight x.1.1} := by
       ext d
-      simp [tripleSupport, or_comm, or_left_comm, or_assoc]
+      simp [tripleSupport, or_comm, or_left_comm]
     rw [hs]
     exact sort_increasing_triple _ _ _ h hij
   · have hn : ¬ x.1.2 < planeLeft x.1.1 :=
