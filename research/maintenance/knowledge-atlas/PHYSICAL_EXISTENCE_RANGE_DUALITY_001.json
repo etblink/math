@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
+  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R1 staged untested; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -217,7 +217,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B2_R3_GREEN_QUALIFIED_2026_11_28.md",
       "evidence_blob": "a5d58c295762549800990db97c8d6736a0ab1366",
       "candidate_revision": "R3",
-      "dependents": [],
+      "dependents": [
+        "PE-G16-D1B3"
+      ],
       "red_history": [
         {
           "run_id": 46224958785,
@@ -236,6 +238,30 @@
       ],
       "run_id": 46231773491,
       "tested_commit": "7b3fb20145d82f2c9f7a372ed7de6bed0a2bebe3"
+    },
+    {
+      "id": "PE-G16-D1B3",
+      "title": "Literal four-plane tau action norm with exact coordinate weights",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G16-D1B2",
+        "E08-G15",
+        "E08-G16D0"
+      ],
+      "scope": "Reorder spin and color indices in the G15 coefficient sum, expand Frobenius trace and reuse D1B2 and the D0 half-CAR weights. Exact tau action norm weights 61/1568 on axes 0–7 and 16/1568 on axis 8. Independent pairedAlgebraData consumer. Individual Hardy and physical fidelity remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean",
+        "lean/diagnostics/P3AuxHardyG16TauCoefficientIndependentAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG16TauCoefficientJoin.originalHardyY_fourPlane_entry_sq",
+        "FCP.BFSSP3AuxHardyG16TauCoefficientJoin.originalHardyTau_fourPlane_weighted_norm_sq",
+        "FCP.BFSSP3AuxHardyG16TauCoefficientIndependent.pairedHardyTauFourPlaneWeightedNormAudit"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B3_R1_CANDIDATE_CONTRACT_2026_11_28.md",
+      "evidence_blob": "8ca83b1d4ba339f9cc7ddbdc3efd982b2e6b89d3",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -252,6 +278,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16OrderedWordAdapter.lean": "c646e44e8bd3a0f403cf929c5f08718bc05619fd",
     "lean/diagnostics/P3AuxHardyG16OrderedWordIndependentAudit.lean": "577614de273efd74a46d3e81bcce7f5d6baecfa6",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean": "d0dd1d01fdaaaea9eb78a244e146075bdbb8e028",
-    "lean/diagnostics/P3AuxHardyG16FrobeniusIndependentAudit.lean": "331c5b3ab1f6e93492536959b140913e9c643d90"
+    "lean/diagnostics/P3AuxHardyG16FrobeniusIndependentAudit.lean": "331c5b3ab1f6e93492536959b140913e9c643d90",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean": "8a0268021a1f5aab7eab8fcb8dd6adbcf42c48e5",
+    "lean/diagnostics/P3AuxHardyG16TauCoefficientIndependentAudit.lean": "f68ce725c6a5c601b259973ccef3185763c6776e"
   }
 }
