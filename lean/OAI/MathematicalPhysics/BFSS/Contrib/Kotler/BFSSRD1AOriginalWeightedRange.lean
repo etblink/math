@@ -88,7 +88,7 @@ theorem original_kernel_of_weighted_hardy {ε : ℝ} (hε : 0 < ε)
           16 * K * ‖H₀ v‖ ^ 2) :
     ∃ k : H₀.domain, H₀ k = 0 ∧
       1 - K * (‖z‖ ^ 2 / 16) ≤ ‖(k : G.physicalSpace)‖ ^ 2 := by
-  let : CompleteSpace G.physicalSpace := originalPhysicalHilbertComplete M G
+  let : CompleteSpace G.physicalSpace := G.physicalSpace_closed.isComplete.completeSpace_coe
   have hc : 0 ≤ K * (‖z‖ ^ 2 / 16) := by positivity
   apply FCP.BFSSRD0.kernel_member_of_range_pairing H₀
     (originalMinimalPhysicalNormalizedHamiltonian_selfAdjoint M G)
