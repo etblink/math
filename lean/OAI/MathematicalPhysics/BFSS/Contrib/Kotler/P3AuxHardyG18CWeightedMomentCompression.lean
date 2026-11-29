@@ -51,10 +51,12 @@ theorem momentMatrix_eval (w : Boson 2 → ℝ)
     rw [Complex.ofReal_mul, hn]
     simp only [momentColumn, sum_inner, inner_sum, inner_smul_left, inner_smul_right,
       Finset.mul_sum, momentEntry]
+    conv_lhs => rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro a _
     apply Finset.sum_congr rfl
     intro b _
+    rw [starRingEnd_apply]
     ring
   rw [← integral_complex_ofReal]
   simp_rw [hp]
