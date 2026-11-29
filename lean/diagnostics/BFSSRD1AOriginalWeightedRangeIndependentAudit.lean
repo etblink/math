@@ -20,7 +20,7 @@ local notation "E₀" => pairedGaugeData.physicalSpace
 /-- Strict certificate consumer for the literal original paired physical H.
 All remaining physical premises are visible; no abstract proxy H. -/
 theorem pairedNonzeroKernelFromWeightedHardy {ε : ℝ} (hε : 0 < ε)
-    (t : T₀.domain) (ht : ‖(t : E₀)‖ = 1)
+    (t : (T₀).domain) (ht : ‖(t : E₀)‖ = 1)
     (z : PiLp 2 (fun _ : SpinIndex => FullL2 2))
     (hz : ((t : E₀), z) ∈
       (originalWeightedPhysicalChargeColumn pairedAlgebraData pairedGaugeData hε).graph)
@@ -29,15 +29,15 @@ theorem pairedNonzeroKernelFromWeightedHardy {ε : ℝ} (hε : 0 < ε)
     (hidem : ∀ x, P (P x) = P x)
     (hsymm : ∀ x y, inner ℂ (P x) y = inner ℂ x (P y))
     (hcontract : ∀ x, ‖P x‖ ≤ ‖x‖)
-    (hreduce : ∀ u : H₀.domain, ∃ v : H₀.domain,
+    (hreduce : ∀ u : (H₀).domain, ∃ v : (H₀).domain,
       (v : E₀) = P (u : E₀) ∧ H₀ v = P (H₀ u))
     (K : ℝ) (hK : 0 ≤ K)
-    (hHardy : ∀ v : H₀.domain, P (v : E₀) = (v : E₀) →
+    (hHardy : ∀ v : (H₀).domain, P (v : E₀) = (v : E₀) →
       ‖originalReciprocalHilbertOutputCLM hε
         (T₀ (originalHamiltonianChargeInput pairedAlgebraData pairedGaugeData v))‖ ^ 2 ≤
           16 * K * ‖H₀ v‖ ^ 2)
     (hsmall : K * (‖z‖ ^ 2 / 16) < 1) :
-    ∃ k : H₀.domain, (k : E₀) ≠ 0 ∧ H₀ k = 0 := by
+    ∃ k : (H₀).domain, (k : E₀) ≠ 0 ∧ H₀ k = 0 := by
   obtain ⟨k, hk, hnorm⟩ :=
     original_kernel_of_weighted_hardy pairedAlgebraData pairedGaugeData
       hε t ht z hz P hfix hidem hsymm hcontract hreduce K hK hHardy
