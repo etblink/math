@@ -66,7 +66,7 @@ theorem halfSpin_unitary (M : AlgebraData 2) (i : SpaceIndex) :
   calc
     _ = complexGamma M i * (complexGamma M 8 * complexGamma M 8) *
         complexGamma M i := by simp only [mul_assoc]
-    _ = 1 := by simp only [complexGamma_sq, mul_one, one_mul]
+    _ = 1 := by simp only [complexGamma_sq, mul_one]
 
 /-- On a nondegenerate plane the source half-spin product squares to -I. -/
 theorem halfSpin_sq (M : AlgebraData 2) (i : SpaceIndex) (hi : i ≠ 8) :
