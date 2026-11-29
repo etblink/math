@@ -1,0 +1,9 @@
+# RD1A R1 RED — R2 syntax-only repair (2026-11-28 Pacific)
+
+Run [46208089047](https://github.com/etblink/math/actions/runs/46208089047), job 141175298976, exact main candidate b335a16e068fed91a9b55c4e8cededba8ddc55fd. Checkout, frozen preflight, pinned Lean/Mathlib restore and failure artifact upload passed; native source failed; consumer not reached.
+
+First-causal diagnostics at source line 27: Unknown identifier `«H₀».domain` and `«T₀».domain`. The same parser issue recurs at lines 33,36,73,82,85,89. The unresolved domain types cause the line 41 unsolved goal, sorryAx reports and missing theorem at line 120. No mathematical counterexample or proof of remaining obligations; the rest of the source proof has not yet been validated.
+
+Original decoded job log retained at RD1A_R1_original_job_141175298976.log, blob 0cbd9b6031812aa7c1a6c74aaba912e9f440304c. Provider artifact 15289776243, 35133 bytes, provider-reported SHA256 eec3bdb034e156eec4e9c1599a68cbced93a110856613c30a87840280ebeb52f; upload succeeded with eight files. ZIP bytes not independently downloaded or hashed in this review.
+
+R2: parenthesize local notation before projection: H₀.domain -> (H₀).domain and T₀.domain -> (T₀).domain. Nine occurrences in source, five in paired consumer. No other source changes, no altered imports, mathematical premises, theorem conclusions, strict options or required axiom roots. Source 18585d104a9fbe07a9894747306585f899b3a72c; consumer c4bd4debe3c4930f8f6bc4cf9915dd9f1d41e6c1. Original R1 source and consumer remain in historical candidate. This is the narrow R2 delta contract: pin this note and both repaired source blobs in existing manual-only workflow. All other donor/environment pins and acceptance conditions unchanged. Await strict CI; original physical existence classification unchanged.
