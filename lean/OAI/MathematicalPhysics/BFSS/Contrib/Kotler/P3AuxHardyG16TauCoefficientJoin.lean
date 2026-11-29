@@ -17,7 +17,7 @@ open scoped BigOperators
 
 /-- The G15 entrywise coefficient square summed over spin and color. -/
 theorem originalHardyY_fourPlane_entry_sq (M : AlgebraData 2) (X : Boson 2) :
-    (∑ α : SpinIndex, ∑ p : FermionIndex 2,
+    (∑ α : SpinIndex, ∑ p : AlgebraData.FermionIndex 2,
       (∑ t : Fin 4, originalHardyY M (planeLeft t) (planeRight t) X p.2 α p.1) ^ 2) =
     ∑ A : ColorIndex 2,
       Matrix.trace
