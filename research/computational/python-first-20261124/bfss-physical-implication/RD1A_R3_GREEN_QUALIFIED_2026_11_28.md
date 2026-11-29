@@ -1,0 +1,15 @@
+# RD1A R3 — GREEN_QUALIFIED / INTEGRATED_STRICT original weighted range adapter
+
+2026-11-28 Pacific. Run [46212595682](https://github.com/etblink/math/actions/runs/46212595682), job 141189420233, exact tested main eab93e87bca62a8108e10d9e0727aeb64a20dbb0. Provider job success; exact preflight, Lean 4.34.1 and pinned Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, 9261 native jobs, independent paired SU(2) consumer, strict sentinel BFSS_RD1A_SOURCE_INDEPENDENT_STRICT_GREEN.
+
+Original provider artifact 15291346452 downloaded and independently SHA256 verified: 34710 bytes, dc686b40401e8c82ffd7193bf2e607988abeeb44729a54e43f5687e2daf91c38. All ten ZIP members pass CRC. Tested SHA and three blob entries independently inspected: source c29dd8b147b3918205e411ed9afd0a78d1707e4c, consumer c4bd4debe3c4930f8f6bc4cf9915dd9f1d41e6c1, workflow 6eba3ea31ce210eabf55877eaa7cebaa5613cd90. Original source and strict consumer logs contain the required five roots, each exactly once, all depend only on propext, Classical.choice, Quot.sound; no sorryAx, error, unsolved goals or unknown identifier. Eight Mathlib donor entries and environment transcript preserved in ZIP. Original decoded job transcript archived at blob 2759722ac5fbbd940da01034971b4e5f7e44d09e. ZIP retained in current chat, provider retention limited; no claim that original ZIP bytes have been committed to repo. R1/R2 RED logs and reviewed repair contracts remain unchanged.
+
+## Qualified scope
+
+- FCP.BFSSRD1A.kernel_of_reduced_range_pairing: reducing symmetric contractive idempotent map and fixed unit trial extend the restricted bound to the full natural domain; consumes RD0.
+- FCP.BFSSRD1A.originalHamiltonianChargeInput: original natural H domain embeds into original T domain.
+- FCP.BFSSRD1A.original_weighted_range_pairing: original weighted graph and actual normalized weak form yield squared range bound K*(||z||²/16)*||Hu||² from aggregate reciprocal column bound 16*K*||Hu||². No surrogate operators or independently assumed normalized pairing.
+- FCP.BFSSRD1A.original_kernel_of_weighted_hardy: original H natural-domain kernel member with squared norm >=1-K*(||z||²/16), conditional on fixed trial, reducing projection properties, actual weighted graph and aggregate Hardy premise, K>=0.
+- FCP.BFSSRD1AIndependent.pairedNonzeroKernelFromWeightedHardy: specializes to pairedAlgebraData and pairedGaugeData and strict threshold K*(||z||²/16)<1, producing nonzero member of original H domain with Hk=0.
+
+R3 abstract refactor resolved R2 timeout without heartbeat increase or statement change. No physical promotion: the exported norm lower bound is for an existing kernel member, not yet an explicitly identified orthogonal projection or normalized overlap statement. RD1B remains needed: derive aggregate reciprocal bound on original T from per-charge Hardy and qualified original common squares and actual coordinate transport. Compact reducing projection, Hardy, G16 and exact literal weighted trial binding remain separate qualification obligations. Current physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT unchanged. No further workflow dispatched.
