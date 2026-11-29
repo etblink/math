@@ -16,12 +16,22 @@ open FCP.BFSSSource48NormalizedFockGamma
 open scoped BigOperators Matrix.Norms.Operator
 
 section Generic
-variable {ι A : Type*} [Fintype ι] [DecidableEq ι]
-  [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+variable {ι A : Type*} [Fintype ι]
+  [NormedRing A] [NormedAlgebra ℂ A]
 
 private theorem scalar_right (c : ℂ) (x : A) :
     x * algebraMap ℂ A c = c • x :=
   (Algebra.commutes c x).symm.trans (Algebra.smul_def c x).symm
+
+private theorem scale_commutator (K : A) (g : ι → A) (c : ι → ℂ)
+    (t : ℂ) (q : ι)
+    (h : K * g q - g q * K = ∑ p : ι, c p • g p) :
+    (t • K) * g q - g q * (t • K) =
+      ∑ p : ι, (t * c p) • g p := by
+  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, h, Finset.smul_sum]
+  simp only [smul_smul]
+
+variable [DecidableEq ι] [CompleteSpace A]
 
 /-- If ad(K) acts on a finite family g by the columns of C, then
 exp(K) g_q = (sum_p exp(C)_{pq} g_p) exp(K).
@@ -60,8 +70,9 @@ theorem finite_exponential_intertwine (K : A) (g : ι → A)
     exact continuous_id.matrix_map (continuous_algebraMap ℂ A)
   have hmap : NormedSpace.exp C' = f (NormedSpace.exp C) :=
     (NormedSpace.map_exp f hf C).symm
-  have hD : NormedSpace.exp D = Matrix.diagonal (fun _ : ι => NormedSpace.exp K) :=
-    Matrix.exp_diagonal _
+  have hD : NormedSpace.exp D = Matrix.diagonal (fun _ : ι => NormedSpace.exp K) := by
+    change NormedSpace.exp (Matrix.diagonal (fun _ : ι => K)) = _
+    rw [Matrix.exp_diagonal, Pi.exp_def]
   have he : G * NormedSpace.exp (C' + D) = NormedSpace.exp D * G :=
     hs.exp_right
   rw [Matrix.exp_add_of_commute _ _ hc, ← mul_assoc, hmap, hD] at he
@@ -83,11 +94,23 @@ private theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
       sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
       ∑ p : Source48Label, planeCoefficients M i t p q • sourceNormalizedGamma p := by
-  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, planeK_commutator, Finset.smul_sum]
-  apply Finset.sum_congr rfl
-  intro p _
-  rw [FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul, smul_smul]
-  rfl
+  have h : planeK M i * sourceNormalizedGamma q -
+      sourceNormalizedGamma q * planeK M i =
+      ∑ p : Source48Label, (↑(planeMatrix M i p q) : ℂ) • sourceNormalizedGamma p := by
+    calc
+      _ = ∑ p : Source48Label, (planeMatrix M i p q : ℝ) • sourceNormalizedGamma p :=
+        planeK_commutator M i q
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro p _
+        exact FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul
+          (planeMatrix M i p q) (sourceNormalizedGamma p)
+  change ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
+    sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
+      ∑ p : Source48Label, ((t : ℂ) * (↑(planeMatrix M i p q) : ℂ)) •
+        sourceNormalizedGamma p
+  exact scale_commutator (A := Op) (ι := Source48Label) (planeK M i)
+    sourceNormalizedGamma (fun p => (↑(planeMatrix M i p q) : ℂ)) (t : ℂ) q h
 
 -- Same explicit native completeness route as qualified G18G R3.
 private theorem completeOp (H : Type*) [NormedAddCommGroup H]
@@ -108,8 +131,18 @@ theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
       (∑ p : Source48Label, (NormedSpace.exp (planeCoefficients M i t)) p q •
         sourceNormalizedGamma p) * (planeUnitary M i t : Op) := by
   let : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
-  exact finite_exponential_intertwine ((t : ℂ) • planeK M i)
-    sourceNormalizedGamma (planeCoefficients M i t) (scaled_plane_commutator M i t) q
+  let K : Op := (t : ℂ) • planeK M i
+  let C : Matrix Source48Label Source48Label ℂ := planeCoefficients M i t
+  have h : ∀ b : Source48Label, K * sourceNormalizedGamma b -
+      sourceNormalizedGamma b * K =
+        ∑ p : Source48Label, C p b • sourceNormalizedGamma p := by
+    intro b
+    exact scaled_plane_commutator M i t b
+  change NormedSpace.exp K * sourceNormalizedGamma q =
+    (∑ p : Source48Label, (NormedSpace.exp C) p q • sourceNormalizedGamma p) *
+      NormedSpace.exp K
+  exact finite_exponential_intertwine (A := Op) (ι := Source48Label)
+    K sourceNormalizedGamma C h q
 
 theorem planeMajorana_conjugation (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
