@@ -41,7 +41,14 @@ theorem momentMatrix_eval (w : Boson 2 → ℝ)
       (↑(w X * axisSquare k X * ‖momentColumn η v X‖ ^ 2) : ℂ) =
         ∑ a : SpinIndex, ∑ b : SpinIndex,
           (star (v a) * v b) * momentEntry w η k a b X := by
-    rw [Complex.ofReal_mul, Complex.ofReal_pow, ← inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    have hn :
+        (↑(‖momentColumn η v X‖ ^ 2) : ℂ) =
+          inner ℂ (momentColumn η v X) (momentColumn η v X) := by
+      calc
+        (↑(‖momentColumn η v X‖ ^ 2) : ℂ) = (↑‖momentColumn η v X‖ : ℂ) ^ 2 :=
+          Complex.ofReal_pow _ _
+        _ = _ := (inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (momentColumn η v X)).symm
+    rw [Complex.ofReal_mul, hn]
     simp only [momentColumn, sum_inner, inner_sum, inner_smul_left, inner_smul_right,
       Finset.mul_sum, momentEntry]
     apply Finset.sum_congr rfl
