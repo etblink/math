@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Historical V7 records unchanged; no new native qualification; AUDITED_COMPUTER_ASSISTED_ARGUMENT remains endpoint",
+  "status_boundary": "Historical V7 records unchanged; RD0 R2 now INTEGRATED_STRICT abstract theorem; RD1 remains analytical conditional; AUDITED_COMPUTER_ASSISTED_ARGUMENT remains physical endpoint",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -12,9 +12,9 @@
       "scope": "Self-adjoint H; unit trial; natural-domain squared pairing bound; orthogonal projection onto closure(range H); no spectral calculus or closed range",
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/RANGE_DUALITY_FIDELITY_AUDIT_2026_11_28.md",
       "evidence_blob": "9bcf72cfc8739d7c11e0d40fc7b74285abfdc3d5",
-      "native_candidate": "RD0 prospective; no source or CI",
+      "native_candidate": "RD0 R2 qualified; see PE-RD0",
       "dependents": [
-        "PE-RD1-AN"
+        "PE-RD0"
       ]
     },
     {
@@ -22,7 +22,7 @@
       "title": "Original paired same-H range-duality adapter",
       "status": "ANALYTICAL_CONDITIONAL",
       "prerequisites": [
-        "PE-RD0-AN",
+        "PE-RD0",
         "H-02",
         "PE-SQUARE",
         "PE-CSQF1",
@@ -41,12 +41,38 @@
       "dependents": [
         "PE-FIDELITY"
       ]
+    },
+    {
+      "id": "PE-RD0",
+      "title": "Abstract range-duality kernel member on the actual natural domain",
+      "status": "INTEGRATED_STRICT",
+      "prerequisites": [
+        "PE-RD0-AN"
+      ],
+      "scope": "Self-adjoint H; unit trial and full natural-domain squared pairing bound with c>=0. Actual kernel domain member with squared norm >=1-c; c<1 yields nonzero member. No closed-range, spectral calculus or BFSS existence assertion.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD0RangeDuality.lean",
+        "lean/diagnostics/BFSSRD0RangeDualityIndependentAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSRD0.kernel_member_of_range_pairing",
+        "FCP.BFSSRD0Independent.nonzeroKernelFromStrictRangeBound"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/RD0_R2_GREEN_QUALIFIED_2026_11_28.md",
+      "evidence_blob": "f9cfe1484f6af8e4c2a4feb83c765fd772882bcd",
+      "run_id": 46206746391,
+      "tested_commit": "966cee998be146403e0da6a91b0090f710ce9b9d",
+      "dependents": [
+        "PE-RD1-AN"
+      ]
     }
   ],
   "source_blobs": {
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF2OriginalCommonSquare.lean": "ca2776b68a78a9306d3143743316bc258b7b889c",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF1OriginalNativeChargeForm.lean": "4ebad73518a7eb148c6d8909c6ed3c94cc65f5fd",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxCertP0OriginalReciprocalHilbertPairing.lean": "f3b4645d85cd611b48cc6f480857659c0b5934c2",
-    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean": "0afafb8eae4b5efdbd4f95eff2ae1e9352dfe7c5"
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean": "0afafb8eae4b5efdbd4f95eff2ae1e9352dfe7c5",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD0RangeDuality.lean": "543d9e5ce9f757bbc0684bce4a5e6b95d2b4c687",
+    "lean/diagnostics/BFSSRD0RangeDualityIndependentAudit.lean": "10ca073b9d42c74fb845a0d0715792dae5ff20bf"
   }
 }
