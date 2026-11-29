@@ -21,7 +21,7 @@ theorem kernel_member_of_range_pairing (H : E →ₗ.[ℂ] E)
     (hb : ∀ u : H.domain, ‖inner ℂ psi (H u)‖ ^ 2 ≤ c * ‖H u‖ ^ 2) :
     ∃ k : H.domain, H k = 0 ∧ 1 - c ≤ ‖(k : E)‖ ^ 2 := by
   let L : Submodule ℂ E := H.toFun.range.topologicalClosure
-  letI : CompleteSpace L := by
+  let : CompleteSpace L := by
     dsimp [L]
     infer_instance
   have hleft : Continuous (fun x : E => ‖inner ℂ psi x‖ ^ 2) := by
@@ -52,7 +52,9 @@ theorem kernel_member_of_range_pairing (H : E →ₗ.[ℂ] E)
     · have hp : 0 < ‖r‖ ^ 2 := sq_pos_of_ne_zero hz
       have hh : (‖r‖ ^ 2) * (‖r‖ ^ 2) ≤ c * (‖r‖ ^ 2) := by
         simpa only [pow_two] using hrbound
-      exact (mul_le_mul_right₀ hp).mp hh
+      by_contra! hgt
+      have hp' : 0 < (‖r‖ ^ 2 - c) * ‖r‖ ^ 2 := mul_pos (sub_pos.mpr hgt) hp
+      nlinarith only [hh, hp']
   have hpyth : (1 : ℝ) = ‖r‖ ^ 2 + ‖k‖ ^ 2 := by
     have he := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero (𝕜 := ℂ) r k hrk
     rw [← hdecomp, hpsi] at he
@@ -65,8 +67,9 @@ theorem kernel_member_of_range_pairing (H : E →ₗ.[ℂ] E)
     LinearPMap.mem_adjoint_domain_of_exists k ⟨0, hweak⟩
   have hAout : H.adjoint ⟨k, hkA⟩ = 0 :=
     LinearPMap.adjoint_apply_eq hH.dense_domain ⟨k, hkA⟩ hweak
-  have hg := H.adjoint.mem_graph ⟨k, hkA⟩
-  rw [hAout, LinearPMap.isSelfAdjoint_def.mp hH] at hg
+  have hg : (k, (0 : E)) ∈ H.adjoint.graph :=
+    (LinearPMap.mem_graph_iff H.adjoint).mpr ⟨⟨k, hkA⟩, rfl, hAout⟩
+  rw [LinearPMap.isSelfAdjoint_def.mp hH] at hg
   obtain ⟨v, hv, hv0⟩ := (LinearPMap.mem_graph_iff H).mp hg
   refine ⟨v, hv0, ?_⟩
   change 1 - c ≤ ‖(v : E)‖ ^ 2
