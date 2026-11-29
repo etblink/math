@@ -28,8 +28,11 @@ theorem natural_square_output (A H : E →ₗ.[ℂ] E)
     (hsq : naturalComp A A = H) (u : H.domain) (x : A.domain)
     (hx : (x : E) = (u : E)) :
     ∃ w : A.domain, (w : E) = A x ∧ A w = H u := by
-  have hg : ((u : E), H u) ∈ H.graph := H.mem_graph u
-  rw [← hsq] at hg
+  have hgraph : (naturalComp A A).graph = H.graph :=
+    congrArg (fun B : E →ₗ.[ℂ] E => B.graph) hsq
+  have hg : ((u : E), H u) ∈ (naturalComp A A).graph := by
+    rw [hgraph]
+    exact H.mem_graph u
   obtain ⟨v, hv, hvH⟩ := (LinearPMap.mem_graph_iff (naturalComp A A)).mp hg
   let x' : A.domain := ⟨(v : E), naturalComp_domain_le v.property⟩
   let w : A.domain := ⟨A x', naturalComp_apply_mem v⟩
@@ -46,7 +49,7 @@ theorem sixteen_column_bound {F : Type*} [NormedAddCommGroup F]
   calc
     _ ≤ ∑ _a : Fin 16, b := Finset.sum_le_sum (fun a _ => hb a)
     _ = 16 * b := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] <;> norm_num
+      norm_num [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
 end Abstract
 
