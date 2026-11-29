@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R2 strict; G17 R1 strict; G18A R2 strict; G18B R1 strict; G18C R1 staged untested; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
+  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R2 strict; G17 R1 strict; G18A R2 strict; G18B R1 strict; G18C R1 staged untested; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT; G18G R3 strict; G18H R4 RED_BLOCKED (generic root clean but physical specialization failed); G18HA R1 staged untested.",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -537,7 +537,8 @@
       "evidence_blob": "a5c83552921200b321e98c1f7d153b519bf0d21a",
       "candidate_revision": "R3",
       "dependents": [
-        "PE-G18H"
+        "PE-G18H",
+        "PE-G18HA"
       ],
       "red_history": [
         {
@@ -563,9 +564,10 @@
     {
       "id": "PE-G18H",
       "title": "Finite Majorana covariance of original exponential fermion rotations",
-      "status": "STAGED_UNTESTED",
+      "status": "RED_BLOCKED",
       "prerequisites": [
-        "PE-G18G"
+        "PE-G18G",
+        "PE-G18HA"
       ],
       "scope": "Generic finite exponential intertwiner, actual source normalized Majorana covariance under literal G18G unitary, independent paired SU(2) consumer; scalar exponential matrix identification and physical charge/domain covariance remain open.",
       "source_paths": [
@@ -578,8 +580,8 @@
         "FCP.BFSSP3AuxHardyG18H.planeMajorana_conjugation",
         "FCP.BFSSP3AuxHardyG18HIndependent.pairedFiniteMajoranaCovariance"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18H_R3_RED_R4_REPAIR_2026_11_29.md",
-      "evidence_blob": "abe7485018f4b3484cbc4d98ba1f0fc13a763aba",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18H_R4_RED_G18HA_R1_SPLIT_2026_11_29.md",
+      "evidence_blob": "cef48388d46b438506949aa084c6df8adbb7302c",
       "candidate_revision": "R4",
       "dependents": [],
       "red_history": [
@@ -606,7 +608,41 @@
           "source_blob": "ef1bf124748a3556a6349e167bbebca2f487ec73",
           "consumer_blob": "335d6ab9e7bb0f77d26a5c9324e4c19ab29bd712",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18H_R3_RED_R4_REPAIR_2026_11_29.md"
+        },
+        {
+          "run_id": 46309262489,
+          "tested_commit": "2ce9d315fac985c71002c19ab48ab820cf484826",
+          "cause": "Generic root clean; two recursion-depth failures at concrete Fock specialization",
+          "source_blob": "0c6ba870456244f72eadb1e66a6c9ea2ec74c2f8",
+          "consumer_blob": "335d6ab9e7bb0f77d26a5c9324e4c19ab29bd712",
+          "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18H_R4_RED_G18HA_R1_SPLIT_2026_11_29.md"
         }
+      ]
+    },
+    {
+      "id": "PE-G18HA",
+      "title": "Isolated finite exponential intertwining and abstract operator adapters",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18G"
+      ],
+      "scope": "Exact R4 generic proof body and abstract CLM wrappers; independent abstract finite conjugation consumer; no physical carrier specialization.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HAGenericExponential.lean",
+        "lean/diagnostics/P3AuxHardyG18HAGenericExponentialIndependentAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HA.scale_commutator",
+        "FCP.BFSSP3AuxHardyG18HA.finite_exponential_intertwine",
+        "FCP.BFSSP3AuxHardyG18HA.scale_commutator_op",
+        "FCP.BFSSP3AuxHardyG18HA.finite_exponential_intertwine_op",
+        "FCP.BFSSP3AuxHardyG18HAIndependent.finiteOperatorConjugation"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18H_R4_RED_G18HA_R1_SPLIT_2026_11_29.md",
+      "evidence_blob": "cef48388d46b438506949aa084c6df8adbb7302c",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18H"
       ]
     }
   ],
@@ -644,6 +680,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean": "56b0983a51366ca7029a00b237d1ef96b06500d4",
     "lean/diagnostics/P3AuxHardyG18GFermionRotationIndependentAudit.lean": "5c60f3f6036bf00ab2ddb79d0e8f4b58a6fc97fb",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HFinitaryExponentialCovariance.lean": "0c6ba870456244f72eadb1e66a6c9ea2ec74c2f8",
-    "lean/diagnostics/P3AuxHardyG18HFinitaryExponentialIndependentAudit.lean": "335d6ab9e7bb0f77d26a5c9324e4c19ab29bd712"
+    "lean/diagnostics/P3AuxHardyG18HFinitaryExponentialIndependentAudit.lean": "335d6ab9e7bb0f77d26a5c9324e4c19ab29bd712",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HAGenericExponential.lean": "b88c8eb21affd541f5f4dc2f83049e4a643c68e6",
+    "lean/diagnostics/P3AuxHardyG18HAGenericExponentialIndependentAudit.lean": "e73468eaf6a86a9260903742e9a81a6a656d067d"
   }
 }
