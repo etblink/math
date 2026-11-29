@@ -1,0 +1,156 @@
+name: BFSS RD1A original weighted range strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-rd1a-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  rd1a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-rd1a"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            git merge-base --is-ancestor 6538a188cfb77a880f6372b2a87680b47243e9cc HEAD
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1AOriginalWeightedRange.lean"
+          t = "lean/diagnostics/BFSSRD1AOriginalWeightedRangeIndependentAudit.lean"
+          pins = {
+              s: "2593c2c05a7fffad38bcc8d0ed30f7b7f81b6851",
+              t: "88c6b26be9b43b40c01902f72552b36b461a87d7",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD0RangeDuality.lean": "543d9e5ce9f757bbc0684bce4a5e6b95d2b4c687",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF2OriginalCommonSquare.lean": "ca2776b68a78a9306d3143743316bc258b7b889c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF1OriginalNativeChargeForm.lean": "4ebad73518a7eb148c6d8909c6ed3c94cc65f5fd",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean": "0afafb8eae4b5efdbd4f95eff2ae1e9352dfe7c5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxCertP0OriginalReciprocalHilbertPairing.lean": "f3b4645d85cd611b48cc6f480857659c0b5934c2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxRADC2BOriginalReciprocalHilbertOutputLift.lean": "45aa19082616ae874bf642f336d9a7c5fa1fd6f9",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxRADC3OriginalPhysicalWeightedChargeGraph.lean": "6aff6416d341738a1f55e6aaad107f4726f1e34f",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BBOriginalPhysicalHilbertChargeAdjointProbe.lean": "044eef08490bcd2f15e95bb3cf1287704f5254de",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD1A_R1_CANDIDATE_CONTRACT_2026_11_28.md": "c01c65a6d9b92b34e002e3a0741b20576a7c10dd",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD0_R2_GREEN_QUALIFIED_2026_11_28.md": "f9cfe1484f6af8e4c2a4feb83c765fd772882bcd",
+              ".github/workflows/bfss-rd0-range-duality-strict.yml": "da5c19bdbf2dca45ae421048ae992d1cefe3fd13",
+              "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+              "lean/lake-manifest.json": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+          }
+          for p, expected in pins.items():
+              got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
+              assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
+          donor = "cab6a648457fbedfbb2451fd4b148323ec5a08ec:archive/ci-workflows/2026-11-28/bfss-csqf2-original-common-square-strict.yml"
+          assert subprocess.check_output(["git","rev-parse",donor],text=True).strip()=="335baf125078bad15b61b80cf533b9b1982b79a2"
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD0RangeDuality","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF2OriginalCommonSquare","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxCertP0OriginalReciprocalHilbertPairing"],["originalHamiltonianChargeInput","original_weighted_range_pairing","original_kernel_of_weighted_hardy"]),
+                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD1AOriginalWeightedRange"],["pairedNonzeroKernelFromWeightedHardy"])}
+          for p,(imports, roots) in expected.items():
+              text=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",text)==imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$",text)==roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"(?m)^\s*(sorry|admit|axiom|unsafe|native_decide)\b",text)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("BFSS_RD1A_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1AOriginalWeightedRange.lean lean/diagnostics/BFSSRD1AOriginalWeightedRangeIndependentAudit.lean .github/workflows/bfss-rd1a-original-weighted-range-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-rd1a"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          python3 - <<'PY' 2>&1 | tee "$E/mathlib-pins.log"
+          import subprocess
+          pins={
+            "Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean":"aadf27fbbe3a61b72addc0bb0bed5e7fb8c2b1e6",
+            "Mathlib/Analysis/InnerProductSpace/Orthogonal.lean":"0f349bcd1adcfc5fd6bc344ad81dcf7d62b55541",
+            "Mathlib/Analysis/InnerProductSpace/LinearPMap.lean":"d23a4b7eb98846403de0228106bbaeb022b85a21",
+            "Mathlib/LinearAlgebra/LinearPMap.lean":"e8141c16f5dd94b7fa7e010c9b0487c5b40cecc8",
+            "Mathlib/Topology/Algebra/Module/Basic.lean":"5097dd7ae0d4e5c2eb3f8cb96adeb5bb188b83cd",
+            "Mathlib/Analysis/InnerProductSpace/Basic.lean":"75aac879ab48e009bb05b5a71a189750e85382e9",
+            "Mathlib/Analysis/InnerProductSpace/Continuous.lean":"9a1da37f54de0e26c844c4feaed411470d5b2c7f",
+            "Mathlib/Analysis/Complex/Norm.lean":"0e2b6317a777c4d168a9098fb17ad33323efd4c3"}
+          for p,v in pins.items():
+              got=subprocess.check_output(["git","-C",".lake/packages/mathlib","hash-object",p],text=True).strip()
+              assert got==v,(p,got,v)
+              print(p,got)
+          PY
+
+      - name: Native RD1A source and independent consumer
+        shell: bash
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-rd1a"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD1AOriginalWeightedRange 2>&1 | tee "$E/native-source.log"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true diagnostics/BFSSRD1AOriginalWeightedRangeIndependentAudit.lean 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-rd1a"
+          expected={"native-source.log":["FCP.BFSSRD1A.originalHamiltonianChargeInput","FCP.BFSSRD1A.original_weighted_range_pairing","FCP.BFSSRD1A.original_kernel_of_weighted_hardy"],
+                    "strict-axioms.log":["FCP.BFSSRD1AIndependent.pairedNonzeroKernelFromWeightedHardy"]}
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              if fn=="native-source.log":
+                  assert "Build completed successfully" in log
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_RD1A_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-rd1a-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-rd1a/
+          if-no-files-found: warn
+          retention-days: 30
