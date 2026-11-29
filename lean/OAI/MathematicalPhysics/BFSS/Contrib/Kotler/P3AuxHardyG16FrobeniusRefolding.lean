@@ -55,7 +55,8 @@ theorem word_sum_frobenius {I : Type*} [Fintype I]
       by_cases h : j = i
       · subst j
         rw [originalGamma_frobenius_self M (s i) (hcard i)]
-        simp <;> ring
+        simp
+        ring
       · have hne : s i ≠ s j := fun hh => h (hinj hh).symm
         rw [originalGamma_frobenius_cross M (s j) (s i) (hcard j) (hcard i) (Ne.symm hne)]
         simp [h]
