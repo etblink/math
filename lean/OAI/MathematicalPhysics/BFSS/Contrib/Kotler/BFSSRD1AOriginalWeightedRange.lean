@@ -19,6 +19,46 @@ open FCP.BFSSP3AuxRADC2BOriginalReciprocalHilbertOutputLift
 open FCP.BFSSP3AuxRADC3OriginalPhysicalWeightedChargeGraph
 open FCP.BFSSP3AuxCertP0OriginalReciprocalHilbertPairing
 
+section AbstractReduction
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+
+/-- A contractive symmetric reducing projection extends a fixed-input
+range estimate to the full natural domain, without unfolding any physical
+operator. This is the projection adapter for the qualified RD0 theorem. -/
+theorem kernel_of_reduced_range_pairing (H : E →ₗ.[ℂ] E)
+    (hH : IsSelfAdjoint H) (psi : E) (hpsi : ‖psi‖ = 1)
+    (P : E →L[ℂ] E) (hfix : P psi = psi)
+    (hidem : ∀ x, P (P x) = P x)
+    (hsymm : ∀ x y, inner ℂ (P x) y = inner ℂ x (P y))
+    (hcontract : ∀ x, ‖P x‖ ≤ ‖x‖)
+    (hreduce : ∀ u : H.domain, ∃ v : H.domain,
+      (v : E) = P (u : E) ∧ H v = P (H u))
+    (c : ℝ) (hc : 0 ≤ c)
+    (hb : ∀ v : H.domain, P (v : E) = (v : E) →
+      ‖inner ℂ psi (H v)‖ ^ 2 ≤ c * ‖H v‖ ^ 2) :
+    ∃ k : H.domain, H k = 0 ∧ 1 - c ≤ ‖(k : E)‖ ^ 2 := by
+  apply FCP.BFSSRD0.kernel_member_of_range_pairing H hH psi hpsi c hc
+  intro u
+  obtain ⟨v, hv, hvH⟩ := hreduce u
+  have hvfix : P (v : E) = (v : E) := by
+    rw [hv, hidem]
+  have hp : inner ℂ psi (H u) = inner ℂ psi (H v) :=
+    (congrArg (fun x : E => inner ℂ x (H u)) hfix.symm).trans
+      ((hsymm psi (H u)).trans
+        (congrArg (fun x : E => inner ℂ psi x) hvH.symm))
+  have hn : ‖H v‖ ≤ ‖H u‖ :=
+    (congrArg (fun x : E => ‖x‖) hvH).trans_le (hcontract (H u))
+  have hn2 : ‖H v‖ ^ 2 ≤ ‖H u‖ ^ 2 := by
+    gcongr
+  calc
+    ‖inner ℂ psi (H u)‖ ^ 2 = ‖inner ℂ psi (H v)‖ ^ 2 :=
+      congrArg (fun x : ℂ => ‖x‖ ^ 2) hp
+    _ ≤ c * ‖H v‖ ^ 2 := hb v hvfix
+    _ ≤ c * ‖H u‖ ^ 2 := mul_le_mul_of_nonneg_left hn2 hc
+
+end AbstractReduction
+
 variable (M : AlgebraData 2) (G : M.GaugeData)
 local notation "H₀" => originalMinimalPhysicalNormalizedHamiltonian M G
 local notation "T₀" => originalMinimalPhysicalHilbertChargeColumn M G
@@ -90,31 +130,17 @@ theorem original_kernel_of_weighted_hardy {ε : ℝ} (hε : 0 < ε)
       1 - K * (‖z‖ ^ 2 / 16) ≤ ‖(k : G.physicalSpace)‖ ^ 2 := by
   let : CompleteSpace G.physicalSpace := G.physicalSpace_closed.isComplete.completeSpace_coe
   have hc : 0 ≤ K * (‖z‖ ^ 2 / 16) := by positivity
-  apply FCP.BFSSRD0.kernel_member_of_range_pairing H₀
+  have hb : ∀ v : (H₀).domain, P (v : G.physicalSpace) = (v : G.physicalSpace) →
+      ‖inner ℂ (t : G.physicalSpace) (H₀ v)‖ ^ 2 ≤
+        K * (‖z‖ ^ 2 / 16) * ‖H₀ v‖ ^ 2 := by
+    intro v hv
+    exact original_weighted_range_pairing M G hε t z hz K v (hHardy v hv)
+  exact kernel_of_reduced_range_pairing H₀
     (originalMinimalPhysicalNormalizedHamiltonian_selfAdjoint M G)
-    (t : G.physicalSpace) ht _ hc
-  intro u
-  obtain ⟨v, hv, hvH⟩ := hreduce u
-  have hvfix : P (v : G.physicalSpace) = (v : G.physicalSpace) := by
-    rw [hv, hidem]
-  have hp : inner ℂ (t : G.physicalSpace) (H₀ u) =
-      inner ℂ (t : G.physicalSpace) (H₀ v) := by
-    calc
-      _ = inner ℂ (P (t : G.physicalSpace)) (H₀ u) := by rw [hfix]
-      _ = inner ℂ (t : G.physicalSpace) (P (H₀ u)) := hsymm _ _
-      _ = _ := by rw [hvH]
-  have hnorm : ‖H₀ v‖ ^ 2 ≤ ‖H₀ u‖ ^ 2 := by
-    rw [hvH]
-    have hh := hcontract (H₀ u)
-    gcongr
-  calc
-    ‖inner ℂ (t : G.physicalSpace) (H₀ u)‖ ^ 2 =
-        ‖inner ℂ (t : G.physicalSpace) (H₀ v)‖ ^ 2 := by rw [hp]
-    _ ≤ K * (‖z‖ ^ 2 / 16) * ‖H₀ v‖ ^ 2 :=
-      original_weighted_range_pairing M G hε t z hz K v (hHardy v hvfix)
-    _ ≤ K * (‖z‖ ^ 2 / 16) * ‖H₀ u‖ ^ 2 :=
-      mul_le_mul_of_nonneg_left hnorm hc
+    (t : G.physicalSpace) ht P hfix hidem hsymm hcontract hreduce
+    (K * (‖z‖ ^ 2 / 16)) hc hb
 
+#print axioms kernel_of_reduced_range_pairing
 #print axioms originalHamiltonianChargeInput
 #print axioms original_weighted_range_pairing
 #print axioms original_kernel_of_weighted_hardy
