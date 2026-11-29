@@ -1,0 +1,9 @@
+# G18A R1 — real ninth-axis Clifford bivector commutant
+
+Baseline `15de3be41d29d87215667c69e47a58620a4632d9`, after [G17 strict qualification](G17_R1_GREEN_QUALIFIED_2026_11_29.md). Reuse the actual `GammaWords` short-word trace basis, conjugation, trace and gamma-square identities. If T commutes with gamma_i gamma_8 for i≠8, then gamma_i T gamma_i equals gamma_8 T gamma_8 for every i. For a nonempty short support s (cardinality ≤4), take i in s and j outside s. Their word conjugation signs are opposite, so cyclic trace invariance and the shared conjugation imply tr(word_s T)=0. The trace of word_s itself vanishes by the existing reverse-word trace identity with empty first support. The empty word determines tr(T)/16; existing matrix_eq_of_trace_words proves T=(tr(T)/16)I. This is a real-matrix theorem, not a complex compression theorem or a spatial flow construction.
+
+An independent paired consumer uses precisely the eight hypotheses on the original pairedAlgebraData (the i=8 identity follows from gamma_8²=I). Exact independent finite control: all 256 supports of size 0–4 give distinct sign vectors ((-1)^(1_{i∈s}+1_{8∈s}))_{i=0..7}; exactly one vector is all positive, from the empty support. This checks the support combinatorics only.
+
+Require exact main checkout, frozen pins including the short-word donor and paired source, strict native build, independent consumer, two source axiom reports and the consumer report. No local Lean/Lake; candidate until native strict CI. No status change for G17 or physical endpoint; complex real/imaginary lift, actual moment compression covariance, quarter-turn exchange, Hardy and literal trial binding remain open. No global Spin(9) claim, numerical rerun or new witness.
+
+Subsequent scalar Hardy simplification: from a≤2√(ha/7)+√(2/7)a, the exact comparisons 2/7<(54/101)^2 and 40804/15463<66/25 yield the sufficient bound a≤(66/25)h for a,h≥0. Keep this separate from G18A.

@@ -1,0 +1,123 @@
+name: BFSS G18A star bivector commutant strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-g18a-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  g18a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18a"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            git merge-base --is-ancestor 15de3be41d29d87215667c69e47a58620a4632d9 HEAD
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18AStarBivectorCommutant.lean"
+          t = "lean/diagnostics/P3AuxHardyG18AStarBivectorIndependentAudit.lean"
+          pins = {"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18AStarBivectorCommutant.lean":"d23395163ec20463becef0f0bc2b78cf174c20d4","lean/diagnostics/P3AuxHardyG18AStarBivectorIndependentAudit.lean":"25852803a12329739f1909dd736a60c2b7a0d350","research/computational/python-first-20261124/bfss-physical-implication/G18A_R1_CANDIDATE_CONTRACT_2026_11_29.md":"faacdd6f0c4b047d2b288c36112c093c7e4cab64","lean/OAI/MathematicalPhysics/BFSS/GammaWords.lean":"d12051e70de679f5458dbd456667a32c7b407ce4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean":"152204ef15a6569534e0503824a697cb9ae8e4ce","lean/lean-toolchain":"ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5","lean/lake-manifest.json":"67d01d2717d0aaff59fb8814bb53581b961f42b4","lean/OAI/MathematicalPhysics/BFSS/Core.lean":"9882359ced78b0a3bd7e2f057974bd0a031b3e60"}
+          for p, expected in pins.items():
+              got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
+              assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.GammaWords"],["star_conjugations_equal","star_commutant_scalar"]),
+                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18AStarBivectorCommutant","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe"],["pairedStarCommutantAudit"])}
+          for p,(imports, roots) in expected.items():
+              text=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",text)==imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$",text)==roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"(?m)^\s*(sorry|admit|axiom|unsafe|native_decide)\b",text)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("BFSS_G18A_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18AStarBivectorCommutant.lean lean/diagnostics/P3AuxHardyG18AStarBivectorIndependentAudit.lean .github/workflows/bfss-g18a-star-bivector-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18a"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Native G18A source and independent consumer
+        shell: bash
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18a"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18AStarBivectorCommutant OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe 2>&1 | tee "$E/native-source.log"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true diagnostics/P3AuxHardyG18AStarBivectorIndependentAudit.lean 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-g18a"
+          expected={"native-source.log":["FCP.BFSSP3AuxHardyG18A.star_conjugations_equal","FCP.BFSSP3AuxHardyG18A.star_commutant_scalar"],
+                    "strict-axioms.log":["FCP.BFSSP3AuxHardyG18AIndependent.pairedStarCommutantAudit"]}
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              if fn=="native-source.log":
+                  assert "Build completed successfully" in log
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_G18A_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-g18a-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-g18a/
+          if-no-files-found: warn
+          retention-days: 30
