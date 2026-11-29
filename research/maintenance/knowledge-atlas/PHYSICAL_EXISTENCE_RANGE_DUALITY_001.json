@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R2 strict; G17 R1 strict; G18A R2 strict; G18B R1 strict; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
+  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R2 strict; G17 R1 strict; G18A R2 strict; G18B R1 strict; G18C R1 staged untested; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -297,7 +297,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G17_R1_GREEN_QUALIFIED_2026_11_29.md",
       "evidence_blob": "a1964465202ae1074893541920c90b055aa99ba4",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18C"
+      ],
       "run_id": 46239735465,
       "tested_commit": "685ae7eefeb2e285fb6350128552d21bacf9b23b"
     },
@@ -356,9 +358,35 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18B_R1_GREEN_QUALIFIED_2026_11_29.md",
       "evidence_blob": "cda478f2aa1032e9050c7c68c02e6214114c6ea1",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18C"
+      ],
       "run_id": 46244425014,
       "tested_commit": "3e3bdcf33d96f3fb138ab87e5718b13d9e449c86"
+    },
+    {
+      "id": "PE-G18C",
+      "title": "Literal weighted axis compression and ninth-axis moment from covariance",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18B",
+        "PE-G17"
+      ],
+      "scope": "Defines actual weighted entries and evaluates on any spin vector. From explicit ninth commutation, exchange and inverse premises obtains equal matrices, one-ninth radial moment and paired regulated G17 output. Actual compact-flow relations remain unproved natively.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean",
+        "lean/diagnostics/P3AuxHardyG18CWeightedMomentIndependentAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18C.momentMatrix_eval",
+        "FCP.BFSSP3AuxHardyG18C.momentMatrix_eq_ninth",
+        "FCP.BFSSP3AuxHardyG18C.ninth_moment_of_compression",
+        "FCP.BFSSP3AuxHardyG18CIndependent.pairedRegulatedMomentCompressionAudit"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18C_R1_CANDIDATE_CONTRACT_2026_11_29.md",
+      "evidence_blob": "e74700fcf0c903ad332c9159facf5e8bfe251041",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -383,6 +411,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18AStarBivectorCommutant.lean": "7d0bd72447fa28c791b4c0c97ea5d871a0eb8a51",
     "lean/diagnostics/P3AuxHardyG18AStarBivectorIndependentAudit.lean": "25852803a12329739f1909dd736a60c2b7a0d350",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18BComplexStarCommutant.lean": "564e64447da4084df54091055db4f6bfc61f505d",
-    "lean/diagnostics/P3AuxHardyG18BComplexStarIndependentAudit.lean": "3a9f1341de814a64424a231434b0ca36cda289f7"
+    "lean/diagnostics/P3AuxHardyG18BComplexStarIndependentAudit.lean": "3a9f1341de814a64424a231434b0ca36cda289f7",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean": "0b153986c9af8aa9ee93e569bfbf68637c7ef9df",
+    "lean/diagnostics/P3AuxHardyG18CWeightedMomentIndependentAudit.lean": "c0e1459274c0e8e02255e8575ae73e8c8a8baf03"
   }
 }
