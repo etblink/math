@@ -1,0 +1,1364 @@
+﻿2026-11-29T18:56:29.2414839Z Current runner version: '2.338.2'
+2026-11-29T18:56:29.2439453Z ##[group]Runner Image Provisioner
+2026-11-29T18:56:29.2440427Z Hosted Compute Agent
+2026-11-29T18:56:29.2441101Z Version: 20261111.635
+2026-11-29T18:56:29.2441799Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T18:56:29.2442609Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T18:56:29.2443310Z Worker ID: {4b33e5eb-1542-4bc3-b5e3-d61c2120b5fd}
+2026-11-29T18:56:29.2444053Z Region: westus2
+2026-11-29T18:56:29.2444614Z Cloud: Azure
+2026-11-29T18:56:29.2445181Z ##[endgroup]
+2026-11-29T18:56:29.2447202Z ##[group]Operating System
+2026-11-29T18:56:29.2447912Z Ubuntu
+2026-11-29T18:56:29.2448832Z 26.04.1
+2026-11-29T18:56:29.2449434Z LTS
+2026-11-29T18:56:29.2449945Z ##[endgroup]
+2026-11-29T18:56:29.2450549Z ##[group]Runner Image
+2026-11-29T18:56:29.2451176Z Image: ubuntu-26.04
+2026-11-29T18:56:29.2451741Z Version: 20261122.9.1
+2026-11-29T18:56:29.2453078Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T18:56:29.2454646Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T18:56:29.2455614Z ##[endgroup]
+2026-11-29T18:56:29.2457235Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T18:56:29.2459441Z Contents: read
+2026-11-29T18:56:29.2460046Z Metadata: read
+2026-11-29T18:56:29.2460705Z ##[endgroup]
+2026-11-29T18:56:29.2462819Z Secret source: Actions
+2026-11-29T18:56:29.2463928Z Cache mode: write
+2026-11-29T18:56:29.2464957Z Prepare workflow directory
+2026-11-29T18:56:29.2807194Z Prepare all required actions
+2026-11-29T18:56:29.2858140Z Getting action download info
+2026-11-29T18:56:29.6242778Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T18:56:29.7124644Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T18:56:29.9002231Z Complete job name: g18g
+2026-11-29T18:56:29.9897653Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-11-29T18:56:29.9898847Z with:
+2026-11-29T18:56:29.9899376Z   ref: 559f64e0ec711ea4fbff4c16401af7716a0f100b
+2026-11-29T18:56:29.9900189Z   persist-credentials: false
+2026-11-29T18:56:29.9900743Z   fetch-depth: 0
+2026-11-29T18:56:29.9901239Z   repository: etblink/math
+2026-11-29T18:56:29.9905218Z   token: ***
+2026-11-29T18:56:29.9905692Z   ssh-strict: true
+2026-11-29T18:56:29.9906283Z   ssh-user: git
+2026-11-29T18:56:29.9906766Z   clean: true
+2026-11-29T18:56:29.9907256Z   sparse-checkout-cone-mode: true
+2026-11-29T18:56:29.9907821Z   fetch-tags: false
+2026-11-29T18:56:29.9908300Z   show-progress: true
+2026-11-29T18:56:29.9908782Z   lfs: false
+2026-11-29T18:56:29.9909231Z   submodules: false
+2026-11-29T18:56:29.9909723Z   set-safe-directory: true
+2026-11-29T18:56:29.9910265Z   allow-unsafe-pr-checkout: false
+2026-11-29T18:56:29.9911560Z ##[endgroup]
+2026-11-29T18:56:30.2569095Z Syncing repository: etblink/math
+2026-11-29T18:56:30.2571663Z ##[group]Getting Git version info
+2026-11-29T18:56:30.2572483Z Working directory is '/home/runner/work/math/math'
+2026-11-29T18:56:30.2574155Z [command]/usr/bin/git version
+2026-11-29T18:56:30.2575551Z git version 2.56.1
+2026-11-29T18:56:30.2597835Z ##[endgroup]
+2026-11-29T18:56:30.2612622Z Temporarily overriding HOME='/home/runner/work/_temp/a16cb847-9f84-4acc-b3ad-0d56058956e0' before making global git config changes
+2026-11-29T18:56:30.2615387Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T18:56:30.2618319Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-11-29T18:56:30.2683978Z Deleting the contents of '/home/runner/work/math/math'
+2026-11-29T18:56:30.2687247Z ##[group]Initializing the repository
+2026-11-29T18:56:30.2690931Z [command]/usr/bin/git init /home/runner/work/math/math
+2026-11-29T18:56:30.2802278Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T18:56:30.2804687Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T18:56:30.2806838Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T18:56:30.2808475Z hint: call:
+2026-11-29T18:56:30.2809395Z hint:
+2026-11-29T18:56:30.2810553Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T18:56:30.2811871Z hint:
+2026-11-29T18:56:30.2813140Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T18:56:30.2815068Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T18:56:30.2817093Z hint:
+2026-11-29T18:56:30.2818059Z hint: 	git branch -m <name>
+2026-11-29T18:56:30.2819141Z hint:
+2026-11-29T18:56:30.2820519Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T18:56:30.2822497Z Initialized empty Git repository in /home/runner/work/math/math/.git/
+2026-11-29T18:56:30.2828980Z [command]/usr/bin/git remote add origin https://github.com/etblink/math
+2026-11-29T18:56:30.2893502Z ##[endgroup]
+2026-11-29T18:56:30.2895415Z ##[group]Disabling automatic garbage collection
+2026-11-29T18:56:30.2897863Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T18:56:30.2963668Z ##[endgroup]
+2026-11-29T18:56:30.2965531Z ##[group]Setting up auth
+2026-11-29T18:56:30.2977542Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T18:56:30.3022995Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T18:56:30.3645076Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T18:56:30.3713488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T18:56:30.4018488Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T18:56:30.4053808Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T18:56:30.4322281Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T18:56:30.4362484Z ##[endgroup]
+2026-11-29T18:56:30.4363404Z ##[group]Fetching the repository
+2026-11-29T18:56:30.4373883Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-29T18:57:04.6103588Z From https://github.com/etblink/math
+2026-11-29T18:57:04.6105161Z  * [new branch]          archive/pre-consolidation-main-20261128 -> origin/archive/pre-consolidation-main-20261128
+2026-11-29T18:57:04.6106919Z  * [new branch]          archive/pre-consolidation-research-20261128 -> origin/archive/pre-consolidation-research-20261128
+2026-11-29T18:57:04.6108773Z  * [new branch]          archive/pre-gc-evidence-20261128 -> origin/archive/pre-gc-evidence-20261128
+2026-11-29T18:57:04.6109954Z  * [new branch]          contrib/kotler-bfss-consolidated-prep -> origin/contrib/kotler-bfss-consolidated-prep
+2026-11-29T18:57:04.6111631Z  * [new branch]          contrib/kotler-bfss-spin-plane-covariance -> origin/contrib/kotler-bfss-spin-plane-covariance
+2026-11-29T18:57:04.6113593Z  * [new branch]          contribution/bfss-lean-v040-20261105 -> origin/contribution/bfss-lean-v040-20261105
+2026-11-29T18:57:04.6115438Z  * [new branch]          contribution/bfss-v040-follow-up-20261105 -> origin/contribution/bfss-v040-follow-up-20261105
+2026-11-29T18:57:04.6117490Z  * [new branch]          docs/bfss-internal-research-monograph-20261111 -> origin/docs/bfss-internal-research-monograph-20261111
+2026-11-29T18:57:04.6119492Z  * [new branch]          integration/bfss-ibi-qualified-candidate-20261115 -> origin/integration/bfss-ibi-qualified-candidate-20261115
+2026-11-29T18:57:04.6122097Z  * [new branch]          integration/bfss-unified-massless14-candidate-20261122 -> origin/integration/bfss-unified-massless14-candidate-20261122
+2026-11-29T18:57:04.6124542Z  * [new branch]          integration/bfss-unified-r3-target-strict-guard-20261122 -> origin/integration/bfss-unified-r3-target-strict-guard-20261122
+2026-11-29T18:57:04.6126808Z  * [new branch]          integration/bfss-unified-research-20261108 -> origin/integration/bfss-unified-research-20261108
+2026-11-29T18:57:04.6128235Z  * [new branch]          integration/community-20261027-bfss -> origin/integration/community-20261027-bfss
+2026-11-29T18:57:04.6129598Z  * [new branch]          integration/fcp-k1d2-pbw-20261027 -> origin/integration/fcp-k1d2-pbw-20261027
+2026-11-29T18:57:04.6130649Z  * [new branch]          main       -> origin/main
+2026-11-29T18:57:04.6131946Z  * [new branch]          research/bfss-hopfion-gut-counterfactuals-20261121 -> origin/research/bfss-hopfion-gut-counterfactuals-20261121
+2026-11-29T18:57:04.6133934Z  * [new branch]          research/bfss-ibi-p3-potential-consumer-20261115 -> origin/research/bfss-ibi-p3-potential-consumer-20261115
+2026-11-29T18:57:04.6135456Z  * [new branch]          research/bfss-incidence-before-identity-20261111 -> origin/research/bfss-incidence-before-identity-20261111
+2026-11-29T18:57:04.6136689Z  * [new branch]          research/bfss-incidence-unified-20261114 -> origin/research/bfss-incidence-unified-20261114
+2026-11-29T18:57:04.6137681Z  * [new branch]          research/bfss-massless-gauge-domain-boundary-20261122 -> origin/research/bfss-massless-gauge-domain-boundary-20261122
+2026-11-29T18:57:04.6138732Z  * [new branch]          research/bfss-norm0d-d0-continuity-20261111 -> origin/research/bfss-norm0d-d0-continuity-20261111
+2026-11-29T18:57:04.6139905Z  * [new branch]          research/bfss-original-gamma-faithfulness-20261107 -> origin/research/bfss-original-gamma-faithfulness-20261107
+2026-11-29T18:57:04.6141274Z  * [new branch]          research/bfss-p2-original-field-20261111 -> origin/research/bfss-p2-original-field-20261111
+2026-11-29T18:57:04.6142868Z  * [new branch]          research/bfss-spectral-confinement-roadmap-20261106 -> origin/research/bfss-spectral-confinement-roadmap-20261106
+2026-11-29T18:57:04.6145011Z  * [new branch]          research/bfss-spin9-structural-outline-20261115 -> origin/research/bfss-spin9-structural-outline-20261115
+2026-11-29T18:57:04.6146268Z  * [new branch]          research/evidence-led-unification-20261123 -> origin/research/evidence-led-unification-20261123
+2026-11-29T18:57:04.6147236Z  * [new branch]          research/fcp-k1d10-negative-action-20261027 -> origin/research/fcp-k1d10-negative-action-20261027
+2026-11-29T18:57:04.6148111Z  * [new branch]          research/fcp-k1d11-exact-kernel-20261027 -> origin/research/fcp-k1d11-exact-kernel-20261027
+2026-11-29T18:57:04.6149038Z  * [new branch]          research/fcp-k1d12-action-laws-20261027 -> origin/research/fcp-k1d12-action-laws-20261027
+2026-11-29T18:57:04.6150057Z  * [new branch]          research/fcp-k1d13-linear-representation-20261027 -> origin/research/fcp-k1d13-linear-representation-20261027
+2026-11-29T18:57:04.6150958Z  * [new branch]          research/fcp-k1d14-gl-kernel-20261027 -> origin/research/fcp-k1d14-gl-kernel-20261027
+2026-11-29T18:57:04.6151817Z  * [new branch]          research/fcp-k1d15-source-quadratic-20261027 -> origin/research/fcp-k1d15-source-quadratic-20261027
+2026-11-29T18:57:04.6152734Z  * [new branch]          research/fcp-k1d16-source-isometry-20261027 -> origin/research/fcp-k1d16-source-isometry-20261027
+2026-11-29T18:57:04.6153717Z  * [new branch]          research/fcp-k1d17-ancestor-cache-pilot-20261028 -> origin/research/fcp-k1d17-ancestor-cache-pilot-20261028
+2026-11-29T18:57:04.6155473Z  * [new branch]          research/fcp-k1d17-isometry-laws-20261028 -> origin/research/fcp-k1d17-isometry-laws-20261028
+2026-11-29T18:57:04.6156927Z  * [new branch]          research/fcp-k1d18-spin48-orientation-20261028 -> origin/research/fcp-k1d18-spin48-orientation-20261028
+2026-11-29T18:57:04.6159122Z  * [new branch]          research/fcp-k1d3-scalar-kernel-20261027 -> origin/research/fcp-k1d3-scalar-kernel-20261027
+2026-11-29T18:57:04.6160923Z  * [new branch]          research/fcp-k1d5-clifford-scalar-20261027 -> origin/research/fcp-k1d5-clifford-scalar-20261027
+2026-11-29T18:57:04.6162788Z  * [new branch]          research/fcp-k1d6-spin48-scalar-norm-20261027 -> origin/research/fcp-k1d6-spin48-scalar-norm-20261027
+2026-11-29T18:57:04.6164636Z  * [new branch]          research/fcp-k1d7-scalar-coeff-20261027 -> origin/research/fcp-k1d7-scalar-coeff-20261027
+2026-11-29T18:57:04.6166675Z  * [new branch]          research/fcp-k1d8-two-sign-upper-bound-20261027 -> origin/research/fcp-k1d8-two-sign-upper-bound-20261027
+2026-11-29T18:57:04.6168572Z  * [new branch]          research/fcp-k1d9-negative-spin-20261027 -> origin/research/fcp-k1d9-negative-spin-20261027
+2026-11-29T18:57:04.6170398Z  * [new branch]          research/provenance-gc-pilot-20261128 -> origin/research/provenance-gc-pilot-20261128
+2026-11-29T18:57:04.6172076Z  * [new branch]          research/rska-pilot-20261128 -> origin/research/rska-pilot-20261128
+2026-11-29T18:57:04.6174821Z [command]/usr/bin/git rev-parse --verify --quiet 559f64e0ec711ea4fbff4c16401af7716a0f100b^{object}
+2026-11-29T18:57:04.6175873Z 559f64e0ec711ea4fbff4c16401af7716a0f100b
+2026-11-29T18:57:04.6177603Z ##[endgroup]
+2026-11-29T18:57:04.6178398Z ##[group]Determining the checkout info
+2026-11-29T18:57:04.6179254Z ##[endgroup]
+2026-11-29T18:57:04.6179917Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T18:57:04.6225188Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T18:57:04.6260519Z ##[group]Checking out the ref
+2026-11-29T18:57:04.6261139Z [command]/usr/bin/git checkout --progress --force 559f64e0ec711ea4fbff4c16401af7716a0f100b
+2026-11-29T18:57:05.7758576Z Updating files:   9% (17677/181727)
+2026-11-29T18:57:05.8690688Z Updating files:  10% (18173/181727)
+2026-11-29T18:57:05.9731279Z Updating files:  11% (19990/181727)
+2026-11-29T18:57:06.0758417Z Updating files:  12% (21808/181727)
+2026-11-29T18:57:06.1690686Z Updating files:  13% (23625/181727)
+2026-11-29T18:57:06.2685086Z Updating files:  14% (25442/181727)
+2026-11-29T18:57:06.3807138Z Updating files:  15% (27260/181727)
+2026-11-29T18:57:06.4956651Z Updating files:  16% (29077/181727)
+2026-11-29T18:57:06.6317205Z Updating files:  17% (30894/181727)
+2026-11-29T18:57:06.7506347Z Updating files:  18% (32711/181727)
+2026-11-29T18:57:06.7507048Z Updating files:  19% (34529/181727)
+2026-11-29T18:57:06.8602613Z Updating files:  19% (34531/181727)
+2026-11-29T18:57:06.9594580Z Updating files:  20% (36346/181727)
+2026-11-29T18:57:07.0647096Z Updating files:  21% (38163/181727)
+2026-11-29T18:57:07.1808657Z Updating files:  22% (39980/181727)
+2026-11-29T18:57:07.2922828Z Updating files:  23% (41798/181727)
+2026-11-29T18:57:07.3991060Z Updating files:  24% (43615/181727)
+2026-11-29T18:57:07.5016802Z Updating files:  25% (45432/181727)
+2026-11-29T18:57:07.6016915Z Updating files:  26% (47250/181727)
+2026-11-29T18:57:07.7202735Z Updating files:  27% (49067/181727)
+2026-11-29T18:57:07.7507725Z Updating files:  28% (50884/181727)
+2026-11-29T18:57:07.8261478Z Updating files:  28% (51395/181727)
+2026-11-29T18:57:08.2492599Z Updating files:  29% (52701/181727)
+2026-11-29T18:57:08.4283161Z Updating files:  30% (54519/181727)
+2026-11-29T18:57:08.5391578Z Updating files:  31% (56336/181727)
+2026-11-29T18:57:08.7509415Z Updating files:  32% (58153/181727)
+2026-11-29T18:57:09.0590861Z Updating files:  32% (58747/181727)
+2026-11-29T18:57:09.1804373Z Updating files:  33% (59970/181727)
+2026-11-29T18:57:09.3265900Z Updating files:  34% (61788/181727)
+2026-11-29T18:57:09.4429987Z Updating files:  35% (63605/181727)
+2026-11-29T18:57:09.5547176Z Updating files:  36% (65422/181727)
+2026-11-29T18:57:09.6982406Z Updating files:  37% (67239/181727)
+2026-11-29T18:57:09.7508041Z Updating files:  38% (69057/181727)
+2026-11-29T18:57:09.8092182Z Updating files:  38% (70023/181727)
+2026-11-29T18:57:09.9351776Z Updating files:  39% (70874/181727)
+2026-11-29T18:57:10.0828602Z Updating files:  40% (72691/181727)
+2026-11-29T18:57:10.2108136Z Updating files:  41% (74509/181727)
+2026-11-29T18:57:10.7363450Z Updating files:  42% (76326/181727)
+2026-11-29T18:57:10.7507121Z Updating files:  43% (78143/181727)
+2026-11-29T18:57:10.8693161Z Updating files:  43% (78366/181727)
+2026-11-29T18:57:10.9910843Z Updating files:  44% (79960/181727)
+2026-11-29T18:57:11.1640958Z Updating files:  45% (81778/181727)
+2026-11-29T18:57:11.2982548Z Updating files:  46% (83595/181727)
+2026-11-29T18:57:11.4645279Z Updating files:  47% (85412/181727)
+2026-11-29T18:57:11.5990294Z Updating files:  48% (87229/181727)
+2026-11-29T18:57:11.7280122Z Updating files:  49% (89047/181727)
+2026-11-29T18:57:11.7507425Z Updating files:  50% (90864/181727)
+2026-11-29T18:57:11.8384762Z Updating files:  50% (91072/181727)
+2026-11-29T18:57:11.9483853Z Updating files:  51% (92681/181727)
+2026-11-29T18:57:12.0447061Z Updating files:  52% (94499/181727)
+2026-11-29T18:57:12.1599487Z Updating files:  53% (96316/181727)
+2026-11-29T18:57:12.2626579Z Updating files:  54% (98133/181727)
+2026-11-29T18:57:12.4044452Z Updating files:  55% (99950/181727)
+2026-11-29T18:57:12.5160316Z Updating files:  56% (101768/181727)
+2026-11-29T18:57:12.6297748Z Updating files:  57% (103585/181727)
+2026-11-29T18:57:12.7509343Z Updating files:  58% (105402/181727)
+2026-11-29T18:57:12.7817443Z Updating files:  58% (106799/181727)
+2026-11-29T18:57:12.9035260Z Updating files:  59% (107219/181727)
+2026-11-29T18:57:13.0096645Z Updating files:  60% (109037/181727)
+2026-11-29T18:57:13.1101813Z Updating files:  61% (110854/181727)
+2026-11-29T18:57:13.4574499Z Updating files:  62% (112671/181727)
+2026-11-29T18:57:13.5601099Z Updating files:  63% (114489/181727)
+2026-11-29T18:57:13.6633631Z Updating files:  64% (116306/181727)
+2026-11-29T18:57:13.7508335Z Updating files:  65% (118123/181727)
+2026-11-29T18:57:13.7889055Z Updating files:  65% (119282/181727)
+2026-11-29T18:57:13.8878889Z Updating files:  66% (119940/181727)
+2026-11-29T18:57:13.9926662Z Updating files:  67% (121758/181727)
+2026-11-29T18:57:14.1256380Z Updating files:  68% (123575/181727)
+2026-11-29T18:57:14.2407293Z Updating files:  69% (125392/181727)
+2026-11-29T18:57:14.3535224Z Updating files:  70% (127209/181727)
+2026-11-29T18:57:14.4701493Z Updating files:  71% (129027/181727)
+2026-11-29T18:57:14.5853215Z Updating files:  72% (130844/181727)
+2026-11-29T18:57:14.6838599Z Updating files:  73% (132661/181727)
+2026-11-29T18:57:14.7508104Z Updating files:  74% (134478/181727)
+2026-11-29T18:57:14.7855067Z Updating files:  74% (135640/181727)
+2026-11-29T18:57:14.8867046Z Updating files:  75% (136296/181727)
+2026-11-29T18:57:14.9778319Z Updating files:  76% (138113/181727)
+2026-11-29T18:57:15.0723795Z Updating files:  77% (139930/181727)
+2026-11-29T18:57:15.1745441Z Updating files:  78% (141748/181727)
+2026-11-29T18:57:15.2937070Z Updating files:  79% (143565/181727)
+2026-11-29T18:57:15.4169815Z Updating files:  80% (145382/181727)
+2026-11-29T18:57:15.5464646Z Updating files:  81% (147199/181727)
+2026-11-29T18:57:15.6742567Z Updating files:  82% (149017/181727)
+2026-11-29T18:57:15.7508107Z Updating files:  83% (150834/181727)
+2026-11-29T18:57:15.7846870Z Updating files:  83% (152029/181727)
+2026-11-29T18:57:15.9106789Z Updating files:  84% (152651/181727)
+2026-11-29T18:57:16.2935616Z Updating files:  85% (154468/181727)
+2026-11-29T18:57:16.4068349Z Updating files:  86% (156286/181727)
+2026-11-29T18:57:16.5698156Z Updating files:  87% (158103/181727)
+2026-11-29T18:57:16.6836279Z Updating files:  88% (159920/181727)
+2026-11-29T18:57:16.7507951Z Updating files:  89% (161738/181727)
+2026-11-29T18:57:16.8150002Z Updating files:  89% (162584/181727)
+2026-11-29T18:57:16.9498062Z Updating files:  90% (163555/181727)
+2026-11-29T18:57:17.1097122Z Updating files:  91% (165372/181727)
+2026-11-29T18:57:17.5175439Z Updating files:  92% (167189/181727)
+2026-11-29T18:57:17.7541755Z Updating files:  93% (169007/181727)
+2026-11-29T18:57:18.0216911Z Updating files:  93% (169805/181727)
+2026-11-29T18:57:18.4644716Z Updating files:  94% (170824/181727)
+2026-11-29T18:57:18.7519939Z Updating files:  95% (172641/181727)
+2026-11-29T18:57:18.9076695Z Updating files:  95% (173805/181727)
+2026-11-29T18:57:19.3520991Z Updating files:  96% (174458/181727)
+2026-11-29T18:57:19.7809926Z Updating files:  97% (176276/181727)
+2026-11-29T18:57:20.1593950Z Updating files:  97% (176731/181727)
+2026-11-29T18:57:20.3966933Z Updating files:  98% (178093/181727)
+2026-11-29T18:57:20.5711723Z Updating files:  99% (179910/181727)
+2026-11-29T18:57:20.5712295Z Updating files: 100% (181727/181727)
+2026-11-29T18:57:20.5712632Z Updating files: 100% (181727/181727), done.
+2026-11-29T18:57:20.7626403Z Note: switching to '559f64e0ec711ea4fbff4c16401af7716a0f100b'.
+2026-11-29T18:57:20.7627152Z 
+2026-11-29T18:57:20.7627642Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T18:57:20.7628899Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T18:57:20.7629898Z state without impacting any branches by switching back to a branch.
+2026-11-29T18:57:20.7630447Z 
+2026-11-29T18:57:20.7630698Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T18:57:20.7631283Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T18:57:20.7631616Z 
+2026-11-29T18:57:20.7631846Z   git switch -c <new-branch-name>
+2026-11-29T18:57:20.7632073Z 
+2026-11-29T18:57:20.7632198Z Or undo this operation with:
+2026-11-29T18:57:20.7632409Z 
+2026-11-29T18:57:20.7632515Z   git switch -
+2026-11-29T18:57:20.7632674Z 
+2026-11-29T18:57:20.7632948Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T18:57:20.7633362Z 
+2026-11-29T18:57:20.7633787Z HEAD is now at 559f64e0e Repair G18G R3 explicit native CLM and PiLp completeness; preserve R2 RED
+2026-11-29T18:57:20.7919172Z ##[endgroup]
+2026-11-29T18:57:20.7966481Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T18:57:20.7992362Z 559f64e0ec711ea4fbff4c16401af7716a0f100b
+2026-11-29T18:57:20.8003146Z ##[group]Removing auth
+2026-11-29T18:57:20.8007010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T18:57:20.8045002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T18:57:20.8568745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T18:57:20.8597528Z http.https://github.com/.extraheader
+2026-11-29T18:57:20.8607578Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T18:57:20.8647391Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T18:57:20.9207093Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T18:57:20.9218211Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T18:57:20.9721978Z ##[endgroup]
+2026-11-29T18:57:20.9941566Z ##[group]Run set -euo pipefail
+2026-11-29T18:57:20.9942019Z [36;1mset -euo pipefail[0m
+2026-11-29T18:57:20.9942289Z [36;1mE="$RUNNER_TEMP/bfss-g18g"[0m
+2026-11-29T18:57:20.9942571Z [36;1mmkdir -p "$E"[0m
+2026-11-29T18:57:20.9942801Z [36;1m{[0m
+2026-11-29T18:57:20.9943032Z [36;1m  test "$GITHUB_REF" = refs/heads/main[0m
+2026-11-29T18:57:20.9943374Z [36;1m  [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]][0m
+2026-11-29T18:57:20.9943716Z [36;1m  test "$APPROVED_SHA" = "$GITHUB_SHA"[0m
+2026-11-29T18:57:20.9944124Z [36;1m  git rev-parse HEAD | tee "$E/tested-sha.txt"[0m
+2026-11-29T18:57:20.9944503Z [36;1m  test "$(git rev-parse HEAD)" = "$APPROVED_SHA"[0m
+2026-11-29T18:57:20.9945167Z [36;1m  git merge-base --is-ancestor fea40d5590e79a9d875848e9ee77b0d9abf795ca HEAD[0m
+2026-11-29T18:57:20.9945598Z [36;1m  python3 - <<'PY'[0m
+2026-11-29T18:57:20.9945856Z [36;1mfrom pathlib import Path[0m
+2026-11-29T18:57:20.9946357Z [36;1mimport json, subprocess, re[0m
+2026-11-29T18:57:20.9946885Z [36;1ms = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean"[0m
+2026-11-29T18:57:20.9947560Z [36;1mt = "lean/diagnostics/P3AuxHardyG18GFermionRotationIndependentAudit.lean"[0m
+2026-11-29T18:57:20.9967709Z [36;1mpins = {"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18DMomentIsometryCovariance.lean":"e5864177380f053ea7c6c62f5f6d12cec4b6e048","lean/diagnostics/P3AuxHardyG18DMomentIsometryIndependentAudit.lean":"9d7ccacddd6332b6da84c8b30b1175a74985bc2b","research/computational/python-first-20261124/bfss-physical-implication/G18D_R1_CANDIDATE_CONTRACT_2026_11_29.md":"731ed1f93d769fb1695503f140d7376b5609974c","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean":"e692ec046deafc65c15b5e6938cccf0f126cd42c","lean/diagnostics/P3AuxHardyG18CWeightedMomentIndependentAudit.lean":"c0e1459274c0e8e02255e8575ae73e8c8a8baf03","research/computational/python-first-20261124/bfss-physical-implication/G18C_R3_GREEN_QUALIFIED_2026_11_29.md":"55d3f64a8262486659e40ed8fe5a6f8d0eca06ba","research/computational/python-first-20261124/bfss-physical-implication/COMPACT_FLOW_COLUMN_HARDY_SOURCE_AUDIT_2026_11_28.md":"543958f212e692e31f6c9acf47f7405884cfae68","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18BComplexStarCommutant.lean":"564e64447da4084df54091055db4f6bfc61f505d","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean":"01d104d5fe885b61db726181c5e9da84b03c5f67","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean":"152204ef15a6569534e0503824a697cb9ae8e4ce","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean":"a67f8740586588c6d4ee9c9148574c81c14d4937","lean/lean-toolchain":"ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5","lean/lake-manifest.json":"67d01d2717d0aaff59fb8814bb53581b961f42b4","lean/OAI/MathematicalPhysics/BFSS/Core.lean":"9882359ced78b0a3bd7e2f057974bd0a031b3e60","lean/OAI/MathematicalPhysics/BFSS/GammaWords.lean":"d12051e70de679f5458dbd456667a32c7b407ce4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18ESignedSpatialRotation.lean":"0f22eb7927b698a7111e21fc82adcdc2b955ec91","lean/diagnostics/P3AuxHardyG18ESignedSpatialIndependentAudit.lean":"d871758eb4f35ddecd4b339978e2eaf8aacf1f23","research/computational/python-first-20261124/bfss-physical-implication/G18E_R1_CANDIDATE_CONTRACT_2026_11_29.md":"27ae2e584a54008baed48e4e29305952e77988f5","research/computational/python-first-20261124/bfss-physical-implication/G18D_R1_GREEN_QUALIFIED_2026_11_29.md":"55c8657eac8e2361f7845c0fa9c4dfedde7cc5df","research/maintenance/SPIN_PLANE_SOURCE_RECOVERY_AND_COMPACT_ROUTE_REVIEW_2026_11_28.md":"6cf0e4e80f9136a275825e4afa3fe9322c86395b","lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean":"c262821f5532953048c9b2f3ecfbc04fa3b73f43","research/computational/python-first-20261124/bfss-physical-implication/G18E_R1_RED_R2_REPAIR_2026_11_29.md":"6e96b3656efe38a94ea25b7969cb31eb52e30f56","research/computational/python-first-20261124/bfss-physical-implication/G18E_R1_original_job_141422296829.log":"34511462a23776923e45adb56e319e7cac746820","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean":"25cae49247311d7c08a52c4ea2f96d3ea6b4ec7a","lean/diagnostics/P3AuxHardyG18FSpinRotationIndependentAudit.lean":"1b505754ebc27550f2afeb65abfaba4df3565f64","research/computational/python-first-20261124/bfss-physical-implication/G18F_R1_CANDIDATE_CONTRACT_2026_11_29.md":"b50d15957e976aa925d47c9aee74372f1f4afef3","research/computational/python-first-20261124/bfss-physical-implication/G18E_R2_GREEN_QUALIFIED_2026_11_29.md":"20876131f5c759098a0b8fc5335843ac509e9ab2","research/computational/python-first-20261124/bfss-physical-implication/G18F_R1_RED_R2_REPAIR_2026_11_29.md":"bf97714e7aaf3d78bd06ebd9e6f9f14f78d5ae6c","research/computational/python-first-20261124/bfss-physical-implication/G18F_R1_original_job_141432030996.log":"43bc607e2d71d9c415348cc68b9f867f16bc1d75","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean":"56b0983a51366ca7029a00b237d1ef96b06500d4","lean/diagnostics/P3AuxHardyG18GFermionRotationIndependentAudit.lean":"5c60f3f6036bf00ab2ddb79d0e8f4b58a6fc97fb","research/computational/python-first-20261124/bfss-physical-implication/G18G_R1_CANDIDATE_CONTRACT_2026_11_29.md":"48a10688a961983721dac9de080c75d20e2feecc","research/computational/python-first-20261124/bfss-physical-implication/G18F_R2_GREEN_QUALIFIED_2026_11_29.md":"073f1f95d2fb0023339837b637099f59f419fa82","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean":"d7d460fc8d2806234816e8bd2088f9cebb6addd4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C1OriginalSource48SkewKMajoranaCovariance.lean":"c2e7a7c665121283cde13ae5dabc183362b6b420","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean":"7abc03723b3111e4a03389b722054e50d6a9bf30","research/computational/python-first-20261124/bfss-physical-implication/G18G_R1_RED_R2_REPAIR_2026_11_29.md":"279752670838f2d1551879239d697c1e38f44bfd","research/computational/python-first-20261124/bfss-physical-implication/G18G_R1_original_job_141445946473.log":"8c49cba48f674ce904aec1ac2f3ce5ce0500f415","research/computational/python-first-20261124/bfss-physical-implication/G18G_R2_RED_R3_REPAIR_2026_11_29.md":"3d519c97f9238d2c21b65bea4bd44823aa16fb9a","research/computational/python-first-20261124/bfss-physical-implication/G18G_R2_original_job_141450612304.log":"93b57640e03dab1f5936c4c02af8f8a8f4bc20b6"}[0m
+2026-11-29T18:57:20.9987834Z [36;1mfor p, expected in pins.items():[0m
+2026-11-29T18:57:20.9988307Z [36;1m    got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()[0m
+2026-11-29T18:57:20.9988872Z [36;1m    assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)[0m
+2026-11-29T18:57:20.9990800Z [36;1mexpected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18FSpinRotation","OAI.MathematicalPhysics.BFSS.SpinPlaneCovariance","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3M4LB1C1OriginalSource48SkewKMajoranaCovariance","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe"],["planeMatrix_paired_entry","planeK_skew","planeK_commutator","planeFiber_apply"]),[0m
+2026-11-29T18:57:20.9993309Z [36;1m            t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18GFermionRotation","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxR0AOriginalRadialScalar"],["pairedRegulatedFermionRotationAudit"])}[0m
+2026-11-29T18:57:20.9994350Z [36;1mfor p,(imports, roots) in expected.items():[0m
+2026-11-29T18:57:20.9994673Z [36;1m    text=Path(p).read_text()[0m
+2026-11-29T18:57:20.9995020Z [36;1m    assert re.findall(r"(?m)^import (\S+)$",text)==imports[0m
+2026-11-29T18:57:20.9995441Z [36;1m    assert re.findall(r"(?m)^#print axioms (\S+)$",text)==roots[0m
+2026-11-29T18:57:20.9995990Z [36;1m    assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text[0m
+2026-11-29T18:57:20.9996986Z [36;1m    assert not re.search(r"(?m)^\s*(sorry|admit|axiom|unsafe|native_decide)\b",text)[0m
+2026-11-29T18:57:20.9997618Z [36;1massert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"[0m
+2026-11-29T18:57:20.9998206Z [36;1mpackages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"][0m
+2026-11-29T18:57:20.9998851Z [36;1massert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"[0m
+2026-11-29T18:57:20.9999379Z [36;1mprint("BFSS_G18G_EXACT_PREFLIGHT_PASS")[0m
+2026-11-29T18:57:20.9999671Z [36;1mPY[0m
+2026-11-29T18:57:21.0000710Z [36;1m  git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean lean/diagnostics/P3AuxHardyG18GFermionRotationIndependentAudit.lean .github/workflows/bfss-g18g-fermion-rotation-strict.yml > "$E/tested-blobs.txt"[0m
+2026-11-29T18:57:21.0002124Z [36;1m  sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"[0m
+2026-11-29T18:57:21.0002601Z [36;1m} 2>&1 | tee "$E/preflight.log"[0m
+2026-11-29T18:57:21.0040083Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T18:57:21.0040448Z env:
+2026-11-29T18:57:21.0040714Z   APPROVED_SHA: 559f64e0ec711ea4fbff4c16401af7716a0f100b
+2026-11-29T18:57:21.0041048Z ##[endgroup]
+2026-11-29T18:57:21.0181930Z 559f64e0ec711ea4fbff4c16401af7716a0f100b
+2026-11-29T18:57:21.1034018Z BFSS_G18G_EXACT_PREFLIGHT_PASS
+2026-11-29T18:57:21.1184609Z ##[group]Run set -euo pipefail
+2026-11-29T18:57:21.1184949Z [36;1mset -euo pipefail[0m
+2026-11-29T18:57:21.1185214Z [36;1mE="$RUNNER_TEMP/bfss-g18g"[0m
+2026-11-29T18:57:21.1186325Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+2026-11-29T18:57:21.1187197Z [36;1msource "$HOME/.elan/env"[0m
+2026-11-29T18:57:21.1187453Z [36;1mcd lean[0m
+2026-11-29T18:57:21.1187744Z [36;1mtimeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"[0m
+2026-11-29T18:57:21.1188165Z [36;1mlake env lean --version | tee "$E/lean-version.txt"[0m
+2026-11-29T18:57:21.1188575Z [36;1mtest "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1[0m
+2026-11-29T18:57:21.1189141Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612[0m
+2026-11-29T18:57:21.1189819Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"[0m
+2026-11-29T18:57:21.1223128Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T18:57:21.1223487Z ##[endgroup]
+2026-11-29T18:57:21.2471152Z info: downloading installer
+2026-11-29T18:57:21.6897966Z info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+2026-11-29T18:57:26.6492536Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+2026-11-29T18:57:44.0510289Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: iut: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0512190Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: tate-curves-theta: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0513491Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: genl: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0515463Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: heights: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0516805Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: pi1: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0517807Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: orbicurve-cores: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0518798Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: oka: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0519863Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: tempered-fundamental-groups: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0520963Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: elliptic-curves: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0521986Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: formal-schemes: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0522974Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: belyi: applied compatibility patch before dependency resolution
+2026-11-29T18:57:44.0523764Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+2026-11-29T18:58:13.0138427Z info: mathlib: checking out revision 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+2026-11-29T18:58:15.8205693Z info: checkdecls: cloning https://github.com/PatrickMassot/checkdecls.git
+2026-11-29T18:58:16.1220370Z info: checkdecls: checking out revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4'
+2026-11-29T18:58:16.2182638Z info: doc-gen4: cloning https://github.com/leanprover/doc-gen4.git
+2026-11-29T18:58:16.6022286Z info: doc-gen4: checking out revision '953c8992d174b4e56955e01e101d46668c68f2bb'
+2026-11-29T18:58:20.0840158Z info: PrimeCert: cloning https://github.com/b-mehta/PrimeCert.git
+2026-11-29T18:58:20.8455870Z info: PrimeCert: checking out revision '0803c2f6bd289c09704c7d352bb8fcf770cbb9b2'
+2026-11-29T18:58:20.8962994Z info: LeanArchitect: cloning https://github.com/hanwenzhu/LeanArchitect.git
+2026-11-29T18:58:21.2779764Z info: LeanArchitect: checking out revision '468e8f58fb4ad6e6ad672a08da6d0d0531e95a97'
+2026-11-29T18:58:22.4071180Z info: leancert: cloning https://github.com/alerad/leancert.git
+2026-11-29T18:58:23.3774502Z info: leancert: checking out revision '7f91b6eb3567437f6cfac03ed279706603ee22f4'
+2026-11-29T18:58:23.5057941Z info: PrimeNumberTheoremAnd: cloning https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git
+2026-11-29T18:58:25.0363924Z info: PrimeNumberTheoremAnd: checking out revision 'c39a751132c88b6e8080b74c74023fd95b3d8be0'
+2026-11-29T18:58:25.2573652Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-11-29T18:58:25.3492587Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-11-29T18:58:25.4690410Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-11-29T18:58:25.5626549Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-11-29T18:58:25.7109610Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-11-29T18:58:25.8106552Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-11-29T18:58:25.9068415Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-11-29T18:58:26.0042713Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-11-29T18:58:26.0972059Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-11-29T18:58:26.1921098Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-11-29T18:58:26.3051823Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-11-29T18:58:26.3078826Z info: gromov: cloning https://github.com/Aaron1011/gromov.git
+2026-11-29T18:58:27.1429853Z info: gromov: checking out revision '8db79f13cf211b570e3116301d91379fbc01cf3e'
+2026-11-29T18:58:27.1958410Z info: TauCeti: cloning https://github.com/TauCetiProject/TauCeti.git
+2026-11-29T18:58:56.8577070Z info: TauCeti: checking out revision '3bed7e37f3c504a99e8c07e9f309540812a7aa90'
+2026-11-29T18:58:59.3522074Z info: SphereEversion: cloning https://github.com/leanprover-community/sphere-eversion.git
+2026-11-29T18:59:00.4724221Z info: SphereEversion: checking out revision '9c53f91e2a281199163ecea04dc4976cb79e2076'
+2026-11-29T18:59:00.5275011Z info: schoenflies-lean: cloning https://github.com/alonamaloh/schoenflies-lean
+2026-11-29T18:59:01.4348966Z info: schoenflies-lean: checking out revision '05a43d29cde026618777db3d4e4316204ccca237'
+2026-11-29T18:59:01.4960878Z info: ClassFieldTheory: cloning https://github.com/n-yamaguchi-0729/ClassFieldTheory.git
+2026-11-29T18:59:05.2916291Z info: ClassFieldTheory: checking out revision '2eb22d6485af45f29c5219de6c49f196a61c4f49'
+2026-11-29T18:59:05.9394507Z info: AINTLIB: cloning https://github.com/CBirkbeck/AINTLIB.git
+2026-11-29T18:59:15.3126691Z info: AINTLIB: checking out revision '160e446617a2168c34c95bbe7a76c4105b392434'
+2026-11-29T18:59:15.8868406Z info: AbsorptionCutoff: cloning https://github.com/BennyAvelin/AbsorptionCutoff.git
+2026-11-29T18:59:16.4620512Z info: AbsorptionCutoff: checking out revision '41c45c6d72e979419e46224bb7b4be5cee31f2b5'
+2026-11-29T18:59:16.5552169Z info: StrongPNT: cloning https://github.com/math-inc/strongpnt.git
+2026-11-29T18:59:17.0537820Z info: StrongPNT: checking out revision '2f5835c322314f55f1026ec2f139d704b7c45c69'
+2026-11-29T18:59:17.1130208Z info: carleson: cloning https://github.com/fpvandoorn/carleson.git
+2026-11-29T18:59:18.4899090Z info: carleson: checking out revision '306ae5b29300771aece1aa39f0a939183cc59486'
+2026-11-29T18:59:18.5816997Z info: rellich-kondrachov: cloning https://github.com/abenenson/rellich-kondrachov.git
+2026-11-29T18:59:18.9789199Z info: rellich-kondrachov: checking out revision '70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23'
+2026-11-29T18:59:19.1262899Z info: Zeta3Irrational: cloning https://github.com/ahhwuhu/zeta_3_irrational.git
+2026-11-29T18:59:19.7429419Z info: Zeta3Irrational: checking out revision 'e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1'
+2026-11-29T18:59:19.9083896Z info: fixed-point-theorems: cloning https://github.com/harfe/fixed-point-theorems-lean4.git
+2026-11-29T18:59:20.2714325Z info: fixed-point-theorems: checking out revision '770940ddf9878cf61952ed53d910b92bca841838'
+2026-11-29T18:59:20.3219546Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-11-29T18:59:20.6135124Z info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+2026-11-29T18:59:20.6618826Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-11-29T18:59:20.9453197Z info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+2026-11-29T18:59:20.9931004Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-11-29T18:59:21.3614750Z info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+2026-11-29T18:59:21.4172224Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-11-29T18:59:21.9161896Z info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+2026-11-29T18:59:22.6163970Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-11-29T18:59:23.1196815Z info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+2026-11-29T18:59:23.1741497Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-11-29T18:59:23.5323988Z info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+2026-11-29T18:59:23.5816479Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-11-29T18:59:26.2006506Z info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+2026-11-29T18:59:26.2754741Z info: leansqlite: cloning https://github.com/leanprover/leansqlite
+2026-11-29T18:59:26.7797612Z info: leansqlite: checking out revision 'f9cdb9eacb5c8b8ecc02ee9fd9e568d7d28c1416'
+2026-11-29T18:59:27.4881578Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-11-29T18:59:27.8901816Z info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+2026-11-29T18:59:27.9385445Z info: UnicodeBasic: cloning https://github.com/fgdorais/lean4-unicode-basic
+2026-11-29T18:59:30.4431799Z info: UnicodeBasic: checking out revision '0e569d08b6443ce0908d356884c765397253e2f0'
+2026-11-29T18:59:30.8479349Z info: BibtexQuery: cloning https://github.com/dupuisf/BibtexQuery
+2026-11-29T18:59:31.1654704Z info: BibtexQuery: checking out revision '4d8616fd4870d0a3453d845770833eac7951fe1c'
+2026-11-29T18:59:31.2144508Z info: MD4Lean: cloning https://github.com/acmepjz/md4lean
+2026-11-29T18:59:31.5732613Z info: MD4Lean: checking out revision '31907cc18f48a95384f99cee5582c00fb39e0f67'
+2026-11-29T18:59:33.0377398Z ✔ [4/42] Built Cache.Cli (668ms)
+2026-11-29T18:59:33.1367454Z ✔ [5/42] Built Cache.Lean (765ms)
+2026-11-29T18:59:33.3365132Z ✔ [6/42] Built Cache.Cli:c.o (277ms)
+2026-11-29T18:59:33.4365841Z ✔ [7/42] Built Cache.Lean:c.o (278ms)
+2026-11-29T18:59:33.5369217Z ✔ [8/42] Built Cache.Env (746ms)
+2026-11-29T18:59:33.8378355Z ✔ [9/42] Built Cache.Env:c.o (288ms)
+2026-11-29T18:59:34.2562366Z ✔ [10/42] Built Batteries.Tactic.OpenPrivate (1.5s)
+2026-11-29T18:59:34.2571868Z ✔ [11/42] Built Cache.Infra (779ms)
+2026-11-29T18:59:34.7563318Z ✔ [12/42] Built Cache.Infra:c.o (430ms)
+2026-11-29T18:59:35.8564257Z ✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (1.6s)
+2026-11-29T18:59:36.0587464Z ✔ [14/42] Built Cache.IO (1.8s)
+2026-11-29T18:59:37.1730833Z ✔ [15/42] Built Cache.Hashing (1.1s)
+2026-11-29T18:59:37.8766481Z ✔ [16/42] Built Cache.Hashing:c.o (739ms)
+2026-11-29T18:59:38.0744165Z ✔ [17/42] Built Cache.IO:c.o (2.0s)
+2026-11-29T18:59:39.3764417Z ✔ [18/42] Built Cache.Requests (2.2s)
+2026-11-29T18:59:40.2901105Z ✔ [19/42] Built Cache.Marker (917ms)
+2026-11-29T18:59:40.5921437Z ✔ [20/42] Built Cache.Marker:c.o (235ms)
+2026-11-29T18:59:41.7017400Z ✔ [21/42] Built Cache.Upload.Dest (1.3s)
+2026-11-29T18:59:41.8997266Z ✔ [22/42] Built Cache.Query (1.6s)
+2026-11-29T18:59:42.0007374Z ✔ [23/42] Built Cache.Upload.Dest:c.o (293ms)
+2026-11-29T18:59:42.5037223Z ✔ [24/42] Built Cache.Query:c.o (537ms)
+2026-11-29T18:59:42.8039557Z ✔ [25/42] Built Cache.Requests:c.o (3.4s)
+2026-11-29T18:59:43.2042995Z ✔ [26/42] Built Cache.Upload.Rclone (1.5s)
+2026-11-29T18:59:43.3047673Z ✔ [27/42] Built Cache.Upload.Curl (1.4s)
+2026-11-29T18:59:43.6073093Z ✔ [28/42] Built Cache.Upload.Curl:c.o (329ms)
+2026-11-29T18:59:43.6087232Z ✔ [29/42] Built Cache.Upload.Rclone:c.o (377ms)
+2026-11-29T18:59:43.9254680Z ✔ [30/42] Built Cache.Warning (1.5s)
+2026-11-29T18:59:44.3287466Z ✔ [31/42] Built Cache.Warning:c.o (395ms)
+2026-11-29T18:59:44.6262971Z ✔ [32/42] Built Cache.Upload.Azure (1.3s)
+2026-11-29T18:59:44.7322097Z ✔ [33/42] Built Cache.Upload.S3 (1.2s)
+2026-11-29T18:59:44.8323414Z ✔ [34/42] Built Cache.Upload.Azure:c.o (202ms)
+2026-11-29T18:59:45.1327393Z ✔ [35/42] Built Cache.Upload.S3:c.o (404ms)
+2026-11-29T18:59:45.7333351Z ✔ [36/42] Built Cache.Upload.Defs (959ms)
+2026-11-29T18:59:45.9335382Z ✔ [37/42] Built Cache.Upload.Defs:c.o (204ms)
+2026-11-29T18:59:46.5509536Z ✔ [38/42] Built Cache.Upload (864ms)
+2026-11-29T18:59:46.7501327Z ✔ [39/42] Built Cache.Upload:c.o (172ms)
+2026-11-29T18:59:48.0512239Z ✔ [40/42] Built Cache.Main (1.5s)
+2026-11-29T18:59:49.0522287Z ✔ [41/42] Built Cache.Main:c.o (992ms)
+2026-11-29T18:59:49.8529421Z ✔ [42/42] Built cache:exe (771ms)
+2026-11-29T19:00:00.1449457Z Current branch: HEAD
+2026-11-29T19:00:00.1450263Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-11-29T19:00:00.1451437Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-11-29T19:00:00.2509722Z 
+2026-11-29T19:00:00.3571865Z Downloaded: 2 file(s) [attempted 2/8908 = 0%, 324 KB/s], Decompressed: 1
+2026-11-29T19:00:00.4614157Z Downloaded: 156 file(s) [attempted 156/8908 = 1%, 3683 KB/s], Decompressed: 2
+2026-11-29T19:00:00.5559065Z Downloaded: 323 file(s) [attempted 323/8908 = 3%, 6727 KB/s], Decompressed: 37
+2026-11-29T19:00:00.6611672Z Downloaded: 500 file(s) [attempted 500/8908 = 5%, 3790 KB/s], Decompressed: 37
+2026-11-29T19:00:00.7629018Z Downloaded: 686 file(s) [attempted 686/8908 = 7%, 1098 KB/s], Decompressed: 37
+2026-11-29T19:00:00.8692309Z Downloaded: 858 file(s) [attempted 858/8908 = 9%, 1513 KB/s], Decompressed: 37
+2026-11-29T19:00:00.9807937Z Downloaded: 1000 file(s) [attempted 1000/8908 = 11%, 1171 KB/s], Decompressed: 167
+2026-11-29T19:00:01.0860692Z Downloaded: 1148 file(s) [attempted 1148/8908 = 12%, 1830 KB/s], Decompressed: 167
+2026-11-29T19:00:01.1903426Z Downloaded: 1295 file(s) [attempted 1295/8908 = 14%, 3701 KB/s], Decompressed: 167
+2026-11-29T19:00:01.2900179Z Downloaded: 1448 file(s) [attempted 1448/8908 = 16%, 771 KB/s], Decompressed: 167
+2026-11-29T19:00:01.3919977Z Downloaded: 1625 file(s) [attempted 1625/8908 = 18%, 959 KB/s], Decompressed: 167
+2026-11-29T19:00:01.4951620Z Downloaded: 1813 file(s) [attempted 1813/8908 = 20%, 1093 KB/s], Decompressed: 167
+2026-11-29T19:00:01.5977509Z Downloaded: 1964 file(s) [attempted 1964/8908 = 22%, 657 KB/s], Decompressed: 167
+2026-11-29T19:00:01.6964143Z Downloaded: 2129 file(s) [attempted 2129/8908 = 23%, 7368 KB/s], Decompressed: 167
+2026-11-29T19:00:01.8097308Z Downloaded: 2238 file(s) [attempted 2238/8908 = 25%, 1735 KB/s], Decompressed: 167
+2026-11-29T19:00:01.9082778Z Downloaded: 2403 file(s) [attempted 2403/8908 = 26%, 2612 KB/s], Decompressed: 167
+2026-11-29T19:00:02.0115577Z Downloaded: 2589 file(s) [attempted 2589/8908 = 29%, 727 KB/s], Decompressed: 167
+2026-11-29T19:00:02.1189358Z Downloaded: 2730 file(s) [attempted 2730/8908 = 30%, 1342 KB/s], Decompressed: 167
+2026-11-29T19:00:02.2174077Z Downloaded: 2887 file(s) [attempted 2887/8908 = 32%, 846 KB/s], Decompressed: 167
+2026-11-29T19:00:02.3225973Z Downloaded: 3047 file(s) [attempted 3047/8908 = 34%, 535 KB/s], Decompressed: 167
+2026-11-29T19:00:02.4235077Z Downloaded: 3218 file(s) [attempted 3218/8908 = 36%, 3397 KB/s], Decompressed: 167
+2026-11-29T19:00:02.5253586Z Downloaded: 3394 file(s) [attempted 3394/8908 = 38%, 2065 KB/s], Decompressed: 167
+2026-11-29T19:00:02.6244338Z Downloaded: 3547 file(s) [attempted 3547/8908 = 39%, 1329 KB/s], Decompressed: 167
+2026-11-29T19:00:02.7317393Z Downloaded: 3734 file(s) [attempted 3734/8908 = 41%, 2686 KB/s], Decompressed: 167
+2026-11-29T19:00:02.8289765Z Downloaded: 3906 file(s) [attempted 3906/8908 = 43%, 2536 KB/s], Decompressed: 167
+2026-11-29T19:00:02.9396468Z Downloaded: 4099 file(s) [attempted 4099/8908 = 46%, 4384 KB/s], Decompressed: 167
+2026-11-29T19:00:03.0435038Z Downloaded: 4265 file(s) [attempted 4265/8908 = 47%, 672 KB/s], Decompressed: 167
+2026-11-29T19:00:03.1428808Z Downloaded: 4416 file(s) [attempted 4416/8908 = 49%, 1748 KB/s], Decompressed: 167
+2026-11-29T19:00:03.2449343Z Downloaded: 4574 file(s) [attempted 4574/8908 = 51%, 1148 KB/s], Decompressed: 167
+2026-11-29T19:00:03.3456610Z Downloaded: 4729 file(s) [attempted 4729/8908 = 53%, 1113 KB/s], Decompressed: 167
+2026-11-29T19:00:03.4677598Z Downloaded: 4896 file(s) [attempted 4896/8908 = 54%, 2889 KB/s], Decompressed: 167
+2026-11-29T19:00:03.5667359Z Downloaded: 5044 file(s) [attempted 5044/8908 = 56%, 1445 KB/s], Decompressed: 167
+2026-11-29T19:00:03.6655767Z Downloaded: 5202 file(s) [attempted 5202/8908 = 58%, 747 KB/s], Decompressed: 167
+2026-11-29T19:00:03.7654715Z Downloaded: 5410 file(s) [attempted 5410/8908 = 60%, 3140 KB/s], Decompressed: 167
+2026-11-29T19:00:03.8677223Z Downloaded: 5561 file(s) [attempted 5561/8908 = 62%, 2863 KB/s], Decompressed: 956
+2026-11-29T19:00:03.9717460Z Downloaded: 5727 file(s) [attempted 5727/8908 = 64%, 5842 KB/s], Decompressed: 956
+2026-11-29T19:00:04.0809335Z Downloaded: 5887 file(s) [attempted 5887/8908 = 66%, 625 KB/s], Decompressed: 956
+2026-11-29T19:00:04.1837377Z Downloaded: 6038 file(s) [attempted 6038/8908 = 67%, 2357 KB/s], Decompressed: 956
+2026-11-29T19:00:04.2859316Z Downloaded: 6152 file(s) [attempted 6152/8908 = 69%, 345 KB/s], Decompressed: 956
+2026-11-29T19:00:04.3880671Z Downloaded: 6263 file(s) [attempted 6263/8908 = 70%, 595 KB/s], Decompressed: 956
+2026-11-29T19:00:04.4917170Z Downloaded: 6401 file(s) [attempted 6401/8908 = 71%, 1173 KB/s], Decompressed: 956
+2026-11-29T19:00:04.6137183Z Downloaded: 6552 file(s) [attempted 6552/8908 = 73%, 205 KB/s], Decompressed: 956
+2026-11-29T19:00:04.7165335Z Downloaded: 6701 file(s) [attempted 6701/8908 = 75%, 7224 KB/s], Decompressed: 956
+2026-11-29T19:00:04.8154307Z Downloaded: 6865 file(s) [attempted 6865/8908 = 77%, 112 KB/s], Decompressed: 956
+2026-11-29T19:00:04.9149217Z Downloaded: 7009 file(s) [attempted 7009/8908 = 78%, 3291 KB/s], Decompressed: 956
+2026-11-29T19:00:05.0427450Z Downloaded: 7170 file(s) [attempted 7170/8908 = 80%, 378 KB/s], Decompressed: 956
+2026-11-29T19:00:05.1710751Z Downloaded: 7322 file(s) [attempted 7322/8908 = 82%, 1966 KB/s], Decompressed: 956
+2026-11-29T19:00:05.2708872Z Downloaded: 7475 file(s) [attempted 7475/8908 = 83%, 395 KB/s], Decompressed: 956
+2026-11-29T19:00:05.3747485Z Downloaded: 7684 file(s) [attempted 7684/8908 = 86%, 4635 KB/s], Decompressed: 956
+2026-11-29T19:00:05.4838910Z Downloaded: 7839 file(s) [attempted 7839/8908 = 87%, 655 KB/s], Decompressed: 956
+2026-11-29T19:00:05.5837814Z Downloaded: 8015 file(s) [attempted 8015/8908 = 89%, 3444 KB/s], Decompressed: 956
+2026-11-29T19:00:05.6853670Z Downloaded: 8192 file(s) [attempted 8192/8908 = 91%, 1561 KB/s], Decompressed: 956
+2026-11-29T19:00:05.7839285Z Downloaded: 8366 file(s) [attempted 8366/8908 = 93%, 2040 KB/s], Decompressed: 956
+2026-11-29T19:00:05.8838750Z Downloaded: 8529 file(s) [attempted 8529/8908 = 95%, 3698 KB/s], Decompressed: 956
+2026-11-29T19:00:05.9907419Z Downloaded: 8698 file(s) [attempted 8698/8908 = 97%, 1934 KB/s], Decompressed: 956
+2026-11-29T19:00:06.0261180Z Downloaded: 8839 file(s) [attempted 8839/8908 = 99%, 249 KB/s], Decompressed: 956
+2026-11-29T19:00:06.0287246Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 249 KB/s], Decompressed: 956
+2026-11-29T19:00:29.9745175Z Decompressed 8908 file(s)
+2026-11-29T19:00:29.9745720Z Already decompressed 8908 file(s)
+2026-11-29T19:00:32.2275141Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-11-29T19:00:32.3123870Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-11-29T19:00:32.4262562Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-11-29T19:00:32.5120203Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-11-29T19:00:32.6525001Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-11-29T19:00:32.7437303Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-11-29T19:00:32.8327537Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-11-29T19:00:32.9227740Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-11-29T19:00:33.0083799Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-11-29T19:00:33.0962471Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-11-29T19:00:33.1981693Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-11-29T19:00:36.0385789Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-11-29T19:00:36.1532321Z d13f23b723b8a846827a245b89c10fc7d3f11612
+2026-11-29T19:00:36.1747872Z ##[group]Run set -euo pipefail
+2026-11-29T19:00:36.1748298Z [36;1mset -euo pipefail[0m
+2026-11-29T19:00:36.1748590Z [36;1mE="$RUNNER_TEMP/bfss-g18g"[0m
+2026-11-29T19:00:36.1748901Z [36;1msource "$HOME/.elan/env"[0m
+2026-11-29T19:00:36.1749176Z [36;1mcd lean[0m
+2026-11-29T19:00:36.1750526Z [36;1mtimeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18GFermionRotation OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxR0AOriginalRadialScalar 2>&1 | tee "$E/native-source.log"[0m
+2026-11-29T19:00:36.1752458Z [36;1mtimeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true diagnostics/P3AuxHardyG18GFermionRotationIndependentAudit.lean 2>&1 | tee "$E/strict-axioms.log"[0m
+2026-11-29T19:00:36.1753327Z [36;1mpython3 - <<'PY' 2>&1 | tee "$E/qualification.log"[0m
+2026-11-29T19:00:36.1753673Z [36;1mimport os,re[0m
+2026-11-29T19:00:36.1753953Z [36;1mfrom pathlib import Path[0m
+2026-11-29T19:00:36.1754267Z [36;1me=Path(os.environ["RUNNER_TEMP"])/"bfss-g18g"[0m
+2026-11-29T19:00:36.1755411Z [36;1mexpected={"native-source.log":["FCP.BFSSP3AuxHardyG18G.planeMatrix_paired_entry","FCP.BFSSP3AuxHardyG18G.planeK_skew","FCP.BFSSP3AuxHardyG18G.planeK_commutator","FCP.BFSSP3AuxHardyG18G.planeFiber_apply"],[0m
+2026-11-29T19:00:36.1756786Z [36;1m          "strict-axioms.log":["FCP.BFSSP3AuxHardyG18GIndependent.pairedRegulatedFermionRotationAudit"]}[0m
+2026-11-29T19:00:36.1757382Z [36;1mfor fn,names in expected.items():[0m
+2026-11-29T19:00:36.1757695Z [36;1m    log=(e/fn).read_text()[0m
+2026-11-29T19:00:36.1758064Z [36;1m    for bad in ["error:","sorryAx","unsolved goals","unknown identifier"]:[0m
+2026-11-29T19:00:36.1758496Z [36;1m        assert bad not in log,(fn,bad,log[-6000:])[0m
+2026-11-29T19:00:36.1758823Z [36;1m    if fn=="native-source.log":[0m
+2026-11-29T19:00:36.1759172Z [36;1m        assert "Build completed successfully" in log[0m
+2026-11-29T19:00:36.1759504Z [36;1m    for name in names:[0m
+2026-11-29T19:00:36.1759956Z [36;1m        pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"[0m
+2026-11-29T19:00:36.1760457Z [36;1m        reports=re.findall(pattern,log)[0m
+2026-11-29T19:00:36.1760803Z [36;1m        assert len(reports)==1,(fn,name,reports)[0m
+2026-11-29T19:00:36.1761342Z [36;1m        assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}[0m
+2026-11-29T19:00:36.1762152Z [36;1mprint("BFSS_G18G_SOURCE_INDEPENDENT_STRICT_GREEN")[0m
+2026-11-29T19:00:36.1800240Z [36;1mPY[0m
+2026-11-29T19:00:36.2112967Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T19:00:36.2113383Z ##[endgroup]
+2026-11-29T19:00:38.2685275Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-11-29T19:00:38.3559260Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-11-29T19:00:38.4859994Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-11-29T19:00:38.5848536Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-11-29T19:00:38.7383341Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-11-29T19:00:38.8321823Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-11-29T19:00:38.9235359Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-11-29T19:00:39.0157318Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-11-29T19:00:39.1079343Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-11-29T19:00:39.2065255Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-11-29T19:00:39.3091948Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-11-29T19:00:52.5287704Z ✔ [8923/9007] Built OAI.Analysis.Laughlin.Operators.CAR (6.4s)
+2026-11-29T19:00:53.1268059Z ℹ [8924/9007] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V0StandaloneOrthogonalGeometryProbe (6.5s)
+2026-11-29T19:00:53.1288045Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V0StandaloneOrthogonalGeometryProbe.lean:69:0: 'FCP.BFSSS1V0.sourcePlane_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:00:53.1317778Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V0StandaloneOrthogonalGeometryProbe.lean:70:0: 'FCP.BFSSS1V0.sourcePlaneComplement_ortho_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:00:53.1347749Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V0StandaloneOrthogonalGeometryProbe.lean:71:0: 'FCP.BFSSS1V0.sourcePlaneComplement_ortho_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:00:53.4258946Z ✔ [8925/9007] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.ChargePenalty (7.3s)
+2026-11-29T19:00:55.8270208Z ✔ [8926/9007] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.Spin (9.7s)
+2026-11-29T19:01:01.4537742Z ℹ [8927/9007] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG15RealCoefficientSumDiagnostic (8.9s)
+2026-11-29T19:01:01.4597684Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15RealCoefficientSumDiagnostic.lean:26:0: 'FCP.BFSSP3AuxHardyG15RealCoefficientSumDiagnostic.realCoefficient_sum_smul' depends on axioms: [propext,
+2026-11-29T19:01:01.4599336Z  Classical.choice,
+2026-11-29T19:01:01.4656407Z  Quot.sound]
+2026-11-29T19:01:01.4657976Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15RealCoefficientSumDiagnostic.lean:27:0: 'FCP.BFSSP3AuxHardyG15RealCoefficientSumDiagnostic.realCoefficient_doubleSum' depends on axioms: [propext,
+2026-11-29T19:01:01.4716398Z  Classical.choice,
+2026-11-29T19:01:01.4716754Z  Quot.sound]
+2026-11-29T19:01:02.0568442Z ℹ [8928/9007] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG12FiniteCoefficientContraction (9.0s)
+2026-11-29T19:01:02.0598061Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12FiniteCoefficientContraction.lean:24:0: 'FCP.BFSSP3AuxHardyG12FiniteCoefficientContraction.finiteOperatorCoefficientContraction' depends on axioms: [propext,
+2026-11-29T19:01:02.0616506Z  Classical.choice,
+2026-11-29T19:01:02.0626644Z  Quot.sound]
+2026-11-29T19:01:03.0868155Z ℹ [8929/9007] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG9ComplexMatrixEntryDerivative (9.7s)
+2026-11-29T19:01:03.0897982Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9ComplexMatrixEntryDerivative.lean:28:0: 'FCP.BFSSP3AuxHardyG9ComplexMatrixEntryDerivative.complexMatrixEntryCLM' depends on axioms: [propext,
+2026-11-29T19:01:03.0956625Z  Classical.choice,
+2026-11-29T19:01:03.0957010Z  Quot.sound]
+2026-11-29T19:01:03.0958692Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9ComplexMatrixEntryDerivative.lean:29:0: 'FCP.BFSSP3AuxHardyG9ComplexMatrixEntryDerivative.complexMatrixEntryCLM_apply' depends on axioms: [propext,
+2026-11-29T19:01:03.0960397Z  Classical.choice,
+2026-11-29T19:01:03.0960819Z  Quot.sound]
+2026-11-29T19:01:03.1017693Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9ComplexMatrixEntryDerivative.lean:30:0: 'FCP.BFSSP3AuxHardyG9ComplexMatrixEntryDerivative.complexMatrixEntry_fderiv_apply' depends on axioms: [propext,
+2026-11-29T19:01:03.1106628Z  Classical.choice,
+2026-11-29T19:01:03.1136412Z  Quot.sound]
+2026-11-29T19:01:07.9007593Z ✔ [8930/9007] Built OAI.MathematicalPhysics.BFSS.MassiveCoercivity (12s)
+2026-11-29T19:01:10.2068694Z ℹ [8931/9007] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG5FiniteOperatorEvaluation (8.8s)
+2026-11-29T19:01:10.2070984Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5FiniteOperatorEvaluation.lean:15:0: 'FCP.BFSSP3AuxHardyG5FiniteOperatorEvaluation.finiteOperatorAnticommutator_apply' depends on axioms: [propext,
+2026-11-29T19:01:10.2126703Z  Classical.choice,
+2026-11-29T19:01:10.2156566Z  Quot.sound]
+2026-11-29T19:01:12.5128095Z ℹ [8932/9013] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16FourPlaneIncidenceDiagnostic (9.4s)
+2026-11-29T19:01:12.5187588Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean:44:0: 'FCP.BFSSP3AuxHardyG16FourPlaneIncidenceDiagnostic.singleCount_exact' depends on axioms: [propext,
+2026-11-29T19:01:12.5236740Z  Classical.choice,
+2026-11-29T19:01:12.5306454Z  Quot.sound]
+2026-11-29T19:01:12.5367481Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean:45:0: 'FCP.BFSSP3AuxHardyG16FourPlaneIncidenceDiagnostic.tripleCount_exact' depends on axioms: [propext,
+2026-11-29T19:01:12.5429078Z  Classical.choice,
+2026-11-29T19:01:12.5456401Z  Quot.sound]
+2026-11-29T19:01:12.5488023Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean:46:0: 'FCP.BFSSP3AuxHardyG16FourPlaneIncidenceDiagnostic.frobeniusWeight_exact' depends on axioms: [propext,
+2026-11-29T19:01:12.5498886Z  Classical.choice,
+2026-11-29T19:01:12.5526856Z  Quot.sound]
+2026-11-29T19:01:12.5548007Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean:47:0: 'FCP.BFSSP3AuxHardyG16FourPlaneIncidenceDiagnostic.tauHalfWeight_exact' depends on axioms: [propext,
+2026-11-29T19:01:12.5576662Z  Classical.choice,
+2026-11-29T19:01:12.5586600Z  Quot.sound]
+2026-11-29T19:01:14.6157400Z ✔ [8933/9013] Built OAI.Analysis.Laughlin.Operators.NormalOrder (4.4s)
+2026-11-29T19:01:18.0228190Z ℹ [8934/9013] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V5ConcreteSixteenSourceColorBlocksProbe (5.6s)
+2026-11-29T19:01:18.0267716Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V5ConcreteSixteenSourceColorBlocksProbe.lean:89:0: 'FCP.BFSSS1V5.sourceColorModeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:18.0327751Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V5ConcreteSixteenSourceColorBlocksProbe.lean:90:0: 'FCP.BFSSS1V5.sourceBlockColorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:18.0357879Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V5ConcreteSixteenSourceColorBlocksProbe.lean:91:0: 'FCP.BFSSS1V5.sourceBlockColorLabel_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:18.0390161Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V5ConcreteSixteenSourceColorBlocksProbe.lean:92:0: 'FCP.BFSSS1V5.sourceBlockColorAxis_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:18.0417892Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V5ConcreteSixteenSourceColorBlocksProbe.lean:93:0: 'FCP.BFSSS1V5.sourceBlockColorAxis_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:18.4257548Z ✔ [8935/9013] Built OAI.MathematicalPhysics.BFSS.GammaWords (10s)
+2026-11-29T19:01:20.4297174Z ✔ [8936/9013] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.ChargeTransfer (5.9s)
+2026-11-29T19:01:23.3367808Z ✔ [8937/9013] Built OAI.MathematicalPhysics.ContinuumCoulomb.Reduction.SourceHamiltonian (5.3s)
+2026-11-29T19:01:31.6479135Z ✔ [8938/9013] Built OAI.MathematicalPhysics.BFSS.Core (29s)
+2026-11-29T19:01:31.7491310Z ℹ [8939/9013] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16TripleSupportDiagnostic (13s)
+2026-11-29T19:01:31.7550607Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TripleSupportDiagnostic.lean:30:0: 'FCP.BFSSP3AuxHardyG16TripleSupportDiagnostic.tripleLabel_card' depends on axioms: [propext,
+2026-11-29T19:01:31.7600008Z  Classical.choice,
+2026-11-29T19:01:31.7656608Z  Quot.sound]
+2026-11-29T19:01:31.7677544Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TripleSupportDiagnostic.lean:31:0: 'FCP.BFSSP3AuxHardyG16TripleSupportDiagnostic.tripleSupport_card' depends on axioms: [propext,
+2026-11-29T19:01:31.7686664Z  Classical.choice,
+2026-11-29T19:01:31.7716456Z  Quot.sound]
+2026-11-29T19:01:31.7747516Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TripleSupportDiagnostic.lean:32:0: 'FCP.BFSSP3AuxHardyG16TripleSupportDiagnostic.tripleSupport_injective' depends on axioms: [propext,
+2026-11-29T19:01:31.7749279Z  Classical.choice,
+2026-11-29T19:01:31.7806388Z  Quot.sound]
+2026-11-29T19:01:31.7867481Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TripleSupportDiagnostic.lean:33:0: 'FCP.BFSSP3AuxHardyG16TripleSupportDiagnostic.thirdAxis_outside' depends on axioms: [propext,
+2026-11-29T19:01:31.7896617Z  Classical.choice,
+2026-11-29T19:01:31.7906462Z  Quot.sound]
+2026-11-29T19:01:32.3546606Z ✔ [8940/9016] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.HubbardGlobal (11s)
+2026-11-29T19:01:36.5647349Z ✔ [8941/9016] Built OAI.MathematicalPhysics.BFSS.GammaIdentity (13s)
+2026-11-29T19:01:39.6768439Z ℹ [8942/9016] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe (7.0s)
+2026-11-29T19:01:39.6788107Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe.lean:40:0: 'FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul' depends on axioms: [propext,
+2026-11-29T19:01:39.6814761Z  Classical.choice,
+2026-11-29T19:01:39.6836695Z  Quot.sound]
+2026-11-29T19:01:40.5838156Z ℹ [8943/9016] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18AStarBivectorCommutant (8.0s)
+2026-11-29T19:01:40.5897754Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18AStarBivectorCommutant.lean:78:0: 'FCP.BFSSP3AuxHardyG18A.star_conjugations_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:40.5937794Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18AStarBivectorCommutant.lean:79:0: 'FCP.BFSSP3AuxHardyG18A.star_commutant_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:48.6097423Z ✔ [8944/9016] Built OAI.MathematicalPhysics.BFSS.ColorMatrices (12s)
+2026-11-29T19:01:51.9197959Z ℹ [8945/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16SourceGammaWordFrobenius (11s)
+2026-11-29T19:01:51.9228034Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16SourceGammaWordFrobenius.lean:36:0: 'FCP.BFSSP3AuxHardyG16SourceGammaWordFrobenius.originalGamma_frobenius_word' depends on axioms: [propext,
+2026-11-29T19:01:51.9229715Z  Classical.choice,
+2026-11-29T19:01:51.9230064Z  Quot.sound]
+2026-11-29T19:01:51.9231635Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16SourceGammaWordFrobenius.lean:37:0: 'FCP.BFSSP3AuxHardyG16SourceGammaWordFrobenius.originalGamma_frobenius_self' depends on axioms: [propext,
+2026-11-29T19:01:51.9233283Z  Classical.choice,
+2026-11-29T19:01:51.9233610Z  Quot.sound]
+2026-11-29T19:01:51.9235108Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16SourceGammaWordFrobenius.lean:38:0: 'FCP.BFSSP3AuxHardyG16SourceGammaWordFrobenius.originalGamma_frobenius_cross' depends on axioms: [propext,
+2026-11-29T19:01:51.9236829Z  Classical.choice,
+2026-11-29T19:01:51.9237161Z  Quot.sound]
+2026-11-29T19:01:51.9238532Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16SourceGammaWordFrobenius.lean:39:0: 'OAI.BFSSGamma.trace_reverseWord_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:53.4217332Z ℹ [8946/9017] Built OAI.MathematicalPhysics.BFSS.SpinPlaneCovariance (13s)
+2026-11-29T19:01:53.4247845Z info: OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean:176:0: 'OAI.BFSSQuantum.AlgebraData.sourceGammaTwo_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:53.4307374Z info: OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean:177:0: 'OAI.BFSSQuantum.AlgebraData.sourceSpinPlane_comm_gamma_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:53.4337321Z info: OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean:178:0: 'OAI.BFSSQuantum.AlgebraData.sourceSpinPlane_comm_gamma_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:53.4339471Z info: OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean:179:0: 'OAI.BFSSQuantum.AlgebraData.sourceSpinPlane_comm_gamma_remaining' depends on axioms: [propext,
+2026-11-29T19:01:53.4366440Z  Classical.choice,
+2026-11-29T19:01:53.4366777Z  Quot.sound]
+2026-11-29T19:01:53.4368006Z info: OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean:180:0: 'OAI.BFSSQuantum.AlgebraData.sourceSpinPlane_comm_gamma_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:53.4370235Z info: OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean:181:0: 'OAI.BFSSQuantum.AlgebraData.sourceSpinKineticCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:01:56.5367599Z ✔ [8947/9017] Built OAI.MathematicalPhysics.BFSS.CliffordSymbols (24s)
+2026-11-29T19:01:56.8587238Z ✔ [8948/9017] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.HubbardOccupation (4.9s)
+2026-11-29T19:01:58.0588564Z ℹ [8949/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG1OriginalOddGammaTraces (9.4s)
+2026-11-29T19:01:58.0617658Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG1OriginalOddGammaTraces.lean:62:0: 'FCP.BFSSP3AuxHardyG1OriginalOddGammaTraces.originalGamma_missing_of_length_le_five' depends on axioms: [propext,
+2026-11-29T19:01:58.0626710Z  Classical.choice,
+2026-11-29T19:01:58.0666522Z  Quot.sound]
+2026-11-29T19:01:58.0687821Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG1OriginalOddGammaTraces.lean:63:0: 'FCP.BFSSP3AuxHardyG1OriginalOddGammaTraces.originalGamma_trace_of_missing_odd' depends on axioms: [propext,
+2026-11-29T19:01:58.0716475Z  Classical.choice,
+2026-11-29T19:01:58.0716848Z  Quot.sound]
+2026-11-29T19:01:58.0718303Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG1OriginalOddGammaTraces.lean:64:0: 'FCP.BFSSP3AuxHardyG1OriginalOddGammaTraces.originalGamma_three_trace_zero' depends on axioms: [propext,
+2026-11-29T19:01:58.0719866Z  Classical.choice,
+2026-11-29T19:01:58.0720196Z  Quot.sound]
+2026-11-29T19:01:58.0721597Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG1OriginalOddGammaTraces.lean:65:0: 'FCP.BFSSP3AuxHardyG1OriginalOddGammaTraces.originalGamma_five_trace_zero' depends on axioms: [propext,
+2026-11-29T19:01:58.0723153Z  Classical.choice,
+2026-11-29T19:01:58.0723482Z  Quot.sound]
+2026-11-29T19:01:58.0724848Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG1OriginalOddGammaTraces.lean:66:0: 'FCP.BFSSP3AuxHardyG1OriginalOddGammaTraces.originalGamma_square_trace' depends on axioms: [propext,
+2026-11-29T19:01:58.0726548Z  Classical.choice,
+2026-11-29T19:01:58.0726876Z  Quot.sound]
+2026-11-29T19:02:05.5687980Z ℹ [8950/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18BComplexStarCommutant (8.8s)
+2026-11-29T19:02:05.5778251Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18BComplexStarCommutant.lean:70:0: 'FCP.BFSSP3AuxHardyG18B.complex_star_commutant_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:02:09.8897368Z ✔ [8951/9017] Built OAI.MathematicalPhysics.BFSS.MassIdentity (13s)
+2026-11-29T19:02:22.1107457Z ✔ [8952/9017] Built OAI.MathematicalPhysics.BFSS.Cutoffs (16s)
+2026-11-29T19:02:33.0317844Z ℹ [8953/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG8DerivativeProductRule (10s)
+2026-11-29T19:02:33.0378140Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8DerivativeProductRule.lean:25:0: 'FCP.BFSSP3AuxHardyG8DerivativeProductRule.originalFermionMultiplier_derivative_apply' depends on axioms: [propext,
+2026-11-29T19:02:33.0436505Z  Classical.choice,
+2026-11-29T19:02:33.0496882Z  Quot.sound]
+2026-11-29T19:02:41.0837672Z ✔ [8954/9017] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.HubbardSpin (8.1s)
+2026-11-29T19:02:44.7987433Z ✔ [8955/9017] Built OAI.MathematicalPhysics.BFSS.Kinetic (34s)
+2026-11-29T19:02:44.8017210Z ℹ [8956/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2RealGammaProbe (46s)
+2026-11-29T19:02:44.8047881Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean:224:0: '_private.OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2RealGammaProbe.0.FCP.BFSSGamma9.gammaInt_symm_entries' depends on axioms: [propext]
+2026-11-29T19:02:44.8077861Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean:225:0: '_private.OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2RealGammaProbe.0.FCP.BFSSGamma9.signedPerm_clifford' depends on axioms: [propext]
+2026-11-29T19:02:44.8107856Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean:226:0: '_private.OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2RealGammaProbe.0.FCP.BFSSGamma9.gammaInt_mul_apply' depends on axioms: [propext,
+2026-11-29T19:02:44.8136516Z  Classical.choice,
+2026-11-29T19:02:44.8166519Z  Quot.sound]
+2026-11-29T19:02:44.8197426Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean:227:0: 'FCP.BFSSGamma9.gamma_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:02:44.8227280Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean:228:0: 'FCP.BFSSGamma9.gamma_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:02:44.8257348Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean:229:0: 'FCP.BFSSGamma9.exists_gamma9' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:02:49.3136827Z ℹ [8957/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG2OriginalPlaneCoefficientTrace (8.2s)
+2026-11-29T19:02:49.3138889Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG2OriginalPlaneCoefficientTrace.lean:81:0: 'FCP.BFSSP3AuxHardyG2OriginalPlaneCoefficientTrace.originalGamma_pair_trace' depends on axioms: [propext,
+2026-11-29T19:02:49.3226534Z  Classical.choice,
+2026-11-29T19:02:49.3276653Z  Quot.sound]
+2026-11-29T19:02:49.3308254Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG2OriginalPlaneCoefficientTrace.lean:82:0: 'FCP.BFSSP3AuxHardyG2OriginalPlaneCoefficientTrace.originalGamma_three_transpose' depends on axioms: [propext,
+2026-11-29T19:02:49.3376591Z  Classical.choice,
+2026-11-29T19:02:49.3436511Z  Quot.sound]
+2026-11-29T19:02:49.3497598Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG2OriginalPlaneCoefficientTrace.lean:83:0: 'FCP.BFSSP3AuxHardyG2OriginalPlaneCoefficientTrace.originalGamma_trace_mul_three_distinct' depends on axioms: [propext,
+2026-11-29T19:02:49.3499137Z  Classical.choice,
+2026-11-29T19:02:49.3556544Z  Quot.sound]
+2026-11-29T19:02:49.3558204Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG2OriginalPlaneCoefficientTrace.lean:84:0: 'FCP.BFSSP3AuxHardyG2OriginalPlaneCoefficientTrace.originalHardyY' depends on axioms: [propext,
+2026-11-29T19:02:49.3559970Z  Classical.choice,
+2026-11-29T19:02:49.3560346Z  Quot.sound]
+2026-11-29T19:02:49.3561973Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG2OriginalPlaneCoefficientTrace.lean:85:0: 'FCP.BFSSP3AuxHardyG2OriginalPlaneCoefficientTrace.originalHardyY_trace' depends on axioms: [propext,
+2026-11-29T19:02:49.3563718Z  Classical.choice,
+2026-11-29T19:02:49.3564094Z  Quot.sound]
+2026-11-29T19:02:53.0315475Z ✔ [8958/9017] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.HubbardExcitation (8.2s)
+2026-11-29T19:02:56.5487921Z ✔ [8959/9017] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.SpinEmbedding (7.2s)
+2026-11-29T19:02:57.2947477Z ✔ [8960/9017] Built OAI.MathematicalPhysics.BFSS.PotentialBasis (12s)
+2026-11-29T19:03:01.4398239Z ℹ [8961/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16OrderedWordAdapter (8.3s)
+2026-11-29T19:03:01.4427628Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16OrderedWordAdapter.lean:104:0: 'FCP.BFSSP3AuxHardyG16OrderedWordAdapter.tripleSupport_sort_literal' depends on axioms: [propext,
+2026-11-29T19:03:01.4429293Z  Classical.choice,
+2026-11-29T19:03:01.4429668Z  Quot.sound]
+2026-11-29T19:03:01.4431193Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16OrderedWordAdapter.lean:105:0: 'FCP.BFSSP3AuxHardyG16OrderedWordAdapter.originalGamma_ordered_triple_word' depends on axioms: [propext,
+2026-11-29T19:03:01.4432835Z  Classical.choice,
+2026-11-29T19:03:01.4433199Z  Quot.sound]
+2026-11-29T19:03:01.4434704Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16OrderedWordAdapter.lean:106:0: 'FCP.BFSSP3AuxHardyG16OrderedWordAdapter.originalHardyY_plane_word_expansion' depends on axioms: [propext,
+2026-11-29T19:03:01.4436448Z  Classical.choice,
+2026-11-29T19:03:01.4436816Z  Quot.sound]
+2026-11-29T19:03:05.6448129Z ℹ [8962/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG4OriginalPotentialYCancellation (8.3s)
+2026-11-29T19:03:05.6488167Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG4OriginalPotentialYCancellation.lean:91:0: 'FCP.BFSSP3AuxHardyG4OriginalPotentialYCancellation.originalGammaTwo_trace_Y' depends on axioms: [propext,
+2026-11-29T19:03:05.6498257Z  Classical.choice,
+2026-11-29T19:03:05.6516721Z  Quot.sound]
+2026-11-29T19:03:05.6532644Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG4OriginalPotentialYCancellation.lean:92:0: 'FCP.BFSSP3AuxHardyG4OriginalPotentialYCancellation.originalPotentialGamma' depends on axioms: [propext,
+2026-11-29T19:03:05.6566727Z  Classical.choice,
+2026-11-29T19:03:05.6579865Z  Quot.sound]
+2026-11-29T19:03:05.6586495Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG4OriginalPotentialYCancellation.lean:93:0: 'FCP.BFSSP3AuxHardyG4OriginalPotentialYCancellation.originalPotentialGamma_apply' depends on axioms: [propext,
+2026-11-29T19:03:05.6666521Z  Classical.choice,
+2026-11-29T19:03:05.6696602Z  Quot.sound]
+2026-11-29T19:03:05.6727905Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG4OriginalPotentialYCancellation.lean:94:0: 'FCP.BFSSP3AuxHardyG4OriginalPotentialYCancellation.originalPotentialGamma_transpose' depends on axioms: [propext,
+2026-11-29T19:03:05.6756518Z  Classical.choice,
+2026-11-29T19:03:05.6786508Z  Quot.sound]
+2026-11-29T19:03:05.6788335Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG4OriginalPotentialYCancellation.lean:95:0: 'FCP.BFSSP3AuxHardyG4OriginalPotentialYCancellation.originalPotentialGamma_trace_Y' depends on axioms: [propext,
+2026-11-29T19:03:05.6816508Z  Classical.choice,
+2026-11-29T19:03:05.6816952Z  Quot.sound]
+2026-11-29T19:03:05.6847956Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG4OriginalPotentialYCancellation.lean:96:0: 'FCP.BFSSP3AuxHardyG4OriginalPotentialYCancellation.originalPotentialGamma_pairing_zero' depends on axioms: [propext,
+2026-11-29T19:03:05.6876513Z  Classical.choice,
+2026-11-29T19:03:05.6906499Z  Quot.sound]
+2026-11-29T19:03:07.1487753Z ✔ [8963/9017] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.GlobalSuperexchange (5.7s)
+2026-11-29T19:03:08.0498447Z ℹ [8964/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG3OriginalYDerivativeContraction (11s)
+2026-11-29T19:03:08.0505120Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG3OriginalYDerivativeContraction.lean:88:0: 'FCP.BFSSP3AuxHardyG3OriginalYDerivativeContraction.originalHardyYCLM' depends on axioms: [propext,
+2026-11-29T19:03:08.0516687Z  Classical.choice,
+2026-11-29T19:03:08.0537206Z  Quot.sound]
+2026-11-29T19:03:08.0578034Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG3OriginalYDerivativeContraction.lean:89:0: 'FCP.BFSSP3AuxHardyG3OriginalYDerivativeContraction.originalHardyYCLM_apply' depends on axioms: [propext,
+2026-11-29T19:03:08.0580264Z  Classical.choice,
+2026-11-29T19:03:08.0606598Z  Quot.sound]
+2026-11-29T19:03:08.0638325Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG3OriginalYDerivativeContraction.lean:90:0: 'FCP.BFSSP3AuxHardyG3OriginalYDerivativeContraction.originalHardyY_fderiv' depends on axioms: [propext,
+2026-11-29T19:03:08.0666614Z  Classical.choice,
+2026-11-29T19:03:08.0696545Z  Quot.sound]
+2026-11-29T19:03:08.0698180Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG3OriginalYDerivativeContraction.lean:91:0: 'FCP.BFSSP3AuxHardyG3OriginalYDerivativeContraction.originalHardyY_basis_contraction' depends on axioms: [propext,
+2026-11-29T19:03:08.0699917Z  Classical.choice,
+2026-11-29T19:03:08.0700272Z  Quot.sound]
+2026-11-29T19:03:08.0701892Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG3OriginalYDerivativeContraction.lean:92:0: 'FCP.BFSSP3AuxHardyG3OriginalYDerivativeContraction.originalHardyY_derivative_contraction' depends on axioms: [propext,
+2026-11-29T19:03:08.0703621Z  Classical.choice,
+2026-11-29T19:03:08.0703965Z  Quot.sound]
+2026-11-29T19:03:16.2707541Z ✔ [8965/9017] Built OAI.MathematicalPhysics.BFSS.PotentialSquares (10s)
+2026-11-29T19:03:17.4748585Z ℹ [8966/9017] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16FrobeniusRefolding (10s)
+2026-11-29T19:03:17.4787692Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean:151:0: 'FCP.BFSSP3AuxHardyG16FrobeniusRefolding.labelSupport_injective' depends on axioms: [propext,
+2026-11-29T19:03:17.4846527Z  Classical.choice,
+2026-11-29T19:03:17.4876557Z  Quot.sound]
+2026-11-29T19:03:17.4927715Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean:152:0: 'FCP.BFSSP3AuxHardyG16FrobeniusRefolding.labelSupport_card_le' depends on axioms: [propext,
+2026-11-29T19:03:17.4936517Z  Classical.choice,
+2026-11-29T19:03:17.4966457Z  Quot.sound]
+2026-11-29T19:03:17.4977515Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean:153:0: 'FCP.BFSSP3AuxHardyG16FrobeniusRefolding.word_sum_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:03:17.4980524Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean:154:0: 'FCP.BFSSP3AuxHardyG16FrobeniusRefolding.originalHardyY_plane_label_sum' depends on axioms: [propext,
+2026-11-29T19:03:17.4982333Z  Classical.choice,
+2026-11-29T19:03:17.4982831Z  Quot.sound]
+2026-11-29T19:03:17.4984524Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean:155:0: 'FCP.BFSSP3AuxHardyG16FrobeniusRefolding.labelCoeff_axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:03:17.4987721Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean:156:0: 'FCP.BFSSP3AuxHardyG16FrobeniusRefolding.originalHardyY_fourPlane_frobenius' depends on axioms: [propext,
+2026-11-29T19:03:17.4989471Z  Classical.choice,
+2026-11-29T19:03:17.4989975Z  Quot.sound]
+2026-11-29T19:03:20.7869612Z ℹ [8968/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG5OriginalPotentialTauCAR (12s)
+2026-11-29T19:03:20.7928167Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean:82:0: 'FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR.originalHardyTau' depends on axioms: [propext,
+2026-11-29T19:03:20.7930276Z  Classical.choice,
+2026-11-29T19:03:20.7956645Z  Quot.sound]
+2026-11-29T19:03:20.7987900Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean:83:0: 'FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR.originalHardyTau_apply' depends on axioms: [propext,
+2026-11-29T19:03:20.8016544Z  Classical.choice,
+2026-11-29T19:03:20.8017103Z  Quot.sound]
+2026-11-29T19:03:20.8047880Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean:84:0: 'FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR.originalPotentialFermion' depends on axioms: [propext,
+2026-11-29T19:03:20.8076593Z  Classical.choice,
+2026-11-29T19:03:20.8106539Z  Quot.sound]
+2026-11-29T19:03:20.8108642Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean:85:0: 'FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR.originalPotentialFermion_apply' depends on axioms: [propext,
+2026-11-29T19:03:20.8136717Z  Classical.choice,
+2026-11-29T19:03:20.8166608Z  Quot.sound]
+2026-11-29T19:03:20.8197644Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean:86:0: 'FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR.originalPotentialTau_anticommutator_zero' depends on axioms: [propext,
+2026-11-29T19:03:20.8199406Z  Classical.choice,
+2026-11-29T19:03:20.8226810Z  Quot.sound]
+2026-11-29T19:03:20.8257841Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean:87:0: 'FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR.originalPotentialTau_anticommutator_apply' depends on axioms: [propext,
+2026-11-29T19:03:20.8286493Z  Classical.choice,
+2026-11-29T19:03:20.8287034Z  Quot.sound]
+2026-11-29T19:03:31.8628064Z ℹ [8969/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxR0AOriginalRadialScalar (11s)
+2026-11-29T19:03:31.8677720Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean:72:0: 'FCP.BFSSP3AuxR0AOriginalRadialScalar.originalRadialWeight_sq' depends on axioms: [propext,
+2026-11-29T19:03:31.8706642Z  Classical.choice,
+2026-11-29T19:03:31.8736618Z  Quot.sound]
+2026-11-29T19:03:31.8767601Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean:73:0: 'FCP.BFSSP3AuxR0AOriginalRadialScalar.originalRadialWeight_pos' depends on axioms: [propext,
+2026-11-29T19:03:31.8769149Z  Classical.choice,
+2026-11-29T19:03:31.8769507Z  Quot.sound]
+2026-11-29T19:03:31.8770860Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean:74:0: 'FCP.BFSSP3AuxR0AOriginalRadialScalar.originalRadialWeight_ge' depends on axioms: [propext,
+2026-11-29T19:03:31.8772344Z  Classical.choice,
+2026-11-29T19:03:31.8772699Z  Quot.sound]
+2026-11-29T19:03:31.8774128Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean:75:0: 'FCP.BFSSP3AuxR0AOriginalRadialScalar.originalRadialWeight_inv_le' depends on axioms: [propext,
+2026-11-29T19:03:31.8775681Z  Classical.choice,
+2026-11-29T19:03:31.8776215Z  Quot.sound]
+2026-11-29T19:03:31.8777689Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean:76:0: 'FCP.BFSSP3AuxR0AOriginalRadialScalar.originalRadialWeight_complex_mul_inv' depends on axioms: [propext,
+2026-11-29T19:03:31.8779280Z  Classical.choice,
+2026-11-29T19:03:31.8779628Z  Quot.sound]
+2026-11-29T19:03:32.9617957Z ✔ [8970/9034] Built OAI.MathematicalPhysics.ContinuumCoulomb.ManyBody.FockNorm (16s)
+2026-11-29T19:03:39.1827582Z ✔ [8971/9034] Built OAI.MathematicalPhysics.BFSS.MixedEnergy (21s)
+2026-11-29T19:03:49.4257700Z ℹ [8972/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionFockProbe (16s)
+2026-11-29T19:03:49.4336782Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionFockProbe.lean:179:0: 'FCP.BFSSFermionF1.fockBFSSUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:03:49.4377478Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionFockProbe.lean:180:0: 'FCP.BFSSFermionF1.creator_annihilator_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:03:49.4454333Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionFockProbe.lean:181:0: 'FCP.BFSSFermionF1.creator_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:03:49.4527601Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionFockProbe.lean:182:0: 'FCP.BFSSFermionF1.majorana0_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:03:49.4557505Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionFockProbe.lean:183:0: 'FCP.BFSSFermionF1.majorana0_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:05.6699945Z ✔ [8973/9034] Built OAI.MathematicalPhysics.BFSS.DeformedCharge (26s)
+2026-11-29T19:04:06.0758196Z ℹ [8974/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2Probe (16s)
+2026-11-29T19:04:06.0787262Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2Probe.lean:141:0: 'FCP.BFSSFermionF2.creator_creator_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:06.0807542Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2Probe.lean:142:0: 'FCP.BFSSFermionF2.annihilator_annihilator_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:06.0817360Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2Probe.lean:143:0: 'FCP.BFSSFermionF2.annihilator_creator_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:06.0847182Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2Probe.lean:144:0: 'FCP.BFSSFermionF2.majorana1_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:06.0867375Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2Probe.lean:145:0: 'FCP.BFSSFermionF2.thetaLabelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:06.0927433Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2Probe.lean:146:0: 'FCP.BFSSFermionF2.thetaCandidate_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:06.5781608Z ✔ [8975/9034] Built OAI.Analysis.CharacterCriterion.Definitions (133s)
+2026-11-29T19:04:18.5085852Z ℹ [8976/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2BProbe (12s)
+2026-11-29T19:04:18.5097839Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2BProbe.lean:91:0: 'FCP.BFSSFermionF2B.majorana1_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:21.1305305Z ✔ [8977/9034] Built OAI.Analysis.CharacterCriterion.Pauli (14s)
+2026-11-29T19:04:35.6697823Z ℹ [8978/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2Probe (17s)
+2026-11-29T19:04:35.6747556Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2Probe.lean:74:0: 'FCP.BFSSFermionF2B2.majorana0_car_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:47.8068991Z ✔ [8979/9034] Built OAI.MathematicalPhysics.BFSS.PotentialBounds (42s)
+2026-11-29T19:04:49.6139395Z ℹ [8980/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2ImagProbe (13s)
+2026-11-29T19:04:49.6141706Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2ImagProbe.lean:115:0: 'FCP.BFSSFermionF2B2Imag.majorana1_car_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3227895Z ℹ [8981/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2ColorCrossProbe (32s)
+2026-11-29T19:04:53.3267854Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:455:0: 'FCP.BFSSSU2.exists_normalizedPauli_color_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3297576Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:457:0: 'FCP.BFSSSU2.nativePauli_coeff_im_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3300105Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:458:0: 'FCP.BFSSSU2.normalizedPauli_color_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3327510Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:460:0: 'FCP.BFSSSU2.pauli_eq_native_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3357438Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:461:0: 'FCP.BFSSSU2.nativePauli_complex_span_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3368270Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:463:0: 'FCP.BFSSSU2.coordinateBracket_of_pauli_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3428222Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:464:0: 'FCP.BFSSSU2.deformedBosonicPotential_one_zero_eq_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3430709Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:466:0: 'FCP.BFSSSU2.normalizedPauli_trace_epsilon_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3433048Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:467:0: 'FCP.BFSSSU2.normalizedPauli_structureConstant_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3435377Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:468:0: 'FCP.BFSSSU2.algebraData_structureConstant_of_pauli_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3438033Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:470:0: 'FCP.BFSSSU2.pauli_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3440279Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:471:0: 'FCP.BFSSSU2.normalizedPauli_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3442842Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:472:0: 'FCP.BFSSSU2.normalizedPauli_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3445152Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:473:0: 'FCP.BFSSSU2.epsilon3_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3447672Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:474:0: 'FCP.BFSSSU2.normalizedPauli_realBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3449940Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:476:0: 'FCP.BFSSSU2.pauliScale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3452100Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:477:0: 'FCP.BFSSSU2.pauli_trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3454398Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:478:0: 'FCP.BFSSSU2.normalizedPauli_trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3470453Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:479:0: 'FCP.BFSSSU2.normalizedPauli_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3472865Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:481:0: 'FCP.BFSSSU2.pauli_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3475163Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:483:0: 'FCP.BFSSSU2.epsilon3_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:53.3477689Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2ColorCrossProbe.lean:484:0: 'FCP.BFSSSU2.normalized_cross_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:04:57.3342313Z ✔ [8982/9034] Built OAI.MathematicalPhysics.BFSS.MassiveMoments (9.6s)
+2026-11-29T19:05:01.2438945Z ℹ [8983/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2MixedProbe (11s)
+2026-11-29T19:05:01.2440809Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2MixedProbe.lean:124:0: 'FCP.BFSSFermionF2B2Mixed.majorana01_car_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:02.5487025Z ℹ [8984/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG4K9ASourceChargeCoefficientCrosswalkProbe (5.2s)
+2026-11-29T19:05:02.5489990Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9ASourceChargeCoefficientCrosswalkProbe.lean:64:0: 'FCP.BFSSSU2GaugeG4K9A.sourceMasslessPotentialMatrix_eq_neg_pairSum' depends on axioms: [propext,
+2026-11-29T19:05:02.5491795Z  Classical.choice,
+2026-11-29T19:05:02.5492124Z  Quot.sound]
+2026-11-29T19:05:02.5493734Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9ASourceChargeCoefficientCrosswalkProbe.lean:65:0: 'FCP.BFSSSU2GaugeG4K9A.sourceMasslessPotentialCoefficient_eq_pairSum' depends on axioms: [propext,
+2026-11-29T19:05:02.5495476Z  Classical.choice,
+2026-11-29T19:05:02.5495799Z  Quot.sound]
+2026-11-29T19:05:02.5497166Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9ASourceChargeCoefficientCrosswalkProbe.lean:70:0: SPECTRAL_SOURCE_RECOVERY_K9A_OK
+2026-11-29T19:05:09.0601288Z ℹ [8985/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG4K9BSourcePairAndChargeReductionProbe (6.6s)
+2026-11-29T19:05:09.0604456Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:91:0: 'FCP.BFSSSU2GaugeG4K9B.sourceCoordinateBracketUpperPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:09.0608828Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:92:0: 'FCP.BFSSSU2GaugeG4K9B.sourceGammaTwoUpperPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:09.0612294Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:93:0: 'FCP.BFSSSU2GaugeG4K9B.sourceMasslessCoefficient_eq_originalUpperTriangle' depends on axioms: [propext,
+2026-11-29T19:05:09.0614422Z  Classical.choice,
+2026-11-29T19:05:09.0614910Z  Quot.sound]
+2026-11-29T19:05:09.0616772Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:94:0: 'FCP.BFSSSU2GaugeG4K9B.sourceChargeDifference_eq_potentialDifference' depends on axioms: [propext,
+2026-11-29T19:05:09.0618682Z  Classical.choice,
+2026-11-29T19:05:09.0619190Z  Quot.sound]
+2026-11-29T19:05:09.0621136Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:95:0: 'FCP.BFSSSU2GaugeG4K9B.sourceCharge_eq_of_potentialAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:09.0624360Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:96:0: 'FCP.BFSSSU2GaugeG4K9B.sourceCoreForm_eq_of_potentialAgreement' depends on axioms: [propext,
+2026-11-29T19:05:09.0626332Z  Classical.choice,
+2026-11-29T19:05:09.0626832Z  Quot.sound]
+2026-11-29T19:05:09.0628179Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean:101:0: SPECTRAL_SOURCE_RECOVERY_K9B_OK
+2026-11-29T19:05:10.7614210Z ℹ [8986/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2MixedDiagProbe (9.5s)
+2026-11-29T19:05:10.7616671Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2MixedDiagProbe.lean:83:0: 'FCP.BFSSFermionF2B2MixedDiag.majorana01_car_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:13.8674414Z ℹ [8987/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG4K9COrderedPairCoefficientProbe (4.8s)
+2026-11-29T19:05:13.8677751Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean:155:0: 'FCP.BFSSSU2GaugeG4K9C.symmetricZeroDiagonal_halfDoubleSum_eq_upper' depends on axioms: [propext,
+2026-11-29T19:05:13.8680037Z  Classical.choice,
+2026-11-29T19:05:13.8680641Z  Quot.sound]
+2026-11-29T19:05:13.8682563Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean:156:0: 'FCP.BFSSSU2GaugeG4K9C.sourceOrderedCoefficient_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:13.8686417Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean:157:0: 'FCP.BFSSSU2GaugeG4K9C.sourceOrderedCoefficient_diagonal_zero' depends on axioms: [propext,
+2026-11-29T19:05:13.8688410Z  Classical.choice,
+2026-11-29T19:05:13.8688985Z  Quot.sound]
+2026-11-29T19:05:13.8690818Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean:158:0: 'FCP.BFSSSU2GaugeG4K9C.sourceOriginalOrderedCoefficient_eq_upper' depends on axioms: [propext,
+2026-11-29T19:05:13.8692804Z  Classical.choice,
+2026-11-29T19:05:13.8693359Z  Quot.sound]
+2026-11-29T19:05:13.8695169Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean:159:0: 'FCP.BFSSSU2GaugeG4K9C.sourceMasslessCoefficient_eq_halfOriginalOrdered' depends on axioms: [propext,
+2026-11-29T19:05:13.8697363Z  Classical.choice,
+2026-11-29T19:05:13.8697933Z  Quot.sound]
+2026-11-29T19:05:13.8699296Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean:164:0: SPECTRAL_SOURCE_RECOVERY_K9C_OK
+2026-11-29T19:05:15.1715809Z ℹ [8988/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2MixedAllProbe (4.4s)
+2026-11-29T19:05:15.1718218Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2MixedAllProbe.lean:32:0: 'FCP.BFSSFermionF2B2MixedAll.majorana01_car_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:18.9760134Z ℹ [8989/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG4K9DSourcePotentialMultiplierProbe (5.1s)
+2026-11-29T19:05:18.9762089Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9DSourcePotentialMultiplierProbe.lean:196:0: 'FCP.BFSSSU2GaugeG4K9D.sourcePotentialMultipliers_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:18.9764491Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9DSourcePotentialMultiplierProbe.lean:197:0: 'FCP.BFSSSU2GaugeG4K9D.sourceUnconditionalCoreCharge_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:18.9767435Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9DSourcePotentialMultiplierProbe.lean:198:0: 'FCP.BFSSSU2GaugeG4K9D.sourceUnconditionalCoreForm_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:18.9769401Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9DSourcePotentialMultiplierProbe.lean:203:0: SPECTRAL_SOURCE_RECOVERY_K9D_OK
+2026-11-29T19:05:20.7775802Z ℹ [8990/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2IndexedProbe (5.6s)
+2026-11-29T19:05:20.7778049Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2IndexedProbe.lean:76:0: 'FCP.BFSSFermionF2B2Indexed.majoranaCandidate_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:23.6818368Z ℹ [8991/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG6OriginalCorePotentialBinding (4.7s)
+2026-11-29T19:05:23.6820684Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG6OriginalCorePotentialBinding.lean:68:0: 'FCP.BFSSP3AuxHardyG6OriginalCorePotentialBinding.originalPotentialGamma_eq_sourceCoefficient' depends on axioms: [propext,
+2026-11-29T19:05:23.6822430Z  Classical.choice,
+2026-11-29T19:05:23.6822761Z  Quot.sound]
+2026-11-29T19:05:23.6824459Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG6OriginalCorePotentialBinding.lean:69:0: 'FCP.BFSSP3AuxHardyG6OriginalCorePotentialBinding.originalPotentialFermion_eq_sourceMultiplier' depends on axioms: [propext,
+2026-11-29T19:05:23.6826360Z  Classical.choice,
+2026-11-29T19:05:23.6826691Z  Quot.sound]
+2026-11-29T19:05:23.6828316Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG6OriginalCorePotentialBinding.lean:70:0: 'FCP.BFSSP3AuxHardyG6OriginalCorePotentialBinding.originalPotentialFermion_eq_bracketMultiplier' depends on axioms: [propext,
+2026-11-29T19:05:23.6830371Z  Classical.choice,
+2026-11-29T19:05:23.6830721Z  Quot.sound]
+2026-11-29T19:05:23.6832303Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG6OriginalCorePotentialBinding.lean:71:0: 'FCP.BFSSP3AuxHardyG6OriginalCorePotentialBinding.originalCharge_apply_kinetic_add_potential' depends on axioms: [propext,
+2026-11-29T19:05:23.6833994Z  Classical.choice,
+2026-11-29T19:05:23.6834312Z  Quot.sound]
+2026-11-29T19:05:23.6835822Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG6OriginalCorePotentialBinding.lean:72:0: 'FCP.BFSSP3AuxHardyG6OriginalCorePotentialBinding.originalBracketPart_apply_potential' depends on axioms: [propext,
+2026-11-29T19:05:23.6837634Z  Classical.choice,
+2026-11-29T19:05:23.6837950Z  Quot.sound]
+2026-11-29T19:05:23.6839555Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG6OriginalCorePotentialBinding.lean:73:0: 'FCP.BFSSP3AuxHardyG6OriginalCorePotentialBinding.originalBracketMultiplier_tau_anticommutator_zero' depends on axioms: [propext,
+2026-11-29T19:05:23.6841288Z  Classical.choice,
+2026-11-29T19:05:23.6841839Z  Quot.sound]
+2026-11-29T19:05:25.4849497Z ℹ [8992/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2FermionF2B2ThetaProbe (4.7s)
+2026-11-29T19:05:25.4851592Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2FermionF2B2ThetaProbe.lean:52:0: 'FCP.BFSSFermionF2B2Theta.thetaCandidate_CAR' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:30.1958233Z ℹ [8993/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG7OriginalTauSmoothCore (6.6s)
+2026-11-29T19:05:30.1960745Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean:69:0: 'FCP.BFSSP3AuxHardyG7OriginalTauSmoothCore.originalHardyY_entry_contDiff' depends on axioms: [propext,
+2026-11-29T19:05:30.1962690Z  Classical.choice,
+2026-11-29T19:05:30.1963303Z  Quot.sound]
+2026-11-29T19:05:30.1964864Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean:70:0: 'FCP.BFSSP3AuxHardyG7OriginalTauSmoothCore.originalHardyTauCore' depends on axioms: [propext,
+2026-11-29T19:05:30.1966815Z  Classical.choice,
+2026-11-29T19:05:30.1967346Z  Quot.sound]
+2026-11-29T19:05:30.1968905Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean:71:0: 'FCP.BFSSP3AuxHardyG7OriginalTauSmoothCore.originalHardyTauCore_apply' depends on axioms: [propext,
+2026-11-29T19:05:30.1970620Z  Classical.choice,
+2026-11-29T19:05:30.1971146Z  Quot.sound]
+2026-11-29T19:05:30.1972764Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean:72:0: 'FCP.BFSSP3AuxHardyG7OriginalTauSmoothCore.originalHardyTauCore_support_subset' depends on axioms: [propext,
+2026-11-29T19:05:30.1974603Z  Classical.choice,
+2026-11-29T19:05:30.1975114Z  Quot.sound]
+2026-11-29T19:05:30.1976989Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean:73:0: 'FCP.BFSSP3AuxHardyG7OriginalTauSmoothCore.originalBracketTauCore_anticommutator_apply' depends on axioms: [propext,
+2026-11-29T19:05:30.1978866Z  Classical.choice,
+2026-11-29T19:05:30.1979396Z  Quot.sound]
+2026-11-29T19:05:30.1981055Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean:74:0: 'FCP.BFSSP3AuxHardyG7OriginalTauSmoothCore.originalBracketTauCore_anticommutator_zero' depends on axioms: [propext,
+2026-11-29T19:05:30.1982891Z  Classical.choice,
+2026-11-29T19:05:30.1983475Z  Quot.sound]
+2026-11-29T19:05:30.5069059Z ℹ [8994/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3InvariantProbe (4.0s)
+2026-11-29T19:05:30.5072843Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3InvariantProbe.lean:63:0: 'FCP.BFSSFermionF3.thetaInvariant_majoranaCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:30.5077786Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3InvariantProbe.lean:64:0: 'FCP.BFSSFermionF3.thetaInvariant_iff_majoranaCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:30.5081951Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3InvariantProbe.lean:65:0: 'FCP.BFSSFermionF3.thetaInvariant_majoranaComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:32.4217709Z ℹ [8995/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2PairedThetaLabelCrosswalkProbe (6.9s)
+2026-11-29T19:05:32.4247832Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaLabelCrosswalkProbe.lean:110:0: 'FCP.BFSSPairedThetaLabelCrosswalk.pairedToOldLabel_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:32.4277590Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaLabelCrosswalkProbe.lean:111:0: 'FCP.BFSSPairedThetaLabelCrosswalk.pairedTheta_eq_reindexed_old' depends on axioms: [propext,
+2026-11-29T19:05:32.4306692Z  Classical.choice,
+2026-11-29T19:05:32.4336475Z  Quot.sound]
+2026-11-29T19:05:32.4367730Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaLabelCrosswalkProbe.lean:112:0: 'FCP.BFSSPairedThetaLabelCrosswalk.pairedTheta_CAR' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:32.4387836Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaLabelCrosswalkProbe.lean:113:0: 'FCP.BFSSPairedThetaLabelCrosswalk.pairedTheta_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:37.9297665Z ℹ [8996/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG8OriginalTauDerivative (7.7s)
+2026-11-29T19:05:37.9367965Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8OriginalTauDerivative.lean:61:0: 'FCP.BFSSP3AuxHardyG8OriginalTauDerivative.originalHardyTauCoefficientDerivative' depends on axioms: [propext,
+2026-11-29T19:05:37.9386618Z  Classical.choice,
+2026-11-29T19:05:37.9386972Z  Quot.sound]
+2026-11-29T19:05:37.9388377Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8OriginalTauDerivative.lean:62:0: 'FCP.BFSSP3AuxHardyG8OriginalTauDerivative.originalHardyTauDerivative' depends on axioms: [propext,
+2026-11-29T19:05:37.9389837Z  Classical.choice,
+2026-11-29T19:05:37.9390164Z  Quot.sound]
+2026-11-29T19:05:37.9391559Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8OriginalTauDerivative.lean:63:0: 'FCP.BFSSP3AuxHardyG8OriginalTauDerivative.originalHardyTauDerivative_apply' depends on axioms: [propext,
+2026-11-29T19:05:37.9393062Z  Classical.choice,
+2026-11-29T19:05:37.9393377Z  Quot.sound]
+2026-11-29T19:05:37.9394847Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8OriginalTauDerivative.lean:64:0: 'FCP.BFSSP3AuxHardyG8OriginalTauDerivative.originalHardyTauCore_coordinateDerivative_apply' depends on axioms: [propext,
+2026-11-29T19:05:37.9396626Z  Classical.choice,
+2026-11-29T19:05:37.9396945Z  Quot.sound]
+2026-11-29T19:05:37.9398442Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8OriginalTauDerivative.lean:65:0: 'FCP.BFSSP3AuxHardyG8OriginalTauDerivative.originalHardyTauCore_derivative_commutator_apply' depends on axioms: [propext,
+2026-11-29T19:05:37.9400055Z  Classical.choice,
+2026-11-29T19:05:37.9400379Z  Quot.sound]
+2026-11-29T19:05:37.9401911Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG8OriginalTauDerivative.lean:66:0: 'FCP.BFSSP3AuxHardyG8OriginalTauDerivative.originalHardyTauCore_derivative_commutator_zero_at' depends on axioms: [propext,
+2026-11-29T19:05:37.9403535Z  Classical.choice,
+2026-11-29T19:05:37.9403865Z  Quot.sound]
+2026-11-29T19:05:39.3348669Z ℹ [8997/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V7OriginalSourceSixteenBlockLabelBridgeProbe (6.0s)
+2026-11-29T19:05:39.3378239Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V7OriginalSourceSixteenBlockLabelBridgeProbe.lean:47:0: 'FCP.BFSSS1V7.sourceColorModeEquiv_eq_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:39.3382970Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V7OriginalSourceSixteenBlockLabelBridgeProbe.lean:48:0: 'FCP.BFSSS1V7.sourceBlockColorLabel_eq_original_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:40.0351397Z ℹ [8998/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3RecoveryProbe (9.6s)
+2026-11-29T19:05:40.0354274Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3RecoveryProbe.lean:113:0: 'FCP.BFSSFermionF3A2.thetaInvariant_creator_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:40.1356748Z ℹ [8999/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2PairedThetaConcreteModesProbe (7.7s)
+2026-11-29T19:05:40.1359490Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaConcreteModesProbe.lean:46:0: 'FCP.BFSSPairedThetaConcreteModes.pairedLabel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:40.1362466Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaConcreteModesProbe.lean:47:0: 'FCP.BFSSPairedThetaConcreteModes.pairedLabel_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:40.1365884Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaConcreteModesProbe.lean:48:0: 'FCP.BFSSPairedThetaConcreteModes.pairedTheta_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:40.1369068Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaConcreteModesProbe.lean:49:0: 'FCP.BFSSPairedThetaConcreteModes.pairedTheta_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:44.9439472Z ℹ [9000/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSSource48FockIndexBridgeProbe (4.8s)
+2026-11-29T19:05:44.9442701Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48FockIndexBridgeProbe.lean:29:0: 'FCP.BFSSSource48FockIndexBridge.sourceBlockColorMajorana_eq_G1APairedTheta' depends on axioms: [propext,
+2026-11-29T19:05:44.9445215Z  Classical.choice,
+2026-11-29T19:05:44.9459166Z  Quot.sound]
+2026-11-29T19:05:46.4528837Z ℹ [9001/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B1OccupationProbe (6.4s)
+2026-11-29T19:05:46.4531906Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B1OccupationProbe.lean:54:0: 'FCP.BFSSFermionF3B1.thetaInvariant_occupiedMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:46.4535170Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B1OccupationProbe.lean:55:0: 'FCP.BFSSFermionF3B1.thetaInvariant_vacantMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:46.6524831Z ℹ [9002/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG9OriginalYEntryDerivativeBinding (8.7s)
+2026-11-29T19:05:46.6527987Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9OriginalYEntryDerivativeBinding.lean:60:0: 'FCP.BFSSP3AuxHardyG9OriginalYEntryDerivativeBinding.originalHardyYEntryCLM' depends on axioms: [propext,
+2026-11-29T19:05:46.6529933Z  Classical.choice,
+2026-11-29T19:05:46.6530466Z  Quot.sound]
+2026-11-29T19:05:46.6532191Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9OriginalYEntryDerivativeBinding.lean:61:0: 'FCP.BFSSP3AuxHardyG9OriginalYEntryDerivativeBinding.originalHardyYEntryCLM_apply' depends on axioms: [propext,
+2026-11-29T19:05:46.6534054Z  Classical.choice,
+2026-11-29T19:05:46.6534561Z  Quot.sound]
+2026-11-29T19:05:46.6536479Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9OriginalYEntryDerivativeBinding.lean:62:0: 'FCP.BFSSP3AuxHardyG9OriginalYEntryDerivativeBinding.originalHardyY_entry_fderiv' depends on axioms: [propext,
+2026-11-29T19:05:46.6538328Z  Classical.choice,
+2026-11-29T19:05:46.6538832Z  Quot.sound]
+2026-11-29T19:05:46.6541001Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9OriginalYEntryDerivativeBinding.lean:63:0: 'FCP.BFSSP3AuxHardyG9OriginalYEntryDerivativeBinding.originalHardyTauCoefficientDerivative_eq_basis' depends on axioms: [propext,
+2026-11-29T19:05:46.6543089Z  Classical.choice,
+2026-11-29T19:05:46.6543598Z  Quot.sound]
+2026-11-29T19:05:46.6545520Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9OriginalYEntryDerivativeBinding.lean:64:0: 'FCP.BFSSP3AuxHardyG9OriginalYEntryDerivativeBinding.originalHardyTauCoefficientDerivative_independent_point' depends on axioms: [propext,
+2026-11-29T19:05:46.6547754Z  Classical.choice,
+2026-11-29T19:05:46.6548267Z  Quot.sound]
+2026-11-29T19:05:46.6550029Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG9OriginalYEntryDerivativeBinding.lean:65:0: 'FCP.BFSSP3AuxHardyG9OriginalYEntryDerivativeBinding.originalHardyTauDerivative_eq_basis' depends on axioms: [propext,
+2026-11-29T19:05:46.6551934Z  Classical.choice,
+2026-11-29T19:05:46.6552441Z  Quot.sound]
+2026-11-29T19:05:52.6658161Z ℹ [9003/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B2BasisActionProbe (6.3s)
+2026-11-29T19:05:52.6667856Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B2BasisActionProbe.lean:73:0: 'FCP.BFSSFermionF3B2.occupiedMode_as_fockNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:52.6703466Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B2BasisActionProbe.lean:74:0: 'FCP.BFSSFermionF3B2.occupiedMode_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:52.6738465Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B2BasisActionProbe.lean:75:0: 'FCP.BFSSFermionF3B2.vacantMode_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:54.2007815Z ℹ [9004/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG10OriginalKineticTauCAR (7.6s)
+2026-11-29T19:05:54.2018078Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG10OriginalKineticTauCAR.lean:80:0: 'FCP.BFSSP3AuxHardyG10OriginalKineticTauCAR.originalKineticFermion' depends on axioms: [propext,
+2026-11-29T19:05:54.2046550Z  Classical.choice,
+2026-11-29T19:05:54.2046927Z  Quot.sound]
+2026-11-29T19:05:54.2048338Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG10OriginalKineticTauCAR.lean:81:0: 'FCP.BFSSP3AuxHardyG10OriginalKineticTauCAR.originalKineticFermion_apply' depends on axioms: [propext,
+2026-11-29T19:05:54.2049891Z  Classical.choice,
+2026-11-29T19:05:54.2050228Z  Quot.sound]
+2026-11-29T19:05:54.2051707Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG10OriginalKineticTauCAR.lean:82:0: 'FCP.BFSSP3AuxHardyG10OriginalKineticTauCAR.originalKineticCoefficient_basis' depends on axioms: [propext,
+2026-11-29T19:05:54.2053259Z  Classical.choice,
+2026-11-29T19:05:54.2053588Z  Quot.sound]
+2026-11-29T19:05:54.2055081Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG10OriginalKineticTauCAR.lean:83:0: 'FCP.BFSSP3AuxHardyG10OriginalKineticTauCAR.originalKineticTauCoefficient_trace' depends on axioms: [propext,
+2026-11-29T19:05:54.2056800Z  Classical.choice,
+2026-11-29T19:05:54.2057150Z  Quot.sound]
+2026-11-29T19:05:54.2058584Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG10OriginalKineticTauCAR.lean:84:0: 'FCP.BFSSP3AuxHardyG10OriginalKineticTauCAR.originalKineticTau_anticommutator' depends on axioms: [propext,
+2026-11-29T19:05:54.2060176Z  Classical.choice,
+2026-11-29T19:05:54.2060503Z  Quot.sound]
+2026-11-29T19:05:54.2061957Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG10OriginalKineticTauCAR.lean:85:0: 'FCP.BFSSP3AuxHardyG10OriginalKineticTauCAR.originalKineticTau_anticommutator_apply' depends on axioms: [propext,
+2026-11-29T19:05:54.2063543Z  Classical.choice,
+2026-11-29T19:05:54.2063863Z  Quot.sound]
+2026-11-29T19:05:54.8011914Z ℹ [9005/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSSource48NormalizedFockGammaProbe (9.8s)
+2026-11-29T19:05:54.8028534Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean:104:0: 'FCP.BFSSSource48NormalizedFockGamma.sourceNormalizedGamma_eq_paired' depends on axioms: [propext,
+2026-11-29T19:05:54.8030354Z  Classical.choice,
+2026-11-29T19:05:54.8030958Z  Quot.sound]
+2026-11-29T19:05:54.8032606Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean:105:0: 'FCP.BFSSSource48NormalizedFockGamma.sourceNormalizedGamma_sq_one' depends on axioms: [propext,
+2026-11-29T19:05:54.8034334Z  Classical.choice,
+2026-11-29T19:05:54.8034867Z  Quot.sound]
+2026-11-29T19:05:54.8036638Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean:106:0: 'FCP.BFSSSource48NormalizedFockGamma.sourceNormalizedGamma_pairwise_CAR' depends on axioms: [propext,
+2026-11-29T19:05:54.8038380Z  Classical.choice,
+2026-11-29T19:05:54.8038911Z  Quot.sound]
+2026-11-29T19:05:59.0147973Z ℹ [9006/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B3ProjectorProbe (6.3s)
+2026-11-29T19:05:59.0177789Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B3ProjectorProbe.lean:59:0: 'FCP.BFSSFermionF3B3.occupiedMode_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:05:59.0180819Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B3ProjectorProbe.lean:60:0: 'FCP.BFSSFermionF3B3.occupiedMode_mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:00.3179726Z ℹ [9007/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG11OriginalDerivativeColorContraction (6.1s)
+2026-11-29T19:06:00.3182177Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG11OriginalDerivativeColorContraction.lean:87:0: 'FCP.BFSSP3AuxHardyG11OriginalDerivativeColorContraction.originalHardyY_basis_off_color' depends on axioms: [propext,
+2026-11-29T19:06:00.3183939Z  Classical.choice,
+2026-11-29T19:06:00.3184278Z  Quot.sound]
+2026-11-29T19:06:00.3186625Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG11OriginalDerivativeColorContraction.lean:88:0: 'FCP.BFSSP3AuxHardyG11OriginalDerivativeColorContraction.originalHardyY_basis_color' depends on axioms: [propext,
+2026-11-29T19:06:00.3188545Z  Classical.choice,
+2026-11-29T19:06:00.3188888Z  Quot.sound]
+2026-11-29T19:06:00.3190537Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG11OriginalDerivativeColorContraction.lean:89:0: 'FCP.BFSSP3AuxHardyG11OriginalDerivativeColorContraction.originalHardyY_basis_color_contraction' depends on axioms: [propext,
+2026-11-29T19:06:00.3192318Z  Classical.choice,
+2026-11-29T19:06:00.3192658Z  Quot.sound]
+2026-11-29T19:06:00.3194290Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG11OriginalDerivativeColorContraction.lean:90:0: 'FCP.BFSSP3AuxHardyG11OriginalDerivativeColorContraction.originalHardyY_basis_spin_contraction' depends on axioms: [propext,
+2026-11-29T19:06:00.3196244Z  Classical.choice,
+2026-11-29T19:06:00.3196587Z  Quot.sound]
+2026-11-29T19:06:00.3198278Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG11OriginalDerivativeColorContraction.lean:91:0: 'FCP.BFSSP3AuxHardyG11OriginalDerivativeColorContraction.originalHardyY_basis_complex_spin_contraction' depends on axioms: [propext,
+2026-11-29T19:06:00.3200112Z  Classical.choice,
+2026-11-29T19:06:00.3200445Z  Quot.sound]
+2026-11-29T19:06:00.3202270Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG11OriginalDerivativeColorContraction.lean:92:0: 'FCP.BFSSP3AuxHardyG11OriginalDerivativeColorContraction.originalHardyTauCoefficientDerivative_spin_contraction' depends on axioms: [propext,
+2026-11-29T19:06:00.3204214Z  Classical.choice,
+2026-11-29T19:06:00.3204545Z  Quot.sound]
+2026-11-29T19:06:05.3457788Z ℹ [9008/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSSource48RealLinearGammaProbe (10s)
+2026-11-29T19:06:05.3488070Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48RealLinearGammaProbe.lean:84:0: 'FCP.BFSSSource48RealLinearGamma.sourceGammaRealLinear_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:05.3518091Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48RealLinearGammaProbe.lean:85:0: 'FCP.BFSSSource48RealLinearGamma.sourceGammaRealLinear_axis_paired' depends on axioms: [propext,
+2026-11-29T19:06:05.3546440Z  Classical.choice,
+2026-11-29T19:06:05.3576574Z  Quot.sound]
+2026-11-29T19:06:05.7508479Z ℹ [9009/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B4SelectorProbe (6.7s)
+2026-11-29T19:06:05.7517970Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B4SelectorProbe.lean:140:0: 'FCP.BFSSFermionF3B4.selectorSeq_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:05.7547791Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B4SelectorProbe.lean:141:0: 'FCP.BFSSFermionF3B4.occupationSelector_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:07.9570623Z ℹ [9010/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG12OriginalDerivativeFockBilinear (7.6s)
+2026-11-29T19:06:07.9577655Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12OriginalDerivativeFockBilinear.lean:106:0: 'FCP.BFSSP3AuxHardyG12OriginalDerivativeFockBilinear.originalKineticFermion_eq_sum' depends on axioms: [propext,
+2026-11-29T19:06:07.9579555Z  Classical.choice,
+2026-11-29T19:06:07.9580135Z  Quot.sound]
+2026-11-29T19:06:07.9582014Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12OriginalDerivativeFockBilinear.lean:107:0: 'FCP.BFSSP3AuxHardyG12OriginalDerivativeFockBilinear.originalKineticTauDerivativeFermion' depends on axioms: [propext,
+2026-11-29T19:06:07.9583867Z  Classical.choice,
+2026-11-29T19:06:07.9584365Z  Quot.sound]
+2026-11-29T19:06:07.9586236Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12OriginalDerivativeFockBilinear.lean:108:0: 'FCP.BFSSP3AuxHardyG12OriginalDerivativeFockBilinear.originalKineticTauDerivativeFermion_expand' depends on axioms: [propext,
+2026-11-29T19:06:07.9588480Z  Classical.choice,
+2026-11-29T19:06:07.9588992Z  Quot.sound]
+2026-11-29T19:06:07.9590800Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12OriginalDerivativeFockBilinear.lean:109:0: 'FCP.BFSSP3AuxHardyG12OriginalDerivativeFockBilinear.originalKineticTauDerivativeFermion_eq_contracted' depends on axioms: [propext,
+2026-11-29T19:06:07.9592747Z  Classical.choice,
+2026-11-29T19:06:07.9593232Z  Quot.sound]
+2026-11-29T19:06:07.9594979Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12OriginalDerivativeFockBilinear.lean:110:0: 'FCP.BFSSP3AuxHardyG12OriginalDerivativeFockBilinear.originalKineticTauDerivativeFermion_eq_bilinear' depends on axioms: [propext,
+2026-11-29T19:06:07.9597383Z  Classical.choice,
+2026-11-29T19:06:07.9597890Z  Quot.sound]
+2026-11-29T19:06:07.9600216Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG12OriginalDerivativeFockBilinear.lean:111:0: 'FCP.BFSSP3AuxHardyG12OriginalDerivativeFockBilinear.originalKineticTauDerivativeFermion_apply' depends on axioms: [propext,
+2026-11-29T19:06:07.9602111Z  Classical.choice,
+2026-11-29T19:06:07.9602594Z  Quot.sound]
+2026-11-29T19:06:12.7710255Z ℹ [9011/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B5CoordinateProbe (7.0s)
+2026-11-29T19:06:12.7712951Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B5CoordinateProbe.lean:179:0: 'FCP.BFSSFermionF3B5.occupationExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:12.7715804Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B5CoordinateProbe.lean:180:0: 'FCP.BFSSFermionF3B5.occupationSelector_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:14.5789154Z ℹ [9012/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSSource48FockGammaSelfAdjointProbe (9.2s)
+2026-11-29T19:06:14.5792426Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48FockGammaSelfAdjointProbe.lean:100:0: 'FCP.BFSSSource48FockGammaSelfAdjoint.sourceNormalizedGamma_selfAdjoint' depends on axioms: [propext,
+2026-11-29T19:06:14.5794447Z  Classical.choice,
+2026-11-29T19:06:14.5795013Z  Quot.sound]
+2026-11-29T19:06:14.5796887Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48FockGammaSelfAdjointProbe.lean:101:0: 'FCP.BFSSSource48FockGammaSelfAdjoint.sourceGammaRealLinear_selfAdjoint' depends on axioms: [propext,
+2026-11-29T19:06:14.5798698Z  Classical.choice,
+2026-11-29T19:06:14.5799225Z  Quot.sound]
+2026-11-29T19:06:15.1810314Z ℹ [9013/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG13OriginalCoreKineticTauAssembly (7.2s)
+2026-11-29T19:06:15.1813449Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG13OriginalCoreKineticTauAssembly.lean:93:0: 'FCP.BFSSP3AuxHardyG13OriginalCoreKineticTauAssembly.originalKineticDerivative_apply' depends on axioms: [propext,
+2026-11-29T19:06:15.1815633Z  Classical.choice,
+2026-11-29T19:06:15.1816396Z  Quot.sound]
+2026-11-29T19:06:15.1818876Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG13OriginalCoreKineticTauAssembly.lean:94:0: 'FCP.BFSSP3AuxHardyG13OriginalCoreKineticTauAssembly.originalKineticDerivative_tauCore_productRule_apply' depends on axioms: [propext,
+2026-11-29T19:06:15.1834526Z  Classical.choice,
+2026-11-29T19:06:15.1835192Z  Quot.sound]
+2026-11-29T19:06:15.1837321Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG13OriginalCoreKineticTauAssembly.lean:95:0: 'FCP.BFSSP3AuxHardyG13OriginalCoreKineticTauAssembly.originalTauCore_kineticDerivative_apply' depends on axioms: [propext,
+2026-11-29T19:06:15.1839427Z  Classical.choice,
+2026-11-29T19:06:15.1839998Z  Quot.sound]
+2026-11-29T19:06:15.1841888Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG13OriginalCoreKineticTauAssembly.lean:96:0: 'FCP.BFSSP3AuxHardyG13OriginalCoreKineticTauAssembly.originalKineticTauCore_pair_apply' depends on axioms: [propext,
+2026-11-29T19:06:15.1843934Z  Classical.choice,
+2026-11-29T19:06:15.1844500Z  Quot.sound]
+2026-11-29T19:06:15.1846535Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG13OriginalCoreKineticTauAssembly.lean:97:0: 'FCP.BFSSP3AuxHardyG13OriginalCoreKineticTauAssembly.originalChargeTauCore_pair_apply' depends on axioms: [propext,
+2026-11-29T19:06:15.1848593Z  Classical.choice,
+2026-11-29T19:06:15.1849163Z  Quot.sound]
+2026-11-29T19:06:15.1851088Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG13OriginalCoreKineticTauAssembly.lean:98:0: 'FCP.BFSSP3AuxHardyG13OriginalCoreKineticTauAssembly.originalChargeTauCore_sum_eq_kinetic_apply' depends on axioms: [propext,
+2026-11-29T19:06:15.1853146Z  Classical.choice,
+2026-11-29T19:06:15.1853722Z  Quot.sound]
+2026-11-29T19:06:19.4938013Z ℹ [9014/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B6NonzeroKetProbe (6.7s)
+2026-11-29T19:06:19.4967952Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B6NonzeroKetProbe.lean:67:0: 'FCP.BFSSFermionF3B6.thetaInvariant_occupationSelector' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:19.4997956Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B6NonzeroKetProbe.lean:68:0: 'FCP.BFSSFermionF3B6.exists_nonzero_occupationCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:19.5027724Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B6NonzeroKetProbe.lean:69:0: 'FCP.BFSSFermionF3B6.thetaInvariant_contains_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:23.5333510Z ℹ [9015/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG14OriginalCoreAnticommutatorCollapse (8.3s)
+2026-11-29T19:06:23.5337144Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean:117:0: 'FCP.BFSSP3AuxHardyG14OriginalCoreAnticommutatorCollapse.originalOrbitalCoefficient_sum_apply' depends on axioms: [propext,
+2026-11-29T19:06:23.5339233Z  Classical.choice,
+2026-11-29T19:06:23.5339738Z  Quot.sound]
+2026-11-29T19:06:23.5341485Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean:118:0: 'FCP.BFSSP3AuxHardyG14OriginalCoreAnticommutatorCollapse.originalKineticTauCore_orbital_sum_apply' depends on axioms: [propext,
+2026-11-29T19:06:23.5343341Z  Classical.choice,
+2026-11-29T19:06:23.5343826Z  Quot.sound]
+2026-11-29T19:06:23.5345505Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean:119:0: 'FCP.BFSSP3AuxHardyG14OriginalCoreAnticommutatorCollapse.originalKineticTauCore_derivative_sum_apply' depends on axioms: [propext,
+2026-11-29T19:06:23.5347461Z  Classical.choice,
+2026-11-29T19:06:23.5347937Z  Quot.sound]
+2026-11-29T19:06:23.5349552Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean:120:0: 'FCP.BFSSP3AuxHardyG14OriginalCoreAnticommutatorCollapse.originalKineticTauCore_sum_apply' depends on axioms: [propext,
+2026-11-29T19:06:23.5351577Z  Classical.choice,
+2026-11-29T19:06:23.5352055Z  Quot.sound]
+2026-11-29T19:06:23.5353642Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean:121:0: 'FCP.BFSSP3AuxHardyG14OriginalCoreAnticommutatorCollapse.originalChargeTauCore_sum_apply' depends on axioms: [propext,
+2026-11-29T19:06:23.5355365Z  Classical.choice,
+2026-11-29T19:06:23.5355838Z  Quot.sound]
+2026-11-29T19:06:23.5357641Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean:122:0: 'FCP.BFSSP3AuxHardyG14OriginalCoreAnticommutatorCollapse.originalChargeTauCore_sum_distributed_apply' depends on axioms: [propext,
+2026-11-29T19:06:23.5359491Z  Classical.choice,
+2026-11-29T19:06:23.5359970Z  Quot.sound]
+2026-11-29T19:06:23.7335618Z ℹ [9016/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3M4LB0OriginalSource48MajoranaBivectorCAR (9.2s)
+2026-11-29T19:06:23.7339025Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB0OriginalSource48MajoranaBivectorCAR.lean:126:0: 'FCP.BFSSP3M4LB0OriginalSource48MajoranaBivectorCAR.originalMajorana_bivector_commutator_CAR' depends on axioms: [propext,
+2026-11-29T19:06:23.7341239Z  Classical.choice,
+2026-11-29T19:06:23.7341791Z  Quot.sound]
+2026-11-29T19:06:23.7343670Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB0OriginalSource48MajoranaBivectorCAR.lean:127:0: 'FCP.BFSSP3M4LB0OriginalSource48MajoranaBivectorCAR.originalMajorana_bivector_commutator' depends on axioms: [propext,
+2026-11-29T19:06:23.7345682Z  Classical.choice,
+2026-11-29T19:06:23.7346516Z  Quot.sound]
+2026-11-29T19:06:23.7348399Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB0OriginalSource48MajoranaBivectorCAR.lean:128:0: 'FCP.BFSSP3M4LB0OriginalSource48MajoranaBivectorCAR.originalMajorana_bivector_skewAdjoint' depends on axioms: [propext,
+2026-11-29T19:06:23.7350415Z  Classical.choice,
+2026-11-29T19:06:23.7350989Z  Quot.sound]
+2026-11-29T19:06:26.4370094Z ℹ [9017/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B7SignedModeProbe (6.9s)
+2026-11-29T19:06:26.4372851Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B7SignedModeProbe.lean:69:0: 'FCP.BFSSFermionF3B7.creator_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:26.4375845Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B7SignedModeProbe.lean:70:0: 'FCP.BFSSFermionF3B7.annihilator_occupationKet_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:26.4379017Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B7SignedModeProbe.lean:71:0: 'FCP.BFSSFermionF3B7.creationCoefficient_ne_zero_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:26.4382251Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B7SignedModeProbe.lean:72:0: 'FCP.BFSSFermionF3B7.annihilationCoefficient_ne_zero_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:29.6488141Z ℹ [9018/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG15OriginalTauCoefficientNormReduction (6.2s)
+2026-11-29T19:06:29.6548223Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean:66:0: 'FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction.originalHardyTau_sq' depends on axioms: [propext,
+2026-11-29T19:06:29.6576738Z  Classical.choice,
+2026-11-29T19:06:29.6606554Z  Quot.sound]
+2026-11-29T19:06:29.6608517Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean:67:0: 'FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction.originalHardyTau_selfAdjoint' depends on axioms: [propext,
+2026-11-29T19:06:29.6666547Z  Classical.choice,
+2026-11-29T19:06:29.6666974Z  Quot.sound]
+2026-11-29T19:06:29.6788185Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean:68:0: 'FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction.originalHardyTau_norm_sq' depends on axioms: [propext,
+2026-11-29T19:06:29.6816630Z  Classical.choice,
+2026-11-29T19:06:29.6819623Z  Quot.sound]
+2026-11-29T19:06:29.6848157Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean:69:0: 'FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction.originalHardyTau_sum_norm_sq' depends on axioms: [propext,
+2026-11-29T19:06:29.6876633Z  Classical.choice,
+2026-11-29T19:06:29.6906644Z  Quot.sound]
+2026-11-29T19:06:29.6908648Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean:70:0: 'FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction.originalHardyTau_fourPlane_sum_eq_cliffordLinear' depends on axioms: [propext,
+2026-11-29T19:06:29.6910757Z  Classical.choice,
+2026-11-29T19:06:29.6911126Z  Quot.sound]
+2026-11-29T19:06:29.6913026Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean:71:0: 'FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction.originalHardyTau_fourPlane_sum_norm_sq' depends on axioms: [propext,
+2026-11-29T19:06:29.6915081Z  Classical.choice,
+2026-11-29T19:06:29.6915456Z  Quot.sound]
+2026-11-29T19:06:33.0804377Z ℹ [9019/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B8LocalReachabilityProbe (6.6s)
+2026-11-29T19:06:33.0807917Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B8LocalReachabilityProbe.lean:62:0: 'FCP.BFSSFermionF3B8.thetaInvariant_insert_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:33.0811291Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B8LocalReachabilityProbe.lean:63:0: 'FCP.BFSSFermionF3B8.thetaInvariant_erase_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:33.5870305Z ℹ [9020/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3M4LB1SOriginalSource48SkewMatrixFockBivector (9.8s)
+2026-11-29T19:06:33.5873401Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean:177:0: 'FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector.originalSource48BivectorK' depends on axioms: [propext,
+2026-11-29T19:06:33.5875412Z  Classical.choice,
+2026-11-29T19:06:33.5875966Z  Quot.sound]
+2026-11-29T19:06:33.5878001Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean:178:0: 'FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector.originalSource48_matrixSkew_entries' depends on axioms: [propext,
+2026-11-29T19:06:33.5879999Z  Classical.choice,
+2026-11-29T19:06:33.5880527Z  Quot.sound]
+2026-11-29T19:06:33.5882748Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean:179:0: 'FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector.originalSource48BivectorK_skewAdjoint' depends on axioms: [propext,
+2026-11-29T19:06:33.5884793Z  Classical.choice,
+2026-11-29T19:06:33.5885311Z  Quot.sound]
+2026-11-29T19:06:33.5887508Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean:180:0: 'FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector.originalSource48BivectorK_skewAdjoint_of_transpose' depends on axioms: [propext,
+2026-11-29T19:06:33.5889561Z  Classical.choice,
+2026-11-29T19:06:33.5890085Z  Quot.sound]
+2026-11-29T19:06:33.5891876Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean:181:0: 'FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector.originalSource48BivectorK_zero' depends on axioms: [propext,
+2026-11-29T19:06:33.5893924Z  Classical.choice,
+2026-11-29T19:06:33.5894470Z  Quot.sound]
+2026-11-29T19:06:35.5139146Z ℹ [9021/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16TauCoefficientJoin (5.9s)
+2026-11-29T19:06:35.5141969Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean:43:0: 'FCP.BFSSP3AuxHardyG16TauCoefficientJoin.originalHardyY_fourPlane_entry_sq' depends on axioms: [propext,
+2026-11-29T19:06:35.5144102Z  Classical.choice,
+2026-11-29T19:06:35.5144669Z  Quot.sound]
+2026-11-29T19:06:35.5146543Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean:44:0: 'FCP.BFSSP3AuxHardyG16TauCoefficientJoin.originalHardyTau_fourPlane_weighted_norm_sq' depends on axioms: [propext,
+2026-11-29T19:06:35.5148475Z  Classical.choice,
+2026-11-29T19:06:35.5149024Z  Quot.sound]
+2026-11-29T19:06:38.4240162Z ℹ [9022/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3B9FiniteReachabilityProbe (5.4s)
+2026-11-29T19:06:38.4267844Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B9FiniteReachabilityProbe.lean:70:0: 'FCP.BFSSFermionF3B9.thetaInvariant_vacuum_of_occupationKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:38.4291416Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B9FiniteReachabilityProbe.lean:71:0: 'FCP.BFSSFermionF3B9.thetaInvariant_all_from_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:38.4316291Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3B9FiniteReachabilityProbe.lean:72:0: 'FCP.BFSSFermionF3B9.thetaInvariant_all_occupationKet_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:42.2438043Z ℹ [9023/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3M4LB1C0OriginalSource48BivectorCommutatorExpansion (8.7s)
+2026-11-29T19:06:42.2497994Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C0OriginalSource48BivectorCommutatorExpansion.lean:170:0: 'FCP.BFSSP3M4LB1C0OriginalSource48BivectorCommutatorExpansion.originalSource48BivectorK_commutator_doubleSum' depends on axioms: [propext,
+2026-11-29T19:06:42.2499999Z  Classical.choice,
+2026-11-29T19:06:42.2554105Z  Quot.sound]
+2026-11-29T19:06:42.2577768Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C0OriginalSource48BivectorCommutatorExpansion.lean:171:0: 'FCP.BFSSP3M4LB1C0OriginalSource48BivectorCommutatorExpansion.originalSource48BivectorK_commutator_CAR_sum' depends on axioms: [propext,
+2026-11-29T19:06:42.2606476Z  Classical.choice,
+2026-11-29T19:06:42.2666389Z  Quot.sound]
+2026-11-29T19:06:42.2697862Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C0OriginalSource48BivectorCommutatorExpansion.lean:172:0: 'FCP.BFSSP3M4LB1C0OriginalSource48BivectorCommutatorExpansion.originalSource48BivectorK_zero_commutator' depends on axioms: [propext,
+2026-11-29T19:06:42.2726380Z  Classical.choice,
+2026-11-29T19:06:42.2756372Z  Quot.sound]
+2026-11-29T19:06:42.8437586Z ℹ [9024/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG17TauMoment (7.3s)
+2026-11-29T19:06:42.8468092Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean:67:0: 'FCP.BFSSP3AuxHardyG17TauMoment.originalHardyTau_fourPlane_radial_norm_sq' depends on axioms: [propext,
+2026-11-29T19:06:42.8496678Z  Classical.choice,
+2026-11-29T19:06:42.8526470Z  Quot.sound]
+2026-11-29T19:06:42.8527830Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean:68:0: 'FCP.BFSSP3AuxHardyG17TauMoment.originalHardyTau_weighted_integral' depends on axioms: [propext,
+2026-11-29T19:06:42.8529183Z  Classical.choice,
+2026-11-29T19:06:42.8529508Z  Quot.sound]
+2026-11-29T19:06:45.0445762Z ℹ [9025/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3C1SubmoduleDichotomyProbe (6.6s)
+2026-11-29T19:06:45.0449501Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3C1SubmoduleDichotomyProbe.lean:71:0: 'FCP.BFSSFermionF3C1.thetaInvariant_eq_top_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:45.0452917Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3C1SubmoduleDichotomyProbe.lean:72:0: 'FCP.BFSSFermionF3C1.thetaInvariant_bot_or_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:50.1597932Z ℹ [9026/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18CWeightedMomentCompression (7.3s)
+2026-11-29T19:06:50.1630269Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean:134:0: 'FCP.BFSSP3AuxHardyG18C.momentMatrix_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:50.1657625Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean:135:0: 'FCP.BFSSP3AuxHardyG18C.momentMatrix_eq_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:50.1687591Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean:136:0: 'FCP.BFSSP3AuxHardyG18C.ninth_moment_of_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:52.0878043Z ℹ [9027/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2FermionF3C2ThetaFieldsProbe (6.0s)
+2026-11-29T19:06:52.0907639Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3C2ThetaFieldsProbe.lean:44:0: 'FCP.BFSSFermionF3C2.thetaCandidate_upstream_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:52.0937570Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3C2ThetaFieldsProbe.lean:45:0: 'FCP.BFSSFermionF3C2.thetaCandidate_upstream_CAR' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:52.0967585Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2FermionF3C2ThetaFieldsProbe.lean:46:0: 'FCP.BFSSFermionF3C2.thetaCandidate_upstream_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:52.7861333Z ℹ [9028/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3M4LB1C1OriginalSource48SkewKMajoranaCovariance (10s)
+2026-11-29T19:06:52.7864051Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C1OriginalSource48SkewKMajoranaCovariance.lean:252:0: 'FCP.BFSSP3M4LB1C1OriginalSource48SkewKMajoranaCovariance.originalFock_skew_delta_doubleSum_contract' depends on axioms: [propext,
+2026-11-29T19:06:52.7865956Z  Classical.choice,
+2026-11-29T19:06:52.7866611Z  Quot.sound]
+2026-11-29T19:06:52.7868617Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C1OriginalSource48SkewKMajoranaCovariance.lean:253:0: 'FCP.BFSSP3M4LB1C1OriginalSource48SkewKMajoranaCovariance.originalSource48BivectorK_skew_commutator_gamma' depends on axioms: [propext,
+2026-11-29T19:06:52.7870686Z  Classical.choice,
+2026-11-29T19:06:52.7871041Z  Quot.sound]
+2026-11-29T19:06:52.7873202Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C1OriginalSource48SkewKMajoranaCovariance.lean:254:0: 'FCP.BFSSP3M4LB1C1OriginalSource48SkewKMajoranaCovariance.originalSource48BivectorK_skew_commutator_gamma_of_transpose' depends on axioms: [propext,
+2026-11-29T19:06:52.7875029Z  Classical.choice,
+2026-11-29T19:06:52.7875336Z  Quot.sound]
+2026-11-29T19:06:55.5900197Z ℹ [9029/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18DMomentIsometryCovariance (5.5s)
+2026-11-29T19:06:55.5902311Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18DMomentIsometryCovariance.lean:85:0: 'FCP.BFSSP3AuxHardyG18D.momentMatrix_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:55.5904919Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18DMomentIsometryCovariance.lean:86:0: 'FCP.BFSSP3AuxHardyG18D.commutes_of_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:56.8913169Z ℹ [9030/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSFullAlgebraDataProbe (4.9s)
+2026-11-29T19:06:56.8915514Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSFullAlgebraDataProbe.lean:55:0: 'FCP.BFSSSU2Full.concreteAlgebraData' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:56.8918752Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSFullAlgebraDataProbe.lean:56:0: 'FCP.BFSSSU2Full.concreteAlgebraData_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:56.8921366Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSFullAlgebraDataProbe.lean:57:0: 'FCP.BFSSSU2Full.concreteAlgebraData_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:06:56.8923984Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSFullAlgebraDataProbe.lean:58:0: 'FCP.BFSSSU2Full.concreteAlgebraData_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:00.0983357Z ℹ [9031/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18ESignedSpatialRotation (4.5s)
+2026-11-29T19:07:00.0985787Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18ESignedSpatialRotation.lean:100:0: 'FCP.BFSSP3AuxHardyG18E.halfSpatial_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:00.0989181Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18ESignedSpatialRotation.lean:101:0: 'FCP.BFSSP3AuxHardyG18E.quarterSpatial_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:00.0992436Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18ESignedSpatialRotation.lean:102:0: 'FCP.BFSSP3AuxHardyG18E.halfSpatial_axisSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:00.0995396Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18ESignedSpatialRotation.lean:103:0: 'FCP.BFSSP3AuxHardyG18E.quarterSpatial_axisSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9027415Z ℹ [9032/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe (4.0s)
+2026-11-29T19:07:01.9030644Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:154:0: 'FCP.BFSSSU2GaugeG1A.pairedLabel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9033691Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:155:0: 'FCP.BFSSSU2GaugeG1A.pairedLabel_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9036796Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:156:0: 'FCP.BFSSSU2GaugeG1A.pairedTheta_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9039763Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:157:0: 'FCP.BFSSSU2GaugeG1A.pairedTheta_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9043055Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:158:0: 'FCP.BFSSSU2GaugeG1A.pairedTheta_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9046215Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:159:0: 'FCP.BFSSSU2GaugeG1A.pairedTheta_CAR' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9049197Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:160:0: 'FCP.BFSSSU2GaugeG1A.pairedTheta_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9052208Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:161:0: 'FCP.BFSSSU2GaugeG1A.pairedAlgebraData' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9055257Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:162:0: 'FCP.BFSSSU2GaugeG1A.pairedAlgebraData_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9058819Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:163:0: 'FCP.BFSSSU2GaugeG1A.pairedAlgebraData_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:01.9061878Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean:164:0: 'FCP.BFSSSU2GaugeG1A.pairedAlgebraData_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:05.2051291Z ℹ [9033/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18FSpinRotation (5.0s)
+2026-11-29T19:07:05.2053018Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean:122:0: 'FCP.BFSSP3AuxHardyG18F.halfSpin_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:05.2055057Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean:123:0: 'FCP.BFSSP3AuxHardyG18F.halfSpin_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:05.2057024Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean:124:0: 'FCP.BFSSP3AuxHardyG18F.quarterSpin_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:07:05.2058731Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean:125:0: 'FCP.BFSSP3AuxHardyG18F.quarterSpin_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:09:31.7587210Z ℹ [9034/9034] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18GFermionRotation (146s)
+2026-11-29T19:09:31.7591899Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean:106:0: 'FCP.BFSSP3AuxHardyG18G.planeMatrix_paired_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:09:31.7593872Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean:107:0: 'FCP.BFSSP3AuxHardyG18G.planeK_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:09:31.7596326Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean:108:0: 'FCP.BFSSP3AuxHardyG18G.planeK_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:09:31.7598613Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean:109:0: 'FCP.BFSSP3AuxHardyG18G.planeFiber_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:09:31.7743477Z Build completed successfully (9034 jobs).
+2026-11-29T19:09:35.7260249Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-11-29T19:09:35.8347213Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-11-29T19:09:36.0594246Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-11-29T19:09:36.1750466Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-11-29T19:09:36.5059081Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-11-29T19:09:36.6373099Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-11-29T19:09:36.7650879Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-11-29T19:09:36.8990022Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-11-29T19:09:37.0136862Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-11-29T19:09:37.1359967Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-11-29T19:09:37.3027167Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-11-29T19:09:59.5803376Z 'FCP.BFSSP3AuxHardyG18GIndependent.pairedRegulatedFermionRotationAudit' depends on axioms: [propext,
+2026-11-29T19:09:59.5837014Z  Classical.choice,
+2026-11-29T19:09:59.5837404Z  Quot.sound]
+2026-11-29T19:10:00.0347557Z BFSS_G18G_SOURCE_INDEPENDENT_STRICT_GREEN
+2026-11-29T19:10:00.0576257Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-11-29T19:10:00.0576728Z with:
+2026-11-29T19:10:00.0577015Z   name: bfss-g18g-559f64e0ec711ea4fbff4c16401af7716a0f100b-1
+2026-11-29T19:10:00.0577390Z   path: /home/runner/work/_temp/bfss-g18g/
+2026-11-29T19:10:00.0577690Z   if-no-files-found: warn
+2026-11-29T19:10:00.0577929Z   retention-days: 30
+2026-11-29T19:10:00.0578148Z   compression-level: 6
+2026-11-29T19:10:00.0578372Z   overwrite: false
+2026-11-29T19:10:00.0578596Z   include-hidden-files: false
+2026-11-29T19:10:00.0578839Z ##[endgroup]
+2026-11-29T19:10:00.4001135Z (node:6089) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T19:10:00.4002407Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T19:10:00.4136882Z With the provided path, there will be 10 files uploaded
+2026-11-29T19:10:00.4148880Z Artifact name is valid!
+2026-11-29T19:10:00.4149502Z Root directory input is valid!
+2026-11-29T19:10:00.8056661Z Beginning upload of artifact content to blob storage
+2026-11-29T19:10:00.8511149Z (node:6089) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T19:10:01.2010940Z Uploaded bytes 13339
+2026-11-29T19:10:01.2801572Z Finished uploading artifact content to blob storage!
+2026-11-29T19:10:01.2802654Z SHA256 digest of uploaded artifact zip is dcdd631592861b66b573cadb6b09635bddaedc13b9c048ccc88fdbf4258e4084
+2026-11-29T19:10:01.2803763Z Finalizing artifact upload
+2026-11-29T19:10:01.6707856Z Artifact bfss-g18g-559f64e0ec711ea4fbff4c16401af7716a0f100b-1.zip successfully finalized. Artifact ID 15324968173
+2026-11-29T19:10:01.6709653Z Artifact bfss-g18g-559f64e0ec711ea4fbff4c16401af7716a0f100b-1 has been successfully uploaded! Final size is 13339 bytes. Artifact ID is 15324968173
+2026-11-29T19:10:01.6715618Z Artifact download URL: https://github.com/etblink/math/actions/runs/46298031196/artifacts/15324968173
+2026-11-29T19:10:01.7065115Z Post job cleanup.
+2026-11-29T19:10:01.7986156Z [command]/usr/bin/git version
+2026-11-29T19:10:01.8038795Z git version 2.56.1
+2026-11-29T19:10:01.8079103Z Temporarily overriding HOME='/home/runner/work/_temp/0b8c1cdc-a4be-4d32-a35a-58024758c1f4' before making global git config changes
+2026-11-29T19:10:01.8080509Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T19:10:01.8084417Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-11-29T19:10:01.8137565Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T19:10:01.8180461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T19:10:01.9026238Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T19:10:01.9083220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T19:10:01.9647081Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T19:10:01.9722996Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T19:10:02.0435772Z Cleaning up orphan processes
+2026-11-29T19:10:02.1029203Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
