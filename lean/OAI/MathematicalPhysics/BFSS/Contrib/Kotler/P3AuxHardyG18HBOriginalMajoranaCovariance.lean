@@ -46,6 +46,9 @@ def planeCoefficients (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ) :
     Matrix Source48Label Source48Label ℂ :=
   (t : ℂ) • (planeMatrix M i).map Complex.ofReal
 
+-- The symbolic adapter is already clean; allow a bounded extra
+-- definitional-equality depth only when instantiating the concrete carrier.
+set_option maxRecDepth 4096 in
 theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
     ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
@@ -66,17 +69,16 @@ theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
       ∑ p : Source48Label, ((t : ℂ) * (↑(planeMatrix M i p q) : ℂ)) •
         sourceNormalizedGamma p
-  let g : Source48Label → Op := fun p => sourceNormalizedGamma p
   exact euclidean_scale (2 ^ (8 * colorDim 2)) (planeK M i)
-    g (fun p => (↑(planeMatrix M i p q) : ℂ)) (t : ℂ) q h
+    sourceNormalizedGamma (fun p => (↑(planeMatrix M i p q) : ℂ)) (t : ℂ) q h
 
+set_option maxRecDepth 4096 in
 /-- Finite Majorana covariance on the literal original unitary. -/
 theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
     (planeUnitary M i t : Op) * sourceNormalizedGamma q =
       (∑ p : Source48Label, (NormedSpace.exp (planeCoefficients M i t)) p q •
         sourceNormalizedGamma p) * (planeUnitary M i t : Op) := by
-  let g : Source48Label → Op := fun p => sourceNormalizedGamma p
   let K : Op := (t : ℂ) • planeK M i
   let C : Matrix Source48Label Source48Label ℂ := planeCoefficients M i t
   have h : ∀ b : Source48Label, K * sourceNormalizedGamma b -
@@ -88,7 +90,7 @@ theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
     (∑ p : Source48Label, (NormedSpace.exp C) p q • sourceNormalizedGamma p) *
       NormedSpace.exp K
   exact euclidean_intertwine (2 ^ (8 * colorDim 2))
-    K g C h q
+    K sourceNormalizedGamma C h q
 
 theorem planeMajorana_conjugation (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
