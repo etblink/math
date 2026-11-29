@@ -1,0 +1,7 @@
+# G17 R1 — weighted tau moment
+
+Reuse [qualified G16 D1B3 R2](G16_D1B3_R2_GREEN_QUALIFIED_2026_11_28.md) and the [source-exact Hardy argument](COMPACT_FLOW_COLUMN_HARDY_SOURCE_AUDIT_2026_11_28.md), sections 2–4. The first source theorem rewrites the exact tau coefficient as `(61 r² − 45 m₉)/1568`, where `r²` is the literal bosonic squared norm and `m₉` sums the three color coordinates on axis 8. Mathlib’s Euclidean norm identity and the finite coordinate split supply this rewrite.
+
+The second source theorem integrates the real scalar identity against a weight times the squared fiber norm. It assumes integrability of the radial and ninth-axis densities and the single moment equality that the ninth-axis integral is one ninth of the radial integral. The exact coefficient is `(61 − 45/9)/1568 = 1/28`. The independent consumer uses the actual paired algebra and the square of the inverse radial square from the qualified original radial regulator. The positive-regulator case is included.
+
+This candidate isolates the coefficient-to-integral step of the closed-form Hardy argument. The derivation of the moment equality from compact-flow covariance, the weighted anticommutator estimate and the passage to the closed form domain remain separate obligations. Require exact main checkout, frozen source and Mathlib pins, both native source axiom reports and the independent paired consumer report. Manual dispatch uses the exact staged commit.

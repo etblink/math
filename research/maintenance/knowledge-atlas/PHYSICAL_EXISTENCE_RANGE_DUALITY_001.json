@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R2 strict; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
+  "status_boundary": "Historical V7 records unchanged; RD0, RD1A, RD1B and G16 D1B1 and G16 D1B2 R3 strict; G16 D1B3 R2 strict; G17 R1 staged untested; individual Hardy, compact reducing projection and witness-source obligations remain open; physical endpoint AUDITED_COMPUTER_ASSISTED_ARGUMENT",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -261,7 +261,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B3_R2_GREEN_QUALIFIED_2026_11_28.md",
       "evidence_blob": "ff09104f133d66e02bad3f36765304dbd2801705",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G17"
+      ],
       "red_history": [
         {
           "run_id": 46234673189,
@@ -273,6 +275,29 @@
       ],
       "run_id": 46236785904,
       "tested_commit": "93f2f7a6274162ccab3b5a7d107db02d3a201171"
+    },
+    {
+      "id": "PE-G17",
+      "title": "Original four-plane tau integral from the ninth-axis moment",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G16-D1B3",
+        "RAD-R0A"
+      ],
+      "scope": "Literal radial and ninth-axis form of D1B3. For integrable radial and ninth-axis densities and an explicit one-ninth moment hypothesis, the weighted tau integral is 1/28 of the weighted radial integral. Independent paired source using the original regulator. Compact-flow isotropy and closed form Hardy remain open for native qualification.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean",
+        "lean/diagnostics/P3AuxHardyG17TauMomentIndependentAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG17TauMoment.originalHardyTau_fourPlane_radial_norm_sq",
+        "FCP.BFSSP3AuxHardyG17TauMoment.originalHardyTau_weighted_integral",
+        "FCP.BFSSP3AuxHardyG17TauMomentIndependent.pairedHardyTauRegulatedMomentAudit"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G17_R1_CANDIDATE_CONTRACT_2026_11_28.md",
+      "evidence_blob": "7d4dd487a31dcd2b3753e23d3b1c9bf8036c333a",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -291,6 +316,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FrobeniusRefolding.lean": "d0dd1d01fdaaaea9eb78a244e146075bdbb8e028",
     "lean/diagnostics/P3AuxHardyG16FrobeniusIndependentAudit.lean": "331c5b3ab1f6e93492536959b140913e9c643d90",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean": "859e96c12be792883b53fe528f2ccedbf40b5f64",
-    "lean/diagnostics/P3AuxHardyG16TauCoefficientIndependentAudit.lean": "f68ce725c6a5c601b259973ccef3185763c6776e"
+    "lean/diagnostics/P3AuxHardyG16TauCoefficientIndependentAudit.lean": "f68ce725c6a5c601b259973ccef3185763c6776e",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean": "01d104d5fe885b61db726181c5e9da84b03c5f67",
+    "lean/diagnostics/P3AuxHardyG17TauMomentIndependentAudit.lean": "cb90a20066d9539501531089870721df90b29511"
   }
 }

@@ -1,0 +1,152 @@
+name: BFSS G17 weighted tau moment strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-g17-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  g17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g17"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            git merge-base --is-ancestor 14061510231bebbc450546d1fbb88e7db20c6917 HEAD
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean"
+          t = "lean/diagnostics/P3AuxHardyG17TauMomentIndependentAudit.lean"
+          pins = {
+              s: "01d104d5fe885b61db726181c5e9da84b03c5f67",
+              t: "cb90a20066d9539501531089870721df90b29511",
+              "research/computational/python-first-20261124/bfss-physical-implication/G17_R1_CANDIDATE_CONTRACT_2026_11_28.md": "7d4dd487a31dcd2b3753e23d3b1c9bf8036c333a",
+              "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+              "lean/lake-manifest.json": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF1OriginalNativeChargeForm.lean": "4ebad73518a7eb148c6d8909c6ed3c94cc65f5fd",
+              "lean/OAI/MathematicalPhysics/BFSS/Core.lean": "9882359ced78b0a3bd7e2f057974bd0a031b3e60",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean": "9ada3167a5de3be647c51f0740b5998d4e6ea45a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean": "a4e71f5d41e505a93e4e7cb70494d4c0a8e774cd",
+              ".github/workflows/bfss-g16-d1b3-tau-coefficient-strict.yml": "70ed52fdbf8e038c0eb6d5c3cd5954f264a54507",
+              "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B3_R2_GREEN_QUALIFIED_2026_11_28.md": "ff09104f133d66e02bad3f36765304dbd2801705",
+              "research/computational/python-first-20261124/bfss-physical-implication/COMPACT_FLOW_COLUMN_HARDY_SOURCE_AUDIT_2026_11_28.md": "543958f212e692e31f6c9acf47f7405884cfae68",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean": "859e96c12be792883b53fe528f2ccedbf40b5f64",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean": "a67f8740586588c6d4ee9c9148574c81c14d4937",
+          }
+          for p, expected in pins.items():
+              got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
+              assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG16TauCoefficientJoin"],["originalHardyTau_fourPlane_radial_norm_sq","originalHardyTau_weighted_integral"]),
+                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG17TauMoment","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxR0AOriginalRadialScalar","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF1OriginalNativeChargeForm"],["pairedHardyTauRegulatedMomentAudit"])}
+          for p,(imports, roots) in expected.items():
+              text=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",text)==imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$",text)==roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"(?m)^\s*(sorry|admit|axiom|unsafe|native_decide)\b",text)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("BFSS_G17_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean lean/diagnostics/P3AuxHardyG17TauMomentIndependentAudit.lean .github/workflows/bfss-g17-tau-moment-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g17"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          python3 - <<'PY' 2>&1 | tee "$E/mathlib-pins.log"
+          import subprocess
+          pins={
+            "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean":"5abe07ae60e8bdfe5d99a7e68c681a5b052ef4f2",
+            "Mathlib/Analysis/Normed/Lp/PiLp.lean":"7592849e10e9f274cce1fff345663ebcf9fe2125",
+            "Mathlib/Data/Fintype/BigOperators.lean":"917939a39bc342d238acc0cebaee1ef3bce5f100",
+            "Mathlib/Algebra/BigOperators/Ring/Finset.lean":"bedfc7ff7ff4932e5fd1979ccb663071cc3664fc",
+            "Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean":"a9d43a8ac76a43eed6a5f2e1143347bb0199112c",
+            "Mathlib/MeasureTheory/Function/L1Space/Integrable.lean":"2ad180afca8fb23408d5408050a8965089375ae5",
+          }
+          for p,v in pins.items():
+              got=subprocess.check_output(["git","-C",".lake/packages/mathlib","hash-object",p],text=True).strip()
+              assert got==v,(p,got,v)
+              print(p,got)
+          PY
+
+      - name: Native G17 source and independent consumer
+        shell: bash
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g17"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG17TauMoment OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxR0AOriginalRadialScalar OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF1OriginalNativeChargeForm 2>&1 | tee "$E/native-source.log"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true diagnostics/P3AuxHardyG17TauMomentIndependentAudit.lean 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-g17"
+          expected={"native-source.log":["FCP.BFSSP3AuxHardyG17TauMoment.originalHardyTau_fourPlane_radial_norm_sq","FCP.BFSSP3AuxHardyG17TauMoment.originalHardyTau_weighted_integral"],
+                    "strict-axioms.log":["FCP.BFSSP3AuxHardyG17TauMomentIndependent.pairedHardyTauRegulatedMomentAudit"]}
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              if fn=="native-source.log":
+                  assert "Build completed successfully" in log
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_G17_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-g17-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-g17/
+          if-no-files-found: warn
+          retention-days: 30
