@@ -13,9 +13,10 @@ noncomputable section
 open OAI.BFSSQuantum
 open FCP.BFSSS1V0 FCP.BFSSP3AuxHardyG18G
 open FCP.BFSSSource48NormalizedFockGamma
-open scoped BigOperators Matrix.Norms.Operator
+open scoped BigOperators
 
 section Generic
+open scoped Matrix.Norms.Operator
 variable {ι A : Type*} [Fintype ι]
   [NormedRing A] [NormedAlgebra ℂ A]
 
@@ -43,6 +44,8 @@ theorem finite_exponential_intertwine (K : A) (g : ι → A)
     NormedSpace.exp K * g q =
       (∑ p : ι, (NormedSpace.exp C) p q • g p) * NormedSpace.exp K := by
   let +nondep : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℂ A
+  let : CompleteSpace (Matrix ι ι A) :=
+    inferInstanceAs (CompleteSpace (ι → ι → A))
   let D : Matrix ι ι A := Matrix.diagonal (fun _ => K)
   let G : Matrix ι ι A := Matrix.of (fun _ b => g b)
   let f : Matrix ι ι ℂ →+* Matrix ι ι A := (algebraMap ℂ A).mapMatrix
@@ -89,6 +92,16 @@ def planeCoefficients (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ) :
     Matrix Source48Label Source48Label ℂ :=
   (t : ℂ) • (planeMatrix M i).map Complex.ofReal
 
+-- Native operator structures at symbolic dimension; avoid recursive
+-- concrete typeclass search at the two specialization sites.
+private abbrev euclideanOp_ring (n : ℕ) :
+    NormedRing (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) :=
+  ContinuousLinearMap.toNormedRing
+
+private abbrev euclideanOp_algebra (n : ℕ) :
+    NormedAlgebra ℂ (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) :=
+  ContinuousLinearMap.toNormedAlgebra
+
 private theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
     ((t : ℂ) • planeK M i) * sourceNormalizedGamma q -
@@ -109,8 +122,11 @@ private theorem scaled_plane_commutator (M : AlgebraData 2) (i : SpaceIndex)
     sourceNormalizedGamma q * ((t : ℂ) • planeK M i) =
       ∑ p : Source48Label, ((t : ℂ) * (↑(planeMatrix M i p q) : ℂ)) •
         sourceNormalizedGamma p
+  let +nondep : NormedRing Op := euclideanOp_ring (2 ^ (8 * colorDim 2))
+  let +nondep : NormedAlgebra ℂ Op := euclideanOp_algebra (2 ^ (8 * colorDim 2))
+  let g : Source48Label → Op := fun p => sourceNormalizedGamma p
   exact scale_commutator (A := Op) (ι := Source48Label) (planeK M i)
-    sourceNormalizedGamma (fun p => (↑(planeMatrix M i p q) : ℂ)) (t : ℂ) q h
+    g (fun p => (↑(planeMatrix M i p q) : ℂ)) (t : ℂ) q h
 
 -- Same explicit native completeness route as qualified G18G R3.
 private theorem completeOp (H : Type*) [NormedAddCommGroup H]
@@ -130,7 +146,10 @@ theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
     (planeUnitary M i t : Op) * sourceNormalizedGamma q =
       (∑ p : Source48Label, (NormedSpace.exp (planeCoefficients M i t)) p q •
         sourceNormalizedGamma p) * (planeUnitary M i t : Op) := by
+  let +nondep : NormedRing Op := euclideanOp_ring (2 ^ (8 * colorDim 2))
+  let +nondep : NormedAlgebra ℂ Op := euclideanOp_algebra (2 ^ (8 * colorDim 2))
   let : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
+  let g : Source48Label → Op := fun p => sourceNormalizedGamma p
   let K : Op := (t : ℂ) • planeK M i
   let C : Matrix Source48Label Source48Label ℂ := planeCoefficients M i t
   have h : ∀ b : Source48Label, K * sourceNormalizedGamma b -
@@ -142,7 +161,7 @@ theorem planeMajorana_intertwine (M : AlgebraData 2) (i : SpaceIndex)
     (∑ p : Source48Label, (NormedSpace.exp C) p q • sourceNormalizedGamma p) *
       NormedSpace.exp K
   exact finite_exponential_intertwine (A := Op) (ι := Source48Label)
-    K sourceNormalizedGamma C h q
+    K g C h q
 
 theorem planeMajorana_conjugation (M : AlgebraData 2) (i : SpaceIndex)
     (t : ℝ) (q : Source48Label) :
