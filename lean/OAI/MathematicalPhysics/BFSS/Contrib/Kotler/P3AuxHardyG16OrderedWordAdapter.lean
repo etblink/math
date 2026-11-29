@@ -33,12 +33,10 @@ theorem originalGamma_ordered_triple_word (M : AlgebraData 2) (x : TripleLabel) 
     rw [OAI.BFSSGamma.word, hs]
     simp [Matrix.mul_assoc]
   · have hn : ¬ x.1.2 < planeLeft x.1.1 := by
-      intro h'
-      exact x.2.1 (le_antisymm (le_of_lt h') (by
-        have hh : planeLeft x.1.1 ≤ planeRight x.1.1 := by
-          change 2 * x.1.1.val ≤ 2 * x.1.1.val + 1
-          omega
-        exact hh.trans (le_of_lt h)))
+      have hh : planeLeft x.1.1 ≤ planeRight x.1.1 := by
+        change 2 * x.1.1.val ≤ 2 * x.1.1.val + 1
+        omega
+      exact not_lt_of_ge (hh.trans (le_of_lt h))
     rw [if_neg hn] at hs
     rw [OAI.BFSSGamma.word, hs]
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
@@ -70,8 +68,7 @@ theorem originalHardyY_plane_word_expansion (M : AlgebraData 2)
     let x : TripleLabel := ⟨(t, k), (Finset.mem_filter.mp hk).2⟩
     exact congrArg (fun w : GammaMatrix => X (k, A) • w)
       (originalGamma_ordered_triple_word M x)
-  rw [originalHardyY, hsum]
-  simp only [OAI.BFSSGamma.word_singleton M.gamma M.gamma_clifford]
+  simp only [originalHardyY, hsum, OAI.BFSSGamma.word_singleton M.gamma M.gamma_clifford]
 
 #print axioms tripleSupport_sort_literal
 #print axioms originalGamma_ordered_triple_word
