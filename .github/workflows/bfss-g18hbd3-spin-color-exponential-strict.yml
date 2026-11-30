@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 5553d91c8f2acb8fdb433e175e1dcf3ad90ab297 HEAD
+            git merge-base --is-ancestor c32e50fdbffddfa70a904f4cca33a35ada0a88d6 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -79,9 +79,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_ORIGINAL_MAJORANA_CONJUGATION_CONTRACT_2026_11_29.md": "0f32a09031f472c9321422c63b371c1eae8ab14b",
               ".github/workflows/bfss-g18hbd2-original-majorana-conjugation-strict.yml": "54713623f57ab60bd437514ddb5cbc959d08fe7a",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_R1_GREEN_QUALIFIED_2026_11_29.md": "0c102b38cbf2cd66b23c644fb329b736fe0904fa",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "7e089442fe9c153f5f7ce8b78035d3fb0b08fbdf",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "cb8ca8dfa91878befb779b13c92985f1b8fdf77d",
               "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "530c02d12f07b18d9ba079d777de76e2853410b4"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "530c02d12f07b18d9ba079d777de76e2853410b4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R1_RED_DIAGNOSIS_2026_11_29.md": "d21ac8d28576b2a1b57309cc0bc8475e21aa9088",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "54582b5ee7562409a0f300c8ca2432b9d7f19569"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()

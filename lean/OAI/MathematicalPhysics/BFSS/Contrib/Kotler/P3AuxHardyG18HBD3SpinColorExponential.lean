@@ -39,9 +39,10 @@ theorem planeCoefficients_reindex (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ)
       (planeMatrix M i (pairedLabelEquiv (a, A)) (pairedLabelEquiv (b, B))) = _
   rw [planeMatrix_paired_entry, Matrix.blockDiagonal_apply]
   by_cases h : A = B
-  · simp only [if_pos h, spinPlaneCoefficient]
-  · simp only [if_neg h, Complex.ofReal_zero, smul_zero]
+  · simp only [ite_eq_left h, spinPlaneCoefficient, Matrix.smul_apply, Matrix.map_apply]
+  · simp only [ite_eq_right h, Complex.ofReal_zero, smul_zero]
 
+open scoped Matrix.Norms.Operator in
 theorem plane_exp_paired_entry (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ)
     (a b : SpinIndex) (A B : ColorIndex 2) :
     NormedSpace.exp (planeCoefficients M i t) (pairedLabelEquiv (a, A)) (pairedLabelEquiv (b, B)) =
@@ -49,9 +50,17 @@ theorem plane_exp_paired_entry (M : AlgebraData 2) (i : SpaceIndex) (t : ℝ)
   have h :
       Matrix.reindexRingEquiv ℂ pairedLabelEquiv.symm (NormedSpace.exp (planeCoefficients M i t)) =
         Matrix.blockDiagonal (fun _ : ColorIndex 2 => NormedSpace.exp (spinPlaneCoefficient M i t)) := by
-    rw [reindex_exp, planeCoefficients_reindex, Matrix.exp_blockDiagonal, Pi.exp_def]
+    rw [reindex_exp, planeCoefficients_reindex, Matrix.exp_blockDiagonal]
+    let +nondep : NormedAlgebra ℚ ℂ := NormedAlgebra.restrictScalars ℚ ℂ ℂ
+    let hcomplete : CompleteSpace (Matrix SpinIndex SpinIndex ℂ) :=
+      inferInstanceAs (CompleteSpace (SpinIndex → SpinIndex → ℂ))
+    exact congrArg
+      (fun v : ColorIndex 2 → Matrix SpinIndex SpinIndex ℂ => Matrix.blockDiagonal v)
+      (Pi.exp_def (fun _ : ColorIndex 2 => spinPlaneCoefficient M i t))
   have hentry := congrArg
     (fun C : Matrix (SpinIndex × ColorIndex 2) (SpinIndex × ColorIndex 2) ℂ => C (a, A) (b, B)) h
+  change NormedSpace.exp (planeCoefficients M i t)
+    (pairedLabelEquiv (a, A)) (pairedLabelEquiv (b, B)) = _ at hentry
   simpa only [Matrix.blockDiagonal_apply] using hentry
 
 #print axioms planeCoefficients_reindex

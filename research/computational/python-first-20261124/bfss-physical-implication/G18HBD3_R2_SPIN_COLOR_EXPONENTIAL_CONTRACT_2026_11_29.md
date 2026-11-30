@@ -1,0 +1,7 @@
+# G18HBD3 R2 spin/color exponential proof repair
+
+November 29, 2026 Pacific. Baseline `c32e50fdbffddfa70a904f4cca33a35ada0a88d6`. **STAGED_UNTESTED.** The [R1 diagnosis](G18HBD3_R1_RED_DIAGNOSIS_2026_11_29.md) records the native failures and archived evidence. The [R1 theorem contract](G18HBD3_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md) supplies the mathematical statement and paired SU(2) scope.
+
+The entrywise proof now uses Lean 4.34.1's supported conditional lemmas and explicit scalar and coefficient map entry lemmas. The exponential proof supplies the scoped matrix operator norm, rational normed algebra and finite product completeness for the spin blocks, then applies the pinned `Pi.exp_def` directly to the block family. The final step exposes the entries of the reindexed matrix before applying the block diagonal formula.
+
+Both public theorem statements and the independent consumer are identical to R1. Candidate source blob `cb8ca8dfa91878befb779b13c92985f1b8fdf77d` and consumer blob `0070745d839701d84e34f334bdff4536ae3158e0`. The [manual workflow](../../../../.github/workflows/bfss-g18hbd3-spin-color-exponential-strict.yml) checks the exact main SHA and 36 frozen pins before building the native source and independent consumer. Qualification requires the same three named allowed-axiom reports. The next source identity after qualification is conjugation of the original paired `theta` operators.
