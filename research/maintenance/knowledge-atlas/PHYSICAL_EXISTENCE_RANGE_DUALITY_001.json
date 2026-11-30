@@ -1317,7 +1317,8 @@
       "evidence_blob": "96bb24515428ac110737ebcc6ab3e42e826f76a9",
       "candidate_revision": "R5",
       "dependents": [
-        "PE-G18HBD18"
+        "PE-G18HBD18",
+        "PE-G18HBD19"
       ],
       "red_history": [
         {
@@ -1449,7 +1450,7 @@
     {
       "id": "PE-G18HBD18",
       "title": "Covariance of the original paired potential supercharge summand",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD15",
         "PE-G18HBD17"
@@ -1464,10 +1465,12 @@
         "FCP.BFSSP3AuxHardyG18HBD18.pairedPotential_covariance",
         "FCP.BFSSP3AuxHardyG18HBD18Independent.original_paired_potential_covariance"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R5_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md",
-      "evidence_blob": "7bccb24a6097392a71091e06500f86c6e4d0538b",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R5_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "ad6dcbfd16bee05718c05d676fcda6adfc11b533",
       "candidate_revision": "R5",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD19"
+      ],
       "red_history": [
         {
           "run_id": 46492183920,
@@ -1505,7 +1508,33 @@
           "workflow_blob": "d7847bcc76ea05fa78e3543b95d19157a01c8a74",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R4_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46510090691,
+      "tested_commit": "1b27517dd6fea2564c7a4c5a79122f58eeabf30e",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R5_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "7bccb24a6097392a71091e06500f86c6e4d0538b"
+    },
+    {
+      "id": "PE-G18HBD19",
+      "title": "Covariance of the full original paired supercharge on the smooth core",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD15",
+        "PE-G18HBD18"
+      ],
+      "scope": "Use the literal charge split and both qualified summand identities to prove full charge covariance under the forward paired plane action. Check the charge reconstructed from the verified source summands independently. This is a smooth-core identity.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD19PairedChargeCovariance.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD19OriginalPairedChargeCovarianceAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD19.pairedCharge_covariance",
+        "FCP.BFSSP3AuxHardyG18HBD19Independent.original_paired_charge_covariance"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_PAIRED_CHARGE_COVARIANCE_CONTRACT_2026_11_30.md",
+      "evidence_blob": "f1783edfe21b87e6347d96b89c4bbc841825efb3",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1588,6 +1617,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD17PotentialEntriesAndOperator.lean": "601087902ba339625942d65dac45f7b62d41d54b",
     "lean/diagnostics/P3AuxHardyG18HBD17PairedPotentialEntriesAndOperatorAudit.lean": "841ad923fd45f0769c0eae719e064e691f6a5a8c",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean": "93e83261a7d2a7cd84306ab7cad4788485a1911e",
-    "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean": "df95874cce57ba2b8cfe427444db94aae0576d75"
+    "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean": "df95874cce57ba2b8cfe427444db94aae0576d75",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD19PairedChargeCovariance.lean": "1e26c734ffbb7245ea3c695ac22450b328624338",
+    "lean/diagnostics/P3AuxHardyG18HBD19OriginalPairedChargeCovarianceAudit.lean": "ef6b368e5b7daba432bfd13439c77e7245852c28"
   }
 }
