@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 54c101bcd6a55f8436f051153cc76c97fc7c4835 HEAD
+            git merge-base --is-ancestor bbba28a29291a7ba9b306dcc627b56cf050de4c2 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -125,9 +125,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md": "c0621d6971fbeb2fd3be29d9aaf6866569958ea3",
               ".github/workflows/bfss-g18hbd9-orbital-smooth-core-pullback-strict.yml": "05bc70296af8b49e3bd54ac7cc29772a0e2ca65d",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_GREEN_QUALIFIED_2026_11_30.md": "fb304bd92521f8329bd632850f8322edfe0b9810",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD10OrbitalCoordinateDerivative.lean": "0594b0501e8f9105a0dec8fb76561c702b196c58",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD10OrbitalCoordinateDerivative.lean": "ba3d82a74099b1c19a2d90dfd4cff5367dcaa7ab",
               "lean/diagnostics/P3AuxHardyG18HBD10OriginalCoordinateDerivativeAudit.lean": "7c27a4e09e008dc5a8669b2a57f3bb9f7a351b6d",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_ORBITAL_COORDINATE_DERIVATIVE_CONTRACT_2026_11_30.md": "28c371c162208878138d53948e914d792a0d6638"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_ORBITAL_COORDINATE_DERIVATIVE_CONTRACT_2026_11_30.md": "28c371c162208878138d53948e914d792a0d6638",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_R1_RED_DIAGNOSIS_2026_11_30.md": "6df2ebe5fb1475405abda29f2e566a59dec19a08",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_R2_ORBITAL_COORDINATE_DERIVATIVE_CONTRACT_2026_11_30.md": "b8ae589d34f6978c1da24574519ebe4bec5e0a42"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()

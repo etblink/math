@@ -58,6 +58,7 @@ theorem orbitalPlanePullback_coordinateDerivative (i : SpaceIndex) (t : ℝ) (k 
   have hchain : fderiv ℝ (P f : Boson 2 → Fermion 2) X = T := by
     rw [hfun, fderiv_comp X (f.contDiff.differentiable (by simp)).differentiableAt
       L.differentiableAt, ContinuousLinearMap.fderiv]
+    rfl
   change P (AlgebraData.coordinateDerivative (N := 2) k C f) X =
     ev (∑ l : SpaceIndex, (↑(realSpatialPlaneRotation i t l k) : ℂ) •
       AlgebraData.coordinateDerivative (N := 2) l C (P f))
