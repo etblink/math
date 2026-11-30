@@ -1,0 +1,7 @@
+# G18HBD18 paired potential covariance contract
+
+November 30, 2026 Pacific. Baseline `0939a3731e723e080287834b6ff9abd55c8c2b94`. **STAGED_UNTESTED.** [G18HBD17 R1](G18HBD17_R1_GREEN_QUALIFIED_2026_11_30.md) qualifies the spinor coefficient contraction and the transformation of the original fermion-after-two-position composition.
+
+G18HBD18 binds the literal second sum of the source charge to the already qualified paired potential map. It proves the alternative split for variable rank and uses cancellation with the qualified G18HBD15 split at SU(2). On evaluation, a typed linear map distributes over the six sums. The covariance proof holds the three colors fixed, uses the same finite-sum lemma as the kinetic proof, and restores the color sums. It keeps the source half-factor, color structure constants and matrix and operator index order. The independent consumer restates the original potential and proves its agreement before specializing to the paired data.
+
+Source blob `63f332291ac8752d13c93a0a09a2ac3f57658ed5` and independent consumer blob `df95874cce57ba2b8cfe427444db94aae0576d75`. The [strict workflow](../../../../.github/workflows/bfss-g18hbd18-paired-potential-covariance-strict.yml) checks the exact main SHA, 136 frozen pins, the three-entry blob manifest, the native build, the independent audit and three named axiom reports. The subsequent step joins kinetic and potential covariance for the full charge on the smooth core.

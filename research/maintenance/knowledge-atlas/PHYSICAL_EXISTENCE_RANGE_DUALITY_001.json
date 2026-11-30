@@ -1316,7 +1316,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_GREEN_QUALIFIED_2026_11_30.md",
       "evidence_blob": "96bb24515428ac110737ebcc6ab3e42e826f76a9",
       "candidate_revision": "R5",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD18"
+      ],
       "red_history": [
         {
           "run_id": 46453184278,
@@ -1416,7 +1418,7 @@
     {
       "id": "PE-G18HBD17",
       "title": "Original potential gammaTwo entries and composed operator",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD11",
         "PE-G18HBD12",
@@ -1433,8 +1435,37 @@
         "FCP.BFSSP3AuxHardyG18HBD17Independent.original_paired_potential_entry",
         "FCP.BFSSP3AuxHardyG18HBD17Independent.original_paired_potential_operator"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_POTENTIAL_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md",
-      "evidence_blob": "350dfd4f7dcac9d29be2a96097c8701ce2798246",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "04e2a2c4cd7380e6603bc88dcad8bed9642d9800",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD18"
+      ],
+      "run_id": 46488886831,
+      "tested_commit": "0939a3731e723e080287834b6ff9abd55c8c2b94",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_POTENTIAL_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "350dfd4f7dcac9d29be2a96097c8701ce2798246"
+    },
+    {
+      "id": "PE-G18HBD18",
+      "title": "Covariance of the original paired potential supercharge summand",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD15",
+        "PE-G18HBD17"
+      ],
+      "scope": "Bind the literal second summand and assemble the full covariance by holding the three color indices fixed, contracting the spatial and spin sums, and restoring the color sum. Check the literal formula independently.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD18.pairedPotential_eq_literalPotential",
+        "FCP.BFSSP3AuxHardyG18HBD18.pairedPotential_covariance",
+        "FCP.BFSSP3AuxHardyG18HBD18Independent.original_paired_potential_covariance"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md",
+      "evidence_blob": "b29d3bccf2612bb432a1e8d88945589783b2b5b9",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1517,6 +1548,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean": "e23c92f044d9d263fa048ec1173ff19522be7a70",
     "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean": "520b7e809380153ad1727820e8440ac07af4abe8",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD17PotentialEntriesAndOperator.lean": "601087902ba339625942d65dac45f7b62d41d54b",
-    "lean/diagnostics/P3AuxHardyG18HBD17PairedPotentialEntriesAndOperatorAudit.lean": "841ad923fd45f0769c0eae719e064e691f6a5a8c"
+    "lean/diagnostics/P3AuxHardyG18HBD17PairedPotentialEntriesAndOperatorAudit.lean": "841ad923fd45f0769c0eae719e064e691f6a5a8c",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean": "63f332291ac8752d13c93a0a09a2ac3f57658ed5",
+    "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean": "df95874cce57ba2b8cfe427444db94aae0576d75"
   }
 }
