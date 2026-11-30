@@ -1054,7 +1054,8 @@
       "candidate_revision": "R1",
       "dependents": [
         "PE-G18HBD8",
-        "PE-G18HBD13"
+        "PE-G18HBD13",
+        "PE-G18HBD22"
       ],
       "run_id": 46374699939,
       "tested_commit": "3cab0dd2bd04a08c849bd095ad5e41ceb7343f44",
@@ -1321,7 +1322,8 @@
       "candidate_revision": "R5",
       "dependents": [
         "PE-G18HBD18",
-        "PE-G18HBD19"
+        "PE-G18HBD19",
+        "PE-G18HBD22"
       ],
       "red_history": [
         {
@@ -1538,7 +1540,8 @@
       "evidence_blob": "b78331b10559cd1069a01fbfd57fa31de4bf76a0",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD21"
+        "PE-G18HBD21",
+        "PE-G18HBD22"
       ],
       "run_id": 46516193293,
       "tested_commit": "bfd51467795d165b2d22caf3754a1160e42a09f0",
@@ -1570,7 +1573,8 @@
       "evidence_blob": "4f735183af46d969ed666690b4dba71a1d8912fd",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18HBD21"
+        "PE-G18HBD21",
+        "PE-G18HBD22"
       ],
       "red_history": [
         {
@@ -1591,7 +1595,7 @@
     {
       "id": "PE-G18HBD21",
       "title": "Inverse plane pullback of the original closed joint charge graph",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD19",
         "PE-G18HBD20"
@@ -1607,10 +1611,12 @@
         "FCP.BFSSP3AuxHardyG18HBD21.pairedPlaneGraphPullback_closed",
         "FCP.BFSSP3AuxHardyG18HBD21Independent.original_paired_closed_graph_pullback"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R3_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md",
-      "evidence_blob": "4365263c0c0621948641ed2eeaef2218f13b2ae4",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R3_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "567fcf323c5e98e647e46029b0e704da4a92e05c",
       "candidate_revision": "R3",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD22"
+      ],
       "red_history": [
         {
           "run_id": 46527206944,
@@ -1630,7 +1636,38 @@
           "workflow_blob": "edc2a6ac4a90b9c7d3651539019f74e9d0cff3f6",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R2_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46533449161,
+      "tested_commit": "37a740297b4384a8d01ec8803aec9baa5f005786",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R3_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "4365263c0c0621948641ed2eeaef2218f13b2ae4"
+    },
+    {
+      "id": "PE-G18HBD22",
+      "title": "Forward plane action on the original closed joint charge graph",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD7",
+        "PE-G18HBD15",
+        "PE-G18HBD19",
+        "PE-G18HBD20",
+        "PE-G18HBD21"
+      ],
+      "scope": "Contract the verified smooth covariance against the forward spin matrix using orthogonality, use the embedded forward Hilbert action on the core graph, and extend preservation to the original closed graph by continuity.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD22PairedClosedGraphPushforward.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD22OriginalPairedClosedGraphPushforwardAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD22.pairedPlaneGraphPushforward_continuous",
+        "FCP.BFSSP3AuxHardyG18HBD22.pairedPlaneGraphPushforward_core",
+        "FCP.BFSSP3AuxHardyG18HBD22.pairedPlaneGraphPushforward_closed",
+        "FCP.BFSSP3AuxHardyG18HBD22Independent.original_paired_closed_graph_pushforward"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_PAIRED_CLOSED_GRAPH_PUSHFORWARD_CONTRACT_2026_11_30.md",
+      "evidence_blob": "58a0173bbb17bccbe602c8540186bc4a24e2cccb",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1719,6 +1756,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean": "7aa77db98a60cf7d4b4d752a840f9a6c9b380112",
     "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "155d0ea0ae80959bab91a4a01d16e0b8dd642d12",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD21PairedClosedGraphPullback.lean": "a81f663ef8dcb2b791baaf0e205fcf279b8e2ecc",
-    "lean/diagnostics/P3AuxHardyG18HBD21OriginalPairedClosedGraphPullbackAudit.lean": "71a3ba570435779fea3832a490997f3ceabbf39e"
+    "lean/diagnostics/P3AuxHardyG18HBD21OriginalPairedClosedGraphPullbackAudit.lean": "71a3ba570435779fea3832a490997f3ceabbf39e",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD22PairedClosedGraphPushforward.lean": "46685088f3924707b01d710f6b509b1e24055e68",
+    "lean/diagnostics/P3AuxHardyG18HBD22OriginalPairedClosedGraphPushforwardAudit.lean": "689aa14da03e68e979dd0cd0288386508fb3f0af"
   }
 }
