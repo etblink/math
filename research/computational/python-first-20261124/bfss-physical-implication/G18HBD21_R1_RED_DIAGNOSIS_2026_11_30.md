@@ -1,0 +1,7 @@
+# G18HBD21 R1 closed-graph pullback continuity failure
+
+November 30, 2026 Pacific. **RED.** [Run #46527206944](https://github.com/etblink/math/actions/runs/46527206944), [job 142231286046](https://github.com/etblink/math/actions/runs/46527206944/job/142231286046), tested main commit `4d148a6f437492bf603097caf13de2be9ffb2027`.
+
+Exact preflight and pinned Lean and Mathlib restoration passed. The native build reached its final target (9057/9057). The only reported error was a type mismatch in the composition of the inverse Hilbert action with the charge-coordinate projection at line 35. `pairedPlaneGraphPullback_core` reported exactly `propext`, `Classical.choice` and `Quot.sound`. The continuity root and the closed-graph root that depends on it included `sorryAx` after the failed proof. The independent audit did not run.
+
+The [original Actions artifact 15431106068](https://github.com/etblink/math/actions/runs/46527206944/artifacts/15431106068) and [preserved ZIP](https://chatgpt.com/library?file_id=libfile_e506714d6b9c81918e5b0867df0de9fe&account_id=personal) have SHA-256 `1dcb407a87cb27930ae3ef020860bbf160c93d3b618248ea351e8e18b63e5c1a`. All eight archive entries passed the integrity check. The manifest pins native source `eae278cc226172e97ba7dd0e4ab2829078f564d2`, independent consumer `71a3ba570435779fea3832a490997f3ceabbf39e` and workflow `76010366bbe2ce0fd6b1da885fba39a14f64498e`. The [original decoded job log](G18HBD21_R1_original_job_142231286046.log) is Git blob `a9579cb8d599852137c23639f5bfe7fc46fe868a`.

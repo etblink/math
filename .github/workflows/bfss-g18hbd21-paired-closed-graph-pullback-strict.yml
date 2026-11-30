@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 029963157d8e496bf3681654ebca8cfd45aedc5d HEAD
+            git merge-base --is-ancestor 4d148a6f437492bf603097caf13de2be9ffb2027 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -206,11 +206,13 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "912e088414f365ccb83e3493ba00db6e81b0ae4f",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R1_RED_DIAGNOSIS_2026_11_30.md": "f84e3b7eb2d80b81aea5ae38e966767e9b5a748e",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "898e22d492f4dbc17d92ecd621bea5cbd85670d3",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD21PairedClosedGraphPullback.lean": "eae278cc226172e97ba7dd0e4ab2829078f564d2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD21PairedClosedGraphPullback.lean": "ffe9ce37411a7aa83f694e5bfb199ed307a222d3",
               "lean/diagnostics/P3AuxHardyG18HBD21OriginalPairedClosedGraphPullbackAudit.lean": "71a3ba570435779fea3832a490997f3ceabbf39e",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_GREEN_QUALIFIED_2026_11_30.md": "4f735183af46d969ed666690b4dba71a1d8912fd",
               ".github/workflows/bfss-g18hbd20-paired-plane-l2-action-strict.yml": "f02dcee82574f67eca49f3bdd880f7966bd64c38",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md": "e7699f9522f90cc9487e7ef3e0a531d87fc9f1e5"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md": "e7699f9522f90cc9487e7ef3e0a531d87fc9f1e5",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R1_RED_DIAGNOSIS_2026_11_30.md": "4d81ce671e848f80afc7b586c644afcae1cf58bc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R2_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md": "7e112693d81285d2fab0d1382981832f22993f1f"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

@@ -32,7 +32,12 @@ theorem pairedPlaneGraphPullback_continuous (i : SpaceIndex) (t : ℝ) :
   unfold pairedPlaneGraphPullback
   refine (hU.comp continuous_fst).prodMk (continuous_pi fun α => ?_)
   refine continuous_finsetSum Finset.univ fun ν _ => ?_
-  exact continuous_const.smul (hU.comp ((continuous_apply ν).comp continuous_snd))
+  have hsnd : Continuous (fun p : PairedGraphCarrier => p.2) := continuous_snd
+  have heval : Continuous (fun y : SpinIndex → FullL2 2 => y ν) := continuous_apply ν
+  have hcoord : Continuous (fun p : PairedGraphCarrier => p.2 ν) := heval.comp hsnd
+  have hinv : Continuous (fun p : PairedGraphCarrier =>
+      (pairedPlaneL2Action i t).symm (p.2 ν)) := hU.comp hcoord
+  exact continuous_const.smul hinv
 
 set_option maxRecDepth 4096 in
 theorem pairedPlaneGraphPullback_core (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ) :
