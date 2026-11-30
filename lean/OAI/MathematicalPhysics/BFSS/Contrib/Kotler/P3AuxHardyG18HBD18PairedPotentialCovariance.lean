@@ -74,6 +74,45 @@ private theorem pairedPotential_apply (α : SpinIndex) (f : SmoothCore 2) :
         term u.1 u.2 c b := Finset.sum_comm
     _ = _ := by simp only [Fintype.sum_prod_type]
 
+private abbrev PotentialIndex := SpaceIndex × SpaceIndex × SpinIndex
+
+private def potentialWeight (c : ColorTriple) (α : SpinIndex) (u : PotentialIndex) : ℂ :=
+  (↑(1 / 2 : ℝ) : ℂ) * (↑(pairedAlgebraData.structureConstant c.1 c.2.1 c.2.2) : ℂ) *
+    (↑(pairedAlgebraData.gammaTwo u.1 u.2.1 α u.2.2) : ℂ)
+
+private def potentialTerm (c : ColorTriple) (u : PotentialIndex) (f : SmoothCore 2) :
+    SmoothCore 2 :=
+  pairedAlgebraData.fermionAction u.2.2 c.1
+    (AlgebraData.position (N := 2) u.1 c.2.1 (AlgebraData.position (N := 2) u.2.1 c.2.2 f))
+
+set_option maxRecDepth 4096 in
+private theorem potentialColor_eq_sum (c : ColorTriple) (α : SpinIndex) (f : SmoothCore 2) :
+    potentialColor c α f =
+      ∑ u : PotentialIndex, potentialWeight c α u • potentialTerm c u f := by
+  unfold potentialColor
+  simp only [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro l _
+  apply Finset.sum_congr rfl
+  intro b _
+  unfold potentialWeight potentialTerm
+  rw [Complex.ofReal_mul, Complex.ofReal_mul]
+
+private theorem potential_sum_covariance {I J K E : Type*} [Fintype I] [Fintype J]
+    [Fintype K] [AddCommMonoid E] [Module ℂ E] (W : E →ₗ[ℂ] E)
+    (r : I → ℂ) (s : K → ℂ) (mix : I → J → ℂ) (r' : K → J → ℂ) (x : I → E) (y : J → E)
+    (hop : ∀ i, W (x i) = ∑ j : J, mix i j • y j)
+    (hcoeff : ∀ j, (∑ i : I, r i * mix i j) = ∑ k : K, s k * r' k j) :
+    W (∑ i : I, r i • x i) = ∑ k : K, s k • (∑ j : J, r' k j • y j) := by
+  calc
+    _ = ∑ i : I, r i • (∑ j : J, mix i j • y j) := by
+      simp only [map_sum, map_smul, hop]
+    _ = ∑ j : J, (∑ i : I, r i * mix i j) • y j := refold_weighted_sum r mix y
+    _ = ∑ j : J, (∑ k : K, s k * r' k j) • y j := by simp only [hcoeff]
+    _ = _ := (refold_weighted_sum s r' y).symm
+
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 600000 in
 private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
@@ -86,9 +125,8 @@ private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : 
   let S (a b : SpinIndex) : ℂ := realSpinPlaneRotation pairedAlgebraData i t a b
   let G (k l : SpaceIndex) (a b : SpinIndex) : ℂ := pairedAlgebraData.gammaTwo k l a b
   let d : ℂ := (↑(1 / 2 : ℝ) : ℂ) * (↑(pairedAlgebraData.structureConstant c.1 c.2.1 c.2.2) : ℂ)
-  let X (v : SpinIndex × SpaceIndex × SpaceIndex) : SmoothCore 2 :=
-    pairedAlgebraData.fermionAction v.1 c.1
-      (AlgebraData.position (N := 2) v.2.1 c.2.1 (AlgebraData.position (N := 2) v.2.2 c.2.2 (W f)))
+  let mix (u v : PotentialIndex) : ℂ :=
+    S v.2.2 u.2.2 * (O v.1 u.1 * O v.2.1 u.2.1)
   have hcoeff (a : SpinIndex) (p q : SpaceIndex) :
       (∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ b : SpinIndex,
         (d * G k l α b) * (S a b * (O p k * O q l))) =
@@ -111,50 +149,26 @@ private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : 
         apply Finset.sum_congr rfl
         intro ν _
         ring
-  simp only [potentialColor, Complex.ofReal_mul]
-  change W (∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ b : SpinIndex, (d * G k l α b) •
-      pairedAlgebraData.fermionAction b c.1
-        (AlgebraData.position (N := 2) k c.2.1 (AlgebraData.position (N := 2) l c.2.2 f))) =
-    ∑ ν : SpinIndex, S ν α •
-      (∑ p : SpaceIndex, ∑ q : SpaceIndex, ∑ a : SpinIndex, (d * G p q ν a) • X (a, p, q))
-  calc
-    _ = ∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ b : SpinIndex, (d * G k l α b) •
-        (∑ a : SpinIndex, ∑ p : SpaceIndex, ∑ q : SpaceIndex, (S a b * (O p k * O q l)) • X (a, p, q)) := by
-      simp only [map_sum, map_smul]
-      apply Finset.sum_congr rfl
-      intro k _
-      apply Finset.sum_congr rfl
-      intro l _
-      apply Finset.sum_congr rfl
-      intro b _
-      exact congrArg (fun y : SmoothCore 2 => (d * G k l α b) • y)
-        (paired_potential_operator_intertwining i t b k l c.1 c.2.1 c.2.2 f)
-    _ = ∑ a : SpinIndex, ∑ p : SpaceIndex, ∑ q : SpaceIndex,
-        (∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ b : SpinIndex,
-          (d * G k l α b) * (S a b * (O p k * O q l))) • X (a, p, q) := by
-      simpa only [Fintype.sum_prod_type] using refold_weighted_sum
-        (fun u : SpaceIndex × SpaceIndex × SpinIndex => d * G u.1 u.2.1 α u.2.2)
-        (fun (u : SpaceIndex × SpaceIndex × SpinIndex) (v : SpinIndex × SpaceIndex × SpaceIndex) =>
-          S v.1 u.2.2 * (O v.2.1 u.1 * O v.2.2 u.2.1)) X
-    _ = ∑ a : SpinIndex, ∑ p : SpaceIndex, ∑ q : SpaceIndex,
-        (∑ ν : SpinIndex, S ν α * (d * G p q ν a)) • X (a, p, q) := by
-      simp only [hcoeff]
-    _ = ∑ ν : SpinIndex, S ν α •
-        (∑ a : SpinIndex, ∑ p : SpaceIndex, ∑ q : SpaceIndex, (d * G p q ν a) • X (a, p, q)) := by
-      symm
-      simpa only [Fintype.sum_prod_type] using refold_weighted_sum
-        (fun ν : SpinIndex => S ν α)
-        (fun (ν : SpinIndex) (v : SpinIndex × SpaceIndex × SpaceIndex) => d * G v.2.1 v.2.2 ν v.1) X
-    _ = _ := by
-      apply Finset.sum_congr rfl
-      intro ν _
-      let term (a : SpinIndex) (u : SpaceIndex × SpaceIndex) : SmoothCore 2 :=
-        (d * G u.1 u.2 ν a) • X (a, u.1, u.2)
-      have hswap : (∑ a : SpinIndex, ∑ u : SpaceIndex × SpaceIndex, term a u) =
-          ∑ u : SpaceIndex × SpaceIndex, ∑ a : SpinIndex, term a u :=
-        Finset.sum_comm
-      exact congrArg (fun y : SmoothCore 2 => S ν α • y)
-        (by simpa only [Fintype.sum_prod_type] using hswap)
+  have hOperator (u : PotentialIndex) :
+      W (potentialTerm c u f) =
+        ∑ v : PotentialIndex, mix u v • potentialTerm c v (W f) := by
+    let term (v : PotentialIndex) : SmoothCore 2 := mix u v • potentialTerm c v (W f)
+    calc
+      _ = ∑ a : SpinIndex, ∑ p : SpaceIndex, ∑ q : SpaceIndex, term (p, q, a) := by
+        simpa only [term, mix, S, O, W, potentialTerm] using
+          paired_potential_operator_intertwining i t u.2.2 u.1 u.2.1 c.1 c.2.1 c.2.2 f
+      _ = ∑ a : SpinIndex, ∑ v : SpaceIndex × SpaceIndex, term (v.1, v.2, a) := by
+        simp only [Fintype.sum_prod_type]
+      _ = ∑ v : SpaceIndex × SpaceIndex, ∑ a : SpinIndex, term (v.1, v.2, a) := Finset.sum_comm
+      _ = _ := by simp only [Fintype.sum_prod_type, term]
+  have hWeighted (v : PotentialIndex) :
+      (∑ u : PotentialIndex, potentialWeight c α u * mix u v) =
+        ∑ ν : SpinIndex, S ν α * potentialWeight c ν v := by
+    simpa only [Fintype.sum_prod_type, potentialWeight, mix] using hcoeff v.2.2 v.1 v.2.1
+  simp only [potentialColor_eq_sum]
+  exact potential_sum_covariance W.toLinearMap (potentialWeight c α) (fun ν => S ν α) mix
+    (potentialWeight c) (fun u => potentialTerm c u f) (fun v => potentialTerm c v (W f))
+    hOperator hWeighted
 
 set_option maxRecDepth 4096 in
 /-- Covariance of the complete literal potential on the original paired smooth core. -/

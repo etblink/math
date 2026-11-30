@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 0939a3731e723e080287834b6ff9abd55c8c2b94 HEAD
+            git merge-base --is-ancestor ba62990019d2d65cdc78daa8fc76ab279b6c5908 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -181,11 +181,13 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_GREEN_QUALIFIED_2026_11_30.md": "ceaa094316a506e872ad85e37324967c89e4d658",
               ".github/workflows/bfss-g18hbd16-potential-gammatwo-contraction-strict.yml": "4ac857930199ec8744df7da879fb00baa02ffbb0",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_POTENTIAL_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md": "350dfd4f7dcac9d29be2a96097c8701ce2798246",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean": "63f332291ac8752d13c93a0a09a2ac3f57658ed5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean": "47d036196fab3cfd9f0a4b12b6242a92229c57bb",
               "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean": "df95874cce57ba2b8cfe427444db94aae0576d75",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_R1_GREEN_QUALIFIED_2026_11_30.md": "04e2a2c4cd7380e6603bc88dcad8bed9642d9800",
               ".github/workflows/bfss-g18hbd17-potential-entries-and-operator-strict.yml": "a5f4ed5655e6083b8973a192e4f62ae0781ce247",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "b29d3bccf2612bb432a1e8d88945589783b2b5b9"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "b29d3bccf2612bb432a1e8d88945589783b2b5b9",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R1_RED_DIAGNOSIS_2026_11_30.md": "2515524df36d48701276707ab3c2660baef670cc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R2_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "7ee2919115fe128bdce174ff8edd4d14e9b02474"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

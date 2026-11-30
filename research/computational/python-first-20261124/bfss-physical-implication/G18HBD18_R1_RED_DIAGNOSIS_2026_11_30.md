@@ -1,0 +1,7 @@
+# G18HBD18 R1 potential covariance elaboration failure
+
+November 30, 2026 Pacific. **RED.** [Run #46492183920](https://github.com/etblink/math/actions/runs/46492183920), [job 142107418446](https://github.com/etblink/math/actions/runs/46492183920/job/142107418446), tested main commit `ba62990019d2d65cdc78daa8fc76ab279b6c5908`.
+
+Exact preflight and pinned Lean and Mathlib restoration passed. The native build reached its last target (9054/9054). In `potential_color_covariance`, the `change` at line 115 exhausted 600,000 heartbeats at `whnf`. The goal tried to match two expanded versions of the fixed-color potential on the concrete smooth core. The separate `pairedPotential_eq_literalPotential` reported exactly `propext`, `Classical.choice` and `Quot.sound`. The covariance root reported `sorryAx` after the timeout. The independent consumer did not run.
+
+The [original Actions artifact 15414371000](https://github.com/etblink/math/actions/runs/46492183920/artifacts/15414371000) and the [preserved ZIP](https://chatgpt.com/library?file_id=libfile_55bccb46e0788191b60446b657421642&account_id=personal) have SHA-256 `185c216ee84bceac5366d0194097ab95d8740df4f571e8d49ea74493552a8a3a`. All eight members passed the ZIP integrity check. The tested source, consumer and workflow blobs were `63f332291ac8752d13c93a0a09a2ac3f57658ed5`, `df95874cce57ba2b8cfe427444db94aae0576d75` and `e757a2126f2542b5baf031e3f9da4dffeb8edc3d`. The [original decoded job log](G18HBD18_R1_original_job_142107418446.log) is Git blob `1cb1c1e2e49fca394a437a2c127d4b103e58fe7a`.
