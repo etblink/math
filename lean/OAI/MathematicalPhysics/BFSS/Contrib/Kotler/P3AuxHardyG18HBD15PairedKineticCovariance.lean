@@ -12,7 +12,7 @@ open FCP.BFSSP3AuxHardyG18HBD14
 open scoped BigOperators
 
 /-- The kinetic summand of the source charge, with its original factor and index order. -/
-private def sourceKinetic {N : ℕ} (M : AlgebraData N) (α : SpinIndex) :
+def sourceKinetic {N : ℕ} (M : AlgebraData N) (α : SpinIndex) :
     SmoothCore N →ₗ[ℂ] SmoothCore N :=
   ∑ k : SpaceIndex, ∑ C : ColorIndex N, ∑ b : SpinIndex,
     (-Complex.I * (M.gamma k α b : ℂ)) •

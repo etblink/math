@@ -10,18 +10,25 @@ open FCP.BFSSSU2GaugeG1A FCP.BFSSP3AuxHardyG18HBD7 FCP.BFSSP3AuxHardyG18HBD11
 open FCP.BFSSP3AuxHardyG18HBD15
 open scoped BigOperators
 
-private def sourceKinetic (α : SpinIndex) : SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
-  ∑ k : SpaceIndex, ∑ C : ColorIndex 2, ∑ b : SpinIndex,
-    (-Complex.I * (pairedAlgebraData.gamma k α b : ℂ)) •
-      ((pairedAlgebraData.fermionAction b C).comp (AlgebraData.coordinateDerivative (N := 2) k C))
+private def literalKinetic {N : ℕ} (M : AlgebraData N) (α : SpinIndex) :
+    SmoothCore N →ₗ[ℂ] SmoothCore N :=
+  ∑ k : SpaceIndex, ∑ C : ColorIndex N, ∑ b : SpinIndex,
+    (-Complex.I * (M.gamma k α b : ℂ)) •
+      ((M.fermionAction b C).comp (AlgebraData.coordinateDerivative (N := N) k C))
+
+private theorem sourceKinetic_eq_literalKinetic {N : ℕ} (M : AlgebraData N) (α : SpinIndex) :
+    sourceKinetic M α = literalKinetic M α :=
+  rfl
 
 set_option maxRecDepth 4096 in
 theorem original_paired_kinetic_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
     (α : SpinIndex) (f : SmoothCore 2) :
-    pairedPlaneCoreAction i t (sourceKinetic α f) =
+    pairedPlaneCoreAction i t (literalKinetic pairedAlgebraData α f) =
       ∑ ν : SpinIndex, (↑(realSpinPlaneRotation pairedAlgebraData i t ν α) : ℂ) •
-        sourceKinetic ν (pairedPlaneCoreAction i t f) :=
-  pairedKinetic_covariance i hi t α f
+        literalKinetic pairedAlgebraData ν (pairedPlaneCoreAction i t f) := by
+  have h (ν : SpinIndex) : pairedKinetic ν = literalKinetic pairedAlgebraData ν :=
+    sourceKinetic_eq_literalKinetic pairedAlgebraData ν
+  simpa only [h] using pairedKinetic_covariance i hi t α f
 
 #print axioms original_paired_kinetic_covariance
 end

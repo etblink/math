@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor a9fb45a8d919f06bd5f9e959f982066e47239774 HEAD
+            git merge-base --is-ancestor a7d7fe6f6fff14d60308457df00e1d38dd0912d2 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -152,15 +152,17 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_KINETIC_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md": "f81e0342200bf3941cce4ab4353a2b3ebc157e79",
               ".github/workflows/bfss-g18hbd14-kinetic-entries-and-operator-strict.yml": "b9203e5c6ab44df69bc77c0201ab89d1526bc5ac",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_R1_GREEN_QUALIFIED_2026_11_30.md": "97ec1ea4fba65647d741d2a3e3712ac683de1e14",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean": "07fb035bf0e2b60b3f3b80ba791e3d32d06318aa",
-              "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "10f075e50d1a4832be1049ac98cb5f117af88d84",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean": "72aca86717eee78c01b1708fd8f8fba452f03e01",
+              "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "e3a854a185d71c12281836dbcd1e2ee09f9d5edb",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "b8fd4e131812e1d81971008e69a33011561e1f06",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R1_RED_DIAGNOSIS_2026_11_30.md": "0ef8d0cfa5a3dbdbcafb409b210c43f5b8d98bdd",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R2_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "4a81fa70dfd6939deae1799df2d8ae35ad07bc2f",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R2_RED_DIAGNOSIS_2026_11_30.md": "243d29e80445000d80a21f117f6a68744177dd11",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R3_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "b62e0d2bfa7a3d6fa65298a14b0855f6f968295d",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R3_RED_DIAGNOSIS_2026_11_30.md": "7518d828fed7e8364fbd35d0481258b36971fd12",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "6db70ac58e9061e818cf058442589f71611a6e58"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "6db70ac58e9061e818cf058442589f71611a6e58",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_RED_DIAGNOSIS_2026_11_30.md": "e618507d4364e41e39558a8c22f1ec2293c2a18a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "10c499f2d22b2e1f2381bc7182f64d992529031d"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
