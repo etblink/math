@@ -61,7 +61,8 @@ private theorem plane_majorana_spin_column (i : SpaceIndex) (t : ℝ)
           apply Finset.sum_eq_single_of_mem B (Finset.mem_univ B)
           intro A _ hAB
           dsimp only [f]
-          rw [plane_exp_paired_entry, ite_eq_right hAB, zero_smul]
+          rw [plane_exp_paired_entry, ite_eq_right hAB]
+          exact zero_smul ℂ (sourceNormalizedGamma (pairedLabelEquiv (a, A)))
         _ = _ := by
           dsimp only [f]
           rw [plane_exp_paired_entry, ite_eq_left rfl]

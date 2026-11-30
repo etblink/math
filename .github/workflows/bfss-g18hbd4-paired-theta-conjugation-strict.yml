@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 0b160622605cb710352e6587b6d95932736e15c7 HEAD
+            git merge-base --is-ancestor b1e559bd90b727dcef9947309cc2a3a69b98699b HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -86,9 +86,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "54582b5ee7562409a0f300c8ca2432b9d7f19569",
               ".github/workflows/bfss-g18hbd3-spin-color-exponential-strict.yml": "f74c9ecfb9779c1ddcb86b5d1f7af482cc07ebc0",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_GREEN_QUALIFIED_2026_11_29.md": "b5d340fc634f4ca14d9260f97820f75b14925370",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean": "acbbcbd8322accec64cc2182650eedb92c77ef9d",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean": "3f037a7ecb327512d76484bc3d8490c7e77c5fcd",
               "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "b6f22ee69137f0aa36a143afa0448fac60cc539b"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "b6f22ee69137f0aa36a143afa0448fac60cc539b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R1_RED_DIAGNOSIS_2026_11_29.md": "d8a68f8bc1a22415d0b46e948226075e435103ca",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "f2700c4888965e3ef60587f2efc0bc31f613f940"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
