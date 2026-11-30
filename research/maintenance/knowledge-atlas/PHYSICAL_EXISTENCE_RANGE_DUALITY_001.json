@@ -1109,7 +1109,8 @@
       "candidate_revision": "R2",
       "dependents": [
         "PE-G18HBD10",
-        "PE-G18HBD11"
+        "PE-G18HBD11",
+        "PE-G18HBD12"
       ],
       "red_history": [
         {
@@ -1147,7 +1148,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_R2_GREEN_QUALIFIED_2026_11_30.md",
       "evidence_blob": "9248967515f793889dbd9b1ba0bb74db940d47cc",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD12"
+      ],
       "red_history": [
         {
           "run_id": 46384799958,
@@ -1166,12 +1169,12 @@
     {
       "id": "PE-G18HBD11",
       "title": "Original paired orbital and fermion plane action on the smooth core",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD4",
         "PE-G18HBD9"
       ],
-      "scope": "Realize the original orbital and fermion plane isometries together as a complex-linear equivalence on SmoothCore 2. Check both evaluations and the original paired fermionAction intertwining with the exact spin column.",
+      "scope": "Strict complex-linear equivalence of the original SmoothCore 2 with both original orbital and fermion plane isometries, and original paired fermionAction intertwining by the exact spin column.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD11PairedSmoothCoreAction.lean",
         "lean/diagnostics/P3AuxHardyG18HBD11OriginalSmoothCoreActionAudit.lean"
@@ -1183,8 +1186,38 @@
         "FCP.BFSSP3AuxHardyG18HBD11Independent.original_paired_core_plane_evaluation",
         "FCP.BFSSP3AuxHardyG18HBD11Independent.original_paired_core_fermion_rotation"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD11_PAIRED_SMOOTH_CORE_ACTION_CONTRACT_2026_11_30.md",
-      "evidence_blob": "9c328fda366bff19283ae5bbfbf73ab4f75579a5",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD11_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "397826365cacee4222522f4c276edf63a46f92b4",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD12"
+      ],
+      "run_id": 46405995853,
+      "tested_commit": "0da4dde6c9fbb0d7f4922bce8603cdd95466cb57",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD11_PAIRED_SMOOTH_CORE_ACTION_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "9c328fda366bff19283ae5bbfbf73ab4f75579a5"
+    },
+    {
+      "id": "PE-G18HBD12",
+      "title": "Original position and derivative intertwining for the combined paired plane action",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD9",
+        "PE-G18HBD10",
+        "PE-G18HBD11"
+      ],
+      "scope": "Commute the original position and derivative through fiber postcomposition and lift the qualified orbital identities to the combined action with the exact same-color spatial column.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD12PairedCoreOrbitalIntertwining.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD12OriginalCoreOrbitalIntertwiningAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD12.pairedPlaneCoreAction_position",
+        "FCP.BFSSP3AuxHardyG18HBD12.pairedPlaneCoreAction_coordinateDerivative",
+        "FCP.BFSSP3AuxHardyG18HBD12Independent.original_paired_core_orbital_columns"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD12_PAIRED_CORE_ORBITAL_INTERTWINING_CONTRACT_2026_11_30.md",
+      "evidence_blob": "164652d76415feab09447b0391d989cc56ea11bc",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1255,6 +1288,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD10OrbitalCoordinateDerivative.lean": "ba3d82a74099b1c19a2d90dfd4cff5367dcaa7ab",
     "lean/diagnostics/P3AuxHardyG18HBD10OriginalCoordinateDerivativeAudit.lean": "7c27a4e09e008dc5a8669b2a57f3bb9f7a351b6d",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD11PairedSmoothCoreAction.lean": "4f3bc1ebcca06e22078fb0ac5de88b067cb247e5",
-    "lean/diagnostics/P3AuxHardyG18HBD11OriginalSmoothCoreActionAudit.lean": "1ca8b362b244de8ab742daab58505b876a1d6637"
+    "lean/diagnostics/P3AuxHardyG18HBD11OriginalSmoothCoreActionAudit.lean": "1ca8b362b244de8ab742daab58505b876a1d6637",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD12PairedCoreOrbitalIntertwining.lean": "220eb2ab657f8bbae322ff28b5b49cb71bb3104b",
+    "lean/diagnostics/P3AuxHardyG18HBD12OriginalCoreOrbitalIntertwiningAudit.lean": "812eb165e25a12794f59cca141d14a867a95df5e"
   }
 }

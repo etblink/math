@@ -1,0 +1,9 @@
+# G18HBD12 original paired core orbital intertwining
+
+November 30, 2026 Pacific. Baseline `0da4dde6c9fbb0d7f4922bce8603cdd95466cb57`. **STAGED_UNTESTED.** [G18HBD9](G18HBD9_R2_GREEN_QUALIFIED_2026_11_30.md) and [G18HBD10](G18HBD10_R2_GREEN_QUALIFIED_2026_11_30.md) give the position and derivative identities for the orbital pullback. [G18HBD11](G18HBD11_R1_GREEN_QUALIFIED_2026_11_30.md) supplies the original combined action and fermion intertwining.
+
+The original coordinate multiplication commutes with postcomposition by the source plane unitary by complex linearity. The original coordinate derivative commutes with the same postcomposition by the real Fréchet chain rule for a constant continuous linear map, following the corresponding source proof in `Core.lean`. A shared finite-sum argument carries the orbital identities through both commutations. The paired consumer checks both operators on the exact combined action, with the same forward spatial column in each case.
+
+Candidate source blob `220eb2ab657f8bbae322ff28b5b49cb71bb3104b` and consumer blob `812eb165e25a12794f59cca141d14a867a95df5e`. [Source](../../../../lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD12PairedCoreOrbitalIntertwining.lean) · [Independent consumer](../../../../lean/diagnostics/P3AuxHardyG18HBD12OriginalCoreOrbitalIntertwiningAudit.lean) · [Manual workflow](../../../../.github/workflows/bfss-g18hbd12-paired-core-orbital-intertwining-strict.yml). Qualification requires exact main SHA, 92 frozen pins, native build, independent consumer and three exact allowed-axiom reports.
+
+This brings the position, derivative and fermion identities onto the same action for the kinetic and potential charge contractions. The original charge covariance and its extension to the physical closed graph remain downstream.
