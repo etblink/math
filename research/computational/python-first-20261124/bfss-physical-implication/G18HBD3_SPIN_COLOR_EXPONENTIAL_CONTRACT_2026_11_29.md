@@ -1,0 +1,9 @@
+# G18HBD3 — spin/color blocks of the source coefficient exponential
+
+November 29, 2026 Pacific. Baseline `5553d91c8f2acb8fdb433e175e1dcf3ad90ab297`. **STAGED_UNTESTED.** The [G18HBD2 qualification](G18HBD2_R1_GREEN_QUALIFIED_2026_11_29.md) gives original paired Majorana conjugation with D1's 48-label coefficient exponential.
+
+G18G gives the exact real coefficient entry in the original paired labels. D3 uses that entry to identify D1's scaled complex matrix after reindexing as one copy of the same spin generator per color. The reindexing ring equivalence preserves the exponential by continuity. Mathlib's `Matrix.exp_blockDiagonal` then identifies the entry at `(a,A),(b,B)` with the exponential of the original scaled complex spin generator at `a,b` when `A = B`, and zero otherwise.
+
+The independent consumer checks this entry formula on the original paired SU(2) algebra data for all plane indices, real angles and spin/color labels. The proof works entirely with coefficient matrices. The next join is to use the entry formula in D2 conjugation and translate it to the original `theta` operators used by the differential charges.
+
+Candidate source blob `7e089442fe9c153f5f7ce8b78035d3fb0b08fbdf` and independent consumer blob `0070745d839701d84e34f334bdff4536ae3158e0`. [Source](../../../../lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean) · [Independent consumer](../../../../lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean) · [Manual workflow](../../../../.github/workflows/bfss-g18hbd3-spin-color-exponential-strict.yml). Qualification requires the exact main SHA, frozen source pins, native build, independent consumer and exact allowed-only axiom reports for the three named roots. The compact reduction, original closed-domain Hardy bound and literal trial still need integrated native binding.

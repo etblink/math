@@ -539,7 +539,8 @@
       "dependents": [
         "PE-G18H",
         "PE-G18HA",
-        "PE-G18HB"
+        "PE-G18HB",
+        "PE-G18HBD3"
       ],
       "red_history": [
         {
@@ -833,7 +834,8 @@
       "evidence_blob": "dc2ec934cb9ffc3c2e3d772921b34ad00a2d7af5",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD2"
+        "PE-G18HBD2",
+        "PE-G18HBD3"
       ],
       "run_id": 46344069583,
       "tested_commit": "36bab72de9e8968d2947f908946b8c8dc0e8fb6d",
@@ -843,12 +845,12 @@
     {
       "id": "PE-G18HBD2",
       "title": "Original plane unitary conjugation of the normalized Majoranas",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD0",
         "PE-G18HBD1"
       ],
-      "scope": "Cancel the original plane unitary on the right in the verified finite intertwining equation and specialize the original paired Source48 family. The coefficient is the literal 48-label matrix exponential. Its spin/color block identification and charge-domain covariance remain open.",
+      "scope": "Strict native conjugation of the original normalized Majoranas by the original plane unitary, independently checked on paired SU(2) data for all real angles and plane indices. The coefficient is the literal 48-label matrix exponential; the spin/color entry identity and charge-domain covariance remain downstream.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean",
         "lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean"
@@ -858,8 +860,35 @@
         "FCP.BFSSP3AuxHardyG18HBD2.plane_majorana_conjugation",
         "FCP.BFSSP3AuxHardyG18HBD2Independent.paired_plane_majorana_conjugation"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_ORIGINAL_MAJORANA_CONJUGATION_CONTRACT_2026_11_29.md",
-      "evidence_blob": "0f32a09031f472c9321422c63b371c1eae8ab14b",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_R1_GREEN_QUALIFIED_2026_11_29.md",
+      "evidence_blob": "0c102b38cbf2cd66b23c644fb329b736fe0904fa",
+      "candidate_revision": "R1",
+      "dependents": [],
+      "run_id": 46354719682,
+      "tested_commit": "5553d91c8f2acb8fdb433e175e1dcf3ad90ab297",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_ORIGINAL_MAJORANA_CONJUGATION_CONTRACT_2026_11_29.md",
+      "candidate_contract_blob": "0f32a09031f472c9321422c63b371c1eae8ab14b"
+    },
+    {
+      "id": "PE-G18HBD3",
+      "title": "Spin/color blocks of the original plane coefficient exponential",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18G",
+        "PE-G18HBD1"
+      ],
+      "scope": "Identify the scaled original coefficient after paired reindexing and prove the exact block-diagonal entry formula for its exponential. The paired SU(2) consumer checks the formula for arbitrary spin/color labels and real angle.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD3.planeCoefficients_reindex",
+        "FCP.BFSSP3AuxHardyG18HBD3.plane_exp_paired_entry",
+        "FCP.BFSSP3AuxHardyG18HBD3Independent.paired_plane_exp_entry"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md",
+      "evidence_blob": "530c02d12f07b18d9ba079d777de76e2853410b4",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -911,6 +940,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD1OriginalScaledCommutator.lean": "49a67611c63b955ffababe188cbafa3792f8d576",
     "lean/diagnostics/P3AuxHardyG18HBD1PairedFiniteIntertwiningAudit.lean": "ae3aa9ed9d2c484f6801dfa855136a3b91ecfa92",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean": "8b54255c710ee104d3799f9cfce9524256f01bbc",
-    "lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean": "3a2241ea9869dc2d0ed1d698fcbe96dd5b6c9887"
+    "lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean": "3a2241ea9869dc2d0ed1d698fcbe96dd5b6c9887",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "7e089442fe9c153f5f7ce8b78035d3fb0b08fbdf",
+    "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0"
   }
 }
