@@ -1,0 +1,7 @@
+# G18HBD20 R1 original Hilbert-space plane action namespace failure
+
+November 30, 2026 Pacific. **RED.** [Run #46519733487](https://github.com/etblink/math/actions/runs/46519733487), [job 142204934239](https://github.com/etblink/math/actions/runs/46519733487/job/142204934239), tested main commit `5790bbcf0b39aaa388ffa4c04748919bd7c88804`.
+
+The exact preflight and pinned Lean and Mathlib restoration passed. The native source first failed on an unresolved `coreToL2` at line 18. `coreToL2`, `coreToL2_inner`, `coreToL2_dense` and `coreToL2_ae` are declared inside `OAI.BFSSQuantum.AlgebraData` in the pinned `Core.lean` blob `9882359ced78b0a3bd7e2f057974bd0a031b3e60`. The native build stopped and the independent audit did not run.
+
+The [original Actions artifact 15426414497](https://github.com/etblink/math/actions/runs/46519733487/artifacts/15426414497) and [preserved ZIP](https://chatgpt.com/library?file_id=libfile_d79f6e8739848191bc4633bb16846a4b&account_id=personal) have SHA-256 `1db4d2b314b64200ad2ae595c52b31b38d0b92ccede8e58aa3a1d7c74743e30c`. All eight members passed the ZIP integrity check. The manifest records native source `427a67d3b6292a2f360fc7f6c9964fa75111e209`, independent consumer `3af87a9d69e820b27dadc943dd474bc7a2cb5e68` and workflow `c5c697c4798b1244f3566c857a38908d750b62e5`. The [original decoded job log](G18HBD20_R1_original_job_142204934239.log) is Git blob `795d4682a8d784889d595166a3431437e0616166`.

@@ -9,6 +9,7 @@ set_option warningAsError true
 namespace FCP.BFSSP3AuxHardyG18HBD20
 noncomputable section
 open MeasureTheory OAI.BFSSQuantum
+open OAI.BFSSQuantum.AlgebraData (coreToL2 coreToL2_inner coreToL2_dense)
 open FCP.BFSSSU2GaugeG1A FCP.BFSSP3AuxHardyG18G
 open FCP.BFSSP3AuxHardyG18HBD8 FCP.BFSSP3AuxHardyG18HBD11
 

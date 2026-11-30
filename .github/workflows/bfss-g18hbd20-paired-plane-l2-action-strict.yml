@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor bfd51467795d165b2d22caf3754a1160e42a09f0 HEAD
+            git merge-base --is-ancestor 5790bbcf0b39aaa388ffa4c04748919bd7c88804 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -199,11 +199,13 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R5_GREEN_QUALIFIED_2026_11_30.md": "ad6dcbfd16bee05718c05d676fcda6adfc11b533",
               ".github/workflows/bfss-g18hbd18-paired-potential-covariance-strict.yml": "3c5cb77e5c39d537172ce12e9480f28b348d4817",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_PAIRED_CHARGE_COVARIANCE_CONTRACT_2026_11_30.md": "f1783edfe21b87e6347d96b89c4bbc841825efb3",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean": "427a67d3b6292a2f360fc7f6c9964fa75111e209",
-              "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "3af87a9d69e820b27dadc943dd474bc7a2cb5e68",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean": "7aa77db98a60cf7d4b4d752a840f9a6c9b380112",
+              "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "155d0ea0ae80959bab91a4a01d16e0b8dd642d12",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_R1_GREEN_QUALIFIED_2026_11_30.md": "b78331b10559cd1069a01fbfd57fa31de4bf76a0",
               ".github/workflows/bfss-g18hbd19-paired-charge-covariance-strict.yml": "2246fd27af50ad87597be075871f2d4d7376dd46",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "912e088414f365ccb83e3493ba00db6e81b0ae4f"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "912e088414f365ccb83e3493ba00db6e81b0ae4f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R1_RED_DIAGNOSIS_2026_11_30.md": "f84e3b7eb2d80b81aea5ae38e966767e9b5a748e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "898e22d492f4dbc17d92ecd621bea5cbd85670d3"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
