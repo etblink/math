@@ -17,9 +17,10 @@ private theorem weighted_gamma_product (G : SpaceIndex → SpinMatrix)
     (r s : SpaceIndex → ℂ) :
     (∑ k : SpaceIndex, r k • G k) * (∑ l : SpaceIndex, s l • G l) =
       ∑ k : SpaceIndex, ∑ l : SpaceIndex, (r k * s l) • (G k * G l) := by
-  simp only [Matrix.sum_mul, Matrix.mul_sum]
+  rw [Matrix.sum_mul]
   apply Finset.sum_congr rfl
   intro k _
+  rw [Matrix.mul_sum]
   apply Finset.sum_congr rfl
   intro l _
   rw [smul_mul_assoc, mul_smul_comm, smul_smul]
