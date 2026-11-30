@@ -1,0 +1,11 @@
+# G18HBD1 — original scaled Majorana commutator
+
+November 29, 2026 Pacific. Baseline `15e9b24a6f95a8bbd6f8bf0411029da9128e7632`. **STAGED_UNTESTED.** The [qualified D0 test](G18HBD0_R1_GREEN_QUALIFIED_2026_11_29.md) gives the native exponential application with an explicit scaled premise. D1 supplies that premise on the literal G18G plane and checks the join separately in the paired consumer.
+
+- On abstract native `Fermion 2` operator inputs, convert the real coefficient column with qualified [W0C2B0N](../../../quantum-information/BFSS_QIT_SCC_W0C2B0N_R1_GREEN_44260119108_ACCEPTANCE_2026_11_17.md). Invoke `G18HA.scale_commutator_op` directly at the native carrier, as D0 bound the carrier before applying the exponential lemma. The only coefficient conversion in the goal is the entrywise identification of W0C2B0N's complexification and matrix scalar multiplication.
+- Specialize to G18G's original real commutator with its literal `planeK`, `planeMatrix`, and normalized Majoranas. Keep the original angle scaling and label order. There is no repeat of R6's backwards `smul_sub` rewrite on the original carrier.
+- The independently importing consumer uses the new premise with D0 on original paired SU(2) data. It asks for finite intertwining without a supplied commutator. The source build explicitly builds both modules needed by that consumer.
+
+The exact source and consumer blobs are `49a67611c63b955ffababe188cbafa3792f8d576` and `ae3aa9ed9d2c484f6801dfa855136a3b91ecfa92`. The D0 acceptance record is `52c1d7857904fda4c58b2b7b3832bb38fa70bb63`. The manual workflow pins those files, the qualified donors and their verified evidence, and the existing environment. It requires the two new native axiom reports and the independent paired report. The local recursion setting and heartbeat budget match D0.
+
+If the abstract-operand proof fails, review the matrix-entry conversion or carrier application in that declaration. If it passes and the concrete application fails, the remaining discrepancy lies in that specialization. If the gate passes, the literal paired finite intertwining result can be reused for conjugation and the subsequent charge-domain binding. G18HB R1–R6 remain archived RED attempts. An integrated existence qualification still requires compact-flow and Hardy source binding and the literal finite certificate.
