@@ -17,6 +17,7 @@ def pairedKinetic (α : SpinIndex) : SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
     (-Complex.I * (pairedAlgebraData.gamma k α b : ℂ)) •
       ((pairedAlgebraData.fermionAction b C).comp (AlgebraData.coordinateDerivative (N := 2) k C))
 
+set_option maxRecDepth 4096 in
 /-- Expose the kinetic summand of the actual source charge without modifying the potential. -/
 theorem paired_charge_eq_kinetic_add (α : SpinIndex) :
     pairedAlgebraData.charge α = pairedKinetic α +
@@ -43,9 +44,21 @@ private def kineticColor (C : ColorIndex 2) (α : SpinIndex) (f : SmoothCore 2) 
   ∑ k : SpaceIndex, ∑ b : SpinIndex, (-Complex.I * (pairedAlgebraData.gamma k α b : ℂ)) •
     pairedAlgebraData.fermionAction b C (AlgebraData.coordinateDerivative (N := 2) k C f)
 
+set_option maxRecDepth 4096 in
 private theorem pairedKinetic_apply (α : SpinIndex) (f : SmoothCore 2) :
     pairedKinetic α f = ∑ C : ColorIndex 2, kineticColor C α f := by
-  simp only [pairedKinetic, kineticColor, sum_apply, LinearMap.smul_apply, LinearMap.comp_apply]
+  let ev : (SmoothCore 2 →ₗ[ℂ] SmoothCore 2) →ₗ[ℂ] SmoothCore 2 :=
+    { toFun := fun L => L f
+      map_add' := fun L T => rfl
+      map_smul' := fun c L => rfl }
+  let term (k : SpaceIndex) (C : ColorIndex 2) (b : SpinIndex) : SmoothCore 2 :=
+    (-Complex.I * (pairedAlgebraData.gamma k α b : ℂ)) •
+      pairedAlgebraData.fermionAction b C (AlgebraData.coordinateDerivative (N := 2) k C f)
+  change ev (pairedKinetic α) = _
+  unfold pairedKinetic
+  simp only [map_sum ev, map_smul ev]
+  change (∑ k : SpaceIndex, ∑ C : ColorIndex 2, ∑ b : SpinIndex, term k C b) =
+    ∑ C : ColorIndex 2, ∑ k : SpaceIndex, ∑ b : SpinIndex, term k C b
   exact Finset.sum_comm
 
 set_option maxRecDepth 4096 in
