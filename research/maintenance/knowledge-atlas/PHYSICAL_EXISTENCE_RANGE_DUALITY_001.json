@@ -646,7 +646,8 @@
       "candidate_revision": "R1",
       "dependents": [
         "PE-G18H",
-        "PE-G18HB"
+        "PE-G18HB",
+        "PE-G18HBD5"
       ],
       "run_id": 46313389073,
       "tested_commit": "ec99390ee690daff7d25c4e111a5538ecdb9c511"
@@ -893,7 +894,8 @@
       "evidence_blob": "b5d340fc634f4ca14d9260f97820f75b14925370",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18HBD4"
+        "PE-G18HBD4",
+        "PE-G18HBD5"
       ],
       "red_history": [
         {
@@ -913,12 +915,12 @@
     {
       "id": "PE-G18HBD4",
       "title": "Conjugation of the original paired theta operators by the original plane unitary",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD2",
         "PE-G18HBD3"
       ],
-      "scope": "Use the qualified Majorana conjugation and spin/color entry formula to collapse the paired Source48 sum to the spin column and cancel the original sqrt(2) normalization. The independent consumer uses the literal theta field of pairedAlgebraData.",
+      "scope": "Strictly verified conjugation by the original Fock plane unitary of the literal theta field of pairedAlgebraData into the spin-exponential column at the same color, for all real angles.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean",
         "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean"
@@ -928,8 +930,8 @@
         "FCP.BFSSP3AuxHardyG18HBD4.paired_theta_conjugation",
         "FCP.BFSSP3AuxHardyG18HBD4Independent.original_paired_theta_spin_column"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md",
-      "evidence_blob": "f2700c4888965e3ef60587f2efc0bc31f613f940",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_GREEN_QUALIFIED_2026_11_29.md",
+      "evidence_blob": "12e9b7831ae4498ce759afacafdaeba3f0780f3c",
       "candidate_revision": "R2",
       "dependents": [],
       "red_history": [
@@ -941,7 +943,34 @@
           "consumer_blob": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R1_RED_DIAGNOSIS_2026_11_29.md"
         }
-      ]
+      ],
+      "run_id": 46362776002,
+      "tested_commit": "80d403c3cf5822525276c67441a1d838480f74e8",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md",
+      "candidate_contract_blob": "f2700c4888965e3ef60587f2efc0bc31f613f940"
+    },
+    {
+      "id": "PE-G18HBD5",
+      "title": "Finite intertwining of original gamma matrices by the spin and spatial plane exponentials",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HA",
+        "PE-G18HBD3"
+      ],
+      "scope": "On nondegenerate (i,8) planes, identify the source gamma commutator with the two signed spatial columns and reuse the qualified exponential theorem for the original spin coefficient and gamma matrices. The independent paired consumer spells out both original gamma entries and signed spatial generator.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD5.scaled_source_gamma_commutator",
+        "FCP.BFSSP3AuxHardyG18HBD5.finite_source_gamma_intertwining",
+        "FCP.BFSSP3AuxHardyG18HBD5Independent.original_paired_gamma_plane_intertwining"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md",
+      "evidence_blob": "f9ff8a30c8f7783a5650bb902715d362e06143cc",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -995,6 +1024,9 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "cb8ca8dfa91878befb779b13c92985f1b8fdf77d",
     "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean": "3f037a7ecb327512d76484bc3d8490c7e77c5fcd",
-    "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576"
+    "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576",
+    "lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean": "c262821f5532953048c9b2f3ecfbc04fa3b73f43",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean": "7ce8556359e7da732e9d601313376527d5b49932",
+    "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean": "8c0eec3c34554e2a5efe0b3df7cec0c9247e7610"
   }
 }

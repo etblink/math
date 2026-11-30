@@ -1,0 +1,9 @@
+# G18HBD5 finite source gamma intertwining
+
+November 29, 2026 Pacific. Baseline `80d403c3cf5822525276c67441a1d838480f74e8`. **STAGED_UNTESTED.** [G18HBD4](G18HBD4_R2_GREEN_QUALIFIED_2026_11_29.md) gives finite paired theta conjugation. D5 checks the complementary spatial transformation of the original gamma matrices with the exact same spin exponential.
+
+For any nondegenerate coordinate plane `(i,8)`, the source commutator sends gamma index 8 to index i and index i to minus index 8. The candidate identifies these columns with the actual signed matrix `Eᵢ₈ − E₈ᵢ`, transports the source real gamma commutator through the complex matrix ring homomorphism, and scales by the same real angle as D3. The qualified G18HA finite-intertwining theorem lifts that identity to exponentials. The companion audit spells out the signed spatial matrix and the verbatim paired gamma entries, with the spatial output index on the left of each column coefficient.
+
+Candidate source blob `7ce8556359e7da732e9d601313376527d5b49932` and independent consumer blob `8c0eec3c34554e2a5efe0b3df7cec0c9247e7610`. [Source](../../../../lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean) · [Independent consumer](../../../../lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean) · [Manual workflow](../../../../.github/workflows/bfss-g18hbd5-source-gamma-intertwining-strict.yml). Qualification requires exact main SHA, 49 frozen pins, native build, independent paired consumer and three exact allowed-axiom reports.
+
+The resulting matrix identity supplies the gamma factor needed for the charge calculation. The original orbital pullback, antisymmetrized gamma pair in the potential, gauge preservation and extension from the literal core require subsequent source checks.
