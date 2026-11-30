@@ -1263,13 +1263,13 @@
     {
       "id": "PE-G18HBD14",
       "title": "Entrywise original kinetic coefficient and composed smooth-core operator",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD11",
         "PE-G18HBD12",
         "PE-G18HBD13"
       ],
-      "scope": "Expand the verified kinetic gamma matrix equation entrywise and transport the literal fermion-after-derivative operator under the original combined core action. The paired audit checks both statements.",
+      "scope": "Strict entrywise kinetic gamma contraction and original fermion-after-derivative intertwining with the paired combined smooth-core action.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD14KineticEntriesAndOperator.lean",
         "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean"
@@ -1280,8 +1280,36 @@
         "FCP.BFSSP3AuxHardyG18HBD14Independent.original_paired_kinetic_entry",
         "FCP.BFSSP3AuxHardyG18HBD14Independent.original_paired_kinetic_operator"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_KINETIC_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md",
-      "evidence_blob": "f81e0342200bf3941cce4ab4353a2b3ebc157e79",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "97ec1ea4fba65647d741d2a3e3712ac683de1e14",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD15"
+      ],
+      "run_id": 46449214900,
+      "tested_commit": "a5de20485396dbd759a24ab278894c7148ff80ec",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_KINETIC_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "f81e0342200bf3941cce4ab4353a2b3ebc157e79"
+    },
+    {
+      "id": "PE-G18HBD15",
+      "title": "Covariance of the original paired kinetic supercharge summand",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD14"
+      ],
+      "scope": "Bind the literal source first summand, fold its spatial and spin sums using the verified coefficient and operator identities, and restore the outer color sum under the exact smooth-core plane action.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD15.paired_charge_eq_kinetic_add",
+        "FCP.BFSSP3AuxHardyG18HBD15.pairedKinetic_covariance",
+        "FCP.BFSSP3AuxHardyG18HBD15Independent.original_paired_kinetic_covariance"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md",
+      "evidence_blob": "b8fd4e131812e1d81971008e69a33011561e1f06",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1358,6 +1386,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD13KineticGammaContraction.lean": "bbc5bd32842fc2c49b23d5a97f0013e3e8c9d774",
     "lean/diagnostics/P3AuxHardyG18HBD13PairedKineticGammaContractionAudit.lean": "4e4a0d52d718cb4ac04fc407650e2298efeb6cd2",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD14KineticEntriesAndOperator.lean": "a9b4cba1817662b7317308dc7fc3c46c73b6929e",
-    "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean": "acd502cdbb1bd7bca9170459327f057cd603d184"
+    "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean": "acd502cdbb1bd7bca9170459327f057cd603d184",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean": "e6257f19f0ceac28e00e33e28ac08ca8553de801",
+    "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "10f075e50d1a4832be1049ac98cb5f117af88d84"
   }
 }
