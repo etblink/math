@@ -952,12 +952,12 @@
     {
       "id": "PE-G18HBD5",
       "title": "Finite intertwining of original gamma matrices by the spin and spatial plane exponentials",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HA",
         "PE-G18HBD3"
       ],
-      "scope": "On nondegenerate (i,8) planes, identify the source gamma commutator with the two signed spatial columns and reuse the qualified exponential theorem for the original spin coefficient and gamma matrices. The independent paired consumer spells out both original gamma entries and signed spatial generator.",
+      "scope": "Strict original single-gamma finite intertwining with the signed spatial exponential by the same spin coefficient as D4. Independent paired SU(2) consumer spells out the gamma entries and the typed signed elementary matrix.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean",
         "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean"
@@ -967,10 +967,12 @@
         "FCP.BFSSP3AuxHardyG18HBD5.finite_source_gamma_intertwining",
         "FCP.BFSSP3AuxHardyG18HBD5Independent.original_paired_gamma_plane_intertwining"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md",
-      "evidence_blob": "e1b8a26d6f6ccf736235277442136f9efc94e00d",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_GREEN_QUALIFIED_2026_11_29.md",
+      "evidence_blob": "bda84e705135b79e9352ebf0c2c3c1b51a1bf9ef",
       "candidate_revision": "R3",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD6"
+      ],
       "red_history": [
         {
           "run_id": 46365109764,
@@ -988,7 +990,33 @@
           "consumer_blob": "8c0eec3c34554e2a5efe0b3df7cec0c9247e7610",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R2_RED_DIAGNOSIS_2026_11_29.md"
         }
-      ]
+      ],
+      "run_id": 46369388957,
+      "tested_commit": "caf4fc38c4e245fc64866c83a6d7ec178a93d372",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md",
+      "candidate_contract_blob": "e1b8a26d6f6ccf736235277442136f9efc94e00d"
+    },
+    {
+      "id": "PE-G18HBD6",
+      "title": "Finite intertwining of original gammaTwo by the same spin and spatial plane exponentials",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD5"
+      ],
+      "scope": "Complexify the exact source gammaTwo half-commutator and use the qualified gamma intertwining to transport both ordered products. The paired consumer spells out the original gammaTwo and the transformed original gamma columns.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD6SourceGammaTwoIntertwining.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD6PairedGammaTwoIntertwiningAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD6.complex_gammaTwo_eq",
+        "FCP.BFSSP3AuxHardyG18HBD6.finite_source_gammaTwo_intertwining",
+        "FCP.BFSSP3AuxHardyG18HBD6Independent.original_paired_gammaTwo_plane_intertwining"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_SOURCE_GAMMA_TWO_INTERTWINING_CONTRACT_2026_11_29.md",
+      "evidence_blob": "1dacf3318e8caaefe7d578de1bbbcb0e302e3de7",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1045,6 +1073,8 @@
     "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576",
     "lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean": "c262821f5532953048c9b2f3ecfbc04fa3b73f43",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean": "95b83a9f3b8f021e0b624482ce58b6ddf169d5b6",
-    "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean": "a6f597d06704aad6578cb52b28d687045a2a53ca"
+    "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean": "a6f597d06704aad6578cb52b28d687045a2a53ca",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD6SourceGammaTwoIntertwining.lean": "08d3883bc2b54fa92cfe03b9eed2d6e6ab495775",
+    "lean/diagnostics/P3AuxHardyG18HBD6PairedGammaTwoIntertwiningAudit.lean": "b640977b071f949fe9f55f85c7e88136de9358da"
   }
 }
