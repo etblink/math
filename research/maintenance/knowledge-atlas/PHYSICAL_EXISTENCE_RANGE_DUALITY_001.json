@@ -1020,7 +1020,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_R1_GREEN_QUALIFIED_2026_11_29.md",
       "evidence_blob": "f8c71c586689d74671034917339189280b4fda52",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD16"
+      ],
       "run_id": 46371975317,
       "tested_commit": "0df76cf1322d5f0447fbcb7f2599a50b3d59771d",
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_SOURCE_GAMMA_TWO_INTERTWINING_CONTRACT_2026_11_29.md",
@@ -1253,7 +1255,8 @@
       "evidence_blob": "9c11e71a6ca84aeb835438375449c608c0dfc0d8",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD14"
+        "PE-G18HBD14",
+        "PE-G18HBD16"
       ],
       "run_id": 46445834365,
       "tested_commit": "2f5e0379f3c3f1d3ca709d04c26ff9a8aeffd570",
@@ -1294,7 +1297,7 @@
     {
       "id": "PE-G18HBD15",
       "title": "Covariance of the original paired kinetic supercharge summand",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD14"
       ],
@@ -1308,8 +1311,8 @@
         "FCP.BFSSP3AuxHardyG18HBD15.pairedKinetic_covariance",
         "FCP.BFSSP3AuxHardyG18HBD15Independent.original_paired_kinetic_covariance"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md",
-      "evidence_blob": "10c499f2d22b2e1f2381bc7182f64d992529031d",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "96bb24515428ac110737ebcc6ab3e42e826f76a9",
       "candidate_revision": "R5",
       "dependents": [],
       "red_history": [
@@ -1345,7 +1348,33 @@
           "consumer_blob": "10f075e50d1a4832be1049ac98cb5f117af88d84",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46469655605,
+      "tested_commit": "2c2afa6a59f632c892025de30e42315109b268f7",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "10c499f2d22b2e1f2381bc7182f64d992529031d"
+    },
+    {
+      "id": "PE-G18HBD16",
+      "title": "Two-index gammaTwo contraction for the original paired potential summand",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD6",
+        "PE-G18HBD13"
+      ],
+      "scope": "Orient the original gammaTwo intertwining at negative angle and refold the half-commutator into the double sum over the forward orbital rows. Check the paired specialization independently.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD16.potential_gammaTwo_contraction",
+        "FCP.BFSSP3AuxHardyG18HBD16Independent.paired_potential_gammaTwo_contraction"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md",
+      "evidence_blob": "eee43626ed5fe0201351f12c4a861d2a383f8820",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1422,6 +1451,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD14KineticEntriesAndOperator.lean": "a9b4cba1817662b7317308dc7fc3c46c73b6929e",
     "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean": "acd502cdbb1bd7bca9170459327f057cd603d184",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean": "72aca86717eee78c01b1708fd8f8fba452f03e01",
-    "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "e3a854a185d71c12281836dbcd1e2ee09f9d5edb"
+    "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "e3a854a185d71c12281836dbcd1e2ee09f9d5edb",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean": "4062ec86fe7d1511176d14c1eead5efb449ab489",
+    "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean": "520b7e809380153ad1727820e8440ac07af4abe8"
   }
 }
