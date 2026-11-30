@@ -159,7 +159,12 @@ private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : 
       rw [map_sum]
       apply Finset.sum_congr rfl
       intro u _
-      simp only [map_smul, hOperator u, Finset.smul_sum, smul_smul]
+      simp only [map_smul]
+      calc
+        _ = potentialWeight c α u •
+            (∑ v : PotentialIndex, mix u v • potentialTerm c v (W f)) :=
+          congrArg (fun g : SmoothCore 2 => potentialWeight c α u • g) (hOperator u)
+        _ = _ := by simp only [Finset.smul_sum, smul_smul]
     _ = ∑ v : PotentialIndex, ∑ u : PotentialIndex,
         (potentialWeight c α u * mix u v) • potentialTerm c v (W f) := Finset.sum_comm
     _ = ∑ v : PotentialIndex,
