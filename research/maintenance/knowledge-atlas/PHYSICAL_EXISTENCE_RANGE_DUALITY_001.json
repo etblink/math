@@ -1537,7 +1537,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_R1_GREEN_QUALIFIED_2026_11_30.md",
       "evidence_blob": "b78331b10559cd1069a01fbfd57fa31de4bf76a0",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD21"
+      ],
       "run_id": 46516193293,
       "tested_commit": "bfd51467795d165b2d22caf3754a1160e42a09f0",
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_PAIRED_CHARGE_COVARIANCE_CONTRACT_2026_11_30.md",
@@ -1546,7 +1548,7 @@
     {
       "id": "PE-G18HBD20",
       "title": "Original paired plane action on the full Hilbert space",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18G",
         "PE-G18HBD8",
@@ -1564,10 +1566,12 @@
         "FCP.BFSSP3AuxHardyG18HBD20Independent.original_paired_planeL2Action_ae",
         "FCP.BFSSP3AuxHardyG18HBD20Independent.original_paired_planeL2Action_symm_ae"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md",
-      "evidence_blob": "898e22d492f4dbc17d92ecd621bea5cbd85670d3",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "4f735183af46d969ed666690b4dba71a1d8912fd",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD21"
+      ],
       "red_history": [
         {
           "run_id": 46519733487,
@@ -1578,7 +1582,35 @@
           "workflow_blob": "c5c697c4798b1244f3566c857a38908d750b62e5",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R1_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46522202111,
+      "tested_commit": "029963157d8e496bf3681654ebca8cfd45aedc5d",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "898e22d492f4dbc17d92ecd621bea5cbd85670d3"
+    },
+    {
+      "id": "PE-G18HBD21",
+      "title": "Inverse plane pullback of the original closed joint charge graph",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD19",
+        "PE-G18HBD20"
+      ],
+      "scope": "Use the qualified smooth-core charge covariance and Hilbert-space action to show the inverse orbital and fiber action with the transpose spin factor preserves the original core and closed joint charge graphs.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD21PairedClosedGraphPullback.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD21OriginalPairedClosedGraphPullbackAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD21.pairedPlaneGraphPullback_continuous",
+        "FCP.BFSSP3AuxHardyG18HBD21.pairedPlaneGraphPullback_core",
+        "FCP.BFSSP3AuxHardyG18HBD21.pairedPlaneGraphPullback_closed",
+        "FCP.BFSSP3AuxHardyG18HBD21Independent.original_paired_closed_graph_pullback"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md",
+      "evidence_blob": "e7699f9522f90cc9487e7ef3e0a531d87fc9f1e5",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1665,6 +1697,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD19PairedChargeCovariance.lean": "1e26c734ffbb7245ea3c695ac22450b328624338",
     "lean/diagnostics/P3AuxHardyG18HBD19OriginalPairedChargeCovarianceAudit.lean": "ef6b368e5b7daba432bfd13439c77e7245852c28",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean": "7aa77db98a60cf7d4b4d752a840f9a6c9b380112",
-    "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "155d0ea0ae80959bab91a4a01d16e0b8dd642d12"
+    "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "155d0ea0ae80959bab91a4a01d16e0b8dd642d12",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD21PairedClosedGraphPullback.lean": "eae278cc226172e97ba7dd0e4ab2829078f564d2",
+    "lean/diagnostics/P3AuxHardyG18HBD21OriginalPairedClosedGraphPullbackAudit.lean": "71a3ba570435779fea3832a490997f3ceabbf39e"
   }
 }
