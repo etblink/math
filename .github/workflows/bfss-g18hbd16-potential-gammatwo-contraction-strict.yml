@@ -18,6 +18,8 @@ concurrency:
 jobs:
   g18hbd16:
     runs-on: ubuntu-latest
+    env:
+      G18HBD16_CONSUMER: lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean
     timeout-minutes: 100
     steps:
       - name: Checkout exact approved candidate
@@ -41,12 +43,12 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 769d6bca0924cfc255192446e094829a895c60a8 HEAD
+            git merge-base --is-ancestor e353e70774d74c3ca1869e1acc00a948e2cf9561 HEAD
             python3 - <<'PY'
           from pathlib import Path
-          import json, subprocess, re
+          import json, os, re, subprocess
           s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean"
-          t = "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean"
+          t = os.environ["G18HBD16_CONSUMER"]
           pins = {
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HAGenericExponential.lean": "b88c8eb21affd541f5f4dc2f83049e4a643c68e6",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean": "56b0983a51366ca7029a00b237d1ef96b06500d4",
@@ -171,8 +173,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R1_RED_DIAGNOSIS_2026_11_30.md": "29547ce30e202a12e40edafef1cf3d1351ba0d81",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R2_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "429bf6b1e5a817b1127bc60f931f675af5c0d488",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R2_RED_DIAGNOSIS_2026_11_30.md": "0d83a6a84babf6fa5b74e602b4d88f84d4ff9369",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R3_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "f182d277daa7aad64d8b11acc95427d08e8fd2e5"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R3_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "f182d277daa7aad64d8b11acc95427d08e8fd2e5",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R3_RED_DIAGNOSIS_2026_11_30.md": "ed90794bb3907459fae29e7583922a7c728b7954",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "06f72bc4c8daefd82db9221541d4ddd4ca98e7bb"
           }
+          assert s in pins and t in pins
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
               assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
@@ -189,7 +194,7 @@ jobs:
           assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
           print("BFSS_G18HBD16_EXACT_PREFLIGHT_PASS")
           PY
-            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean .github/workflows/bfss-g18hbd16-potential-gammatwo-contraction-strict.yml > "$E/tested-blobs.txt"
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean "$G18HBD16_CONSUMER" .github/workflows/bfss-g18hbd16-potential-gammatwo-contraction-strict.yml > "$E/tested-blobs.txt"
             test "$(wc -l < "$E/tested-blobs.txt")" -eq 3
             sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
           } 2>&1 | tee "$E/preflight.log"
@@ -218,7 +223,7 @@ jobs:
           source "$HOME/.elan/env"
           cd lean
           timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD16PotentialGammaTwoContraction 2>&1 | tee "$E/native-source.log"
-          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true diagnostics/P3AuxHardyG18HBD16OriginalPairedKineticCovarianceAudit.lean 2>&1 | tee "$E/strict-axioms.log"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true "${G18HBD16_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
           python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
           import os,re
           from pathlib import Path
