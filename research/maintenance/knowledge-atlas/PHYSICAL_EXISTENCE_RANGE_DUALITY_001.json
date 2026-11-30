@@ -863,7 +863,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_R1_GREEN_QUALIFIED_2026_11_29.md",
       "evidence_blob": "0c102b38cbf2cd66b23c644fb329b736fe0904fa",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD4"
+      ],
       "run_id": 46354719682,
       "tested_commit": "5553d91c8f2acb8fdb433e175e1dcf3ad90ab297",
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_ORIGINAL_MAJORANA_CONJUGATION_CONTRACT_2026_11_29.md",
@@ -872,12 +874,12 @@
     {
       "id": "PE-G18HBD3",
       "title": "Spin/color blocks of the original plane coefficient exponential",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18G",
         "PE-G18HBD1"
       ],
-      "scope": "Identify the scaled original coefficient after paired reindexing and prove the exact block-diagonal entry formula for its exponential. The paired SU(2) consumer checks the formula for arbitrary spin/color labels and real angle.",
+      "scope": "Strict native reindexing of the scaled original coefficient and its block-diagonal exponential entry formula. The paired SU(2) consumer confirms the same spin factor on each color and zero cross-color entries at arbitrary real angles.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean",
         "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean"
@@ -887,10 +889,12 @@
         "FCP.BFSSP3AuxHardyG18HBD3.plane_exp_paired_entry",
         "FCP.BFSSP3AuxHardyG18HBD3Independent.paired_plane_exp_entry"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md",
-      "evidence_blob": "54582b5ee7562409a0f300c8ca2432b9d7f19569",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_GREEN_QUALIFIED_2026_11_29.md",
+      "evidence_blob": "b5d340fc634f4ca14d9260f97820f75b14925370",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD4"
+      ],
       "red_history": [
         {
           "run_id": 46356927356,
@@ -900,7 +904,34 @@
           "consumer_blob": "0070745d839701d84e34f334bdff4536ae3158e0",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R1_RED_DIAGNOSIS_2026_11_29.md"
         }
-      ]
+      ],
+      "run_id": 46358639324,
+      "tested_commit": "0b160622605cb710352e6587b6d95932736e15c7",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md",
+      "candidate_contract_blob": "54582b5ee7562409a0f300c8ca2432b9d7f19569"
+    },
+    {
+      "id": "PE-G18HBD4",
+      "title": "Conjugation of the original paired theta operators by the original plane unitary",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD2",
+        "PE-G18HBD3"
+      ],
+      "scope": "Use the qualified Majorana conjugation and spin/color entry formula to collapse the paired Source48 sum to the spin column and cancel the original sqrt(2) normalization. The independent consumer uses the literal theta field of pairedAlgebraData.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD4.normalized_paired_theta",
+        "FCP.BFSSP3AuxHardyG18HBD4.paired_theta_conjugation",
+        "FCP.BFSSP3AuxHardyG18HBD4Independent.original_paired_theta_spin_column"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md",
+      "evidence_blob": "b6f22ee69137f0aa36a143afa0448fac60cc539b",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -952,6 +983,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean": "8b54255c710ee104d3799f9cfce9524256f01bbc",
     "lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean": "3a2241ea9869dc2d0ed1d698fcbe96dd5b6c9887",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "cb8ca8dfa91878befb779b13c92985f1b8fdf77d",
-    "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0"
+    "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean": "acbbcbd8322accec64cc2182650eedb92c77ef9d",
+    "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576"
   }
 }
