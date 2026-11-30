@@ -49,10 +49,16 @@ private theorem spin_rows_contract (i : SpaceIndex) (t : ℝ) (β ν : SpinIndex
       (realSpinPlaneRotation_orthogonal pairedAlgebraData i t).2
     simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using hentry
   calc
-    _ = Complex.ofRealHom (∑ α : SpinIndex, S β α * S ν α) := by
-      simp only [map_sum, map_mul]
+    _ = ∑ α : SpinIndex, (↑(S β α * S ν α) : ℂ) := by
+      apply Finset.sum_congr rfl
+      intro α _
+      exact (Complex.ofReal_mul (S β α) (S ν α)).symm
+    _ = (↑(∑ α : SpinIndex, S β α * S ν α) : ℂ) :=
+      (RCLike.ofReal_sum (K := ℂ) Finset.univ (fun α : SpinIndex => S β α * S ν α)).symm
+    _ = (↑(if β = ν then (1 : ℝ) else 0) : ℂ) :=
+      congrArg (fun z : ℝ => (z : ℂ)) h
     _ = _ := by
-      by_cases hEq : β = ν <;> simp [h, hEq]
+      by_cases hEq : β = ν <;> simp [hEq]
 
 set_option maxRecDepth 4096 in
 private theorem pairedCharge_pushforward (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
@@ -79,7 +85,8 @@ private theorem pairedCharge_pushforward (i : SpaceIndex) (hi : i ≠ 8) (t : �
       apply Finset.sum_congr rfl
       intro ν _
       by_cases hEq : β = ν <;> simp [hEq]
-    _ = _ := by simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    _ = y β := by simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    _ = _ := rfl
 
 set_option maxRecDepth 4096 in
 theorem pairedPlaneGraphPushforward_core (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ) :
