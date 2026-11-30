@@ -101,7 +101,7 @@ private theorem potentialColor_eq_sum (c : ColorTriple) (α : SpinIndex) (f : Sm
   rw [Complex.ofReal_mul, Complex.ofReal_mul]
 
 private theorem potential_sum_covariance {I J K E : Type*} [Fintype I] [Fintype J]
-    [Fintype K] [AddCommMonoid E] [Module ℂ E] (W : E →ₗ[ℂ] E)
+    [Fintype K] [AddCommMonoid E] [Module ℂ E] (W : E ≃ₗ[ℂ] E)
     (r : I → ℂ) (s : K → ℂ) (mix : I → J → ℂ) (r' : K → J → ℂ) (x : I → E) (y : J → E)
     (hop : ∀ i, W (x i) = ∑ j : J, mix i j • y j)
     (hcoeff : ∀ j, (∑ i : I, r i * mix i j) = ∑ k : K, s k * r' k j) :
@@ -166,9 +166,11 @@ private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : 
         ∑ ν : SpinIndex, S ν α * potentialWeight c ν v := by
     simpa only [Fintype.sum_prod_type, potentialWeight, mix] using hcoeff v.2.2 v.1 v.2.1
   simp only [potentialColor_eq_sum]
-  exact potential_sum_covariance W.toLinearMap (potentialWeight c α) (fun ν => S ν α) mix
-    (potentialWeight c) (fun u => potentialTerm c u f) (fun v => potentialTerm c v (W f))
-    hOperator hWeighted
+  exact potential_sum_covariance (I := PotentialIndex) (J := PotentialIndex)
+    (K := SpinIndex) (E := SmoothCore 2) (pairedPlaneCoreAction i t)
+    (potentialWeight c α) (fun ν => (↑(realSpinPlaneRotation pairedAlgebraData i t ν α) : ℂ))
+    mix (potentialWeight c) (fun u => potentialTerm c u f)
+    (fun v => potentialTerm c v (pairedPlaneCoreAction i t f)) hOperator hWeighted
 
 set_option maxRecDepth 4096 in
 /-- Covariance of the complete literal potential on the original paired smooth core. -/
