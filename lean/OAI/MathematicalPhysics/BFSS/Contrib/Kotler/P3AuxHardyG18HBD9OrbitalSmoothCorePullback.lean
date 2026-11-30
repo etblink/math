@@ -58,18 +58,18 @@ set_option maxRecDepth 4096 in
 /-- Conjugating the literal position operator uses the forward spatial column on the same color. -/
 theorem orbitalPlanePullback_position (i : SpaceIndex) (t : ℝ) (k : SpaceIndex)
     (C : ColorIndex 2) (f : SmoothCore 2) :
-    orbitalPlanePullback i t (position k C f) =
+    orbitalPlanePullback i t (AlgebraData.position (N := 2) k C f) =
       ∑ l : SpaceIndex, (↑(realSpatialPlaneRotation i t l k) : ℂ) •
-        position l C (orbitalPlanePullback i t f) := by
+        AlgebraData.position (N := 2) l C (orbitalPlanePullback i t f) := by
   apply DFunLike.ext
   intro X
   let ev : SmoothCore 2 →ₗ[ℂ] Fermion 2 :=
     { toFun := fun h => h X
       map_add' := fun h g => rfl
       map_smul' := fun c h => rfl }
-  change orbitalPlanePullback i t (position k C f) X =
+  change orbitalPlanePullback i t (AlgebraData.position (N := 2) k C f) X =
     ev (∑ l : SpaceIndex, (↑(realSpatialPlaneRotation i t l k) : ℂ) •
-      position l C (orbitalPlanePullback i t f))
+      AlgebraData.position (N := 2) l C (orbitalPlanePullback i t f))
   rw [map_sum]
   let R := orbitalPlaneIsometry i t
   change (↑(R X (k, C)) : ℂ) • f (R X) =

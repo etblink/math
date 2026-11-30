@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor d95bf94ae45775f6c6c611dc994d1536189074d9 HEAD
+            git merge-base --is-ancestor af5e01fa9d1145aea1ab0ed10d80d54d4b1cf1df HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -118,9 +118,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD8_ORBITAL_PLANE_ISOMETRY_CONTRACT_2026_11_29.md": "7502a7b898829cdaf5bd89c2e54d5e766aaaf89a",
               ".github/workflows/bfss-g18hbd8-orbital-plane-isometry-strict.yml": "54ad44b959238e60a3ffd5abf59951c94ace0b7d",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD8_R1_GREEN_QUALIFIED_2026_11_30.md": "615298dfb42e8a8aeac7a8d608ab7fe1bf78ec71",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD9OrbitalSmoothCorePullback.lean": "1d1cd53afffd267defbe139ea0a44f1ea2f4ba55",
-              "lean/diagnostics/P3AuxHardyG18HBD9OriginalSmoothCorePullbackAudit.lean": "06235a944e12384b9b1b4f28984f5eaa63254585",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md": "a236a5232920703a37526fde2fb6cdaa2703394a"
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD9OrbitalSmoothCorePullback.lean": "2d1dc571c8fcdb5123a0291be4c2c4a5a817edb1",
+              "lean/diagnostics/P3AuxHardyG18HBD9OriginalSmoothCorePullbackAudit.lean": "53b7735aa7b5099150894735a1e219db7f2c7a2b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md": "a236a5232920703a37526fde2fb6cdaa2703394a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R1_RED_DIAGNOSIS_2026_11_30.md": "bd2acfdd705ea819328cddc44838616b61152a72",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md": "c0621d6971fbeb2fd3be29d9aaf6866569958ea3"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()

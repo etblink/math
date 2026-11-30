@@ -17,9 +17,9 @@ theorem original_core_inverse_pullback (i : SpaceIndex) (t : ℝ)
 
 theorem original_core_position_rotation (i : SpaceIndex) (t : ℝ) (k : SpaceIndex)
     (C : ColorIndex 2) (f : SmoothCore 2) :
-    orbitalPlanePullback i t (position k C f) =
+    orbitalPlanePullback i t (AlgebraData.position (N := 2) k C f) =
       ∑ l : SpaceIndex, (↑(realSpatialPlaneRotation i t l k) : ℂ) •
-        position l C (orbitalPlanePullback i t f) :=
+        AlgebraData.position (N := 2) l C (orbitalPlanePullback i t f) :=
   orbitalPlanePullback_position i t k C f
 
 #print axioms original_core_inverse_pullback
