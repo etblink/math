@@ -1,0 +1,17 @@
+# G18HBD0 — conditional native intertwining diagnostic
+
+November 29, 2026 Pacific. Reviewed baseline 42ded4579ef1c7fe744dabaddaac934b07bacac9. **STAGED_UNTESTED.** The integrated target is a nonzero $k$ in the natural domain of the original paired SU(2) Hamiltonian with $Hk=0$. [RD1B](RD1B_R1_GREEN_QUALIFIED_2026_11_28.md) already supplies this conclusion under the original weighted graph, reducing projection, per-charge Hardy, and strict bound premises. The [closed-domain review](local-exact/FIXED52_COMPACT_REDUCTION_AND_SECOND_CHARGE_HARDY_2026_11_29.md) supplies the analytical compact-flow and Hardy route. The finite exact trial still needs its own source-bound native certificate.
+
+The [R6 stop](G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md) recorded an earlier scalar rewrite failure followed by a kernel timeout at finite intertwining. This candidate checks the second boundary with the scaled commutator explicitly supplied.
+
+| Check | Exact scope |
+|---|---|
+| Native abstract operands | Apply the qualified G18HA continuous-linear-map theorem at the literal Fermion 2 type, with abstract generator, Source48 family and coefficient matrix. Obtain the native completeness proof by specializing only PiLp completeness at the original dimension. |
+| Literal unitary | Apply that result to G18G's original plane unitary and literal normalized Majoranas at any real angle, assuming the scaled commutator. The source's coefficient matrix stays a parameter. |
+| Independent paired consumer | Use original paired SU(2) data and the scaled entrywise complexification of the original plane matrix, with the same explicit scaled-commutator hypothesis. |
+
+The two donors were strict green at their recorded scopes. [G18HA qualification](G18HA_R1_GREEN_QUALIFIED_2026_11_29.md) · [G18G qualification](G18G_R3_GREEN_QUALIFIED_2026_11_29.md). The operative source imports G18HA and reaches G18G through it. No G18HB R6 declarations are imported. The original blocked source and its evidence remain pinned. The diagnostic retains the former local recursion depth of 4096 and default heartbeat budget. It introduces no new instances or assumptions beyond the stated proposition hypothesis.
+
+Exact candidate source blob `5111e3c3910eeb293d8f64ba6756575855c847a9` and independent consumer blob `88e69ce8f6fdbac65fe51f7758a0bbde96a3d32f`. [Source](../../../../lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD0ConditionalNativeIntertwining.lean) · [Independent consumer](../../../../lean/diagnostics/P3AuxHardyG18HBD0PairedConditionalIntertwiningAudit.lean) · [Manual workflow](../../../../.github/workflows/bfss-g18hbd0-conditional-native-intertwining-strict.yml). Qualification requires exact-SHA checkout, frozen donor and environment pins, strict native build, independently importing paired consumer, and the three named allowed-only axiom reports.
+
+If the abstract-operand declaration fails, use its diagnostics to locate the native carrier or instance conversion. If the first succeeds and the literal binding fails, the concrete unitary or source-operator application is the remaining boundary. If both and the independent paired consumer pass, the conditional native exponential interface is available for reuse. The separate next premise is original real-to-complex column transport and angle scaling, with the qualified [W0C2B0N donor](../../../quantum-information/BFSS_QIT_SCC_W0C2B0N_R1_GREEN_44260119108_ACCEPTANCE_2026_11_17.md). This contract changes no proof status for G18HB, closed-domain covariance or physical existence.
