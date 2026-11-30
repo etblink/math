@@ -100,19 +100,6 @@ private theorem potentialColor_eq_sum (c : ColorTriple) (α : SpinIndex) (f : Sm
   unfold potentialWeight potentialTerm
   rw [Complex.ofReal_mul, Complex.ofReal_mul]
 
-private theorem potential_sum_covariance {I J K E : Type*} [Fintype I] [Fintype J]
-    [Fintype K] [AddCommMonoid E] [Module ℂ E] (W : E ≃ₗ[ℂ] E)
-    (r : I → ℂ) (s : K → ℂ) (mix : I → J → ℂ) (r' : K → J → ℂ) (x : I → E) (y : J → E)
-    (hop : ∀ i, W (x i) = ∑ j : J, mix i j • y j)
-    (hcoeff : ∀ j, (∑ i : I, r i * mix i j) = ∑ k : K, s k * r' k j) :
-    W (∑ i : I, r i • x i) = ∑ k : K, s k • (∑ j : J, r' k j • y j) := by
-  calc
-    _ = ∑ i : I, r i • (∑ j : J, mix i j • y j) := by
-      simp only [map_sum, map_smul, hop]
-    _ = ∑ j : J, (∑ i : I, r i * mix i j) • y j := refold_weighted_sum r mix y
-    _ = ∑ j : J, (∑ k : K, s k * r' k j) • y j := by simp only [hcoeff]
-    _ = _ := (refold_weighted_sum s r' y).symm
-
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 600000 in
 private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
@@ -166,11 +153,26 @@ private theorem potential_color_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : 
         ∑ ν : SpinIndex, S ν α * potentialWeight c ν v := by
     simpa only [Fintype.sum_prod_type, potentialWeight, mix] using hcoeff v.2.2 v.1 v.2.1
   simp only [potentialColor_eq_sum]
-  exact potential_sum_covariance (I := PotentialIndex) (J := PotentialIndex)
-    (K := SpinIndex) (E := SmoothCore 2) (pairedPlaneCoreAction i t)
-    (potentialWeight c α) (fun ν => (↑(realSpinPlaneRotation pairedAlgebraData i t ν α) : ℂ))
-    mix (potentialWeight c) (fun u => potentialTerm c u f)
-    (fun v => potentialTerm c v (pairedPlaneCoreAction i t f)) hOperator hWeighted
+  calc
+    _ = ∑ u : PotentialIndex, ∑ v : PotentialIndex,
+        (potentialWeight c α u * mix u v) • potentialTerm c v (W f) := by
+      rw [map_sum]
+      apply Finset.sum_congr rfl
+      intro u _
+      simp only [map_smul, hOperator u, Finset.smul_sum, smul_smul]
+    _ = ∑ v : PotentialIndex, ∑ u : PotentialIndex,
+        (potentialWeight c α u * mix u v) • potentialTerm c v (W f) := Finset.sum_comm
+    _ = ∑ v : PotentialIndex,
+        (∑ ν : SpinIndex, S ν α * potentialWeight c ν v) • potentialTerm c v (W f) := by
+      apply Finset.sum_congr rfl
+      intro v _
+      rw [← Finset.sum_smul, hWeighted v]
+    _ = ∑ v : PotentialIndex, ∑ ν : SpinIndex,
+        (S ν α * potentialWeight c ν v) • potentialTerm c v (W f) := by
+      simp only [Finset.sum_smul]
+    _ = ∑ ν : SpinIndex, ∑ v : PotentialIndex,
+        (S ν α * potentialWeight c ν v) • potentialTerm c v (W f) := Finset.sum_comm
+    _ = _ := by simp only [Finset.smul_sum, smul_smul, S, W]
 
 set_option maxRecDepth 4096 in
 /-- Covariance of the complete literal potential on the original paired smooth core. -/
