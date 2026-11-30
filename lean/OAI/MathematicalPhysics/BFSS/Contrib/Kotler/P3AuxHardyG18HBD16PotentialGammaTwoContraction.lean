@@ -8,7 +8,8 @@ set_option warningAsError true
 namespace FCP.BFSSP3AuxHardyG18HBD16
 noncomputable section
 open OAI.BFSSQuantum
-open FCP.BFSSP3AuxHardyG18HBD3 FCP.BFSSP3AuxHardyG18HBD6
+open FCP.BFSSP3AuxHardyG18HBD5 (SpinMatrix complexSourceGamma)
+open FCP.BFSSP3AuxHardyG18HBD6
 open FCP.BFSSP3AuxHardyG18HBD7 FCP.BFSSP3AuxHardyG18HBD13
 open scoped BigOperators Matrix.Norms.Operator
 

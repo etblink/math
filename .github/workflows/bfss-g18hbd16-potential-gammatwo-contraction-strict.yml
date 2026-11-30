@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 2c2afa6a59f632c892025de30e42315109b268f7 HEAD
+            git merge-base --is-ancestor af9747608512017f97190538526c425be2cf06f4 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -163,11 +163,13 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "6db70ac58e9061e818cf058442589f71611a6e58",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_RED_DIAGNOSIS_2026_11_30.md": "e618507d4364e41e39558a8c22f1ec2293c2a18a",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "10c499f2d22b2e1f2381bc7182f64d992529031d",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean": "4062ec86fe7d1511176d14c1eead5efb449ab489",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean": "5f39a95f089631407bb5ab9e6c1d31631d0efcef",
               "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean": "520b7e809380153ad1727820e8440ac07af4abe8",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_GREEN_QUALIFIED_2026_11_30.md": "96bb24515428ac110737ebcc6ab3e42e826f76a9",
               ".github/workflows/bfss-g18hbd15-paired-kinetic-covariance-strict.yml": "d68078f7e92d12323d7dde3f072a5d564b2ce14e",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "eee43626ed5fe0201351f12c4a861d2a383f8820"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "eee43626ed5fe0201351f12c4a861d2a383f8820",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R1_RED_DIAGNOSIS_2026_11_30.md": "29547ce30e202a12e40edafef1cf3d1351ba0d81",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R2_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "429bf6b1e5a817b1127bc60f931f675af5c0d488"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
@@ -185,7 +187,8 @@ jobs:
           assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
           print("BFSS_G18HBD16_EXACT_PREFLIGHT_PASS")
           PY
-            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean .github/workflows/bfss-g18hbd16-paired-kinetic-covariance-strict.yml > "$E/tested-blobs.txt"
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean .github/workflows/bfss-g18hbd16-potential-gammatwo-contraction-strict.yml > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 3
             sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
           } 2>&1 | tee "$E/preflight.log"
 
