@@ -18,15 +18,21 @@ def pairedKinetic (α : SpinIndex) : SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
       ((pairedAlgebraData.fermionAction b C).comp (AlgebraData.coordinateDerivative (N := 2) k C))
 
 set_option maxRecDepth 4096 in
-/-- Expose the kinetic summand of the actual source charge without modifying the potential. -/
+set_option maxHeartbeats 600000 in
+/-- The potential summand of the literal paired charge. -/
+def pairedPotential (α : SpinIndex) : SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
+  ∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ A : ColorIndex 2,
+    ∑ B : ColorIndex 2, ∑ C : ColorIndex 2, ∑ b : SpinIndex,
+      (((1 / 2 : ℝ) * pairedAlgebraData.structureConstant A B C *
+        pairedAlgebraData.gammaTwo k l α b : ℝ) : ℂ) •
+        ((pairedAlgebraData.fermionAction b A).comp
+          ((AlgebraData.position (N := 2) k B).comp (AlgebraData.position (N := 2) l C)))
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 600000 in
 theorem paired_charge_eq_kinetic_add (α : SpinIndex) :
-    pairedAlgebraData.charge α = pairedKinetic α +
-      ∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ A : ColorIndex 2,
-        ∑ B : ColorIndex 2, ∑ C : ColorIndex 2, ∑ b : SpinIndex,
-          (((1 / 2 : ℝ) * pairedAlgebraData.structureConstant A B C *
-            pairedAlgebraData.gammaTwo k l α b : ℝ) : ℂ) •
-            ((pairedAlgebraData.fermionAction b A).comp
-              ((AlgebraData.position (N := 2) k B).comp (AlgebraData.position (N := 2) l C))) :=
+    pairedAlgebraData.charge α = pairedKinetic α + pairedPotential α := by
+  unfold AlgebraData.charge pairedKinetic pairedPotential
   rfl
 
 theorem refold_weighted_sum {A B E : Type*} [Fintype A] [Fintype B]
