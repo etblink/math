@@ -1192,7 +1192,8 @@
       "evidence_blob": "397826365cacee4222522f4c276edf63a46f92b4",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD12"
+        "PE-G18HBD12",
+        "PE-G18HBD14"
       ],
       "run_id": 46405995853,
       "tested_commit": "0da4dde6c9fbb0d7f4922bce8603cdd95466cb57",
@@ -1221,7 +1222,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD12_R1_GREEN_QUALIFIED_2026_11_30.md",
       "evidence_blob": "8d57b927b93ebe1939022d106192de3a588b05e6",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD14"
+      ],
       "run_id": 46441085002,
       "tested_commit": "78f4b603606fb539078d1a4f636c662dbea4eec2",
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD12_PAIRED_CORE_ORBITAL_INTERTWINING_CONTRACT_2026_11_30.md",
@@ -1230,12 +1233,12 @@
     {
       "id": "PE-G18HBD13",
       "title": "Original kinetic gamma coefficient in the forward orbital row convention",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD5",
         "PE-G18HBD7"
       ],
-      "scope": "Identify the negative-angle rotation factors with forward transposes and extract the kinetic matrix equation from the verified original gamma intertwining at negative angle.",
+      "scope": "Strict negative-angle spatial and spin transpose formulas and original kinetic gamma matrix contraction with a forward orbital row. Independent paired audit uses the original gamma family.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD13KineticGammaContraction.lean",
         "lean/diagnostics/P3AuxHardyG18HBD13PairedKineticGammaContractionAudit.lean"
@@ -1246,8 +1249,39 @@
         "FCP.BFSSP3AuxHardyG18HBD13.kinetic_gamma_contraction",
         "FCP.BFSSP3AuxHardyG18HBD13Independent.original_paired_kinetic_gamma_row"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD13_KINETIC_GAMMA_CONTRACTION_CONTRACT_2026_11_30.md",
-      "evidence_blob": "551644ad611dbc5b6341a8b6bea9197586cb9a47",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD13_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "9c11e71a6ca84aeb835438375449c608c0dfc0d8",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD14"
+      ],
+      "run_id": 46445834365,
+      "tested_commit": "2f5e0379f3c3f1d3ca709d04c26ff9a8aeffd570",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD13_KINETIC_GAMMA_CONTRACTION_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "551644ad611dbc5b6341a8b6bea9197586cb9a47"
+    },
+    {
+      "id": "PE-G18HBD14",
+      "title": "Entrywise original kinetic coefficient and composed smooth-core operator",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD11",
+        "PE-G18HBD12",
+        "PE-G18HBD13"
+      ],
+      "scope": "Expand the verified kinetic gamma matrix equation entrywise and transport the literal fermion-after-derivative operator under the original combined core action. The paired audit checks both statements.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD14KineticEntriesAndOperator.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD14.kinetic_gamma_entry",
+        "FCP.BFSSP3AuxHardyG18HBD14.paired_kinetic_operator_intertwining",
+        "FCP.BFSSP3AuxHardyG18HBD14Independent.original_paired_kinetic_entry",
+        "FCP.BFSSP3AuxHardyG18HBD14Independent.original_paired_kinetic_operator"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_KINETIC_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md",
+      "evidence_blob": "f81e0342200bf3941cce4ab4353a2b3ebc157e79",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1322,6 +1356,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD12PairedCoreOrbitalIntertwining.lean": "220eb2ab657f8bbae322ff28b5b49cb71bb3104b",
     "lean/diagnostics/P3AuxHardyG18HBD12OriginalCoreOrbitalIntertwiningAudit.lean": "812eb165e25a12794f59cca141d14a867a95df5e",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD13KineticGammaContraction.lean": "bbc5bd32842fc2c49b23d5a97f0013e3e8c9d774",
-    "lean/diagnostics/P3AuxHardyG18HBD13PairedKineticGammaContractionAudit.lean": "4e4a0d52d718cb4ac04fc407650e2298efeb6cd2"
+    "lean/diagnostics/P3AuxHardyG18HBD13PairedKineticGammaContractionAudit.lean": "4e4a0d52d718cb4ac04fc407650e2298efeb6cd2",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD14KineticEntriesAndOperator.lean": "a9b4cba1817662b7317308dc7fc3c46c73b6929e",
+    "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean": "acd502cdbb1bd7bca9170459327f057cd603d184"
   }
 }
