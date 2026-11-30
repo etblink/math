@@ -1,0 +1,9 @@
+# G18HBD2 — original Majorana conjugation by the plane unitary
+
+November 29, 2026 Pacific. Baseline `82dd7779a861a450c557214822d267e91714b0d8`. **STAGED_UNTESTED.** [G18HBD1 strict GREEN](G18HBD1_R1_GREEN_QUALIFIED_2026_11_29.md) supplies the literal scaled commutator and independently checks paired finite intertwining. D2 joins the qualified D0 and D1 declarations in production source and uses the right-unitary identity to obtain finite conjugation.
+
+The first declaration proves cancellation on native Fock operators with abstract operands. Right multiplication by the same adjoint, associativity and `U * star U = 1` give the conjugation identity. The second applies it to G18G's exact `planeUnitary`, D1's exact `planeCoefficients` and the original normalized Source48 Majoranas. The independent consumer tests the original paired SU(2) data for every original plane index and real angle. No extra covariance premise is supplied.
+
+Candidate source blob `8b54255c710ee104d3799f9cfce9524256f01bbc`, independent consumer blob `3a2241ea9869dc2d0ed1d698fcbe96dd5b6c9887`. [Source](../../../../lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean) · [Independent consumer](../../../../lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean) · [Manual workflow](../../../../.github/workflows/bfss-g18hbd2-original-majorana-conjugation-strict.yml). Strict qualification requires exact main SHA, frozen donor and evidence pins, native build, independent consumer and all three allowed-only axiom reports. The local recursion setting and heartbeat limits follow the existing D1 candidate. No blocked G18HB source is imported.
+
+This check keeps the 48-label coefficient exponential literal. A later source check must identify its spin/color blocks before it can drive covariance of the original differential charges and closed graph. The target remains the fixed52 integrated Lean existence theorem.
