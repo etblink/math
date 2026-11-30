@@ -37,7 +37,9 @@ theorem pairedPlaneGraphPullback_continuous (i : SpaceIndex) (t : ℝ) :
   have hcoord : Continuous (fun p : PairedGraphCarrier => p.2 ν) := heval.comp hsnd
   have hinv : Continuous (fun p : PairedGraphCarrier =>
       (pairedPlaneL2Action i t).symm (p.2 ν)) := hU.comp hcoord
-  exact continuous_const.smul hinv
+  have hcoef : Continuous (fun _ : PairedGraphCarrier =>
+      (↑(realSpinPlaneRotation pairedAlgebraData i t ν α) : ℂ)) := continuous_const
+  exact hcoef.smul hinv
 
 set_option maxRecDepth 4096 in
 theorem pairedPlaneGraphPullback_core (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ) :
