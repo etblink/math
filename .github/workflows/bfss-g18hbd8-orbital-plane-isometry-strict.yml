@@ -1,0 +1,199 @@
+name: BFSS G18HBD8 original bosonic orbital plane isometry strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-g18hbd8-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  g18hbd8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd8"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            git merge-base --is-ancestor 3cab0dd2bd04a08c849bd095ad5e41ceb7343f44 HEAD
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean"
+          t = "lean/diagnostics/P3AuxHardyG18HBD8OriginalBosonPlaneIsometryAudit.lean"
+          pins = {
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HAGenericExponential.lean": "b88c8eb21affd541f5f4dc2f83049e4a643c68e6",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean": "56b0983a51366ca7029a00b237d1ef96b06500d4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBOriginalMajoranaCovariance.lean": "369f8d6daf472e0f9b3eb5db9c4bd2053c474971",
+              "lean/diagnostics/P3AuxHardyG18HBOriginalMajoranaIndependentAudit.lean": "1e1847c87c23b3b6a9bfdaeb44371a12b608b935",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md": "1629a3c4e77df0f4e37e7ad819041d33b5799899",
+              ".github/workflows/bfss-g18hb-original-majorana-strict.yml": "62fc6bf52222f27c63bdfe7e27078ca08039b57c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HA_R1_GREEN_QUALIFIED_2026_11_29.md": "9bd68b03c9d58acc0e5afd6f32aa98f4fa0dd706",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18G_R3_GREEN_QUALIFIED_2026_11_29.md": "a5c83552921200b321e98c1f7d153b519bf0d21a",
+              "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+              "lean/lake-manifest.json": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+              "lean/OAI/MathematicalPhysics/BFSS/Core.lean": "9882359ced78b0a3bd7e2f057974bd0a031b3e60",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean": "152204ef15a6569534e0503824a697cb9ae8e4ce",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean": "7abc03723b3111e4a03389b722054e50d6a9bf30",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C1OriginalSource48SkewKMajoranaCovariance.lean": "c2e7a7c665121283cde13ae5dabc183362b6b420",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD0ConditionalNativeIntertwining.lean": "5111e3c3910eeb293d8f64ba6756575855c847a9",
+              "lean/diagnostics/P3AuxHardyG18HBD0PairedConditionalIntertwiningAudit.lean": "88e69ce8f6fdbac65fe51f7758a0bbde96a3d32f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD0_CONDITIONAL_NATIVE_INTERTWINING_CONTRACT_2026_11_29.md": "b23172730adf46fdb08a86269bfbff160d45f96a",
+              ".github/workflows/bfss-g18hbd0-conditional-native-intertwining-strict.yml": "621d7589941f4ba74f91d9f7ac7b505d79c63bd8",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0NOriginalSource48RealComplexCoefficientAdapter.lean": "c5841055363a6eef713f35e568409dd2fa2b6c9e",
+              "research/quantum-information/BFSS_QIT_SCC_W0C2B0N_R1_GREEN_44260119108_ACCEPTANCE_2026_11_17.md": "bbc8c0e2b7e9564e2fa6f9cc68815cb492b1c79c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD0_R1_GREEN_QUALIFIED_2026_11_29.md": "52c1d7857904fda4c58b2b7b3832bb38fa70bb63",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD1OriginalScaledCommutator.lean": "49a67611c63b955ffababe188cbafa3792f8d576",
+              "lean/diagnostics/P3AuxHardyG18HBD1PairedFiniteIntertwiningAudit.lean": "ae3aa9ed9d2c484f6801dfa855136a3b91ecfa92",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD1_ORIGINAL_SCALED_COMMUTATOR_CONTRACT_2026_11_29.md": "44d69ed8b2acb2b509dfb0a25b44c50c069535e0",
+              ".github/workflows/bfss-g18hbd1-original-scaled-commutator-strict.yml": "1772142dab5379d2bea8af3442cf3c1e653df0a1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD1_R1_GREEN_QUALIFIED_2026_11_29.md": "dc2ec934cb9ffc3c2e3d772921b34ad00a2d7af5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean": "8b54255c710ee104d3799f9cfce9524256f01bbc",
+              "lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean": "3a2241ea9869dc2d0ed1d698fcbe96dd5b6c9887",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_ORIGINAL_MAJORANA_CONJUGATION_CONTRACT_2026_11_29.md": "0f32a09031f472c9321422c63b371c1eae8ab14b",
+              ".github/workflows/bfss-g18hbd2-original-majorana-conjugation-strict.yml": "54713623f57ab60bd437514ddb5cbc959d08fe7a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_R1_GREEN_QUALIFIED_2026_11_29.md": "0c102b38cbf2cd66b23c644fb329b736fe0904fa",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "cb8ca8dfa91878befb779b13c92985f1b8fdf77d",
+              "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "530c02d12f07b18d9ba079d777de76e2853410b4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R1_RED_DIAGNOSIS_2026_11_29.md": "d21ac8d28576b2a1b57309cc0bc8475e21aa9088",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "54582b5ee7562409a0f300c8ca2432b9d7f19569",
+              ".github/workflows/bfss-g18hbd3-spin-color-exponential-strict.yml": "f74c9ecfb9779c1ddcb86b5d1f7af482cc07ebc0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_GREEN_QUALIFIED_2026_11_29.md": "b5d340fc634f4ca14d9260f97820f75b14925370",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean": "3f037a7ecb327512d76484bc3d8490c7e77c5fcd",
+              "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "b6f22ee69137f0aa36a143afa0448fac60cc539b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R1_RED_DIAGNOSIS_2026_11_29.md": "d8a68f8bc1a22415d0b46e948226075e435103ca",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "f2700c4888965e3ef60587f2efc0bc31f613f940",
+              ".github/workflows/bfss-g18hbd4-paired-theta-conjugation-strict.yml": "55531d3fe764e599e69c786f186fe5031c58c72d",
+              "lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean": "c262821f5532953048c9b2f3ecfbc04fa3b73f43",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_GREEN_QUALIFIED_2026_11_29.md": "12e9b7831ae4498ce759afacafdaeba3f0780f3c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean": "95b83a9f3b8f021e0b624482ce58b6ddf169d5b6",
+              "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean": "a6f597d06704aad6578cb52b28d687045a2a53ca",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "f9ff8a30c8f7783a5650bb902715d362e06143cc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R1_RED_DIAGNOSIS_2026_11_29.md": "aefaa14da8e17009af3e767bbcb81c4a7d7ae698",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R2_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "774f349ebfbbaf8de45a96bac172220c96dcf345",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R2_RED_DIAGNOSIS_2026_11_29.md": "2cde5257701510903271e387f3dcca9fb1701f03",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "e1b8a26d6f6ccf736235277442136f9efc94e00d",
+              ".github/workflows/bfss-g18hbd5-source-gamma-intertwining-strict.yml": "01a050648b3fe0cd2382c6ed3eb875ae751cadeb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_GREEN_QUALIFIED_2026_11_29.md": "bda84e705135b79e9352ebf0c2c3c1b51a1bf9ef",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD6SourceGammaTwoIntertwining.lean": "08d3883bc2b54fa92cfe03b9eed2d6e6ab495775",
+              "lean/diagnostics/P3AuxHardyG18HBD6PairedGammaTwoIntertwiningAudit.lean": "b640977b071f949fe9f55f85c7e88136de9358da",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_SOURCE_GAMMA_TWO_INTERTWINING_CONTRACT_2026_11_29.md": "1dacf3318e8caaefe7d578de1bbbcb0e302e3de7",
+              ".github/workflows/bfss-g18hbd6-source-gamma-two-intertwining-strict.yml": "c3eb94d3f479fc79b880f95dce8e7140902eae31",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_R1_GREEN_QUALIFIED_2026_11_29.md": "f8c71c586689d74671034917339189280b4fda52",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD7RealPlaneRotations.lean": "711828286070d2991c5b3decdbb4598b32788c73",
+              "lean/diagnostics/P3AuxHardyG18HBD7PairedRealPlaneRotationsAudit.lean": "9f6381cfe89ec94d56b71613d051062e1da5a487",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD7_REAL_PLANE_ROTATIONS_CONTRACT_2026_11_29.md": "31dd2de08252fa9f4a38691af516a450e2a39f31",
+              ".github/workflows/bfss-g18hbd7-real-plane-rotations-strict.yml": "f514e5e85c21d54d977aad4b55d62362ca8ddbcf",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD7_R1_GREEN_QUALIFIED_2026_11_29.md": "f14454da105e05db2ed69fb01342c1dce9229cbf",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean": "70d1ebf828977d687122c2b854188480eb09ced0",
+              "lean/diagnostics/P3AuxHardyG18HBD8OriginalBosonPlaneIsometryAudit.lean": "16cc002a96a59079a6838793d31ee9e96a67525c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD8_ORBITAL_PLANE_ISOMETRY_CONTRACT_2026_11_29.md": "7502a7b898829cdaf5bd89c2e54d5e766aaaf89a"
+          }
+          for p, expected in pins.items():
+              got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
+              assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD7RealPlaneRotations","Mathlib.Analysis.InnerProductSpace.Adjoint","Mathlib.Analysis.Normed.Lp.Matrix"], ["orbitalPlaneIsometry_apply","orbitalPlaneIsometry_symm_apply"]),
+                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD8OrbitalPlaneIsometry"], ["original_boson_plane_coordinates"])}
+          for p,(imports, roots) in expected.items():
+              text=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",text)==imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$",text)==roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"(?m)^\s*(sorry|admit|axiom|unsafe|native_decide)\b",text)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("BFSS_G18HBD8_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean lean/diagnostics/P3AuxHardyG18HBD8OriginalBosonPlaneIsometryAudit.lean .github/workflows/bfss-g18hbd8-orbital-plane-isometry-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd8"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Native G18HBD8 source and independent consumer
+        shell: bash
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd8"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD8OrbitalPlaneIsometry 2>&1 | tee "$E/native-source.log"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true diagnostics/P3AuxHardyG18HBD8OriginalBosonPlaneIsometryAudit.lean 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-g18hbd8"
+          expected = {
+              "native-source.log": [
+                  "FCP.BFSSP3AuxHardyG18HBD8.orbitalPlaneIsometry_apply",
+                  "FCP.BFSSP3AuxHardyG18HBD8.orbitalPlaneIsometry_symm_apply"
+              ],
+              "strict-axioms.log": [
+                  "FCP.BFSSP3AuxHardyG18HBD8Independent.original_boson_plane_coordinates"
+              ]
+          }
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              if fn=="native-source.log":
+                  assert "Build completed successfully" in log
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_G18HBD8_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-g18hbd8-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-g18hbd8/
+          if-no-files-found: warn
+          retention-days: 30
