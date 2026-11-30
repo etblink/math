@@ -1075,7 +1075,8 @@
       "evidence_blob": "615298dfb42e8a8aeac7a8d608ab7fe1bf78ec71",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD9"
+        "PE-G18HBD9",
+        "PE-G18HBD10"
       ],
       "run_id": 46377568201,
       "tested_commit": "d95bf94ae45775f6c6c611dc994d1536189074d9",
@@ -1085,11 +1086,11 @@
     {
       "id": "PE-G18HBD9",
       "title": "Original orbital plane pullback and source position intertwining on the smooth core",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD8"
       ],
-      "scope": "Precompose literal SmoothCore 2 functions by the original bosonic isometry and its inverse, preserving smoothness and compact support, and use the checked forward spatial column in the original position identity.",
+      "scope": "Strict invertible orbital pullback on the original SmoothCore 2 with independently checked forward and inverse evaluation and original position intertwining by the same-color spatial column.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD9OrbitalSmoothCorePullback.lean",
         "lean/diagnostics/P3AuxHardyG18HBD9OriginalSmoothCorePullbackAudit.lean"
@@ -1101,10 +1102,12 @@
         "FCP.BFSSP3AuxHardyG18HBD9Independent.original_core_inverse_pullback",
         "FCP.BFSSP3AuxHardyG18HBD9Independent.original_core_position_rotation"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md",
-      "evidence_blob": "c0621d6971fbeb2fd3be29d9aaf6866569958ea3",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "fb304bd92521f8329bd632850f8322edfe0b9810",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD10"
+      ],
       "red_history": [
         {
           "run_id": 46379781631,
@@ -1114,7 +1117,34 @@
           "consumer_blob": "06235a944e12384b9b1b4f28984f5eaa63254585",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R1_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46381964548,
+      "tested_commit": "54c101bcd6a55f8436f051153cc76c97fc7c4835",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "c0621d6971fbeb2fd3be29d9aaf6866569958ea3"
+    },
+    {
+      "id": "PE-G18HBD10",
+      "title": "Original orbital pullback chain rule for the coordinate derivatives",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD8",
+        "PE-G18HBD9"
+      ],
+      "scope": "Identify the original inverse orbital action on a coordinate direction and apply the real Fréchet chain rule to the literal SmoothCore 2 pullback. The source coordinate derivatives mix by the same spatial column as position.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD10OrbitalCoordinateDerivative.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD10OriginalCoordinateDerivativeAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD10.orbitalPlaneIsometry_symm_single",
+        "FCP.BFSSP3AuxHardyG18HBD10.orbitalPlanePullback_coordinateDerivative",
+        "FCP.BFSSP3AuxHardyG18HBD10Independent.original_core_coordinate_derivative_rotation"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_ORBITAL_COORDINATE_DERIVATIVE_CONTRACT_2026_11_30.md",
+      "evidence_blob": "28c371c162208878138d53948e914d792a0d6638",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1179,6 +1209,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean": "70d1ebf828977d687122c2b854188480eb09ced0",
     "lean/diagnostics/P3AuxHardyG18HBD8OriginalBosonPlaneIsometryAudit.lean": "16cc002a96a59079a6838793d31ee9e96a67525c",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD9OrbitalSmoothCorePullback.lean": "2d1dc571c8fcdb5123a0291be4c2c4a5a817edb1",
-    "lean/diagnostics/P3AuxHardyG18HBD9OriginalSmoothCorePullbackAudit.lean": "53b7735aa7b5099150894735a1e219db7f2c7a2b"
+    "lean/diagnostics/P3AuxHardyG18HBD9OriginalSmoothCorePullbackAudit.lean": "53b7735aa7b5099150894735a1e219db7f2c7a2b",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD10OrbitalCoordinateDerivative.lean": "0594b0501e8f9105a0dec8fb76561c702b196c58",
+    "lean/diagnostics/P3AuxHardyG18HBD10OriginalCoordinateDerivativeAudit.lean": "7c27a4e09e008dc5a8669b2a57f3bb9f7a351b6d"
   }
 }
