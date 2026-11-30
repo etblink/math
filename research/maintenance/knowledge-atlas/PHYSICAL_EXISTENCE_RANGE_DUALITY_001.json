@@ -1195,7 +1195,8 @@
       "candidate_revision": "R1",
       "dependents": [
         "PE-G18HBD12",
-        "PE-G18HBD14"
+        "PE-G18HBD14",
+        "PE-G18HBD17"
       ],
       "run_id": 46405995853,
       "tested_commit": "0da4dde6c9fbb0d7f4922bce8603cdd95466cb57",
@@ -1225,7 +1226,8 @@
       "evidence_blob": "8d57b927b93ebe1939022d106192de3a588b05e6",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD14"
+        "PE-G18HBD14",
+        "PE-G18HBD17"
       ],
       "run_id": 46441085002,
       "tested_commit": "78f4b603606fb539078d1a4f636c662dbea4eec2",
@@ -1357,7 +1359,7 @@
     {
       "id": "PE-G18HBD16",
       "title": "Two-index gammaTwo contraction for the original paired potential summand",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD6",
         "PE-G18HBD13"
@@ -1371,10 +1373,12 @@
         "FCP.BFSSP3AuxHardyG18HBD16.potential_gammaTwo_contraction",
         "FCP.BFSSP3AuxHardyG18HBD16Independent.paired_potential_gammaTwo_contraction"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md",
-      "evidence_blob": "06f72bc4c8daefd82db9221541d4ddd4ca98e7bb",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "ceaa094316a506e872ad85e37324967c89e4d658",
       "candidate_revision": "R4",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD17"
+      ],
       "red_history": [
         {
           "run_id": 46473473906,
@@ -1403,7 +1407,36 @@
           "workflow_blob": "db69ff4afa1427b8fad946f12c587a0e44edf923",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R3_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46484934573,
+      "tested_commit": "0cf78c2b6a40d16a6b13c8ff0194491093f0fd3c",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "06f72bc4c8daefd82db9221541d4ddd4ca98e7bb"
+    },
+    {
+      "id": "PE-G18HBD17",
+      "title": "Original potential gammaTwo entries and composed operator",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD11",
+        "PE-G18HBD12",
+        "PE-G18HBD16"
+      ],
+      "scope": "Read the spinor entries of the two-index contraction and rotate the literal fermion-after-two-position composition with colors held fixed. Check both on the paired source.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD17PotentialEntriesAndOperator.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD17PairedPotentialEntriesAndOperatorAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD17.potential_gammaTwo_entry",
+        "FCP.BFSSP3AuxHardyG18HBD17.paired_potential_operator_intertwining",
+        "FCP.BFSSP3AuxHardyG18HBD17Independent.original_paired_potential_entry",
+        "FCP.BFSSP3AuxHardyG18HBD17Independent.original_paired_potential_operator"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_POTENTIAL_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md",
+      "evidence_blob": "350dfd4f7dcac9d29be2a96097c8701ce2798246",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1482,6 +1515,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean": "72aca86717eee78c01b1708fd8f8fba452f03e01",
     "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "e3a854a185d71c12281836dbcd1e2ee09f9d5edb",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean": "e23c92f044d9d263fa048ec1173ff19522be7a70",
-    "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean": "520b7e809380153ad1727820e8440ac07af4abe8"
+    "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean": "520b7e809380153ad1727820e8440ac07af4abe8",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD17PotentialEntriesAndOperator.lean": "601087902ba339625942d65dac45f7b62d41d54b",
+    "lean/diagnostics/P3AuxHardyG18HBD17PairedPotentialEntriesAndOperatorAudit.lean": "841ad923fd45f0769c0eae719e064e691f6a5a8c"
   }
 }
