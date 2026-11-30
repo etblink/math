@@ -41,7 +41,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 80d403c3cf5822525276c67441a1d838480f74e8 HEAD
+            git merge-base --is-ancestor 234d8ffd9722fb98708e30f294f201510f88befd HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, subprocess, re
@@ -94,9 +94,11 @@ jobs:
               ".github/workflows/bfss-g18hbd4-paired-theta-conjugation-strict.yml": "55531d3fe764e599e69c786f186fe5031c58c72d",
               "lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean": "c262821f5532953048c9b2f3ecfbc04fa3b73f43",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_GREEN_QUALIFIED_2026_11_29.md": "12e9b7831ae4498ce759afacafdaeba3f0780f3c",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean": "7ce8556359e7da732e9d601313376527d5b49932",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean": "95b83a9f3b8f021e0b624482ce58b6ddf169d5b6",
               "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean": "8c0eec3c34554e2a5efe0b3df7cec0c9247e7610",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "f9ff8a30c8f7783a5650bb902715d362e06143cc"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "f9ff8a30c8f7783a5650bb902715d362e06143cc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R1_RED_DIAGNOSIS_2026_11_29.md": "aefaa14da8e17009af3e767bbcb81c4a7d7ae698",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R2_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "774f349ebfbbaf8de45a96bac172220c96dcf345"
           }
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
