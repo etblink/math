@@ -6,13 +6,13 @@ This is the entry point for the independent downstream research program. We are 
 
 ## Find existing knowledge before starting research
 
-- [Consolidated scientific knowledge atlas](maintenance/knowledge-atlas/README.md): declaration lookup, source identity, scoped results, editorial prerequisite graph and direct lexical imports.
+- [Scientific knowledge atlas](maintenance/knowledge-atlas/README.md) links the historical declaration index to the [current physical-existence supplement](maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json). Use the supplement for recent qualification receipts, R6 negative evidence and the original Source48 scalar-conversion donor.
 
 - [Machine-readable file inventory](maintenance/RESEARCH_INVENTORY_2026_11_28.json): 5,846 pre-consolidation files with exact Git blob, byte size, location and coarse kind. Not a qualification index.
 - [CI run metadata and evidence index](maintenance/ci-run-index/README.md): 2,319 provider run records (success/failure/cancellation are not theorem status).
 - [Normalized legacy gate index](maintenance/NORMALIZED_LEGACY_GATE_INDEX.json): 187 distinct run IDs and 224 scalar record variants extracted from the original nested registry.
 - [Receipt discovery join](maintenance/RECEIPT_DISCOVERY_JOIN.json): 483 linked run IDs, 401 with known memo/receipt pointers; not an exhaustive qualification index.
-- [Physical existence atlas](methodology/SCIENTIFIC_KNOWLEDGE_ATLAS_PHYSICAL_EXISTENCE_PILOT.md) and [machine-readable pilot](methodology/SCIENTIFIC_KNOWLEDGE_ATLAS_PHYSICAL_EXISTENCE_PILOT.json).
+- [Historical physical-existence pilot](methodology/SCIENTIFIC_KNOWLEDGE_ATLAS_PHYSICAL_EXISTENCE_PILOT.md) and [machine-readable pilot](methodology/SCIENTIFIC_KNOWLEDGE_ATLAS_PHYSICAL_EXISTENCE_PILOT.json).
 - [Historical monograph theorem atlas](../contributions/bfss-kotler/internal-monograph/THEOREM_ATLAS.json).
 - [Original gate registry](../BFSS_GATE_STATE.json): preserved pending reconciliation; dated records must be read in their original scope.
 - [Archived workflow provenance catalogue](../archive/ci-workflows/README.md) and [historical roadmap](https://github.com/etblink/math/blob/3f38e7d79ef7e49f5c8a5dcf37276d7b4d1e77bd/BFSS_ACTIVE_ROADMAP.md).

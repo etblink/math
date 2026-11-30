@@ -2,6 +2,12 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## November 29 housekeeping
+
+The [current roadmap](../../BFSS_ACTIVE_ROADMAP.md) now leads with the fixed-regulator evidence and open proof obligations. The [atlas guide](knowledge-atlas/README.md) links the historical V7 index and current supplement. The supplement records the exact original W0C2B0N scalar-conversion donor and the G18HB RED stop. This supersedes stale status summaries in live navigation. The [pre-housekeeping roadmap](https://github.com/etblink/math/blob/6c6824fa892f2beb7ac851fc3aeda9334897dc9c/BFSS_ACTIVE_ROADMAP.md) retains the detailed qualification and replay chronology.
+
+At the reviewed baseline, all 17 workflow definitions on `main` used manual dispatch. The [November 28 scoped release](MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md) remains the operating decision. This pass edits navigation and indexes existing evidence. The review resolved 105 relative link targets, matched 59 supplemental source and receipt pins, and checked the combined 188-record editorial prerequisite graph for missing targets and cycles. G18HB remains blocked pending separate review of the proposed diagnostic.
+
 ## Immutable starting checkpoints
 
 | Branch | Commit |
@@ -12,14 +18,14 @@
 
 Original research head was 3,495 commits ahead of main and zero behind; main is its ancestor. Promote a maintenance child of the research head via non-forced fast-forward; retain all history. No squash/rebase and no upstream writes. The research snapshot, proofs, all original CI definitions, historical receipts and raw data are preserved.
 
-## Safety and decisions
+## Initial consolidation decisions
 
 - Latest visible original-branch CI entries completed; exact latest [roadmap consistency #46123329003](https://github.com/etblink/math/actions/runs/46123329003) green at frozen head. The connector's in-progress filter returned an inconsistent count (4, empty list), so global run emptiness is **not established**. No new native run launched. Branch protection details not accessible (403); no force or bypass.
 - The original main had no workflow files; integration had 864. Rather than assert a complete trigger-content audit, place the entire original workflow tree in a non-executable archive with its exact Git tree SHA. This prevents activation on consolidated main and preserves original workflow bytes and pinned history. Pages deployment temporarily paused as well. Workflows on the unchanged historical integration ref are not remotely disabled; do not push or dispatch there. No mass deletion of evidence.
 - [Draft PR #1](https://github.com/etblink/math/pull/1) remains open: head b9cd9e58ba41fcd9fe1860d6999dc40e3176e27d diverges by two commits. Its SpinPlaneCovariance.lean blob c262821f5532953048c9b2f3ecfbc04fa3b73f43 is identical to the research snapshot; its separate workflow is absent from research snapshot. Keep the PR and branch intact pending explicit reconciliation; do not merge/close or rebase it blindly.
 - Full local git clone unavailable (network/DNS); scoped untruncated Git tree inventory via connector. Entire Lean recursive inventory truncated, so only exact BFSS subtree counted. The 2.19 MB historical gate-state JSON was subsequently parsed in full using its pinned Git blob; see the normalized gate index below. The original file is unchanged.
 
-## Maintenance workboard
+## Initial consolidation workboard (November 28)
 
 | Stage | Status |
 |---|---|

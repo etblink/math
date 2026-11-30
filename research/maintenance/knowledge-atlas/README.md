@@ -1,8 +1,14 @@
-# Scientific knowledge atlas — consolidated seed v1
+# Scientific knowledge atlas
 
-**November 28, 2026; canonical branch main.** Maintenance freeze remains. The purpose is to locate and reuse exact mathematical results, preserve negative knowledge, and distinguish empirical and computational evidence from native proof. These are indexed records, not a theorem count or a new combined-tree qualification.
+Canonical branch `main`. Start with the [current roadmap](../../../BFSS_ACTIVE_ROADMAP.md) for the research question and open evidence. The [scoped release](../MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md) governs current work. The checkpoints below retain their dated scope and dispositions.
 
-## Navigation
+## Current lookup
+
+- [Atlas V7](ATLAS_INDEX_V7.json) is the historical unified record and reverse-declaration index. [Relational navigation](../RSKA_ADOPTION_2026_11_28.md) provides a read-only overlay on that baseline.
+- [Current physical-existence supplement](PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) contains the range-duality adapters, G16–G18 qualification, G18HB RED history and the indexed W0C2B0N real-to-complex Source48 column donor. Search the supplemental records' `named_roots` as well as the V7 lookup before staging source work.
+- [G18HB stop decision](../../computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md) connects the open literal finite covariance result to existing qualified source and the prospective diagnostic. The recorded donor is for future reuse.
+
+## Historical seed navigation
 
 - [Unified record and declaration lookup](ATLAS_INDEX_V1.json): 97 records, 197 distinct named declarations/axiom requests, 118 inherited or receipt-supported editorial prerequisite links, 45 direct lexical import links (14 between indexed modules). Reverse lookup maps names to record IDs. All recorded scientific links resolve and are acyclic.
 - [Historical monograph + physical-existence seed](SCIENTIFIC_KNOWLEDGE_ATLAS_SEED_V1.json): 83 inherited records, original statuses and scope preserved verbatim, 99 local source/consumer blob comparisons match; historical FCP provenance separate.
@@ -15,17 +21,17 @@
 
 A record ID denotes a scoped result, not a run, file, or independent theorem. Historical evidence status is separate from current file identity. Source-level declarations and #print axioms requests are lexical candidates, not an elaborated signature or a fresh axiom report. Explicit assumptions and non-implications remain in each original receipt. A direct import is not a declaration-level proof dependency; editorial scientific links are not a complete import or kernel graph. Empty edges mean unrecorded or root, not proven independence. Do not promote finite tests, empirical transcription or conditional statements from provider success. A cancelled gate is not a mathematical RED. N-05's cited run is cancelled and titled D1-B; its precise declaration/run correspondence requires successor review, not automatic promotion.
 
-## Research reuse priorities (not authorization to resume mathematical work)
+## Historical reuse priorities at the seed checkpoint
 
 The inherited existence subgraph reaches 40 records, with seven open/conditional entries: O-01, PE-SPIN, PE-TRIAL, PE-RAW, PE-HARDY, PE-FIDELITY, PE-EXIST. This is a partial editorial graph, not an assertion of seven independent mathematical problems. Common square and explicit ESA are qualified and should be reused. For G16, reuse already accepted finite supports and gamma-word Frobenius facts; the ordered gamma adapter, Gram and literal norm remain separate. For RHOPF, use D69 projectivization homeomorphism without promoting it to a Chern charge or physical hopfion. For SCC, reuse deterministic witness separation, inclusion-minimality/private pairs and rational total variation; model-to-observable prediction remains separate. For IBI, use determinant-one and its original source orthogonality, not an inferred full orbit classification. For QIT, keep complex Clifford commutation separate from parity-restricted physical observability.
 
-## Remaining maintenance
+## Maintenance at the seed checkpoint
 
 Extend declaration-level index from actual acceptance receipt bodies in all tracks; reconcile pending/superseded statuses; recover source and consumer axiom logs, exact statements and proof-level dependency edges when an appropriate Lean environment exists; index Python outputs, negative controls and required native source adapters; preserve original provider bytes and validate reference resolution. The existing dated Python-to-Lean conversion register is historical; main is now the canonical branch, and no new qualification runs are authorized during maintenance. No new experiments, proof gates or workflow reactivation.
 
 ## Spectral radial extension — checkpoint 2 (November 28, 2026)
 
-[Unified index V2](ATLAS_INDEX_V2.json) is the current record and reverse-declaration lookup. V1 remains immutable. [Spectral radial receipt shard](SPECTRAL_RADIAL_RECEIPTS_001.json) adds 6 scoped records and enriches three existing C4 records. Nine historical acceptance receipts, 18/18 current source and consumer pins match main, 42 historical audited roots, four retained RED diagnostics. V2 has 103 records, 239 lookup keys, 129 editorial edges and 46 existence-reachable records; all edges resolve and are acyclic. Lexical aggregates inherited from V1 only. Upstream scalar/AE donors, original AY graph, Haar density and generic adjoint-square donor indexing remains incomplete. G0B3 and C5A reviewed but deferred to next shard. No fresh provider-log checks, CI, source modifications, qualification promotions or artifact custody assertions.
+[Unified index V2](ATLAS_INDEX_V2.json) was the record and reverse-declaration lookup at this checkpoint. V1 remains immutable. [Spectral radial receipt shard](SPECTRAL_RADIAL_RECEIPTS_001.json) adds 6 scoped records and enriches three existing C4 records. Nine historical acceptance receipts, 18/18 current source and consumer pins match main, 42 historical audited roots, four retained RED diagnostics. V2 has 103 records, 239 lookup keys, 129 editorial edges and 46 existence-reachable records; all edges resolve and are acyclic. Lexical aggregates inherited from V1 only. Upstream scalar/AE donors, original AY graph, Haar density and generic adjoint-square donor indexing remains incomplete. G0B3 and C5A reviewed but deferred to next shard. No fresh provider-log checks, CI, source modifications, qualification promotions or artifact custody assertions.
 
 ## PBW source-lineage extension — checkpoint 3 (November 28, 2026)
 
