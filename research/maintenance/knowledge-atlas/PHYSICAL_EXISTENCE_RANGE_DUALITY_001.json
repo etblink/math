@@ -540,7 +540,8 @@
         "PE-G18H",
         "PE-G18HA",
         "PE-G18HB",
-        "PE-G18HBD3"
+        "PE-G18HBD3",
+        "PE-G18HBD20"
       ],
       "red_history": [
         {
@@ -1082,7 +1083,8 @@
       "candidate_revision": "R1",
       "dependents": [
         "PE-G18HBD9",
-        "PE-G18HBD10"
+        "PE-G18HBD10",
+        "PE-G18HBD20"
       ],
       "run_id": 46377568201,
       "tested_commit": "d95bf94ae45775f6c6c611dc994d1536189074d9",
@@ -1196,7 +1198,8 @@
       "dependents": [
         "PE-G18HBD12",
         "PE-G18HBD14",
-        "PE-G18HBD17"
+        "PE-G18HBD17",
+        "PE-G18HBD20"
       ],
       "run_id": 46405995853,
       "tested_commit": "0da4dde6c9fbb0d7f4922bce8603cdd95466cb57",
@@ -1517,7 +1520,7 @@
     {
       "id": "PE-G18HBD19",
       "title": "Covariance of the full original paired supercharge on the smooth core",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD15",
         "PE-G18HBD18"
@@ -1531,8 +1534,38 @@
         "FCP.BFSSP3AuxHardyG18HBD19.pairedCharge_covariance",
         "FCP.BFSSP3AuxHardyG18HBD19Independent.original_paired_charge_covariance"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_PAIRED_CHARGE_COVARIANCE_CONTRACT_2026_11_30.md",
-      "evidence_blob": "f1783edfe21b87e6347d96b89c4bbc841825efb3",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "b78331b10559cd1069a01fbfd57fa31de4bf76a0",
+      "candidate_revision": "R1",
+      "dependents": [],
+      "run_id": 46516193293,
+      "tested_commit": "bfd51467795d165b2d22caf3754a1160e42a09f0",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_PAIRED_CHARGE_COVARIANCE_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "f1783edfe21b87e6347d96b89c4bbc841825efb3"
+    },
+    {
+      "id": "PE-G18HBD20",
+      "title": "Original paired plane action on the full Hilbert space",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18G",
+        "PE-G18HBD8",
+        "PE-G18HBD11"
+      ],
+      "scope": "Show the original orbital and fiber action preserves the L2 pairing on the smooth core, extend it along coreToL2 as a linear isometric equivalence, and check the original forward and inverse formulas on embedded core inputs.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD20.pairedPlaneCoreAction_inner",
+        "FCP.BFSSP3AuxHardyG18HBD20.pairedPlaneL2Action_core",
+        "FCP.BFSSP3AuxHardyG18HBD20.pairedPlaneL2Action_symm_core",
+        "FCP.BFSSP3AuxHardyG18HBD20Independent.original_paired_planeL2Action_ae",
+        "FCP.BFSSP3AuxHardyG18HBD20Independent.original_paired_planeL2Action_symm_ae"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md",
+      "evidence_blob": "912e088414f365ccb83e3493ba00db6e81b0ae4f",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1619,6 +1652,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean": "93e83261a7d2a7cd84306ab7cad4788485a1911e",
     "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean": "df95874cce57ba2b8cfe427444db94aae0576d75",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD19PairedChargeCovariance.lean": "1e26c734ffbb7245ea3c695ac22450b328624338",
-    "lean/diagnostics/P3AuxHardyG18HBD19OriginalPairedChargeCovarianceAudit.lean": "ef6b368e5b7daba432bfd13439c77e7245852c28"
+    "lean/diagnostics/P3AuxHardyG18HBD19OriginalPairedChargeCovarianceAudit.lean": "ef6b368e5b7daba432bfd13439c77e7245852c28",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean": "427a67d3b6292a2f360fc7f6c9964fa75111e209",
+    "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "3af87a9d69e820b27dadc943dd474bc7a2cb5e68"
   }
 }
