@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor a8b2bcd5211c4b27a9d87705d5f75d5a4e656764 HEAD
+            git merge-base --is-ancestor 805539c68660237b1ee3c716c26d7f3ce1c74232 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -432,9 +432,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_COMPACT_REDUCTION_AND_SECOND_CHARGE_HARDY_2026_11_29.md": "a11f4512166a5f3c905f740b2b82f7a405e90a71",
               "research/computational/python-first-20261124/bfss-physical-implication/RD1B_R1_GREEN_QUALIFIED_2026_11_28.md": "1c19fd89af93dbe9f270731c23ef305ca14e12ba",
               ".github/workflows/bfss-rd1b-original-individual-hardy-strict.yml": "0c810433004e9a70f1f4a294f1873754b83069b2",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD34FixedSecondChargeSpinColumn.lean": "35c507274b78ce8d1b1cddb08391ded35f128c01",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD34FixedSecondChargeSpinColumn.lean": "3e9254b91e9ac80c37e454b619bc0507e84eb94b",
               "lean/diagnostics/P3AuxHardyG18HBD34OriginalFixedSecondChargeSpinColumnAudit.lean": "99d0dbf314dbba6382e7eeb47c801fdb1db644e3",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_FIXED_SECOND_CHARGE_SPIN_COLUMN_CONTRACT_2026_12_01.md": "05e19cbd28db7b9f21ad6fde564ca1e08218d72f"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_FIXED_SECOND_CHARGE_SPIN_COLUMN_CONTRACT_2026_12_01.md": "05e19cbd28db7b9f21ad6fde564ca1e08218d72f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R1_RED_DIAGNOSIS_2026_12_01.md": "a8c18c2d20ff0bf5a27c7248a0f63c1f8b42644f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R2_FIXED_SECOND_CHARGE_SPIN_COLUMN_CONTRACT_2026_12_01.md": "0d930fe310ed51b2484d9d33e44d82e8e32c7929"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

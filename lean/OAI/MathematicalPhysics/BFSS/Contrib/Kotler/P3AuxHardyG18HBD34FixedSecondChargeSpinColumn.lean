@@ -57,9 +57,9 @@ private theorem intertwines_one (y : SpinIndex → FullL2 2) : IntertwinesAt y 1
       unfold spinColumnMix
       apply Finset.sum_eq_single a
       · intro b _ hba
-        simp [pairedRotationSpinMatrix_one, Matrix.one_apply, hba]
+        simp [pairedRotationSpinMatrix_one, hba]
       · simp
-    _ = y a := by simp [pairedRotationSpinMatrix_one, Matrix.one_apply]
+    _ = y a := by simp [pairedRotationSpinMatrix_one]
 
 private theorem intertwines_mul (y : SpinIndex → FullL2 2) (g h : RotationAmbient)
     (hg : IntertwinesAt y g) (hh : IntertwinesAt y h) :
