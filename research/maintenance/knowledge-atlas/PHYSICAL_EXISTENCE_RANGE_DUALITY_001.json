@@ -541,7 +541,8 @@
         "PE-G18HA",
         "PE-G18HB",
         "PE-G18HBD3",
-        "PE-G18HBD20"
+        "PE-G18HBD20",
+        "PE-G18HBD24"
       ],
       "red_history": [
         {
@@ -935,7 +936,8 @@
       "evidence_blob": "12e9b7831ae4498ce759afacafdaeba3f0780f3c",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18HBD11"
+        "PE-G18HBD11",
+        "PE-G18HBD24"
       ],
       "red_history": [
         {
@@ -1688,7 +1690,7 @@
     {
       "id": "PE-G18HBD23",
       "title": "Original orbital plane isometry commutes with paired bosonic gauge action",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD8"
       ],
@@ -1702,8 +1704,8 @@
         "FCP.BFSSP3AuxHardyG18HBD23.pairedOrbitalGauge_symm_commutes",
         "FCP.BFSSP3AuxHardyG18HBD23Independent.original_paired_orbital_gauge_coordinates"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md",
-      "evidence_blob": "ca92b46ebf9a10f8c6674f0d6b5b4d35e18e95db",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "8e53e4c047e2ca91a1f5f0d3b5f11b3682f3afd2",
       "candidate_revision": "R2",
       "dependents": [],
       "red_history": [
@@ -1716,7 +1718,34 @@
           "workflow_blob": "02580ed97d79f47eba5b324e4d1cfdfd52faa2cb",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R1_RED_DIAGNOSIS_2026_11_30.md"
         }
-      ]
+      ],
+      "run_id": 46554346051,
+      "tested_commit": "1c5caa22061b546b84da619e737f987684b45142",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "ca92b46ebf9a10f8c6674f0d6b5b4d35e18e95db"
+    },
+    {
+      "id": "PE-G18HBD24",
+      "title": "Original paired fermionic plane generator commutes with the paired gauge action",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18G",
+        "PE-G18HBD4"
+      ],
+      "scope": "Reindex the literal source generator to paired spin and color labels, retain equal colors and match the normalization to BIL-0C. Apply the existing gauge commutation theorem to the original paired fermionic action.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD24OriginalPairedFermionGeneratorGaugeCommutationAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD24.pairedPlaneK_eq_colorQuadratic",
+        "FCP.BFSSP3AuxHardyG18HBD24.pairedPlaneK_gauge_commutes",
+        "FCP.BFSSP3AuxHardyG18HBD24Independent.original_paired_planeK_gauge_commutes"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md",
+      "evidence_blob": "fd35685920e3652205c70395db7fcb648c245477",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -1809,6 +1838,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD22PairedClosedGraphPushforward.lean": "9fd4bc291da9b8332937d0576e1c06af20dc1d46",
     "lean/diagnostics/P3AuxHardyG18HBD22OriginalPairedClosedGraphPushforwardAudit.lean": "689aa14da03e68e979dd0cd0288386508fb3f0af",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD23PairedOrbitalGaugeCommutation.lean": "c6042d67a8bfc77e8e85a935639505820798cf12",
-    "lean/diagnostics/P3AuxHardyG18HBD23OriginalPairedOrbitalGaugeCommutationAudit.lean": "ebf0b4d00d6b6b113f919a21a9a92ce52356f6f0"
+    "lean/diagnostics/P3AuxHardyG18HBD23OriginalPairedOrbitalGaugeCommutationAudit.lean": "ebf0b4d00d6b6b113f919a21a9a92ce52356f6f0",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean": "afc9decf2d1545c059edfb39d7d34f8cbffea21e",
+    "lean/diagnostics/P3AuxHardyG18HBD24OriginalPairedFermionGeneratorGaugeCommutationAudit.lean": "6b05f5829f117648e0970764c708f0b42da36219"
   }
 }
