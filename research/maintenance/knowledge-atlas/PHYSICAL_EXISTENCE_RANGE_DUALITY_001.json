@@ -1203,7 +1203,8 @@
         "PE-G18HBD12",
         "PE-G18HBD14",
         "PE-G18HBD17",
-        "PE-G18HBD20"
+        "PE-G18HBD20",
+        "PE-G18HBD26"
       ],
       "run_id": 46405995853,
       "tested_commit": "0da4dde6c9fbb0d7f4922bce8603cdd95466cb57",
@@ -1707,7 +1708,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_GREEN_QUALIFIED_2026_11_30.md",
       "evidence_blob": "8e53e4c047e2ca91a1f5f0d3b5f11b3682f3afd2",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD26"
+      ],
       "red_history": [
         {
           "run_id": 46551230906,
@@ -1776,7 +1779,7 @@
     {
       "id": "PE-G18HBD25",
       "title": "Original finite paired fermionic plane action commutes with the paired gauge action",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD24"
       ],
@@ -1790,8 +1793,38 @@
         "FCP.BFSSP3AuxHardyG18HBD25.pairedPlaneFiber_symm_gauge_commutes",
         "FCP.BFSSP3AuxHardyG18HBD25Independent.original_paired_fiber_gauge_commutes"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD25_PAIRED_FERMION_FIBER_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md",
-      "evidence_blob": "16a3c9c31859f5e8f4d9027df20f36747eeb4617",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD25_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "4bd4deecc20679041a2b63d177e113652a61c026",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD26"
+      ],
+      "run_id": 46565676416,
+      "tested_commit": "0bf4082b7f4cf3dd443b4992cf212cf66b7ddb76",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD25_PAIRED_FERMION_FIBER_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "16a3c9c31859f5e8f4d9027df20f36747eeb4617"
+    },
+    {
+      "id": "PE-G18HBD26",
+      "title": "Original paired plane action preserves the gauge-invariant smooth core",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD11",
+        "PE-G18HBD23",
+        "PE-G18HBD25"
+      ],
+      "scope": "Combine the qualified orbital and fermionic commutations with the original smooth action formulas and verify membership in the physical equalizer defining the invariant smooth core, in both directions.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD26PairedInvariantCoreTransport.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD26OriginalPairedInvariantCoreTransportAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD26.pairedPlaneCoreAction_mem_invariantCore",
+        "FCP.BFSSP3AuxHardyG18HBD26.pairedPlaneCoreAction_symm_mem_invariantCore",
+        "FCP.BFSSP3AuxHardyG18HBD26Independent.original_paired_invariant_core_transport"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD26_PAIRED_INVARIANT_CORE_TRANSPORT_CONTRACT_2026_11_30.md",
+      "evidence_blob": "784c7918a895a6493eb83c2570750bd6b31d6979",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1890,6 +1923,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean": "88371c85fbfc9ba9c46e15ec55a2c36b344bdb0b",
     "lean/diagnostics/P3AuxHardyG18HBD24OriginalPairedFermionGeneratorGaugeCommutationAudit.lean": "6b05f5829f117648e0970764c708f0b42da36219",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD25PairedFermionFiberGaugeCommutation.lean": "e7a071a5d76e59ec37d8c8721971bcedb85801a0",
-    "lean/diagnostics/P3AuxHardyG18HBD25OriginalPairedFermionFiberGaugeCommutationAudit.lean": "f8316320a83e7d7b7062ae1c47774969033b899b"
+    "lean/diagnostics/P3AuxHardyG18HBD25OriginalPairedFermionFiberGaugeCommutationAudit.lean": "f8316320a83e7d7b7062ae1c47774969033b899b",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD26PairedInvariantCoreTransport.lean": "ffc9aed4d2d81afa5a780392367c5b5aea88e708",
+    "lean/diagnostics/P3AuxHardyG18HBD26OriginalPairedInvariantCoreTransportAudit.lean": "a21d5f520bc35769e6a88abce8472341896f8f11"
   }
 }
