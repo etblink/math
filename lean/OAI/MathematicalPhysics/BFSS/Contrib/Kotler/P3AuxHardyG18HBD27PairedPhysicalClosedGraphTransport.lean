@@ -11,9 +11,32 @@ noncomputable section
 open OAI.BFSSQuantum
 open OAI.BFSSQuantum.AlgebraData (coreToL2)
 open FCP.BFSSSU2GaugeG1A FCP.BFSSSU2GaugeG4J
-open FCP.BFSSSU2PhysicalDomainL6H5E8AU
+open FCP.BFSSSU2PhysicalDomainL6H5E8AP FCP.BFSSSU2PhysicalDomainL6H5E8AU
 open FCP.BFSSP3AuxHardyG18HBD11 FCP.BFSSP3AuxHardyG18HBD20
 open FCP.BFSSP3AuxHardyG18HBD21 FCP.BFSSP3AuxHardyG18HBD22 FCP.BFSSP3AuxHardyG18HBD26
+
+set_option maxRecDepth 4096 in
+private theorem transport_core_pair
+    (F : PairedGraphCarrier → PairedGraphCarrier) (T : SmoothCore 2 → SmoothCore 2)
+    (hgraph : ∀ {p : PairedGraphCarrier},
+      p ∈ pairedAlgebraData.fullClosedGraph → F p ∈ pairedAlgebraData.fullClosedGraph)
+    (hinput : ∀ f : SmoothCore 2,
+      (F (coreToL2 f, pairedAlgebraData.chargeVector f)).1 = coreToL2 (T f))
+    (f : SmoothCore 2) :
+    F (coreToL2 f, pairedAlgebraData.chargeVector f) =
+      (coreToL2 (T f), pairedAlgebraData.chargeVector (T f)) := by
+  let q : PairedGraphCarrier := (coreToL2 f, pairedAlgebraData.chargeVector f)
+  let q' : PairedGraphCarrier := (coreToL2 (T f), pairedAlgebraData.chargeVector (T f))
+  change F q = q'
+  have hq : q ∈ pairedAlgebraData.fullCoreGraph := ⟨f, rfl⟩
+  have hq' : q' ∈ pairedAlgebraData.fullCoreGraph := ⟨T f, rfl⟩
+  have hFq : F q ∈ pairedAlgebraData.fullClosedGraph := hgraph (subset_closure hq)
+  have hfst : (F q).1 = q'.1 := hinput f
+  have hy : (q'.1, (F q).2) ∈ pairedAlgebraData.fullClosedGraph := by
+    rw [← hfst]
+    exact hFq
+  have hz : (q'.1, q'.2) ∈ pairedAlgebraData.fullClosedGraph := subset_closure hq'
+  exact Prod.ext hfst (pairedAlgebraData.fullClosedGraph_unique hy hz)
 
 set_option maxRecDepth 4096 in
 private theorem transport_physicalClosedGraph
@@ -28,27 +51,20 @@ private theorem transport_physicalClosedGraph
     {p : PairedGraphCarrier}
     (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
     F p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData := by
-  let C : Set PairedGraphCarrier := originalMinimalCoreGraph pairedAlgebraData pairedGaugeData
-  let S : Set PairedGraphCarrier := F ⁻¹' closure C
-  have hS : IsClosed S := (isClosed_closure (s := C)).preimage hcontinuous
-  have hCS : C ⊆ S := by
-    rintro _ ⟨f, rfl⟩
-    apply subset_closure
-    let q : PairedGraphCarrier := (coreToL2 f.val, pairedAlgebraData.chargeVector f.val)
-    let q' : PairedGraphCarrier := (coreToL2 (T f.val), pairedAlgebraData.chargeVector (T f.val))
-    change F q ∈ C
-    have hq : q ∈ pairedAlgebraData.fullCoreGraph := ⟨f.val, rfl⟩
-    have hq' : q' ∈ pairedAlgebraData.fullCoreGraph := ⟨T f.val, rfl⟩
-    have hFq : F q ∈ pairedAlgebraData.fullClosedGraph := hgraph (subset_closure hq)
-    have hfst : (F q).1 = q'.1 := hinput f.val
-    have hy : (q'.1, (F q).2) ∈ pairedAlgebraData.fullClosedGraph := by
-      rw [← hfst]
-      exact hFq
-    have hz : (q'.1, q'.2) ∈ pairedAlgebraData.fullClosedGraph := subset_closure hq'
-    have hsnd : (F q).2 = q'.2 := pairedAlgebraData.fullClosedGraph_unique hy hz
-    rw [Prod.ext hfst hsnd]
-    exact ⟨⟨T f.val, hcore f.prop⟩, rfl⟩
-  exact closure_minimal hCS hS hp
+  let gen (f : pairedGaugeData.invariantCore) : PairedGraphCarrier :=
+    (coreToL2 f.val, pairedAlgebraData.chargeVector f.val)
+  let Tcore (f : pairedGaugeData.invariantCore) : pairedGaugeData.invariantCore :=
+    ⟨T f.val, hcore f.prop⟩
+  have hgen : Function.Semiconj gen Tcore F :=
+    fun f => (transport_core_pair F T hgraph hinput f.val).symm
+  have hmap : Set.MapsTo F (Set.range gen) (Set.range gen) := hgen.mapsTo_range
+  have hrange : Set.range gen = originalPhysicalCoreGraphSet pairedAlgebraData pairedGaugeData := rfl
+  rw [hrange] at hmap
+  have hclosed := originalMinimalClosedGraph_set_eq pairedAlgebraData pairedGaugeData
+  change p ∈ (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set PairedGraphCarrier) at hp
+  change F p ∈ (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set PairedGraphCarrier)
+  rw [hclosed] at hp ⊢
+  exact (hmap.closure hcontinuous) hp
 
 set_option maxRecDepth 4096 in
 theorem pairedPlaneGraphPushforward_mem_physicalClosedGraph (i : SpaceIndex)
