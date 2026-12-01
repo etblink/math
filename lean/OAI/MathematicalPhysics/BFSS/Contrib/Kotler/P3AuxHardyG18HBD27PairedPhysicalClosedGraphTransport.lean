@@ -47,6 +47,7 @@ private theorem mapsTo_invariant_range {X Y : Type*}
   intro x
   exact ⟨⟨T x.val, hT x.prop⟩, (hpair x.val).symm⟩
 
+set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 4096 in
 private theorem transport_physicalClosedGraph
     (F : PairedGraphCarrier → PairedGraphCarrier) (T : SmoothCore 2 → SmoothCore 2)
