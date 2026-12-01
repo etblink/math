@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 1c5caa22061b546b84da619e737f987684b45142 HEAD
+            git merge-base --is-ancestor 147f2649e270517fc96270194105fc9fca7dc8e6 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -238,9 +238,11 @@ jobs:
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean": "d7d460fc8d2806234816e8bd2088f9cebb6addd4",
               ".github/workflows/bfss-g18hbd23-paired-orbital-gauge-commutation-strict.yml": "7d9a357fbf40cc983c912fcd636e4c5ee1c5b589",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_GREEN_QUALIFIED_2026_11_30.md": "8e53e4c047e2ca91a1f5f0d3b5f11b3682f3afd2",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean": "afc9decf2d1545c059edfb39d7d34f8cbffea21e",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean": "39785fbaf9c1d5ef0b5a603377024693a7628850",
               "lean/diagnostics/P3AuxHardyG18HBD24OriginalPairedFermionGeneratorGaugeCommutationAudit.lean": "6b05f5829f117648e0970764c708f0b42da36219",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "fd35685920e3652205c70395db7fcb648c245477"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "fd35685920e3652205c70395db7fcb648c245477",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R1_RED_DIAGNOSIS_2026_11_30.md": "1faee3d367d862f51f6f4fb0766909033e5bee0f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R2_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "965a4886311ff0b31cff47b550263cd275825759"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

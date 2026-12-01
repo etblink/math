@@ -83,9 +83,11 @@ theorem pairedPlaneK_eq_colorQuadratic (i : SpaceIndex) :
           apply Finset.sum_eq_single_of_mem A (Finset.mem_univ A)
           intro B _ hBA
           dsimp only [term]
-          rw [planeMatrix_paired_entry, ite_eq_right (Ne.symm hBA), zero_div, zero_smul]
+          rw [planeMatrix_paired_entry, ite_eq_right (Ne.symm hBA), zero_div]
+          rw [FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul]
+          exact zero_smul ℂ _
         _ = _ := by
-          simp only [term, planeMatrix_paired_entry, if_pos rfl, normalized_paired_theta,
+          simp only [term, planeMatrix_paired_entry, normalized_paired_theta,
             pairedAlgebraData_theta]
           exact normalized_quadratic_term _ _ _
 
