@@ -19,11 +19,15 @@ open scoped Matrix.Norms.L2Operator
 private abbrev SpatialRotation := unitary (Matrix SpaceIndex SpaceIndex ℝ)
 private abbrev BosonLabel := SpaceIndex × ColorIndex 2
 
+local notation "orbitalCLM" => Matrix.toEuclideanCLM (n := BosonLabel) (𝕜 := ℝ)
+
 private def orbitalMatrix (A : Matrix SpaceIndex SpaceIndex ℝ) : Matrix BosonLabel BosonLabel ℝ :=
   Matrix.blockDiagonal (fun _ : ColorIndex 2 => A.transpose)
 
 private theorem orbitalMatrix_one : orbitalMatrix 1 = 1 := by
-  rw [orbitalMatrix, Matrix.transpose_one, Matrix.blockDiagonal_one]
+  rw [orbitalMatrix, Matrix.transpose_one]
+  change Matrix.blockDiagonal (1 : ColorIndex 2 → Matrix SpaceIndex SpaceIndex ℝ) = 1
+  exact Matrix.blockDiagonal_one
 
 private theorem orbitalMatrix_mul (A B : Matrix SpaceIndex SpaceIndex ℝ) :
     orbitalMatrix (A * B) = orbitalMatrix B * orbitalMatrix A := by
@@ -39,29 +43,32 @@ private theorem orbitalMatrix_star (A : Matrix SpaceIndex SpaceIndex ℝ) :
 
 private def orbitalIsometry (a : SpatialRotation) : Boson 2 ≃ₗᵢ[ℝ] Boson 2 :=
   Unitary.linearIsometryEquiv
-    ⟨Matrix.toEuclideanCLM (orbitalMatrix (a : Matrix SpaceIndex SpaceIndex ℝ)), by
+    ⟨orbitalCLM (orbitalMatrix (a : Matrix SpaceIndex SpaceIndex ℝ)), by
       apply Unitary.mem_iff.mpr
       constructor
-      · rw [← map_star, ← map_mul, ← orbitalMatrix_star, ← orbitalMatrix_mul,
-          Unitary.coe_mul_star_self, orbitalMatrix_one, map_one]
-      · rw [← map_star, ← map_mul, ← orbitalMatrix_star, ← orbitalMatrix_mul,
-          Unitary.coe_star_mul_self, orbitalMatrix_one, map_one]⟩
+      · rw [← map_star orbitalCLM, ← map_mul orbitalCLM, ← orbitalMatrix_star,
+          ← orbitalMatrix_mul, Unitary.coe_mul_star_self, orbitalMatrix_one, map_one]
+      · rw [← map_star orbitalCLM, ← map_mul orbitalCLM, ← orbitalMatrix_star,
+          ← orbitalMatrix_mul, Unitary.coe_star_mul_self, orbitalMatrix_one, map_one]⟩
 
 private theorem orbitalIsometry_one (x : Boson 2) : orbitalIsometry 1 x = x := by
-  change Matrix.toEuclideanCLM (orbitalMatrix 1) x = x
-  rw [orbitalMatrix_one, map_one] <;> rfl
+  change orbitalCLM (orbitalMatrix 1) x = x
+  have h : orbitalCLM (orbitalMatrix 1) = 1 := by rw [orbitalMatrix_one, map_one]
+  exact congrArg (fun T : Boson 2 →L[ℝ] Boson 2 => T x) h
 
 private theorem orbitalIsometry_mul (a b : SpatialRotation) (x : Boson 2) :
     orbitalIsometry (a * b) x = orbitalIsometry b (orbitalIsometry a x) := by
-  change Matrix.toEuclideanCLM
-      (orbitalMatrix ((a : Matrix SpaceIndex SpaceIndex ℝ) * (b : Matrix SpaceIndex SpaceIndex ℝ))) x =
-    Matrix.toEuclideanCLM (orbitalMatrix (b : Matrix SpaceIndex SpaceIndex ℝ))
-      (Matrix.toEuclideanCLM (orbitalMatrix (a : Matrix SpaceIndex SpaceIndex ℝ)) x)
-  rw [orbitalMatrix_mul, map_mul] <;> rfl
+  let A : Matrix SpaceIndex SpaceIndex ℝ := a
+  let B : Matrix SpaceIndex SpaceIndex ℝ := b
+  change orbitalCLM (orbitalMatrix (A * B)) x = orbitalCLM (orbitalMatrix B) (orbitalCLM (orbitalMatrix A) x)
+  have h : orbitalCLM (orbitalMatrix (A * B)) =
+      orbitalCLM (orbitalMatrix B) * orbitalCLM (orbitalMatrix A) := by
+    rw [orbitalMatrix_mul, map_mul]
+  exact congrArg (fun T : Boson 2 →L[ℝ] Boson 2 => T x) h
 
 private theorem orbitalIsometry_plane (i : RotationIndex) (t : ℝ) (x : Boson 2) :
     orbitalIsometry (pairedRotationGenerator (i, t)).1 x = orbitalPlaneIsometry i.val t x := by
-  change Matrix.toEuclideanCLM (orbitalMatrix (realSpatialPlaneRotation i.val t)) x =
+  change orbitalCLM (orbitalMatrix (realSpatialPlaneRotation i.val t)) x =
     (orbitalMatrix (realSpatialPlaneRotation i.val t)).toEuclideanLin x
   exact congrArg (fun f : Boson 2 →ₗ[ℝ] Boson 2 => f x)
     (Matrix.coe_toEuclideanCLM_eq_toEuclideanLin _)
@@ -72,19 +79,22 @@ private theorem orbitalMatrix_continuous :
   intro i
   apply continuous_pi
   intro j
+  change Continuous (fun a : SpatialRotation =>
+    if i.2 = j.2 then (a : Matrix SpaceIndex SpaceIndex ℝ) j.1 i.1 else 0)
   by_cases h : i.2 = j.2
-  · simpa [orbitalMatrix, Matrix.blockDiagonal_apply, h] using
-      ((continuous_apply i.1).comp ((continuous_apply j.1).comp continuous_subtype_val) :
-        Continuous (fun a : SpatialRotation => (a : Matrix SpaceIndex SpaceIndex ℝ) j.1 i.1))
-  · simpa [orbitalMatrix, Matrix.blockDiagonal_apply, h] using
-      (continuous_const : Continuous (fun _ : SpatialRotation => (0 : ℝ)))
+  · simp only [if_pos h]
+    exact (continuous_apply i.1).comp ((continuous_apply j.1).comp continuous_subtype_val)
+  · simp only [if_neg h]
+    exact continuous_const
 
 private def orbitalMap (a : SpatialRotation) : C(Boson 2, Boson 2) :=
   ⟨orbitalIsometry a, (orbitalIsometry a).continuous⟩
 
 private theorem orbitalMap_continuous : Continuous orbitalMap := by
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact Matrix.continuous_uncurry_toEuclideanCLM.comp
+  change Continuous (fun p : SpatialRotation × Boson 2 =>
+    orbitalCLM (orbitalMatrix (p.1 : Matrix SpaceIndex SpaceIndex ℝ)) p.2)
+  exact (Matrix.continuous_uncurry_toEuclideanCLM (n := BosonLabel) (𝕜 := ℝ)).comp
     ((orbitalMatrix_continuous.comp continuous_fst).prodMk continuous_snd)
 
 private def orbitalPullback (a : SpatialRotation) (v : FullL2 2) : FullL2 2 :=
@@ -109,7 +119,9 @@ theorem pairedRotationL2_one (v : FullL2 2) : pairedRotationL2 1 v = v := by
   apply Lp.ext
   filter_upwards [pairedRotationL2_ae 1 v] with x hx
   change (pairedRotationL2 1 v) x = v x
-  rw [hx, orbitalIsometry_one] <;> rfl
+  rw [hx]
+  change v (orbitalIsometry (1 : SpatialRotation) x) = v x
+  exact congrArg (fun y : Boson 2 => v y) (orbitalIsometry_one x)
 
 theorem pairedRotationL2_mul (g h : RotationAmbient) (v : FullL2 2) :
     pairedRotationL2 (g * h) v = pairedRotationL2 g (pairedRotationL2 h v) := by
@@ -174,8 +186,10 @@ theorem pairedRotationL2_generator (i : RotationIndex) (t : ℝ) (v : FullL2 2) 
     filter_upwards [pairedRotationL2_ae g (coreToL2 f), hf,
       coreToL2_ae (pairedPlaneCoreAction i.val t f)] with x hx hy hz
     rw [hx, hz]
-    have hy' : (coreToL2 f) (orbitalIsometry g.1 x) = f (orbitalIsometry g.1 x) := hy
-    rw [hy', orbitalIsometry_plane, pairedPlaneCoreAction_apply] <;> rfl
+    have harg : (coreToL2 f) (orbitalIsometry g.1 x) = f (orbitalPlaneIsometry i.val t x) :=
+      hy.trans (congrArg (fun y : Boson 2 => f y) (orbitalIsometry_plane i t x))
+    exact (congrArg (g.2.2 : Fermion 2 →L[ℂ] Fermion 2) harg).trans
+      (pairedPlaneCoreAction_apply i.val t f x).symm
   exact congrFun h v
 
 private theorem pairedRotationL2_generator_inv (i : RotationIndex) (t : ℝ) (v : FullL2 2) :
