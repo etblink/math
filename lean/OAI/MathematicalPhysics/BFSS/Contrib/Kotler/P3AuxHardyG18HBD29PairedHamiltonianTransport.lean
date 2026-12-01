@@ -86,7 +86,9 @@ private theorem transport_hamiltonian (P : Submodule ℂ E)
       _ = (1 / 16 : ℂ) * inner ℂ (T uT) (T v) := hstart v
       _ = _ := congrArg (fun z : ℂ => (1 / 16 : ℂ) * z) hcol.symm
   obtain ⟨huH, hw⟩ := (hweak u' w).mp htest
-  exact ⟨⟨(u' : P), huH⟩, Prod.ext (congrArg Prod.fst hu')
+  have hstate : ((u' : P) : E) = U ((u : P) : E) :=
+    congrArg (fun q : E × (ι → E) => q.1) hu'
+  exact ⟨⟨(u' : P), huH⟩, Prod.ext hstate
     (congrArg (fun y : P => (y : E)) hw.symm)⟩
 
 end Abstract
