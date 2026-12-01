@@ -13,9 +13,12 @@ open FCP.BFSSP3AuxHardyG18HBD20 FCP.BFSSP3AuxHardyG18HBD29
 local notation "P₀" => pairedGaugeData.physicalSpace
 local notation "H₀" => originalMinimalPhysicalNormalizedHamiltonian pairedAlgebraData pairedGaugeData
 
-private theorem pair_components {A B : Type*} {p q : A × B} (h : p = q) :
-    p.1 = q.1 ∧ p.2 = q.2 :=
-  ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
+private theorem exists_pair_components {D A B : Type*}
+    (state : D → A) (output : D → B) (x : A) (y : B)
+    (h : ∃ d, (state d, output d) = (x, y)) :
+    ∃ d, state d = x ∧ output d = y := by
+  obtain ⟨d, hd⟩ := h
+  exact ⟨d, congrArg (fun q : A × B => q.1) hd, congrArg (fun q : A × B => q.2) hd⟩
 
 set_option maxRecDepth 4096 in
 theorem original_paired_native_hamiltonian_transport (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
@@ -26,11 +29,15 @@ theorem original_paired_native_hamiltonian_transport (i : SpaceIndex) (hi : i �
     (∃ v : (H₀).domain,
       ((v : P₀) : FullL2 2) = (pairedPlaneL2Action i t).symm ((u : P₀) : FullL2 2) ∧
       ((H₀ v : P₀) : FullL2 2) = (pairedPlaneL2Action i t).symm ((H₀ u : P₀) : FullL2 2)) := by
-  obtain ⟨v, hv⟩ := pairedPlanePushforward_nativeHamiltonian i hi t u
-  obtain ⟨w, hw⟩ := pairedPlanePullback_nativeHamiltonian i hi t u
-  have hvParts := pair_components hv
-  have hwParts := pair_components hw
-  exact ⟨⟨v, hvParts⟩, ⟨w, hwParts⟩⟩
+  let state (v : (H₀).domain) : FullL2 2 := ((v : P₀) : FullL2 2)
+  let output (v : (H₀).domain) : FullL2 2 := ((H₀ v : P₀) : FullL2 2)
+  constructor
+  · exact exists_pair_components state output
+      (pairedPlaneL2Action i t (state u)) (pairedPlaneL2Action i t (output u))
+      (pairedPlanePushforward_nativeHamiltonian i hi t u)
+  · exact exists_pair_components state output
+      ((pairedPlaneL2Action i t).symm (state u)) ((pairedPlaneL2Action i t).symm (output u))
+      (pairedPlanePullback_nativeHamiltonian i hi t u)
 
 #print axioms original_paired_native_hamiltonian_transport
 end
