@@ -48,8 +48,8 @@ private theorem ambientGraph_closed (P : Submodule ℂ E) (H : P →ₗ.[ℂ] P)
   change IsClosed (j '' (H.graph : Set (P × P)))
   exact hj.isClosedMap _ hH
 
-private theorem fold_word_pair {J D : Type*}
-    (point : D → E × E) (act : J → E → E)
+private theorem fold_word_pair {J D X : Type*}
+    (point : D → X × X) (act : J → X → X)
     (step : ∀ s u, ∃ v, point v = (act s (point u).1, act s (point u).2))
     (w : List J) (u : D) :
     ∃ v, point v =
@@ -59,7 +59,7 @@ private theorem fold_word_pair {J D : Type*}
   | cons s w ih =>
     obtain ⟨v, hv⟩ := ih
     obtain ⟨z, hz⟩ := step s v
-    have he := congrArg (fun q : E × E => (act s q.1, act s q.2)) hv
+    have he := congrArg (fun q : X × X => (act s q.1, act s q.2)) hv
     exact ⟨z, hz.trans he⟩
 
 variable [CompleteSpace E]

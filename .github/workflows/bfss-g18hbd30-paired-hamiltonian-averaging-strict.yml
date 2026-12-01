@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 0fa0059600273c01e7ccef905c1e0817e6605064 HEAD
+            git merge-base --is-ancestor af7115799205466a977aaf6606fb699c03f8e9fe HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -382,9 +382,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R4_PAIRED_HAMILTONIAN_TRANSPORT_CONTRACT_2026_12_01.md": "22e728c16b309f68acd01de21cbcd8bdb0dee8f1",
               ".github/workflows/bfss-g18hbd29-paired-hamiltonian-transport-strict.yml": "12a066f1520c3dd16398ab2c441d7bbafc38b1be",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R4_GREEN_QUALIFIED_2026_12_01.md": "3037253091eeea567c8d0edf3da2901ef3a33d05",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD30PairedHamiltonianAveraging.lean": "ee5f1f1b4da51af283f7948969c8296f87180baa",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD30PairedHamiltonianAveraging.lean": "c2195e96f50e8bfd7ddc266d3d84695b9492bcee",
               "lean/diagnostics/P3AuxHardyG18HBD30OriginalPairedHamiltonianAveragingAudit.lean": "034e468e3e4e785d378864fecb9bc43b62b045e1",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_PAIRED_HAMILTONIAN_AVERAGING_CONTRACT_2026_12_01.md": "a0c41d4d9b59d2f05510f5aee6e5d216ff0cb1af"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_PAIRED_HAMILTONIAN_AVERAGING_CONTRACT_2026_12_01.md": "a0c41d4d9b59d2f05510f5aee6e5d216ff0cb1af",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R1_RED_DIAGNOSIS_2026_12_01.md": "527d641e38b7487ded104e469cd6e676b00ef3ce",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R2_PAIRED_HAMILTONIAN_AVERAGING_CONTRACT_2026_12_01.md": "92c1b4dc215cea1c1cfe6e910f74e0f409f4e434"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
