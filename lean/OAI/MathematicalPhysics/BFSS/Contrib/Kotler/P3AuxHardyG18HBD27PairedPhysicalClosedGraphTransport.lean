@@ -1,0 +1,76 @@
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD22PairedClosedGraphPushforward
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD26PairedInvariantCoreTransport
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSPhysicalDomainL6H5E8AUOriginalMinimalClosedChargeLinearPMapProbe
+
+/-! Transport of the original minimal physical closed joint charge graph. -/
+set_option autoImplicit false
+set_option warningAsError true
+
+namespace FCP.BFSSP3AuxHardyG18HBD27
+noncomputable section
+open OAI.BFSSQuantum
+open OAI.BFSSQuantum.AlgebraData (coreToL2)
+open FCP.BFSSSU2GaugeG1A FCP.BFSSSU2GaugeG4J
+open FCP.BFSSSU2PhysicalDomainL6H5E8AU
+open FCP.BFSSP3AuxHardyG18HBD11 FCP.BFSSP3AuxHardyG18HBD20
+open FCP.BFSSP3AuxHardyG18HBD21 FCP.BFSSP3AuxHardyG18HBD22 FCP.BFSSP3AuxHardyG18HBD26
+
+set_option maxRecDepth 4096 in
+private theorem transport_physicalClosedGraph
+    (F : PairedGraphCarrier → PairedGraphCarrier) (T : SmoothCore 2 → SmoothCore 2)
+    (hcontinuous : Continuous F)
+    (hgraph : ∀ {p : PairedGraphCarrier},
+      p ∈ pairedAlgebraData.fullClosedGraph → F p ∈ pairedAlgebraData.fullClosedGraph)
+    (hcore : ∀ {f : SmoothCore 2},
+      f ∈ pairedGaugeData.invariantCore → T f ∈ pairedGaugeData.invariantCore)
+    (hinput : ∀ f : SmoothCore 2,
+      (F (coreToL2 f, pairedAlgebraData.chargeVector f)).1 = coreToL2 (T f))
+    {p : PairedGraphCarrier}
+    (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
+    F p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData := by
+  let C : Set PairedGraphCarrier := originalMinimalCoreGraph pairedAlgebraData pairedGaugeData
+  let S : Set PairedGraphCarrier := F ⁻¹' closure C
+  have hS : IsClosed S := (isClosed_closure (s := C)).preimage hcontinuous
+  have hCS : C ⊆ S := by
+    rintro _ ⟨f, rfl⟩
+    apply subset_closure
+    let q : PairedGraphCarrier := (coreToL2 f.val, pairedAlgebraData.chargeVector f.val)
+    let q' : PairedGraphCarrier := (coreToL2 (T f.val), pairedAlgebraData.chargeVector (T f.val))
+    change F q ∈ C
+    have hq : q ∈ pairedAlgebraData.fullCoreGraph := ⟨f.val, rfl⟩
+    have hq' : q' ∈ pairedAlgebraData.fullCoreGraph := ⟨T f.val, rfl⟩
+    have hFq : F q ∈ pairedAlgebraData.fullClosedGraph := hgraph (subset_closure hq)
+    have hfst : (F q).1 = q'.1 := hinput f.val
+    have hy : (q'.1, (F q).2) ∈ pairedAlgebraData.fullClosedGraph := by
+      rw [← hfst]
+      exact hFq
+    have hz : (q'.1, q'.2) ∈ pairedAlgebraData.fullClosedGraph := subset_closure hq'
+    have hsnd : (F q).2 = q'.2 := pairedAlgebraData.fullClosedGraph_unique hy hz
+    rw [Prod.ext hfst hsnd]
+    exact ⟨⟨T f.val, hcore f.prop⟩, rfl⟩
+  exact closure_minimal hCS hS hp
+
+set_option maxRecDepth 4096 in
+theorem pairedPlaneGraphPushforward_mem_physicalClosedGraph (i : SpaceIndex)
+    (hi : i ≠ 8) (t : ℝ) {p : PairedGraphCarrier}
+    (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
+    pairedPlaneGraphPushforward i t p ∈
+      originalMinimalClosedGraph pairedAlgebraData pairedGaugeData :=
+  transport_physicalClosedGraph (pairedPlaneGraphPushforward i t) (pairedPlaneCoreAction i t)
+    (pairedPlaneGraphPushforward_continuous i t) (pairedPlaneGraphPushforward_closed i hi t)
+    (pairedPlaneCoreAction_mem_invariantCore i t) (pairedPlaneL2Action_core i t) hp
+
+set_option maxRecDepth 4096 in
+theorem pairedPlaneGraphPullback_mem_physicalClosedGraph (i : SpaceIndex)
+    (hi : i ≠ 8) (t : ℝ) {p : PairedGraphCarrier}
+    (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
+    pairedPlaneGraphPullback i t p ∈
+      originalMinimalClosedGraph pairedAlgebraData pairedGaugeData :=
+  transport_physicalClosedGraph (pairedPlaneGraphPullback i t) (pairedPlaneCoreAction i t).symm
+    (pairedPlaneGraphPullback_continuous i t) (pairedPlaneGraphPullback_closed i hi t)
+    (pairedPlaneCoreAction_symm_mem_invariantCore i t) (pairedPlaneL2Action_symm_core i t) hp
+
+#print axioms pairedPlaneGraphPushforward_mem_physicalClosedGraph
+#print axioms pairedPlaneGraphPullback_mem_physicalClosedGraph
+end
+end FCP.BFSSP3AuxHardyG18HBD27

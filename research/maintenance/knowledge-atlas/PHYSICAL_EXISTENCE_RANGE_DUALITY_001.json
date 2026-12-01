@@ -1578,7 +1578,8 @@
       "candidate_revision": "R2",
       "dependents": [
         "PE-G18HBD21",
-        "PE-G18HBD22"
+        "PE-G18HBD22",
+        "PE-G18HBD27"
       ],
       "red_history": [
         {
@@ -1619,7 +1620,8 @@
       "evidence_blob": "567fcf323c5e98e647e46029b0e704da4a92e05c",
       "candidate_revision": "R3",
       "dependents": [
-        "PE-G18HBD22"
+        "PE-G18HBD22",
+        "PE-G18HBD27"
       ],
       "red_history": [
         {
@@ -1671,7 +1673,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_R2_GREEN_QUALIFIED_2026_11_30.md",
       "evidence_blob": "2442354286ff66a3aa13ead72014fae070230fc2",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD27"
+      ],
       "red_history": [
         {
           "run_id": 46536762997,
@@ -1807,7 +1811,7 @@
     {
       "id": "PE-G18HBD26",
       "title": "Original paired plane action preserves the gauge-invariant smooth core",
-      "status": "STAGED_UNTESTED",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD11",
         "PE-G18HBD23",
@@ -1823,8 +1827,39 @@
         "FCP.BFSSP3AuxHardyG18HBD26.pairedPlaneCoreAction_symm_mem_invariantCore",
         "FCP.BFSSP3AuxHardyG18HBD26Independent.original_paired_invariant_core_transport"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD26_PAIRED_INVARIANT_CORE_TRANSPORT_CONTRACT_2026_11_30.md",
-      "evidence_blob": "784c7918a895a6493eb83c2570750bd6b31d6979",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD26_R1_GREEN_QUALIFIED_2026_11_30.md",
+      "evidence_blob": "a323184ff978bd2ffb60b9fb083b1b076c640f0d",
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD27"
+      ],
+      "run_id": 46568857757,
+      "tested_commit": "2eae2bc4801c6c63739327fed13683fce470a0b7",
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD26_PAIRED_INVARIANT_CORE_TRANSPORT_CONTRACT_2026_11_30.md",
+      "candidate_contract_blob": "784c7918a895a6493eb83c2570750bd6b31d6979"
+    },
+    {
+      "id": "PE-G18HBD27",
+      "title": "Original paired forward and inverse transport of the physical closed joint charge graph",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD20",
+        "PE-G18HBD21",
+        "PE-G18HBD22",
+        "PE-G18HBD26"
+      ],
+      "scope": "Use the qualified ambient graph preservation and uniqueness of the charge outputs to identify the transported invariant-core graph witness. Extend through the exact original minimal physical graph closure.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD27PairedPhysicalClosedGraphTransport.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD27OriginalPairedPhysicalClosedGraphTransportAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD27.pairedPlaneGraphPushforward_mem_physicalClosedGraph",
+        "FCP.BFSSP3AuxHardyG18HBD27.pairedPlaneGraphPullback_mem_physicalClosedGraph",
+        "FCP.BFSSP3AuxHardyG18HBD27Independent.original_paired_physical_closed_graph_transport"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_PAIRED_PHYSICAL_CLOSED_GRAPH_TRANSPORT_CONTRACT_2026_11_30.md",
+      "evidence_blob": "3d445ae290d4617ad057153452d4faee3e779cf3",
       "candidate_revision": "R1",
       "dependents": []
     }
@@ -1925,6 +1960,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD25PairedFermionFiberGaugeCommutation.lean": "e7a071a5d76e59ec37d8c8721971bcedb85801a0",
     "lean/diagnostics/P3AuxHardyG18HBD25OriginalPairedFermionFiberGaugeCommutationAudit.lean": "f8316320a83e7d7b7062ae1c47774969033b899b",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD26PairedInvariantCoreTransport.lean": "ffc9aed4d2d81afa5a780392367c5b5aea88e708",
-    "lean/diagnostics/P3AuxHardyG18HBD26OriginalPairedInvariantCoreTransportAudit.lean": "a21d5f520bc35769e6a88abce8472341896f8f11"
+    "lean/diagnostics/P3AuxHardyG18HBD26OriginalPairedInvariantCoreTransportAudit.lean": "a21d5f520bc35769e6a88abce8472341896f8f11",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD27PairedPhysicalClosedGraphTransport.lean": "086f27e3991722606bc02b6d81fb9bd8a51b841d",
+    "lean/diagnostics/P3AuxHardyG18HBD27OriginalPairedPhysicalClosedGraphTransportAudit.lean": "a8c6c51da920901bd785d8d37539be5abb3b8b27"
   }
 }
