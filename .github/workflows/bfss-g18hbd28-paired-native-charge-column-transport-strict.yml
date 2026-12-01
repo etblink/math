@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 51ccded59ddaa1640fa187c95b040faf2a45a845 HEAD
+            git merge-base --is-ancestor 051a49a6fa95c8a0e58ea67c20a7535b064e2e40 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -287,9 +287,11 @@ jobs:
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AQOriginalPhysicalClosedChargeDomainParityProbe.lean": "6457f8219b852b5a8d6d00690083756bbaa135a9",
               ".github/workflows/bfss-g18hbd27-paired-physical-closed-graph-transport-strict.yml": "49868d5fe4a2e43595e23dd4965c4a5528e1da7c",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R5_GREEN_QUALIFIED_2026_11_30.md": "07dd7c94e91a4b71f14e06cfa323487d8d56d119",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD28PairedNativeChargeColumnTransport.lean": "eec10db4541200e7a2324c8eba894a3609b1b9cd",
-              "lean/diagnostics/P3AuxHardyG18HBD28OriginalPairedNativeChargeColumnTransportAudit.lean": "e52af1426951fcf8358c0d0b022d2ebf03d28485",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_PAIRED_NATIVE_CHARGE_COLUMN_TRANSPORT_CONTRACT_2026_11_30.md": "f67b75c3d236c859b613dbd7e03ec5334e04f16c"
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD28PairedNativeChargeColumnTransport.lean": "7caa136c3afbf0ea6169a8c5e204321b1a7c2cc2",
+              "lean/diagnostics/P3AuxHardyG18HBD28OriginalPairedNativeChargeColumnTransportAudit.lean": "bdee9182fd503b885d95993e0c4b4e51e0983dab",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_PAIRED_NATIVE_CHARGE_COLUMN_TRANSPORT_CONTRACT_2026_11_30.md": "f67b75c3d236c859b613dbd7e03ec5334e04f16c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_R1_RED_DIAGNOSIS_2026_11_30.md": "d895d5dedafa8187d90d255b763c400552dfe1bb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_R2_PAIRED_NATIVE_CHARGE_COLUMN_TRANSPORT_CONTRACT_2026_11_30.md": "a7aee1f754bc0d4c1d7f67e20f5e35e577fce61a"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

@@ -59,8 +59,8 @@ local notation "T₀" => originalMinimalPhysicalHilbertChargeColumn pairedAlgebr
 
 set_option maxRecDepth 4096 in
 theorem pairedPlanePushforward_nativeChargeColumn (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
-    (u : T₀.domain) :
-    ∃ v : T₀.domain,
+    (u : (T₀).domain) :
+    ∃ v : (T₀).domain,
       (((v : pairedGaugeData.physicalSpace) : FullL2 2), originalMinimalHilbertOutputEquiv (T₀ v)) =
         pairedPlaneGraphPushforward i t
           (((u : pairedGaugeData.physicalSpace) : FullL2 2), originalMinimalHilbertOutputEquiv (T₀ u)) :=
@@ -69,8 +69,8 @@ theorem pairedPlanePushforward_nativeChargeColumn (i : SpaceIndex) (hi : i ≠ 8
 
 set_option maxRecDepth 4096 in
 theorem pairedPlanePullback_nativeChargeColumn (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
-    (u : T₀.domain) :
-    ∃ v : T₀.domain,
+    (u : (T₀).domain) :
+    ∃ v : (T₀).domain,
       (((v : pairedGaugeData.physicalSpace) : FullL2 2), originalMinimalHilbertOutputEquiv (T₀ v)) =
         pairedPlaneGraphPullback i t
           (((u : pairedGaugeData.physicalSpace) : FullL2 2), originalMinimalHilbertOutputEquiv (T₀ u)) :=
