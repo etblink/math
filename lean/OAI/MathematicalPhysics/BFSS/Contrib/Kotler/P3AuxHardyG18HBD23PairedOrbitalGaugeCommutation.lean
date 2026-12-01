@@ -18,10 +18,10 @@ private theorem gauge_coordinate (g : GaugeGroup 2) (X : Boson 2)
     (k : SpaceIndex) (C : ColorIndex 2) :
     pairedGaugeData.boson g X (k, C) =
       ∑ A : ColorIndex 2, pairedAlgebraData.adjointCoefficient g A C * X (k, A) := by
-  have h := congrArg (fun a : ColorVector 2 => a C)
+  have h := congrArg (fun a : AlgebraData.ColorVector 2 => a C)
     (pairedGaugeData.spatialColor_boson g X k)
   exact h.trans
-    (pairedAlgebraData.colorConjugate_coefficient g (spatialColor X k) C)
+    (pairedAlgebraData.colorConjugate_coefficient g _ C)
 
 set_option maxRecDepth 4096 in
 theorem pairedOrbitalGauge_commutes (i : SpaceIndex) (t : ℝ) (g : GaugeGroup 2)

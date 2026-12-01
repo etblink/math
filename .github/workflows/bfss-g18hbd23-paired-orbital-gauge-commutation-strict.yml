@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 82f0d23a6585b54a51ad3478ee569a2b573ff723 HEAD
+            git merge-base --is-ancestor a21e2b595b93040fce4b79413ce33fe743f79813 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -224,11 +224,14 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_R2_PAIRED_CLOSED_GRAPH_PUSHFORWARD_CONTRACT_2026_11_30.md": "5a8352e0de2dd358453060872c7fa81f131daa9e",
               ".github/workflows/bfss-g18hbd22-paired-closed-graph-pushforward-strict.yml": "372b61502716d6d9942f8cc61d534f4da129a5b0",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_R2_GREEN_QUALIFIED_2026_11_30.md": "2442354286ff66a3aa13ead72014fae070230fc2",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD23PairedOrbitalGaugeCommutation.lean": "a804be290053fc25d395aae4816bb0859dcc2a25",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD23PairedOrbitalGaugeCommutation.lean": "c6042d67a8bfc77e8e85a935639505820798cf12",
               "lean/diagnostics/P3AuxHardyG18HBD23OriginalPairedOrbitalGaugeCommutationAudit.lean": "ebf0b4d00d6b6b113f919a21a9a92ce52356f6f0",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4JExactGaugeDataAssemblyProbe.lean": "e20c76fb22bc09d16dbcd8657333227cb34ed1ea",
               "lean/OAI/MathematicalPhysics/BFSS/CovariantFields.lean": "a2a5430550524a57f2fb7d519169050053e886bb",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "e684be2541e4de68b06a1eee0e637c5830163aa6"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "e684be2541e4de68b06a1eee0e637c5830163aa6",
+              "lean/OAI/MathematicalPhysics/BFSS/ColorLie.lean": "3c4bbd6b4a3ba21a0f05892e90665a8c2033640c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R1_RED_DIAGNOSIS_2026_11_30.md": "1e46b500c46dad5368637ae2294fdc7403816ca4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "ca92b46ebf9a10f8c6674f0d6b5b4d35e18e95db"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
