@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 3c7b354f2447714baffbf8e45b61425fa6de8b7c HEAD
+            git merge-base --is-ancestor d0df8d75fb338b61e7728a07d947be128266bdbb HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -389,15 +389,17 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R2_PAIRED_HAMILTONIAN_AVERAGING_CONTRACT_2026_12_01.md": "92c1b4dc215cea1c1cfe6e910f74e0f409f4e434",
               ".github/workflows/bfss-g18hbd30-paired-hamiltonian-averaging-strict.yml": "8ffb4b196d8a4ff73c1b694b12b67174169ae852",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R2_GREEN_QUALIFIED_2026_12_01.md": "2a2dc4ee5cc7847285a8cf0d3f1f890272c455ea",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD31PairedCompactRotationGroup.lean": "c99b1663e41ef999437fcbe724c58835ad584f31",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD31PairedCompactRotationGroup.lean": "e4ecb76c6270eb2a3374c0f3b394ecf6db68f05c",
               "lean/diagnostics/P3AuxHardyG18HBD31OriginalPairedCompactRotationGroupAudit.lean": "9b55917f31ae907363b29e734651f5af06a1559e",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "3e5159d0073abf3e4489ededca9cf217cbfa640c"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "3e5159d0073abf3e4489ededca9cf217cbfa640c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R1_RED_DIAGNOSIS_2026_12_01.md": "3d795f8afe5c65c1e2a551d59fe219be59413ffa",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R2_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "e4ac008c3e86c7e3343fe5a22e820993ffcfa651"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
               assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
-          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD30PairedHamiltonianAveraging","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD7RealPlaneRotations","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18GFermionRotation","Mathlib.Analysis.CStarAlgebra.Basic","Mathlib.Analysis.CStarAlgebra.Matrix","Mathlib.Analysis.Normed.Module.FiniteDimension","Mathlib.Algebra.Group.Subgroup.Pointwise","Mathlib.Topology.Algebra.Group.Subgroup","Mathlib.Topology.Algebra.Star.Unitary"], ["pairedCompactRotationGroup_compact","pairedCompactRotationGroup_eq_wordClosure","pairedCompactRotation_eval_mem_wordClosure"]),
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD30PairedHamiltonianAveraging","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD7RealPlaneRotations","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18GFermionRotation","Mathlib.Analysis.CStarAlgebra.Basic","Mathlib.Analysis.CStarAlgebra.Matrix","Mathlib.Analysis.Normed.Module.FiniteDimension","Mathlib.Algebra.Group.Subgroup.Pointwise","Mathlib.Topology.Algebra.Group.Subgroup","Mathlib.Topology.Algebra.Star.Unitary","Mathlib.Topology.Instances.Matrix"], ["pairedCompactRotationGroup_compact","pairedCompactRotationGroup_eq_wordClosure","pairedCompactRotation_eval_mem_wordClosure"]),
                       t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD31PairedCompactRotationGroup"], ["original_paired_compact_carrier","original_paired_simultaneous_orbit_limits"])}
           for p,(imports, roots) in expected.items():
               text=Path(p).read_text()

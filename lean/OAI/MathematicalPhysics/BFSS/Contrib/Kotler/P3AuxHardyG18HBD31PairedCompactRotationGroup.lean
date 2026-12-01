@@ -7,6 +7,7 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Algebra.Group.Subgroup.Pointwise
 import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Topology.Algebra.Star.Unitary
+import Mathlib.Topology.Instances.Matrix
 
 /-! The finite-dimensional compact closure of literal paired rotation triples. -/
 set_option autoImplicit false
@@ -30,14 +31,14 @@ private theorem compactUnitary (R : Type*) [NormedRing R] [StarRing R]
     ((isCompact_closedBall (0 : R) 1).of_isClosed_subset isClosed_unitary hsubset)
 
 private theorem compactOrthogonal (ι : Type*) [Fintype ι] [DecidableEq ι] [Nonempty ι] :
-    CompactSpace (Matrix.orthogonalGroup ι ℝ) := by
-  letI : ProperSpace (Matrix ι ι ℝ) := FiniteDimensional.proper ℝ (Matrix ι ι ℝ)
+    CompactSpace (unitary (Matrix ι ι ℝ)) := by
+  let : ProperSpace (Matrix ι ι ℝ) := FiniteDimensional.proper ℝ (Matrix ι ι ℝ)
   exact compactUnitary (Matrix ι ι ℝ)
 
 private theorem compactFermionUnitary (n : ℕ) [Nonempty (Fin n)] :
     CompactSpace (unitary (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))) := by
-  letI : CompleteSpace (EuclideanSpace ℂ (Fin n)) := PiLp.completeSpace 2 (fun _ : Fin n => ℂ)
-  letI : ProperSpace (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) :=
+  let : CompleteSpace (EuclideanSpace ℂ (Fin n)) := PiLp.completeSpace 2 (fun _ : Fin n => ℂ)
+  let : ProperSpace (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) :=
     FiniteDimensional.proper ℂ (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))
   exact compactUnitary (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))
 
@@ -68,18 +69,25 @@ private theorem range_signedWord {I T G : Type*} [Group G] (gen : I × T → G) 
     · rintro _ ⟨⟨i, t⟩, rfl⟩ _ _ ⟨w, rfl⟩
       exact ⟨(i, t, true) :: w, rfl⟩
 
+private theorem realMatrix_mem_unitary {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι ℝ) (h : A.transpose * A = 1 ∧ A * A.transpose = 1) :
+    A ∈ unitary (Matrix ι ι ℝ) := by
+  apply (Unitary.mem_iff).mpr
+  rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial A]
+  exact h
+
 abbrev RotationAmbient :=
-  Matrix.orthogonalGroup SpaceIndex ℝ × Matrix.orthogonalGroup SpinIndex ℝ ×
+  unitary (Matrix SpaceIndex SpaceIndex ℝ) × unitary (Matrix SpinIndex SpinIndex ℝ) ×
     unitary (Fermion 2 →L[ℂ] Fermion 2)
 
 abbrev RotationIndex := {i : SpaceIndex // i ≠ 8}
 
 set_option maxRecDepth 4096 in
 def pairedRotationGenerator (p : RotationIndex × ℝ) : RotationAmbient :=
-  (⟨realSpatialPlaneRotation p.1.val p.2, Matrix.mem_orthogonalGroup_iff.mpr
-      (realSpatialPlaneRotation_orthogonal p.1.val p.2).2⟩,
-    ⟨realSpinPlaneRotation pairedAlgebraData p.1.val p.2, Matrix.mem_orthogonalGroup_iff.mpr
-      (realSpinPlaneRotation_orthogonal pairedAlgebraData p.1.val p.2).2⟩,
+  (⟨realSpatialPlaneRotation p.1.val p.2, realMatrix_mem_unitary _
+      (realSpatialPlaneRotation_orthogonal p.1.val p.2)⟩,
+    ⟨realSpinPlaneRotation pairedAlgebraData p.1.val p.2, realMatrix_mem_unitary _
+      (realSpinPlaneRotation_orthogonal pairedAlgebraData p.1.val p.2)⟩,
     planeUnitary pairedAlgebraData p.1.val p.2)
 
 def pairedRotationWord (w : List PairedPlaneStep) : RotationAmbient :=
@@ -91,12 +99,12 @@ def pairedCompactRotationGroup : Subgroup RotationAmbient :=
 set_option maxRecDepth 4096 in
 theorem pairedCompactRotationGroup_compact :
     CompactSpace (↥pairedCompactRotationGroup) := by
-  letI : CompactSpace (Matrix.orthogonalGroup SpaceIndex ℝ) := compactOrthogonal SpaceIndex
-  letI : CompactSpace (Matrix.orthogonalGroup SpinIndex ℝ) := compactOrthogonal SpinIndex
-  letI : CompactSpace (unitary (Fermion 2 →L[ℂ] Fermion 2)) :=
+  let : CompactSpace (unitary (Matrix SpaceIndex SpaceIndex ℝ)) := compactOrthogonal SpaceIndex
+  let : CompactSpace (unitary (Matrix SpinIndex SpinIndex ℝ)) := compactOrthogonal SpinIndex
+  let : CompactSpace (unitary (Fermion 2 →L[ℂ] Fermion 2)) :=
     compactFermionUnitary (2 ^ (8 * colorDim 2))
   have hclosed : IsClosed (pairedCompactRotationGroup : Set RotationAmbient) :=
-    Subgroup.isClosed_topologicalClosure _
+    Subgroup.isClosed_topologicalClosure (Subgroup.closure (Set.range pairedRotationGenerator))
   exact isCompact_iff_compactSpace.mp hclosed.isCompact
 
 theorem pairedCompactRotationGroup_eq_wordClosure :
