@@ -2025,7 +2025,8 @@
       "candidate_revision": "R2",
       "dependents": [
         "PE-G18HBD31",
-        "PE-G18HBD32"
+        "PE-G18HBD32",
+        "PE-G18HBD33"
       ],
       "red_history": [
         {
@@ -2066,7 +2067,8 @@
       "evidence_blob": "bb12688788bf7d01ebf72ad84c017ab2d4022671",
       "candidate_revision": "R3",
       "dependents": [
-        "PE-G18HBD32"
+        "PE-G18HBD32",
+        "PE-G18HBD33"
       ],
       "red_history": [
         {
@@ -2120,7 +2122,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R3_GREEN_QUALIFIED_2026_12_01.md",
       "evidence_blob": "3ca971a6e890520a06a67d91c48971f578e5595f",
       "candidate_revision": "R3",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD33"
+      ],
       "red_history": [
         {
           "run_id": 46707379942,
@@ -2145,6 +2149,36 @@
       "candidate_contract_blob": "8de8f8c7e4d9b796d383271faec1420a54bdb2a1",
       "run_id": 46725550333,
       "tested_commit": "244b855a7689619f5dc9f628cfa15180b20238f3"
+    },
+    {
+      "id": "PE-G18HBD33",
+      "title": "Normalized Haar orthogonal projection for original paired rotations",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD30",
+        "PE-G18HBD31",
+        "PE-G18HBD32"
+      ],
+      "scope": "Construct normalized Haar averaging of the original paired rotation action on FullL2 2. Check bounded complex linearity, contractivity, idempotence, exact fixed range, and residual orthogonality. Specialize the original Hamiltonian graph average and extend preservation to the physical Hilbert space by domain density. The second-charge Hardy estimates remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD33PairedRotationHaarProjection.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD33OriginalPairedRotationHaarProjectionAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_apply",
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_norm_le_one",
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_idempotent",
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_range_eq_fixed",
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_residual_orthogonal",
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_physicalHamiltonian",
+        "FCP.BFSSP3AuxHardyG18HBD33.pairedRotationHaarProjection_mem_physical",
+        "FCP.BFSSP3AuxHardyG18HBD33Independent.original_paired_haar_orthogonal_decomposition",
+        "FCP.BFSSP3AuxHardyG18HBD33Independent.original_paired_haar_commutes_with_hamiltonian"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD33_PAIRED_ROTATION_HAAR_PROJECTION_CONTRACT_2026_12_01.md",
+      "evidence_blob": "c5e5d4536ab702ad52ac8d192c340a3adc7cf64f",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -2255,6 +2289,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD31PairedCompactRotationGroup.lean": "bbba71552d63d5da160f5aa94227be60a34f169b",
     "lean/diagnostics/P3AuxHardyG18HBD31OriginalPairedCompactRotationGroupAudit.lean": "9b55917f31ae907363b29e734651f5af06a1559e",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD32PairedRotationL2Action.lean": "b356bea7e41771f7747971516d0002fe0f4478f8",
-    "lean/diagnostics/P3AuxHardyG18HBD32OriginalPairedRotationL2ActionAudit.lean": "6d89f7d120ce984c33f48d7913e3f93a811b3ae2"
+    "lean/diagnostics/P3AuxHardyG18HBD32OriginalPairedRotationL2ActionAudit.lean": "6d89f7d120ce984c33f48d7913e3f93a811b3ae2",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD33PairedRotationHaarProjection.lean": "9020ea6f03128afafc5ff288e2d98157a74c2a3f",
+    "lean/diagnostics/P3AuxHardyG18HBD33OriginalPairedRotationHaarProjectionAudit.lean": "14cce2fa683af7e4a2e61ad589e428b8f0f61e98"
   }
 }
