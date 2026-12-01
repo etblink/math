@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 6acbee9175c160fca80ca28e633daa2c2b90c6e2 HEAD
+            git merge-base --is-ancestor c698dde2cd8201d1714ae6ceef60b8e11c76477a HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -398,11 +398,13 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R3_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "5d0a14fe0f47f60b0d529032e27220884605256f",
               ".github/workflows/bfss-g18hbd31-paired-compact-rotation-group-strict.yml": "edaba527dca869a578b8a2c8ef0179615e093db1",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R3_GREEN_QUALIFIED_2026_12_01.md": "bb12688788bf7d01ebf72ad84c017ab2d4022671",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD32PairedRotationL2Action.lean": "8cf5fcd3c401c7f94217361ad7b20acadc5e9e1a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD32PairedRotationL2Action.lean": "b356bea7e41771f7747971516d0002fe0f4478f8",
               "lean/diagnostics/P3AuxHardyG18HBD32OriginalPairedRotationL2ActionAudit.lean": "6d89f7d120ce984c33f48d7913e3f93a811b3ae2",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "64ca9d8966b4567ff79d246a7d52f8231b81854b",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R1_RED_DIAGNOSIS_2026_12_01.md": "0561b29534d11bc3c98df0e395909d4489422828",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R2_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "461945e05105b671cd286705360dd3075040179c"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R2_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "461945e05105b671cd286705360dd3075040179c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R2_RED_DIAGNOSIS_2026_12_01.md": "bf48f1a7ea902e08f7bcc68318e823ee27770c88",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R3_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "8de8f8c7e4d9b796d383271faec1420a54bdb2a1"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

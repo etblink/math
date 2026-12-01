@@ -47,9 +47,9 @@ private def orbitalIsometry (a : SpatialRotation) : Boson 2 ≃ₗᵢ[ℝ] Boson
       apply Unitary.mem_iff.mpr
       constructor
       · rw [← map_star orbitalCLM, ← map_mul orbitalCLM, ← orbitalMatrix_star,
-          ← orbitalMatrix_mul, Unitary.coe_mul_star_self, orbitalMatrix_one, map_one]
+          ← orbitalMatrix_mul, Unitary.mul_star_self_of_mem a.property, orbitalMatrix_one, map_one]
       · rw [← map_star orbitalCLM, ← map_mul orbitalCLM, ← orbitalMatrix_star,
-          ← orbitalMatrix_mul, Unitary.coe_star_mul_self, orbitalMatrix_one, map_one]⟩
+          ← orbitalMatrix_mul, Unitary.star_mul_self_of_mem a.property, orbitalMatrix_one, map_one]⟩
 
 private theorem orbitalIsometry_one (x : Boson 2) : orbitalIsometry 1 x = x := by
   change orbitalCLM (orbitalMatrix 1) x = x
@@ -82,20 +82,28 @@ private theorem orbitalMatrix_continuous :
   change Continuous (fun a : SpatialRotation =>
     if i.2 = j.2 then (a : Matrix SpaceIndex SpaceIndex ℝ) j.1 i.1 else 0)
   by_cases h : i.2 = j.2
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     exact (continuous_apply i.1).comp ((continuous_apply j.1).comp continuous_subtype_val)
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     exact continuous_const
 
 private def orbitalMap (a : SpatialRotation) : C(Boson 2, Boson 2) :=
   ⟨orbitalIsometry a, (orbitalIsometry a).continuous⟩
 
+set_option maxHeartbeats 600000 in
+-- Allow elaboration of the ambient matrix and Euclidean topology in the uncurried evaluation.
 private theorem orbitalMap_continuous : Continuous orbitalMap := by
+  let args : SpatialRotation × Boson 2 → Matrix BosonLabel BosonLabel ℝ × Boson 2 :=
+    fun p => (orbitalMatrix (p.1 : Matrix SpaceIndex SpaceIndex ℝ), p.2)
+  let eval : Matrix BosonLabel BosonLabel ℝ × Boson 2 → Boson 2 :=
+    fun (A, x) => orbitalCLM A x
+  have hargs : Continuous args :=
+    (orbitalMatrix_continuous.comp continuous_fst).prodMk continuous_snd
+  have heval : Continuous eval :=
+    Matrix.continuous_uncurry_toEuclideanCLM (n := BosonLabel) (𝕜 := ℝ)
   apply ContinuousMap.continuous_of_continuous_uncurry
-  change Continuous (fun p : SpatialRotation × Boson 2 =>
-    orbitalCLM (orbitalMatrix (p.1 : Matrix SpaceIndex SpaceIndex ℝ)) p.2)
-  exact (Matrix.continuous_uncurry_toEuclideanCLM (n := BosonLabel) (𝕜 := ℝ)).comp
-    ((orbitalMatrix_continuous.comp continuous_fst).prodMk continuous_snd)
+  change Continuous (eval ∘ args)
+  exact heval.comp hargs
 
 private def orbitalPullback (a : SpatialRotation) (v : FullL2 2) : FullL2 2 :=
   Lp.compMeasurePreserving (orbitalIsometry a) (orbitalIsometry a).measurePreserving v
@@ -118,7 +126,6 @@ private theorem pairedRotationL2_ae (g : RotationAmbient) (v : FullL2 2) :
 theorem pairedRotationL2_one (v : FullL2 2) : pairedRotationL2 1 v = v := by
   apply Lp.ext
   filter_upwards [pairedRotationL2_ae 1 v] with x hx
-  change (pairedRotationL2 1 v) x = v x
   rw [hx]
   change v (orbitalIsometry (1 : SpatialRotation) x) = v x
   exact congrArg (fun y : Boson 2 => v y) (orbitalIsometry_one x)
