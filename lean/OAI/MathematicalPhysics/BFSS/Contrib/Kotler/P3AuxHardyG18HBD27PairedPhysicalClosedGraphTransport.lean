@@ -47,34 +47,27 @@ private theorem mapsTo_invariant_range {X Y : Type*}
   intro x
   exact ⟨⟨T x.val, hT x.prop⟩, (hpair x.val).symm⟩
 
-set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 4096 in
-private theorem transport_physicalClosedGraph
-    (F : PairedGraphCarrier → PairedGraphCarrier) (T : SmoothCore 2 → SmoothCore 2)
+private theorem transport_physicalClosedGraph {N : ℕ}
+    (M : AlgebraData N) (G : M.GaugeData)
+    (F : (FullL2 N × (SpinIndex → FullL2 N)) → (FullL2 N × (SpinIndex → FullL2 N)))
+    (T : SmoothCore N → SmoothCore N)
     (hcontinuous : Continuous F)
-    (hgraph : ∀ {p : PairedGraphCarrier},
-      p ∈ pairedAlgebraData.fullClosedGraph → F p ∈ pairedAlgebraData.fullClosedGraph)
-    (hcore : ∀ {f : SmoothCore 2},
-      f ∈ pairedGaugeData.invariantCore → T f ∈ pairedGaugeData.invariantCore)
-    (hinput : ∀ f : SmoothCore 2,
-      (F (coreToL2 f, pairedAlgebraData.chargeVector f)).1 = coreToL2 (T f))
-    {p : PairedGraphCarrier}
-    (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
-    F p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData := by
-  let S : Set (SmoothCore 2) := pairedGaugeData.invariantCore
-  let gen (f : SmoothCore 2) : PairedGraphCarrier :=
-    (coreToL2 f, pairedAlgebraData.chargeVector f)
+    (hcore : ∀ {f : SmoothCore N}, f ∈ G.invariantCore → T f ∈ G.invariantCore)
+    (hpair : ∀ f : SmoothCore N,
+      F (coreToL2 f, M.chargeVector f) = (coreToL2 (T f), M.chargeVector (T f)))
+    {p : FullL2 N × (SpinIndex → FullL2 N)}
+    (hp : p ∈ originalMinimalClosedGraph M G) : F p ∈ originalMinimalClosedGraph M G := by
+  let S : Set (SmoothCore N) := G.invariantCore
+  let gen (f : SmoothCore N) : FullL2 N × (SpinIndex → FullL2 N) :=
+    (coreToL2 f, M.chargeVector f)
   have hT : Set.MapsTo T S S := fun _ hf => hcore hf
-  have hpair : ∀ f : SmoothCore 2, F (gen f) = gen (T f) :=
-    fun f => transport_core_pair F T hgraph hinput f
-  have hmap := mapsTo_invariant_range S gen T F hT hpair
-  have hrange : Set.range (fun f : S => gen f.val) =
-      originalPhysicalCoreGraphSet pairedAlgebraData pairedGaugeData := rfl
-  rw [hrange] at hmap
-  have hclosed := originalMinimalClosedGraph_set_eq pairedAlgebraData pairedGaugeData
-  change p ∈ (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set PairedGraphCarrier) at hp
-  change F p ∈ (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set PairedGraphCarrier)
-  rw [hclosed] at hp ⊢
+  have hmap : Set.MapsTo F (originalPhysicalCoreGraphSet M G)
+      (originalPhysicalCoreGraphSet M G) :=
+    mapsTo_invariant_range S gen T F hT hpair
+  change p ∈ (originalMinimalClosedGraph M G : Set (FullL2 N × (SpinIndex → FullL2 N))) at hp
+  change F p ∈ (originalMinimalClosedGraph M G : Set (FullL2 N × (SpinIndex → FullL2 N)))
+  rw [originalMinimalClosedGraph_set_eq M G] at hp ⊢
   exact (hmap.closure hcontinuous) hp
 
 set_option maxRecDepth 4096 in
@@ -83,9 +76,11 @@ theorem pairedPlaneGraphPushforward_mem_physicalClosedGraph (i : SpaceIndex)
     (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
     pairedPlaneGraphPushforward i t p ∈
       originalMinimalClosedGraph pairedAlgebraData pairedGaugeData :=
-  transport_physicalClosedGraph (pairedPlaneGraphPushforward i t) (pairedPlaneCoreAction i t)
-    (pairedPlaneGraphPushforward_continuous i t) (pairedPlaneGraphPushforward_closed i hi t)
-    (pairedPlaneCoreAction_mem_invariantCore i t) (pairedPlaneL2Action_core i t) hp
+  transport_physicalClosedGraph pairedAlgebraData pairedGaugeData
+    (pairedPlaneGraphPushforward i t) (pairedPlaneCoreAction i t)
+    (pairedPlaneGraphPushforward_continuous i t) (pairedPlaneCoreAction_mem_invariantCore i t)
+    (transport_core_pair (pairedPlaneGraphPushforward i t) (pairedPlaneCoreAction i t)
+      (pairedPlaneGraphPushforward_closed i hi t) (pairedPlaneL2Action_core i t)) hp
 
 set_option maxRecDepth 4096 in
 theorem pairedPlaneGraphPullback_mem_physicalClosedGraph (i : SpaceIndex)
@@ -93,9 +88,11 @@ theorem pairedPlaneGraphPullback_mem_physicalClosedGraph (i : SpaceIndex)
     (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
     pairedPlaneGraphPullback i t p ∈
       originalMinimalClosedGraph pairedAlgebraData pairedGaugeData :=
-  transport_physicalClosedGraph (pairedPlaneGraphPullback i t) (pairedPlaneCoreAction i t).symm
-    (pairedPlaneGraphPullback_continuous i t) (pairedPlaneGraphPullback_closed i hi t)
-    (pairedPlaneCoreAction_symm_mem_invariantCore i t) (pairedPlaneL2Action_symm_core i t) hp
+  transport_physicalClosedGraph pairedAlgebraData pairedGaugeData
+    (pairedPlaneGraphPullback i t) (pairedPlaneCoreAction i t).symm
+    (pairedPlaneGraphPullback_continuous i t) (pairedPlaneCoreAction_symm_mem_invariantCore i t)
+    (transport_core_pair (pairedPlaneGraphPullback i t) (pairedPlaneCoreAction i t).symm
+      (pairedPlaneGraphPullback_closed i hi t) (pairedPlaneL2Action_symm_core i t)) hp
 
 #print axioms pairedPlaneGraphPushforward_mem_physicalClosedGraph
 #print axioms pairedPlaneGraphPullback_mem_physicalClosedGraph
