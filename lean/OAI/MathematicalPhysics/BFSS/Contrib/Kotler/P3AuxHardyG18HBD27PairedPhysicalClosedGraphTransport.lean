@@ -38,6 +38,15 @@ private theorem transport_core_pair
   have hz : (q'.1, q'.2) ∈ pairedAlgebraData.fullClosedGraph := subset_closure hq'
   exact Prod.ext hfst (pairedAlgebraData.fullClosedGraph_unique hy hz)
 
+private theorem mapsTo_invariant_range {X Y : Type*}
+    (S : Set X) (gen : X → Y) (T : X → X) (F : Y → Y)
+    (hT : Set.MapsTo T S S) (hpair : ∀ x : X, F (gen x) = gen (T x)) :
+    Set.MapsTo F (Set.range (fun x : S => gen x.val))
+      (Set.range (fun x : S => gen x.val)) := by
+  apply Set.mapsTo_range_iff.mpr
+  intro x
+  exact ⟨⟨T x.val, hT x.prop⟩, (hpair x.val).symm⟩
+
 set_option maxRecDepth 4096 in
 private theorem transport_physicalClosedGraph
     (F : PairedGraphCarrier → PairedGraphCarrier) (T : SmoothCore 2 → SmoothCore 2)
@@ -51,14 +60,15 @@ private theorem transport_physicalClosedGraph
     {p : PairedGraphCarrier}
     (hp : p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData) :
     F p ∈ originalMinimalClosedGraph pairedAlgebraData pairedGaugeData := by
-  let gen (f : pairedGaugeData.invariantCore) : PairedGraphCarrier :=
-    (coreToL2 f.val, pairedAlgebraData.chargeVector f.val)
-  let Tcore (f : pairedGaugeData.invariantCore) : pairedGaugeData.invariantCore :=
-    ⟨T f.val, hcore f.prop⟩
-  have hgen : Function.Semiconj gen Tcore F :=
-    fun f => (transport_core_pair F T hgraph hinput f.val).symm
-  have hmap : Set.MapsTo F (Set.range gen) (Set.range gen) := hgen.mapsTo_range
-  have hrange : Set.range gen = originalPhysicalCoreGraphSet pairedAlgebraData pairedGaugeData := rfl
+  let S : Set (SmoothCore 2) := pairedGaugeData.invariantCore
+  let gen (f : SmoothCore 2) : PairedGraphCarrier :=
+    (coreToL2 f, pairedAlgebraData.chargeVector f)
+  have hT : Set.MapsTo T S S := fun _ hf => hcore hf
+  have hpair : ∀ f : SmoothCore 2, F (gen f) = gen (T f) :=
+    fun f => transport_core_pair F T hgraph hinput f
+  have hmap := mapsTo_invariant_range S gen T F hT hpair
+  have hrange : Set.range (fun f : S => gen f.val) =
+      originalPhysicalCoreGraphSet pairedAlgebraData pairedGaugeData := rfl
   rw [hrange] at hmap
   have hclosed := originalMinimalClosedGraph_set_eq pairedAlgebraData pairedGaugeData
   change p ∈ (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set PairedGraphCarrier) at hp
