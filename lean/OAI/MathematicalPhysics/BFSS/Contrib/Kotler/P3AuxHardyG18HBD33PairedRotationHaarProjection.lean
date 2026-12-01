@@ -72,6 +72,7 @@ def pairedRotationHaarProjection : FullL2 2 →L[ℂ] FullL2 2 := by
         simp only [map_smul]
         exact integral_smul c _ }
   exact A.mkContinuous 1 fun v => by
+    change ‖pairedRotationAverage v‖ ≤ 1 * ‖v‖
     simpa only [one_mul] using pairedRotationAverage_norm_le v
 
 theorem pairedRotationHaarProjection_apply (v : FullL2 2) :
@@ -80,6 +81,7 @@ theorem pairedRotationHaarProjection_apply (v : FullL2 2) :
 
 theorem pairedRotationHaarProjection_norm_le_one : ‖pairedRotationHaarProjection‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun v => ?_)
+  change ‖pairedRotationAverage v‖ ≤ 1 * ‖v‖
   simpa only [one_mul] using pairedRotationAverage_norm_le v
 
 /-- Vectors fixed by every paired rotation of the original Hilbert space. -/
