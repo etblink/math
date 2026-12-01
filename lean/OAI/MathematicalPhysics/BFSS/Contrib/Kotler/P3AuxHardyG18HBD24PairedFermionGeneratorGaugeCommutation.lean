@@ -85,7 +85,9 @@ theorem pairedPlaneK_eq_colorQuadratic (i : SpaceIndex) :
           dsimp only [term]
           rw [planeMatrix_paired_entry, ite_eq_right (Ne.symm hBA), zero_div]
           rw [FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul]
-          exact zero_smul ℂ _
+          exact zero_smul ℂ
+            ((sourceNormalizedGamma (pairedLabelEquiv (a, A)) *
+              sourceNormalizedGamma (pairedLabelEquiv (b, B))) : Op)
         _ = _ := by
           simp only [term, planeMatrix_paired_entry, normalized_paired_theta,
             pairedAlgebraData_theta]
