@@ -80,6 +80,30 @@ abbrev RotationAmbient :=
   unitary (Matrix SpaceIndex SpaceIndex ℝ) × unitary (Matrix SpinIndex SpinIndex ℝ) ×
     unitary (Fermion 2 →L[ℂ] Fermion 2)
 
+private theorem unitary_topologicalGroup (R : Type*) [NormedRing R] [StarRing R]
+    [ContinuousStar R] : IsTopologicalGroup (unitary R) :=
+  inferInstance
+
+private theorem fockUnitary_topologicalGroup (n : ℕ) :
+    IsTopologicalGroup (unitary (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))) := by
+  let : CompleteSpace (EuclideanSpace ℂ (Fin n)) := PiLp.completeSpace 2 (fun _ : Fin n => ℂ)
+  exact unitary_topologicalGroup (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))
+
+set_option maxRecDepth 4096 in
+theorem pairedRotationAmbient_topologicalGroup : IsTopologicalGroup RotationAmbient := by
+  let : IsTopologicalGroup (unitary (Matrix SpaceIndex SpaceIndex ℝ)) :=
+    unitary_topologicalGroup (Matrix SpaceIndex SpaceIndex ℝ)
+  let : IsTopologicalGroup (unitary (Matrix SpinIndex SpinIndex ℝ)) :=
+    unitary_topologicalGroup (Matrix SpinIndex SpinIndex ℝ)
+  let : IsTopologicalGroup (unitary (Fermion 2 →L[ℂ] Fermion 2)) :=
+    fockUnitary_topologicalGroup (2 ^ (8 * colorDim 2))
+  let : IsTopologicalGroup
+    (unitary (Matrix SpinIndex SpinIndex ℝ) × unitary (Fermion 2 →L[ℂ] Fermion 2)) :=
+    Prod.instIsTopologicalGroup
+  exact Prod.instIsTopologicalGroup
+
+attribute [local instance] pairedRotationAmbient_topologicalGroup
+
 abbrev RotationIndex := {i : SpaceIndex // i ≠ 8}
 
 set_option maxRecDepth 4096 in
