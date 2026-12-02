@@ -82,28 +82,36 @@ theorem originalRegulatedCharge_cutoff_apply (M : AlgebraData 2) {ε : ℝ} (hε
   exact congrArg (fun c : ℂ => (regulatedHardyWeight ε x : ℂ) • M.charge a f x +
     c • originalHardyXi M a x (f x)) hc
 
+private def originalPlaneTauCore (M : AlgebraData 2) (a : SpinIndex) (t : Fin 4) :
+    SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
+  originalHardyTauCore M (planeLeft t) (planeRight t) a
+
 /-- The sum of the original four individual tau maps on the full smooth core. -/
 def originalFourPlaneTauCore (M : AlgebraData 2) (a : SpinIndex) :
     SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
-  ∑ t : Fin 4, originalHardyTauCore M (planeLeft t) (planeRight t) a
+  ∑ t : Fin 4, originalPlaneTauCore M a t
 
 theorem originalFourPlaneTauCore_apply (M : AlgebraData 2) (a : SpinIndex)
     (f : SmoothCore 2) (x : Boson 2) :
     originalFourPlaneTauCore M a f x =
       (∑ t : Fin 4, originalHardyTau M (planeLeft t) (planeRight t) a x) (f x) := by
-  simp only [originalFourPlaneTauCore, LinearMap.sum_apply, _root_.sum_apply,
+  simp only [originalFourPlaneTauCore, LinearMap.sum_apply, _root_.sum_apply, originalPlaneTauCore,
     originalHardyTauCore_apply]
 
-/-- The pointwise orbital and Fock generator from the original four-plane identity. -/
-def originalFourPlaneGeneratorValue (M : AlgebraData 2) (f : SmoothCore 2) (x : Boson 2) :
-    Fermion 2 :=
-  ∑ t : Fin 4, (-Complex.I) •
+private def originalPlaneGeneratorValue (M : AlgebraData 2) (f : SmoothCore 2)
+    (x : Boson 2) (t : Fin 4) : Fermion 2 :=
+  (-Complex.I) •
     ((∑ B : ColorIndex 2,
       ((x (planeLeft t, B) : ℂ) • coordinateDerivative (planeRight t) B f x -
         (x (planeRight t, B) : ℂ) • coordinateDerivative (planeLeft t) B f x)) +
       ∑ B : ColorIndex 2, ∑ b : SpinIndex, ∑ d : SpinIndex,
         ((1 / 4 : ℂ) * ((M.gamma (planeLeft t) * M.gamma (planeRight t)) b d : ℂ)) •
           M.theta b B (M.theta d B (f x)))
+
+/-- The pointwise orbital and Fock generator from the original four-plane identity. -/
+def originalFourPlaneGeneratorValue (M : AlgebraData 2) (f : SmoothCore 2) (x : Boson 2) :
+    Fermion 2 :=
+  ∑ t : Fin 4, originalPlaneGeneratorValue M f x t
 
 /-- Distribute the four-plane sum before inserting the source operators. -/
 private theorem charge_tau_sum_apply (Q : SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
@@ -128,6 +136,17 @@ private theorem sum_plane_charge_apply
       Finset.sum_comm
     _ = _ := Finset.sum_congr rfl (fun t _ => hplane t)
 
+private theorem originalPlaneChargeTauCore_sum_apply (M : AlgebraData 2)
+    (f : SmoothCore 2) (x : Boson 2) (t : Fin 4) :
+    (∑ a : SpinIndex, (M.charge a (originalPlaneTauCore M a t f) x +
+      originalPlaneTauCore M a t (M.charge a f) x)) = originalPlaneGeneratorValue M f x t := by
+  have hne : planeLeft t ≠ planeRight t := by
+    intro h
+    have h' : 2 * t.val = 2 * t.val + 1 := congrArg Fin.val h
+    omega
+  unfold originalPlaneTauCore originalPlaneGeneratorValue
+  exact originalChargeTauCore_sum_apply M (planeLeft t) (planeRight t) hne f x
+
 set_option maxHeartbeats 800000 in
 theorem originalFourPlaneTauCore_anticommutator (M : AlgebraData 2)
     (f : SmoothCore 2) (x : Boson 2) :
@@ -135,15 +154,10 @@ theorem originalFourPlaneTauCore_anticommutator (M : AlgebraData 2)
       (M.charge a (originalFourPlaneTauCore M a f) x +
         originalFourPlaneTauCore M a (M.charge a f) x)) =
       originalFourPlaneGeneratorValue M f x := by
+  have h := sum_plane_charge_apply M.charge (originalPlaneTauCore M) f x
+    (originalPlaneGeneratorValue M f x) (originalPlaneChargeTauCore_sum_apply M f x)
   unfold originalFourPlaneTauCore originalFourPlaneGeneratorValue
-  refine sum_plane_charge_apply (M.charge)
-    (fun a t => originalHardyTauCore M (planeLeft t) (planeRight t) a) f x _ ?_
-  intro t
-  have hne : planeLeft t ≠ planeRight t := by
-    intro h
-    have h' : 2 * t.val = 2 * t.val + 1 := congrArg Fin.val h
-    omega
-  exact originalChargeTauCore_sum_apply M (planeLeft t) (planeRight t) hne f x
+  exact h
 
 /-- The four-plane pointwise identity with the original reciprocal-square cutoff. -/
 theorem originalRegulatedFourPlaneAnticommutator (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
