@@ -2318,7 +2318,8 @@
       "evidence_blob": "29090552b46ffa75c810c628b5e43168d95f1232",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18HBD37"
+        "PE-G18HBD37",
+        "PE-G18HBD39"
       ],
       "red_history": [
         {
@@ -2430,7 +2431,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R8_GREEN_QUALIFIED_2026_12_02.md",
       "evidence_blob": "35a9880f9c25fc871e221bddc465a03545dfb134",
       "candidate_revision": "R8",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD39"
+      ],
       "red_history": [
         {
           "run_id": 46835695659,
@@ -2536,6 +2539,29 @@
       "candidate_contract_blob": "930668cb1f53597db9f0ffb80276b476bd2b8e24",
       "run_id": 46936851393,
       "tested_commit": "213a7c82a823927d6ea521038594a2468c60293e"
+    },
+    {
+      "id": "PE-G18HBD39",
+      "title": "Original regulated mixed charge and tau bound",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD36",
+        "PE-G18HBD38"
+      ],
+      "scope": "Bind the G18HBD36 weighted tau coefficient integral to the original Hilbert norms and use finite Cauchy–Schwarz to bound the mixed term in G18HBD38 by eight times the square root of the original core form times the regulated reciprocal norm squared divided by 28. The positive regulator and ninth-axis moment are explicit premises. The independent check specializes to paired SU(2).",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD39RegulatedChargeTauBound.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD39OriginalRegulatedChargeTauBoundAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD39.originalRegulatedWeightedTau_normSum_le",
+        "FCP.BFSSP3AuxHardyG18HBD39.originalRegulatedMixedChargeTau_le",
+        "FCP.BFSSP3AuxHardyG18HBD39Independent.original_paired_regulated_mixed_charge_tau_le"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD39_REGULATED_CHARGE_TAU_BOUND_CONTRACT_2026_12_02.md",
+      "evidence_blob": "b9b07785b9de02bab806e344326d677ae47bb258",
+      "candidate_revision": "R1",
+      "dependents": []
     }
   ],
   "source_blobs": {
@@ -2658,6 +2684,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD37RegulatedAnticommutator.lean": "65d5330af8afb30781c4e4aa01bee541e69431d7",
     "lean/diagnostics/P3AuxHardyG18HBD37OriginalRegulatedAnticommutatorAudit.lean": "9b722bc6d3de5fb7ab8dcb578a4a271dadbdfa57",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean": "720546bea0b284322916ae61933ef63a60a9dd80",
-    "lean/diagnostics/P3AuxHardyG18HBD38OriginalRegulatedWeightedPairingAudit.lean": "21b0fa25fced8c5f230620a5751bbb9ca2fc418f"
+    "lean/diagnostics/P3AuxHardyG18HBD38OriginalRegulatedWeightedPairingAudit.lean": "21b0fa25fced8c5f230620a5751bbb9ca2fc418f",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD39RegulatedChargeTauBound.lean": "4113cc8501c152f802d743052b23d5501ad64802",
+    "lean/diagnostics/P3AuxHardyG18HBD39OriginalRegulatedChargeTauBoundAudit.lean": "d3de0c6610d1a9ea46fd20d586f50a50c2d4da53"
   }
 }
