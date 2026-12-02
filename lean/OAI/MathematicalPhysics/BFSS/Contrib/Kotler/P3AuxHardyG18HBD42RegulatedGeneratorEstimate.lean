@@ -91,20 +91,40 @@ private theorem correction_inner_integrable (M : AlgebraData 2) {ε : ℝ}
 
 #check correction_inner_integrable
 
+private theorem anticommutator_value_split (M : AlgebraData 2) (ε : ℝ)
+    (f : SmoothCore 2) (x : Boson 2) :
+    originalRegulatedAnticommutatorValue M ε f x =
+      originalRegulatedGeneratorValue M ε f x + originalRegulatedCutoffCorrectionValue M ε f x := by
+  unfold originalRegulatedAnticommutatorValue originalRegulatedGeneratorValue
+    originalRegulatedCutoffCorrectionValue <;> rfl
+
+#check anticommutator_value_split
+
+private theorem integral_inner_split (f : SmoothCore 2) (u v w : Boson 2 → Fermion 2)
+    (hs : ∀ x, u x = v x + w x)
+    (hv : Integrable (fun x => inner ℂ (f x) (v x)))
+    (hw : Integrable (fun x => inner ℂ (f x) (w x))) :
+    (∫ x, inner ℂ (f x) (u x)) =
+      (∫ x, inner ℂ (f x) (v x)) + ∫ x, inner ℂ (f x) (w x) := by
+  calc
+    _ = ∫ x, (inner ℂ (f x) (v x) + inner ℂ (f x) (w x)) := by
+      apply integral_congr_ae
+      filter_upwards [] with x
+      exact (congrArg (inner ℂ (f x)) (hs x)).trans (inner_add_right (f x) (v x) (w x))
+    _ = _ := integral_add hv hw
+
+#check integral_inner_split
+
 /-- Split the exact complex weighted anticommutator integral into its two integrable terms. -/
 theorem originalRegulatedAnticommutator_integral_split (M : AlgebraData 2) {ε : ℝ}
     (hε : 0 < ε) (f : SmoothCore 2) :
     (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)) =
       (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)) +
-      ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x) := by
-  calc
-    _ = ∫ x : Boson 2, (inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x) +
-        inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x)) := by
-      apply integral_congr_ae
-      filter_upwards [] with x
-      simp only [originalRegulatedAnticommutatorValue, originalRegulatedGeneratorValue,
-        originalRegulatedCutoffCorrectionValue, inner_add_right]
-    _ = _ := integral_add (generator_inner_integrable M hε f) (correction_inner_integrable M hε f)
+      ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x) :=
+  integral_inner_split f (originalRegulatedAnticommutatorValue M ε f)
+    (originalRegulatedGeneratorValue M ε f) (originalRegulatedCutoffCorrectionValue M ε f)
+    (anticommutator_value_split M ε f) (generator_inner_integrable M hε f)
+    (correction_inner_integrable M hε f)
 
 #print axioms originalRegulatedAnticommutator_integral_split
 
@@ -119,10 +139,15 @@ theorem originalRegulatedGenerator_integral_re_le (M : AlgebraData 2) {ε : ℝ}
   let A : ℝ := ‖originalReciprocalFullL2CLM hε (coreToL2 f)‖ ^ 2
   let B : ℝ := 8 * Real.sqrt (M.coreForm f * A / 28)
   let D : ℝ := 2 * Real.sqrt (8 / 28 : ℝ) * A
+  have hre : (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)).re =
+      g.re + c.re :=
+    (congrArg Complex.re (originalRegulatedAnticommutator_integral_split M hε f)).trans
+      (Complex.add_re g c)
   have hsum : g.re + c.re ≤ B := by
-    have h := originalRegulatedWeightedAnticommutator_diagonal_re M hε f
-    rw [originalRegulatedAnticommutator_integral_split M hε f, Complex.add_re] at h
-    exact h.le.trans (originalRegulatedMixedChargeTau_le M hε f hiso)
+    calc
+      g.re + c.re = _ := hre.symm
+      _ = _ := originalRegulatedWeightedAnticommutator_diagonal_re M hε f
+      _ ≤ B := originalRegulatedMixedChargeTau_le M hε f hiso
   have hc : |c.re| ≤ D := originalRegulatedCutoffCorrection_integral_abs_re_le M hε f hiso
   change g.re ≤ B + D
   calc

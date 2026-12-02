@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor c423f506cbcb38a34d2c2b47bc4f9bb6ec276fe1 HEAD
+            git merge-base --is-ancestor 3469cbcc839d1612b4c977b1cca2dc3a768091d4 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -527,11 +527,13 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md": "2d8c0299230f4ddc883cb62f896b03bf6ff52bf9",
               ".github/workflows/bfss-g18hbd41-regulated-cutoff-correction-strict.yml": "e648ff40bbb19b67defb0e5bea2d95cec89ad43f",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_GREEN_QUALIFIED_2026_12_02.md": "c6ef60b73846dabff84fb8f2debe12ee9454b0a3",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD42RegulatedGeneratorEstimate.lean": "2bec4fc1c199bd76893f88f3cda11308841efcd8",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD42RegulatedGeneratorEstimate.lean": "2dd9fa505f1ab91cd57ed171f90c0484d5e76a70",
               "lean/diagnostics/P3AuxHardyG18HBD42OriginalRegulatedGeneratorEstimateAudit.lean": "5f424e20838ea386357c5f2604178556cd5a6b5f",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md": "de819e24400b88c4302a3fb458c70223870cb6a8",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R1_RED_DIAGNOSIS_2026_12_02.md": "576cb15a1edb0bb65f2d26b9671128fd7317aa12",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R2_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md": "e35d866b6bf259d5a05a79150bb7aedc1b164721",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R2_RED_DIAGNOSIS_2026_12_02.md": "7692032b6a2edd2b215342f1f8b312e9b8f2cffc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R3_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md": "3608a433ec70e4f952242327ba82a3b163b818c3",
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
