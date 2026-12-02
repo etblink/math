@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 5fe1cd1f9fcfe7aab31f3d9385801cd829ef53b1 HEAD
+            git merge-base --is-ancestor 64613f13ff755f1edfdb30c11a09812be8bb81f0 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -467,7 +467,9 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_R2_GREEN_QUALIFIED_2026_12_01.md": "d4fffd8ebf8426c78e60cdf465502d3117f0b31a",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD36RegulatedCoreCoefficients.lean": "ef66256593f41969676735053a81de0b1a607283",
               "lean/diagnostics/P3AuxHardyG18HBD36OriginalRegulatedCoreCoefficientsAudit.lean": "48f9291cb85d3a669a884400d5f57ae12e4d8c8d",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_REGULATED_CORE_COEFFICIENTS_CONTRACT_2026_12_01.md": "f038e2893284551a93e0a96f023fb11d593b8e0b"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_REGULATED_CORE_COEFFICIENTS_CONTRACT_2026_12_01.md": "f038e2893284551a93e0a96f023fb11d593b8e0b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_R1_RED_DIAGNOSIS_2026_12_01.md": "32d7563141366b1c7a4e921ad1cb21c6b5ac341a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_R2_REGULATED_CORE_COEFFICIENTS_CONTRACT_2026_12_01.md": "495984c2241204f373a157a1889a5f448b0b5da6"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
@@ -514,7 +516,7 @@ jobs:
           E="$RUNNER_TEMP/bfss-g18hbd36"
           source "$HOME/.elan/env"
           cd lean
-          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD36RegulatedCoreCoefficients 2>&1 | tee "$E/native-source.log"
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD36RegulatedCoreCoefficients OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF1OriginalNativeChargeForm 2>&1 | tee "$E/native-source.log"
           timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true "${G18HBD36_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
           python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
           import os,re
