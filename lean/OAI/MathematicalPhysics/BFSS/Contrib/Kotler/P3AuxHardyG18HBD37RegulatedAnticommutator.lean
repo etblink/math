@@ -32,7 +32,7 @@ theorem regulatedHardyWeight_contDiff {ε : ℝ} (hε : 0 < ε) :
   rw [regulatedHardyWeight_eq_inv]
   have h : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
       (fun x : Boson 2 => ‖x‖ ^ 2 + ε ^ 2) :=
-    contDiff_norm_sq.add contDiff_const
+    (contDiff_norm_sq ℝ).add contDiff_const
   exact h.inv (regulatedDenominator_ne_zero hε)
 
 /-- Differentiate the reciprocal square on the original bosonic carrier. -/
@@ -78,8 +78,8 @@ theorem originalRegulatedCharge_cutoff_apply (M : AlgebraData 2) {ε : ℝ} (hε
   change (regulatedHardyWeight ε x : ℂ) • M.charge a f x +
       (-Complex.I) • originalHardyXi M a (r • x) (f x) = _
   rw [hsym]
-  simp only [ContinuousLinearMap.smul_apply, RCLike.real_smul_eq_coe_smul (K := ℂ),
-    smul_smul, hc]
+  simp only [smul_apply, RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul]
+  rw [hc]
 
 /-- The sum of the original four individual tau maps on the full smooth core. -/
 def originalFourPlaneTauCore (M : AlgebraData 2) (a : SpinIndex) :
@@ -104,6 +104,13 @@ def originalFourPlaneGeneratorValue (M : AlgebraData 2) (f : SmoothCore 2) (x : 
         ((1 / 4 : ℂ) * ((M.gamma (planeLeft t) * M.gamma (planeRight t)) b d : ℂ)) •
           M.theta b B (M.theta d B (f x)))
 
+/-- Distribute the four-plane sum before inserting the source operators. -/
+private theorem charge_tau_sum_apply (Q : SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
+    (T : Fin 4 → SmoothCore 2 →ₗ[ℂ] SmoothCore 2) (f : SmoothCore 2) (x : Boson 2) :
+    Q ((∑ t : Fin 4, T t) f) x + (∑ t : Fin 4, T t) (Q f) x =
+      ∑ t : Fin 4, (Q (T t f) x + T t (Q f) x) := by
+  simp only [LinearMap.sum_apply, map_sum, _root_.sum_apply, Finset.sum_add_distrib]
+
 theorem originalFourPlaneTauCore_anticommutator (M : AlgebraData 2)
     (f : SmoothCore 2) (x : Boson 2) :
     (∑ a : SpinIndex,
@@ -114,8 +121,10 @@ theorem originalFourPlaneTauCore_anticommutator (M : AlgebraData 2)
     _ = ∑ a : SpinIndex, ∑ t : Fin 4,
         (M.charge a (originalHardyTauCore M (planeLeft t) (planeRight t) a f) x +
           originalHardyTauCore M (planeLeft t) (planeRight t) a (M.charge a f) x) := by
-      simp only [originalFourPlaneTauCore, LinearMap.sum_apply, map_sum, _root_.sum_apply,
-        Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro a _
+      exact charge_tau_sum_apply (M.charge a)
+        (fun t => originalHardyTauCore M (planeLeft t) (planeRight t) a) f x
     _ = ∑ t : Fin 4, ∑ a : SpinIndex,
         (M.charge a (originalHardyTauCore M (planeLeft t) (planeRight t) a f) x +
           originalHardyTauCore M (planeLeft t) (planeRight t) a (M.charge a f) x) := Finset.sum_comm
@@ -140,11 +149,11 @@ theorem originalRegulatedFourPlaneAnticommutator (M : AlgebraData 2) {ε : ℝ} 
         ((2 : ℂ) * Complex.I * (regulatedHardyWeight ε x : ℂ) ^ 2) •
           (∑ a : SpinIndex, originalHardyXi M a x (originalFourPlaneTauCore M a f x)) := by
   rw [← originalFourPlaneTauCore_anticommutator M f x]
-  simp only [originalRegulatedCharge_cutoff_apply, Finset.smul_sum, ← Finset.sum_add_distrib]
+  simp only [Finset.smul_sum, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro a _
-  rw [smul_add]
-  abel
+  rw [originalRegulatedCharge_cutoff_apply M hε a (originalFourPlaneTauCore M a f) x, smul_add]
+  exact add_right_comm _ _ _
 
 #print axioms regulatedHardyWeight_contDiff
 #print axioms regulatedHardyWeight_cutoffGradient
