@@ -30,7 +30,7 @@ private theorem xiCore_apply (M : AlgebraData 2) (a : SpinIndex)
 /-- The original principal symbol applied on the smooth core and multiplied by the regulator. -/
 def originalRegulatedWeightedXi (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
     (a : SpinIndex) : SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
-  (realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε)).comp (xiCore M a)
+  (realCutoff (regulatedHardyWeight ε) (FCP.BFSSP3AuxHardyG18HBD37.regulatedHardyWeight_contDiff hε)).comp (xiCore M a)
 
 theorem originalRegulatedWeightedXi_apply (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
     (a : SpinIndex) (f : SmoothCore 2) (x : Boson 2) :

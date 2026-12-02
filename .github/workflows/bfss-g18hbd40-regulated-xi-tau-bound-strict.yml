@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 95ab308f6f7528d7f7616504d27e1fbb90024e78 HEAD
+            git merge-base --is-ancestor 523674d980ab67f3b2c55c3ad6663c654c4f8a4b HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -513,9 +513,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD39_REGULATED_CHARGE_TAU_BOUND_CONTRACT_2026_12_02.md": "b9b07785b9de02bab806e344326d677ae47bb258",
               ".github/workflows/bfss-g18hbd39-regulated-charge-tau-bound-strict.yml": "e0b6b84a335ff2460c917b4c0cebd7ead2d13860",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD39_R1_GREEN_QUALIFIED_2026_12_02.md": "f0ec8d8d882ad7ee8f15107410b4d2d3a2598a74",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD40RegulatedXiTauBound.lean": "d53aa623ae6af0c820136bf909767ff1c3678666",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD40RegulatedXiTauBound.lean": "6808cd2bad20a3a7ae73f3689882defc4bc3d7fe",
               "lean/diagnostics/P3AuxHardyG18HBD40OriginalRegulatedXiTauBoundAudit.lean": "dfc6561e7304e76f378f1cbb3e3cf85bc31cd487",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_REGULATED_XI_TAU_BOUND_CONTRACT_2026_12_02.md": "6d06b5c8adfde63249b77d8ea32d86f8d95b5afc"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_REGULATED_XI_TAU_BOUND_CONTRACT_2026_12_02.md": "6d06b5c8adfde63249b77d8ea32d86f8d95b5afc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_R1_RED_DIAGNOSIS_2026_12_02.md": "f0722974b08a74055690bc189930ca2ecddc0733",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_REGULATED_XI_TAU_BOUND_CONTRACT_2026_12_02.md": "5726d343ec6738331007113b634e6f77fe09f81c"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
