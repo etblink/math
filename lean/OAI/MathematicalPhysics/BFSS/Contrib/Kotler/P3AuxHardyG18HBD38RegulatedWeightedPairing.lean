@@ -9,6 +9,7 @@ namespace FCP.BFSSP3AuxHardyG18HBD38
 noncomputable section
 open MeasureTheory
 open OAI.BFSSQuantum OAI.BFSSQuantum.AlgebraData
+open FCP.BFSSP3AuxHardyG5OriginalPotentialTauCAR
 open FCP.BFSSP3AuxHardyG16FourPlaneIncidenceDiagnostic
 open FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction
 open FCP.BFSSP3AuxHardyX0OriginalXiNormAndCutoff
@@ -21,6 +22,18 @@ def originalRegulatedWeightedTau (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
   (realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε)).comp
     (originalFourPlaneTauCore M a)
 
+private theorem originalRegulatedWeightedTau_apply (M : AlgebraData 2) {ε : ℝ}
+    (hε : 0 < ε) (a : SpinIndex) (f : SmoothCore 2) (x : Boson 2) :
+    originalRegulatedWeightedTau M hε a f x =
+      (regulatedHardyWeight ε x : ℂ) • originalFourPlaneTauCore M a f x := rfl
+
+private theorem originalFourPlaneTau_fiber_symmetric (M : AlgebraData 2)
+    (a : SpinIndex) (x : Boson 2) (v w : Fermion 2) :
+    inner ℂ ((∑ t : Fin 4, originalHardyTau M (planeLeft t) (planeRight t) a x) v) w =
+      inner ℂ v ((∑ t : Fin 4, originalHardyTau M (planeLeft t) (planeRight t) a x) w) := by
+  rw [originalHardyTau_fourPlane_sum_eq_cliffordLinear M planeLeft planeRight a x]
+  exact (M.cliffordLinear_selfAdjoint _).isSymmetric v w
+
 theorem originalRegulatedWeightedTau_symmetric (M : AlgebraData 2) {ε : ℝ}
     (hε : 0 < ε) (a : SpinIndex) :
     CoreSymmetric (originalRegulatedWeightedTau M hε a) := by
@@ -28,10 +41,14 @@ theorem originalRegulatedWeightedTau_symmetric (M : AlgebraData 2) {ε : ℝ}
   rw [coreToL2_inner, coreToL2_inner]
   apply integral_congr_ae
   filter_upwards [] with x
-  simp only [originalRegulatedWeightedTau, LinearMap.comp_apply, realCutoff, smoothMultiplier_apply,
-    originalFourPlaneTauCore_apply, inner_smul_left, inner_smul_right, Complex.conj_ofReal]
-  rw [originalHardyTau_fourPlane_sum_eq_cliffordLinear]
-  rw [(M.cliffordLinear_selfAdjoint _).isSymmetric (f x) (g x)]
+  rw [originalRegulatedWeightedTau_apply M hε a f x,
+    originalRegulatedWeightedTau_apply M hε a g x,
+    originalFourPlaneTauCore_apply M a f x, originalFourPlaneTauCore_apply M a g x]
+  simp only [inner_smul_left, inner_smul_right, Complex.conj_ofReal]
+  exact congrArg (fun z : ℂ => (regulatedHardyWeight ε x : ℂ) * z)
+    (originalFourPlaneTau_fiber_symmetric M a x (f x) (g x))
+
+#print axioms originalRegulatedWeightedTau_symmetric
 
 /-- The pointwise regulated generator and its cutoff correction, from G18HBD37. -/
 def originalRegulatedAnticommutatorValue (M : AlgebraData 2) (ε : ℝ)
@@ -87,9 +104,15 @@ theorem originalRegulatedWeightedAnticommutatorPairing (M : AlgebraData 2) {ε :
   apply integral_congr_ae
   filter_upwards [] with x
   apply congrArg (inner ℂ (f x))
-  simpa only [originalRegulatedWeightedTau, LinearMap.comp_apply, realCutoff,
-    smoothMultiplier_apply, originalRegulatedAnticommutatorValue] using
-    originalRegulatedFourPlaneAnticommutator M hε g x
+  unfold originalRegulatedAnticommutatorValue
+  have hpoint := originalRegulatedFourPlaneAnticommutator M hε g x
+  refine Eq.trans ?_ hpoint
+  apply Finset.sum_congr rfl
+  intro a _
+  exact congrArg₂ (· + ·) rfl
+    (originalRegulatedWeightedTau_apply M hε a (M.charge a g) x)
+
+#print axioms originalRegulatedWeightedAnticommutatorPairing
 
 /-- The two mixed terms pair to twice the real part on the diagonal. -/
 theorem originalRegulatedWeightedAnticommutator_diagonal_re (M : AlgebraData 2) {ε : ℝ}
@@ -108,8 +131,6 @@ theorem originalRegulatedWeightedAnticommutator_diagonal_re (M : AlgebraData 2) 
   exact congrArg (fun r : ℝ =>
     (inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a f))).re + r) h
 
-#print axioms originalRegulatedWeightedTau_symmetric
-#print axioms originalRegulatedWeightedAnticommutatorPairing
 #print axioms originalRegulatedWeightedAnticommutator_diagonal_re
 end
 end FCP.BFSSP3AuxHardyG18HBD38
