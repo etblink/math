@@ -18,7 +18,7 @@ Our aim is to discover which mathematical and physical claims withstand scrutiny
 
 ## Open proof obligations
 
-1. Prove the regulated generator estimate. [G18HBD42 R1 candidate](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md)
+1. Prove the regulated generator estimate. [G18HBD42 R2 candidate](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R2_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md) · [R1 diagnosis](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R1_RED_DIAGNOSIS_2026_12_02.md)
 2. Establish the ninth-axis moment and generator eigenvalue on the required spinor columns, and construct the convergent graph approximants used by G18HBD35.
 3. Bind the exact fixed-trial arithmetic to the native weighted charge form and apply the range-duality endpoint. [Fixed-trial premise map](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_PREMISE_MAP_AND_REPLAY_2026_11_29.md) · [Weighted-form source review](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_WEIGHTED_FORM_SOURCE_REVIEW_2026_11_29.md)
 
