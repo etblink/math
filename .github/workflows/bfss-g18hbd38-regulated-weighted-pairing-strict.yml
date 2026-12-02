@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 9a142d47acffb61fd7d52802d3fe5df7e72f9b0d HEAD
+            git merge-base --is-ancestor 48fe8e6bbabefa5705fc8831d2cecefea52a92fa HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -492,7 +492,10 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_1_RUNNER_SHUTDOWN_2026_12_02.md": "a358a6f8d5b01bb006cfbebd11d4031cd96ea31c",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_2_RUNNER_COMMUNICATION_LOSS_2026_12_02.md": "10859fd712212521ca25b1b2399cbeda0ed1055f",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_3_RUNNER_SHUTDOWN_2026_12_02.md": "f766d4d45953eb6fa83ad117443a5ce61766ac5b",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R2_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "b5023298c09a6f3ae33da50c24a7003ffd8ca703"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R2_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "b5023298c09a6f3ae33da50c24a7003ffd8ca703",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R2_RUNNER_SHUTDOWN_2026_12_02.md": "f1f5f74264292d3d43f6f38da5fbf0d1e58324ee",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R3_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "581445e7c5553a3deafc8a5687748baf4edbf356",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_VERIFICATION_PROCEDURE_REVIEW_2026_12_02.md": "82611779dab365a6e29a03358459dba9d9388861"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
@@ -531,15 +534,59 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
           git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
 
-      - name: Native G18HBD38 source and independent consumer
+      - name: Build the exact native and audit imports
         shell: bash
-        timeout-minutes: 60
+        timeout-minutes: 52
         run: |
           set -euo pipefail
           E="$RUNNER_TEMP/bfss-g18hbd38"
           source "$HOME/.elan/env"
           cd lean
-          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD38RegulatedWeightedPairing OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe 2>&1 | tee "$E/native-source.log"
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD37RegulatedAnticommutator OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe 2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' BFSS_G18HBD38_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking G18HBD38
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-g18hbd38-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-g18hbd38/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native G18HBD38 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd38"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_G18HBD38_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Check the independent consumer and qualify
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd38"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
           timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true "${G18HBD38_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
           python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
           import os,re
@@ -555,12 +602,15 @@ jobs:
                   "FCP.BFSSP3AuxHardyG18HBD38Independent.original_paired_regulated_weighted_pairing"
               ]
           }
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_G18HBD38_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_G18HBD38_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
           for fn,names in expected.items():
               log=(e/fn).read_text()
               for bad in ["error:","sorryAx","unsolved goals","unknown identifier"]:
                   assert bad not in log,(fn,bad,log[-6000:])
-              if fn=="native-source.log":
-                  assert "Build completed successfully" in log
               for name in names:
                   pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
                   reports=re.findall(pattern,log)
