@@ -79,7 +79,8 @@ theorem originalRegulatedCharge_cutoff_apply (M : AlgebraData 2) {ε : ℝ} (hε
       (-Complex.I) • originalHardyXi M a (r • x) (f x) = _
   rw [hsym]
   simp only [smul_apply, RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul]
-  rw [hc]
+  exact congrArg (fun c : ℂ => (regulatedHardyWeight ε x : ℂ) • M.charge a f x +
+    c • originalHardyXi M a x (f x)) hc
 
 /-- The sum of the original four individual tau maps on the full smooth core. -/
 def originalFourPlaneTauCore (M : AlgebraData 2) (a : SpinIndex) :
@@ -111,32 +112,38 @@ private theorem charge_tau_sum_apply (Q : SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
       ∑ t : Fin 4, (Q (T t f) x + T t (Q f) x) := by
   simp only [LinearMap.sum_apply, map_sum, _root_.sum_apply, Finset.sum_add_distrib]
 
+private theorem sum_plane_charge_apply
+    (Q : SpinIndex → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
+    (T : SpinIndex → Fin 4 → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
+    (f : SmoothCore 2) (x : Boson 2) (G : Fin 4 → Fermion 2)
+    (hplane : ∀ t : Fin 4, (∑ a : SpinIndex,
+      (Q a (T a t f) x + T a t (Q a f) x)) = G t) :
+    (∑ a : SpinIndex,
+      (Q a ((∑ t : Fin 4, T a t) f) x + (∑ t : Fin 4, T a t) (Q a f) x)) =
+      ∑ t : Fin 4, G t := by
+  calc
+    _ = ∑ a : SpinIndex, ∑ t : Fin 4, (Q a (T a t f) x + T a t (Q a f) x) :=
+      Finset.sum_congr rfl (fun a _ => charge_tau_sum_apply (Q a) (T a) f x)
+    _ = ∑ t : Fin 4, ∑ a : SpinIndex, (Q a (T a t f) x + T a t (Q a f) x) :=
+      Finset.sum_comm
+    _ = _ := Finset.sum_congr rfl (fun t _ => hplane t)
+
+set_option maxHeartbeats 800000 in
 theorem originalFourPlaneTauCore_anticommutator (M : AlgebraData 2)
     (f : SmoothCore 2) (x : Boson 2) :
     (∑ a : SpinIndex,
       (M.charge a (originalFourPlaneTauCore M a f) x +
         originalFourPlaneTauCore M a (M.charge a f) x)) =
       originalFourPlaneGeneratorValue M f x := by
-  calc
-    _ = ∑ a : SpinIndex, ∑ t : Fin 4,
-        (M.charge a (originalHardyTauCore M (planeLeft t) (planeRight t) a f) x +
-          originalHardyTauCore M (planeLeft t) (planeRight t) a (M.charge a f) x) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      exact charge_tau_sum_apply (M.charge a)
-        (fun t => originalHardyTauCore M (planeLeft t) (planeRight t) a) f x
-    _ = ∑ t : Fin 4, ∑ a : SpinIndex,
-        (M.charge a (originalHardyTauCore M (planeLeft t) (planeRight t) a f) x +
-          originalHardyTauCore M (planeLeft t) (planeRight t) a (M.charge a f) x) := Finset.sum_comm
-    _ = _ := by
-      unfold originalFourPlaneGeneratorValue
-      apply Finset.sum_congr rfl
-      intro t _
-      have hne : planeLeft t ≠ planeRight t := by
-        intro h
-        have h' : 2 * t.val = 2 * t.val + 1 := congrArg Fin.val h
-        omega
-      exact originalChargeTauCore_sum_apply M (planeLeft t) (planeRight t) hne f x
+  unfold originalFourPlaneTauCore originalFourPlaneGeneratorValue
+  refine sum_plane_charge_apply (M.charge)
+    (fun a t => originalHardyTauCore M (planeLeft t) (planeRight t) a) f x _ ?_
+  intro t
+  have hne : planeLeft t ≠ planeRight t := by
+    intro h
+    have h' : 2 * t.val = 2 * t.val + 1 := congrArg Fin.val h
+    omega
+  exact originalChargeTauCore_sum_apply M (planeLeft t) (planeRight t) hne f x
 
 /-- The four-plane pointwise identity with the original reciprocal-square cutoff. -/
 theorem originalRegulatedFourPlaneAnticommutator (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
