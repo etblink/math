@@ -82,17 +82,40 @@ private theorem corePair_sum_integral (f : SmoothCore 2) (p q : SpinIndex → Sm
 private theorem symmetricCore_sum_pairing
     (Q B : SpinIndex → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
     (hQ : ∀ a, CoreSymmetric (Q a)) (hB : ∀ a, CoreSymmetric (B a))
-    (f g : SmoothCore 2) :
+    (f g : SmoothCore 2) (value : Boson 2 → Fermion 2)
+    (hvalue : ∀ x, (∑ a : SpinIndex, (Q a (B a g) x + B a (Q a g) x)) = value x) :
     (∑ a : SpinIndex, (inner ℂ (coreToL2 (Q a f)) (coreToL2 (B a g)) +
       inner ℂ (coreToL2 (B a f)) (coreToL2 (Q a g)))) =
-      ∫ x : Boson 2, inner ℂ (f x) (∑ a : SpinIndex, (Q a (B a g) x + B a (Q a g) x)) := by
+      ∫ x : Boson 2, inner ℂ (f x) (value x) := by
   calc
     _ = ∑ a : SpinIndex, (inner ℂ (coreToL2 f) (coreToL2 (Q a (B a g))) +
         inner ℂ (coreToL2 f) (coreToL2 (B a (Q a g)))) :=
       Finset.sum_congr rfl (fun a _ => congrArg₂ (· + ·) (hQ a f (B a g)) (hB a f (Q a g)))
-    _ = _ := corePair_sum_integral f (fun a => Q a (B a g)) (fun a => B a (Q a g))
+    _ = (∫ x : Boson 2, inner ℂ (f x)
+        (∑ a : SpinIndex, (Q a (B a g) x + B a (Q a g) x))) :=
+      corePair_sum_integral f (fun a => Q a (B a g)) (fun a => B a (Q a g))
+    _ = _ := by
+      apply integral_congr_ae
+      filter_upwards [] with x
+      exact congrArg (inner ℂ (f x)) (hvalue x)
 
 #check symmetricCore_sum_pairing
+
+set_option maxHeartbeats 800000 in
+private theorem originalRegulatedWeightedAnticommutator_apply (M : AlgebraData 2)
+    {ε : ℝ} (hε : 0 < ε) (g : SmoothCore 2) (x : Boson 2) :
+    (∑ a : SpinIndex, (M.charge a (originalRegulatedWeightedTau M hε a g) x +
+      originalRegulatedWeightedTau M hε a (M.charge a g) x)) =
+      originalRegulatedAnticommutatorValue M ε g x := by
+  unfold originalRegulatedAnticommutatorValue
+  have hpoint := originalRegulatedFourPlaneAnticommutator M hε g x
+  refine Eq.trans ?_ hpoint
+  apply Finset.sum_congr rfl
+  intro a _
+  exact congrArg₂ (· + ·) rfl
+    (originalRegulatedWeightedTau_apply M hε a (M.charge a g) x)
+
+#check originalRegulatedWeightedAnticommutator_apply
 
 /-- Exact integrated pairing on the original full smooth core. -/
 theorem originalRegulatedWeightedAnticommutatorPairing (M : AlgebraData 2) {ε : ℝ}
@@ -103,17 +126,9 @@ theorem originalRegulatedWeightedAnticommutatorPairing (M : AlgebraData 2) {ε :
       ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε g x) := by
   have h := symmetricCore_sum_pairing M.charge (originalRegulatedWeightedTau M hε)
     M.charge_symmetric (originalRegulatedWeightedTau_symmetric M hε) f g
-  refine h.trans ?_
-  apply integral_congr_ae
-  filter_upwards [] with x
-  apply congrArg (inner ℂ (f x))
-  unfold originalRegulatedAnticommutatorValue
-  have hpoint := originalRegulatedFourPlaneAnticommutator M hε g x
-  refine Eq.trans ?_ hpoint
-  apply Finset.sum_congr rfl
-  intro a _
-  exact congrArg₂ (· + ·) rfl
-    (originalRegulatedWeightedTau_apply M hε a (M.charge a g) x)
+    (originalRegulatedAnticommutatorValue M ε g)
+    (originalRegulatedWeightedAnticommutator_apply M hε g)
+  exact h
 
 #print axioms originalRegulatedWeightedAnticommutatorPairing
 
