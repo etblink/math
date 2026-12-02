@@ -2367,7 +2367,8 @@
       "candidate_revision": "R5",
       "dependents": [
         "PE-G18HBD38",
-        "PE-G18HBD40"
+        "PE-G18HBD40",
+        "PE-G18HBD42"
       ],
       "red_history": [
         {
@@ -2435,7 +2436,8 @@
       "candidate_revision": "R8",
       "dependents": [
         "PE-G18HBD39",
-        "PE-G18HBD41"
+        "PE-G18HBD41",
+        "PE-G18HBD42"
       ],
       "red_history": [
         {
@@ -2565,7 +2567,8 @@
       "evidence_blob": "f0ec8d8d882ad7ee8f15107410b4d2d3a2598a74",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD40"
+        "PE-G18HBD40",
+        "PE-G18HBD42"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD39_REGULATED_CHARGE_TAU_BOUND_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "b9b07785b9de02bab806e344326d677ae47bb258",
@@ -2637,7 +2640,9 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_GREEN_QUALIFIED_2026_12_02.md",
       "evidence_blob": "c6ef60b73846dabff84fb8f2debe12ee9454b0a3",
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD42"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "2d8c0299230f4ddc883cb62f896b03bf6ff52bf9",
       "red_history": [
@@ -2655,6 +2660,33 @@
       ],
       "run_id": 46979039121,
       "tested_commit": "f418f267304d1adb10a8c30a9e5354382d1d089b"
+    },
+    {
+      "id": "PE-G18HBD42",
+      "title": "Original regulated four-plane generator form estimate",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18HBD37",
+        "PE-G18HBD38",
+        "PE-G18HBD39",
+        "PE-G18HBD41"
+      ],
+      "scope": "Realize both the regulated generator and cutoff correction by smooth-core maps and split the exact complex anticommutator integral. For a positive regulator and the exact ninth-axis moment, bound the real generator integral by 8 sqrt(E A / 28) + 2 sqrt(8 / 28) A. E is the original smooth-core charge energy and A is the squared norm of the original bounded reciprocal action. The independent paired SU(2) audit states the literal generator and moment.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD42RegulatedGeneratorEstimate.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD42OriginalRegulatedGeneratorEstimateAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD42.originalRegulatedAnticommutator_integral_split",
+        "FCP.BFSSP3AuxHardyG18HBD42.originalRegulatedGenerator_integral_re_le",
+        "FCP.BFSSP3AuxHardyG18HBD42Independent.original_paired_regulated_generator_integral_re_le"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md",
+      "evidence_blob": "de819e24400b88c4302a3fb458c70223870cb6a8",
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md",
+      "candidate_contract_blob": "de819e24400b88c4302a3fb458c70223870cb6a8"
     }
   ],
   "source_blobs": {
@@ -2783,6 +2815,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD40RegulatedXiTauBound.lean": "6808cd2bad20a3a7ae73f3689882defc4bc3d7fe",
     "lean/diagnostics/P3AuxHardyG18HBD40OriginalRegulatedXiTauBoundAudit.lean": "dfc6561e7304e76f378f1cbb3e3cf85bc31cd487",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD41RegulatedCutoffCorrection.lean": "a464f1cd56e6445db636ec0cc471881c8143603f",
-    "lean/diagnostics/P3AuxHardyG18HBD41OriginalRegulatedCutoffCorrectionAudit.lean": "d275bba9794e910faa1fe7da7b656355ca69aed4"
+    "lean/diagnostics/P3AuxHardyG18HBD41OriginalRegulatedCutoffCorrectionAudit.lean": "d275bba9794e910faa1fe7da7b656355ca69aed4",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD42RegulatedGeneratorEstimate.lean": "4dcce490e5280591623fd81dbe91bdf2406f4635",
+    "lean/diagnostics/P3AuxHardyG18HBD42OriginalRegulatedGeneratorEstimateAudit.lean": "5f424e20838ea386357c5f2604178556cd5a6b5f"
   }
 }
