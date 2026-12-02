@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor cdbcd4331318e99fc26f560c8802bfa87b85b34c HEAD
+            git merge-base --is-ancestor c6957b21febe094e9dd1dc7ac6d33f3cb4596f42 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -521,8 +521,10 @@ jobs:
               ".github/workflows/bfss-g18hbd40-regulated-xi-tau-bound-strict.yml": "9168afd137cc009baa511067a7f5d636dd1a6cd0",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_GREEN_QUALIFIED_2026_12_02.md": "c7afb30785957deb681163e463cc8064285638bf",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD41RegulatedCutoffCorrection.lean": "a464f1cd56e6445db636ec0cc471881c8143603f",
-              "lean/diagnostics/P3AuxHardyG18HBD41OriginalRegulatedCutoffCorrectionAudit.lean": "ba7ea908dc5f80fa6d504e3f7266dfffd056dce0",
+              "lean/diagnostics/P3AuxHardyG18HBD41OriginalRegulatedCutoffCorrectionAudit.lean": "d275bba9794e910faa1fe7da7b656355ca69aed4",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md": "034e93507d2d0b1605ddbdca776fb5bc29ecc7d7",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R1_RED_DIAGNOSIS_2026_12_02.md": "42c2fa887c88a493dedd61016b375d4804bf65b1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md": "2d8c0299230f4ddc883cb62f896b03bf6ff52bf9",
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
