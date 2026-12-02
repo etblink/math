@@ -101,19 +101,34 @@ private theorem symmetricCore_sum_pairing
 
 #check symmetricCore_sum_pairing
 
+private theorem spinSum_add_transport
+    (p q p' q' : SpinIndex → Fermion 2) {v : Fermion 2}
+    (hp : ∀ a, p a = p' a) (hq : ∀ a, q a = q' a)
+    (h : (∑ a : SpinIndex, (p' a + q' a)) = v) :
+    (∑ a : SpinIndex, (p a + q a)) = v :=
+  (Finset.sum_congr rfl (fun a _ => congrArg₂ (· + ·) (hp a) (hq a))).trans h
+
 set_option maxHeartbeats 800000 in
 private theorem originalRegulatedWeightedAnticommutator_apply (M : AlgebraData 2)
     {ε : ℝ} (hε : 0 < ε) (g : SmoothCore 2) (x : Boson 2) :
     (∑ a : SpinIndex, (M.charge a (originalRegulatedWeightedTau M hε a g) x +
       originalRegulatedWeightedTau M hε a (M.charge a g) x)) =
       originalRegulatedAnticommutatorValue M ε g x := by
-  unfold originalRegulatedAnticommutatorValue
+  let p : SpinIndex → Fermion 2 :=
+    fun a => M.charge a (originalRegulatedWeightedTau M hε a g) x
+  let q : SpinIndex → Fermion 2 :=
+    fun a => originalRegulatedWeightedTau M hε a (M.charge a g) x
+  let p' : SpinIndex → Fermion 2 := fun a =>
+    M.charge a (realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε)
+      (originalFourPlaneTauCore M a g)) x
+  let q' : SpinIndex → Fermion 2 := fun a =>
+    (regulatedHardyWeight ε x : ℂ) • originalFourPlaneTauCore M a (M.charge a g) x
+  have hp (a : SpinIndex) : p a = p' a := rfl
+  have hq (a : SpinIndex) : q a = q' a :=
+    originalRegulatedWeightedTau_apply M hε a (M.charge a g) x
   have hpoint := originalRegulatedFourPlaneAnticommutator M hε g x
-  refine Eq.trans ?_ hpoint
-  apply Finset.sum_congr rfl
-  intro a _
-  exact congrArg₂ (· + ·) rfl
-    (originalRegulatedWeightedTau_apply M hε a (M.charge a g) x)
+  have h := spinSum_add_transport p q p' q' hp hq hpoint
+  exact h
 
 #check originalRegulatedWeightedAnticommutator_apply
 
@@ -132,6 +147,16 @@ theorem originalRegulatedWeightedAnticommutatorPairing (M : AlgebraData 2) {ε :
 
 #print axioms originalRegulatedWeightedAnticommutatorPairing
 
+private theorem complexSpinSum_pair_re (z w : SpinIndex → ℂ)
+    (h : ∀ a, (w a).re = (z a).re) :
+    (∑ a : SpinIndex, (z a + w a)).re = 2 * ∑ a : SpinIndex, (z a).re := by
+  have hsum := map_sum Complex.reCLM (fun a => z a + w a) (Finset.univ : Finset SpinIndex)
+  simp only [Complex.reCLM_apply, Complex.add_re] at hsum
+  rw [hsum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [h a, two_mul]
+
 /-- The two mixed terms pair to twice the real part on the diagonal. -/
 theorem originalRegulatedWeightedAnticommutator_diagonal_re (M : AlgebraData 2) {ε : ℝ}
     (hε : 0 < ε) (f : SmoothCore 2) :
@@ -139,15 +164,15 @@ theorem originalRegulatedWeightedAnticommutator_diagonal_re (M : AlgebraData 2) 
       2 * ∑ a : SpinIndex,
         (inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a f))).re := by
   rw [← originalRegulatedWeightedAnticommutatorPairing M hε f f]
-  change Complex.reCLM _ = _
-  rw [map_sum, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro a _
-  simp only [Complex.reCLM_apply, Complex.add_re, two_mul]
-  have h := inner_re_symm (𝕜 := ℂ) (coreToL2 (originalRegulatedWeightedTau M hε a f))
-    (coreToL2 (M.charge a f))
-  exact congrArg (fun r : ℝ =>
-    (inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a f))).re + r) h
+  let z : SpinIndex → ℂ := fun a =>
+    inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a f))
+  let w : SpinIndex → ℂ := fun a =>
+    inner ℂ (coreToL2 (originalRegulatedWeightedTau M hε a f)) (coreToL2 (M.charge a f))
+  have hz (a : SpinIndex) : (w a).re = (z a).re :=
+    inner_re_symm (𝕜 := ℂ) (coreToL2 (originalRegulatedWeightedTau M hε a f))
+      (coreToL2 (M.charge a f))
+  have h := complexSpinSum_pair_re z w hz
+  exact h
 
 #print axioms originalRegulatedWeightedAnticommutator_diagonal_re
 end
