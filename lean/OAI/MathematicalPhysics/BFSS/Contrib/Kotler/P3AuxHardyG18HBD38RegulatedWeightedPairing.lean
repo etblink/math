@@ -1,0 +1,115 @@
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD37RegulatedAnticommutator
+
+/-! Pair the regulated four-plane anticommutator on the original full smooth core. -/
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 4096
+
+namespace FCP.BFSSP3AuxHardyG18HBD38
+noncomputable section
+open MeasureTheory
+open OAI.BFSSQuantum OAI.BFSSQuantum.AlgebraData
+open FCP.BFSSP3AuxHardyG16FourPlaneIncidenceDiagnostic
+open FCP.BFSSP3AuxHardyG15OriginalTauCoefficientNormReduction
+open FCP.BFSSP3AuxHardyX0OriginalXiNormAndCutoff
+open FCP.BFSSP3AuxHardyG18HBD36 FCP.BFSSP3AuxHardyG18HBD37
+open scoped BigOperators
+
+/-- The four-plane tau multiplier followed by the original positive regulator. -/
+def originalRegulatedWeightedTau (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
+    (a : SpinIndex) : SmoothCore 2 →ₗ[ℂ] SmoothCore 2 :=
+  (realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε)).comp
+    (originalFourPlaneTauCore M a)
+
+theorem originalRegulatedWeightedTau_symmetric (M : AlgebraData 2) {ε : ℝ}
+    (hε : 0 < ε) (a : SpinIndex) :
+    CoreSymmetric (originalRegulatedWeightedTau M hε a) := by
+  intro f g
+  rw [coreToL2_inner, coreToL2_inner]
+  apply integral_congr_ae
+  filter_upwards [] with x
+  simp only [originalRegulatedWeightedTau, LinearMap.comp_apply, realCutoff, smoothMultiplier_apply,
+    originalFourPlaneTauCore_apply, inner_smul_left, inner_smul_right, Complex.conj_ofReal]
+  rw [originalHardyTau_fourPlane_sum_eq_cliffordLinear]
+  rw [(M.cliffordLinear_selfAdjoint _).isSymmetric (f x) (g x)]
+
+/-- The pointwise regulated generator and its cutoff correction, from G18HBD37. -/
+def originalRegulatedAnticommutatorValue (M : AlgebraData 2) (ε : ℝ)
+    (f : SmoothCore 2) (x : Boson 2) : Fermion 2 :=
+  (regulatedHardyWeight ε x : ℂ) • originalFourPlaneGeneratorValue M f x +
+    ((2 : ℂ) * Complex.I * (regulatedHardyWeight ε x : ℂ) ^ 2) •
+      (∑ a : SpinIndex, originalHardyXi M a x (originalFourPlaneTauCore M a f x))
+
+private theorem corePair_sum_integral (f : SmoothCore 2) (p q : SpinIndex → SmoothCore 2) :
+    (∑ a : SpinIndex, (inner ℂ (coreToL2 f) (coreToL2 (p a)) +
+      inner ℂ (coreToL2 f) (coreToL2 (q a)))) =
+      ∫ x : Boson 2, inner ℂ (f x) (∑ a : SpinIndex, (p a x + q a x)) := by
+  simp only [coreToL2_inner]
+  have hi (a : SpinIndex) : Integrable
+      (fun x : Boson 2 => inner ℂ (f x) (p a x) + inner ℂ (f x) (q a x)) :=
+    (coreInner_integrable f (p a)).add (coreInner_integrable f (q a))
+  calc
+    _ = ∑ a : SpinIndex, ∫ x : Boson 2,
+        (inner ℂ (f x) (p a x) + inner ℂ (f x) (q a x)) :=
+      Finset.sum_congr rfl (fun a _ =>
+        (integral_add (coreInner_integrable f (p a)) (coreInner_integrable f (q a))).symm)
+    _ = ∫ x : Boson 2, ∑ a : SpinIndex,
+        (inner ℂ (f x) (p a x) + inner ℂ (f x) (q a x)) :=
+      (integral_finsetSum Finset.univ (fun a _ => hi a)).symm
+    _ = _ := by
+      apply integral_congr_ae
+      filter_upwards [] with x
+      simp only [inner_sum, inner_add_right]
+
+private theorem symmetricCore_sum_pairing
+    (Q B : SpinIndex → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
+    (hQ : ∀ a, CoreSymmetric (Q a)) (hB : ∀ a, CoreSymmetric (B a))
+    (f g : SmoothCore 2) :
+    (∑ a : SpinIndex, (inner ℂ (coreToL2 (Q a f)) (coreToL2 (B a g)) +
+      inner ℂ (coreToL2 (B a f)) (coreToL2 (Q a g)))) =
+      ∫ x : Boson 2, inner ℂ (f x) (∑ a : SpinIndex, (Q a (B a g) x + B a (Q a g) x)) := by
+  calc
+    _ = ∑ a : SpinIndex, (inner ℂ (coreToL2 f) (coreToL2 (Q a (B a g))) +
+        inner ℂ (coreToL2 f) (coreToL2 (B a (Q a g)))) :=
+      Finset.sum_congr rfl (fun a _ => congrArg₂ (· + ·) (hQ a f (B a g)) (hB a f (Q a g)))
+    _ = _ := corePair_sum_integral f (fun a => Q a (B a g)) (fun a => B a (Q a g))
+
+/-- Exact integrated pairing on the original full smooth core. -/
+theorem originalRegulatedWeightedAnticommutatorPairing (M : AlgebraData 2) {ε : ℝ}
+    (hε : 0 < ε) (f g : SmoothCore 2) :
+    (∑ a : SpinIndex,
+      (inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a g)) +
+        inner ℂ (coreToL2 (originalRegulatedWeightedTau M hε a f)) (coreToL2 (M.charge a g)))) =
+      ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε g x) := by
+  have h := symmetricCore_sum_pairing M.charge (originalRegulatedWeightedTau M hε)
+    M.charge_symmetric (originalRegulatedWeightedTau_symmetric M hε) f g
+  refine h.trans ?_
+  apply integral_congr_ae
+  filter_upwards [] with x
+  apply congrArg (inner ℂ (f x))
+  simpa only [originalRegulatedWeightedTau, LinearMap.comp_apply, realCutoff,
+    smoothMultiplier_apply, originalRegulatedAnticommutatorValue] using
+    originalRegulatedFourPlaneAnticommutator M hε g x
+
+/-- The two mixed terms pair to twice the real part on the diagonal. -/
+theorem originalRegulatedWeightedAnticommutator_diagonal_re (M : AlgebraData 2) {ε : ℝ}
+    (hε : 0 < ε) (f : SmoothCore 2) :
+    (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)).re =
+      2 * ∑ a : SpinIndex,
+        (inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a f))).re := by
+  rw [← originalRegulatedWeightedAnticommutatorPairing M hε f f]
+  change Complex.reCLM _ = _
+  rw [map_sum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro a _
+  simp only [Complex.reCLM_apply, Complex.add_re, two_mul]
+  have h := inner_re_symm (𝕜 := ℂ) (coreToL2 (originalRegulatedWeightedTau M hε a f))
+    (coreToL2 (M.charge a f))
+  exact congrArg (fun r : ℝ =>
+    (inner ℂ (coreToL2 (M.charge a f)) (coreToL2 (originalRegulatedWeightedTau M hε a f))).re + r) h
+
+#print axioms originalRegulatedWeightedTau_symmetric
+#print axioms originalRegulatedWeightedAnticommutatorPairing
+#print axioms originalRegulatedWeightedAnticommutator_diagonal_re
+end
+end FCP.BFSSP3AuxHardyG18HBD38
