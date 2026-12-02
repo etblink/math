@@ -5,8 +5,8 @@ Canonical branch `main`. Start with the [current roadmap](../../../BFSS_ACTIVE_R
 ## Current lookup
 
 - [Atlas V7](ATLAS_INDEX_V7.json) is the historical unified record and reverse-declaration index. [Relational navigation](../RSKA_ADOPTION_2026_11_28.md) provides a read-only overlay on that baseline.
-- [Current physical-existence supplement](PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) contains the range-duality adapters, G16–G18 qualification, G18HB RED history and the indexed W0C2B0N real-to-complex Source48 column donor. Search the supplemental records' `named_roots` as well as the V7 lookup before staging source work.
-- [G18HB stop decision](../../computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md) connects the open literal finite covariance result to existing qualified source and the prospective diagnostic. The recorded donor is for future reuse.
+- [Current physical-existence supplement](PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) indexes range duality, compact rotation reduction, and the original regulated Hardy estimates through [G18HBD40 R2](../../computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_GREEN_QUALIFIED_2026_12_02.md). Search the supplemental records' `named_roots` and prerequisites alongside the V7 lookup. Failed attempts remain under their scoped records.
+- Historical reuse entry. The [G18HB stop decision](../../computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md) connects the open literal finite covariance result to existing qualified source and the prospective diagnostic. The recorded donor is for future reuse.
 
 ## Historical seed navigation
 

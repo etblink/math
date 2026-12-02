@@ -6,7 +6,7 @@ This is the entry point for the independent downstream research program. We are 
 
 ## Find existing knowledge before starting research
 
-- [Scientific knowledge atlas](maintenance/knowledge-atlas/README.md) links the historical declaration index to the [current physical-existence supplement](maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json). Use the supplement for recent qualification receipts, R6 negative evidence and the original Source48 scalar-conversion donor.
+- [Scientific knowledge atlas](maintenance/knowledge-atlas/README.md) links the historical declaration index to the [current physical-existence supplement](maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json). Start there for original-Hamiltonian and regulated Hardy dependencies through G18HBD40 R2, including qualification receipts and failed attempts.
 
 - [Machine-readable file inventory](maintenance/RESEARCH_INVENTORY_2026_11_28.json): 5,846 pre-consolidation files with exact Git blob, byte size, location and coarse kind. Not a qualification index.
 - [CI run metadata and evidence index](maintenance/ci-run-index/README.md): 2,319 provider run records (success/failure/cancellation are not theorem status).

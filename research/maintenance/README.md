@@ -2,6 +2,12 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 2 housekeeping
+
+The [current roadmap](../../BFSS_ACTIVE_ROADMAP.md) leads with the qualified compact reduction, the regulated Hardy frontier through [G18HBD40 R2](../computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_GREEN_QUALIFIED_2026_12_02.md), and the next proof obligations. The [physical-existence atlas](knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) retains the detailed dependencies, receipts, and RED diagnoses. The [roadmap snapshot](https://github.com/etblink/math/blob/e3e16fff89321849272244c51b74b73e319446c3/BFSS_ACTIVE_ROADMAP.md) preserves the previous chronology.
+
+The [workflow and G18HBD log inventory](WORKFLOW_AND_G18HBD_LOG_INVENTORY_2026_12_02.json) pins exact retrieval paths, Git blobs, and byte sizes at `e3e16fff8932`. At that snapshot all 58 workflow trigger headers specify manual dispatch, and 93 distinct G18HBD job-log blobs total 32,645,519 bytes. The G18HBD40 qualification preserves its new decoded job log and links both its GREEN and R1 RED archives. The [November 28 scoped release](MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md) governs further proof gates.
+
 ## November 29 housekeeping
 
 The [current roadmap](../../BFSS_ACTIVE_ROADMAP.md) now leads with the fixed-regulator evidence and open proof obligations. The [atlas guide](knowledge-atlas/README.md) links the historical V7 index and current supplement. The supplement records the exact original W0C2B0N scalar-conversion donor and the G18HB RED stop. This supersedes stale status summaries in live navigation. The [pre-housekeeping roadmap](https://github.com/etblink/math/blob/6c6824fa892f2beb7ac851fc3aeda9334897dc9c/BFSS_ACTIVE_ROADMAP.md) retains the detailed qualification and replay chronology.
