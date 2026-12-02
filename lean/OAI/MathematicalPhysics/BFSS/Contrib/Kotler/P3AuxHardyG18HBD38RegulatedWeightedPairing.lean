@@ -57,26 +57,27 @@ def originalRegulatedAnticommutatorValue (M : AlgebraData 2) (ε : ℝ)
     ((2 : ℂ) * Complex.I * (regulatedHardyWeight ε x : ℂ) ^ 2) •
       (∑ a : SpinIndex, originalHardyXi M a x (originalFourPlaneTauCore M a f x))
 
+#check originalRegulatedAnticommutatorValue
+
 private theorem corePair_sum_integral (f : SmoothCore 2) (p q : SpinIndex → SmoothCore 2) :
     (∑ a : SpinIndex, (inner ℂ (coreToL2 f) (coreToL2 (p a)) +
       inner ℂ (coreToL2 f) (coreToL2 (q a)))) =
       ∫ x : Boson 2, inner ℂ (f x) (∑ a : SpinIndex, (p a x + q a x)) := by
-  simp only [coreToL2_inner]
-  have hi (a : SpinIndex) : Integrable
-      (fun x : Boson 2 => inner ℂ (f x) (p a x) + inner ℂ (f x) (q a x)) :=
-    (coreInner_integrable f (p a)).add (coreInner_integrable f (q a))
-  calc
-    _ = ∑ a : SpinIndex, ∫ x : Boson 2,
-        (inner ℂ (f x) (p a x) + inner ℂ (f x) (q a x)) :=
-      Finset.sum_congr rfl (fun a _ =>
-        (integral_add (coreInner_integrable f (p a)) (coreInner_integrable f (q a))).symm)
-    _ = ∫ x : Boson 2, ∑ a : SpinIndex,
-        (inner ℂ (f x) (p a x) + inner ℂ (f x) (q a x)) :=
-      (integral_finsetSum Finset.univ (fun a _ => hi a)).symm
-    _ = _ := by
-      apply integral_congr_ae
-      filter_upwards [] with x
-      simp only [inner_sum, inner_add_right]
+  let pq : SpinIndex → SmoothCore 2 := fun a => p a + q a
+  have hpair : (∑ a : SpinIndex, (inner ℂ (coreToL2 f) (coreToL2 (p a)) +
+      inner ℂ (coreToL2 f) (coreToL2 (q a)))) =
+      inner ℂ (coreToL2 f) (coreToL2 (∑ a : SpinIndex, pq a)) := by
+    rw [map_sum, inner_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    change _ = inner ℂ (coreToL2 f) (coreToL2 (p a + q a))
+    rw [map_add, inner_add_right]
+  rw [hpair, coreToL2_inner]
+  apply integral_congr_ae
+  filter_upwards [] with x
+  simp only [pq, _root_.sum_apply, IsAddApply.add_apply]
+
+#check corePair_sum_integral
 
 private theorem symmetricCore_sum_pairing
     (Q B : SpinIndex → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
@@ -90,6 +91,8 @@ private theorem symmetricCore_sum_pairing
         inner ℂ (coreToL2 f) (coreToL2 (B a (Q a g)))) :=
       Finset.sum_congr rfl (fun a _ => congrArg₂ (· + ·) (hQ a f (B a g)) (hB a f (Q a g)))
     _ = _ := corePair_sum_integral f (fun a => Q a (B a g)) (fun a => B a (Q a g))
+
+#check symmetricCore_sum_pairing
 
 /-- Exact integrated pairing on the original full smooth core. -/
 theorem originalRegulatedWeightedAnticommutatorPairing (M : AlgebraData 2) {ε : ℝ}
