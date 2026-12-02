@@ -96,24 +96,31 @@ private theorem anticommutator_value_split (M : AlgebraData 2) (ε : ℝ)
     originalRegulatedAnticommutatorValue M ε f x =
       originalRegulatedGeneratorValue M ε f x + originalRegulatedCutoffCorrectionValue M ε f x := by
   unfold originalRegulatedAnticommutatorValue originalRegulatedGeneratorValue
-    originalRegulatedCutoffCorrectionValue <;> rfl
+    originalRegulatedCutoffCorrectionValue
+  rfl
 
 #check anticommutator_value_split
 
-private theorem integral_inner_split (f : SmoothCore 2) (u v w : Boson 2 → Fermion 2)
-    (hs : ∀ x, u x = v x + w x)
-    (hv : Integrable (fun x => inner ℂ (f x) (v x)))
-    (hw : Integrable (fun x => inner ℂ (f x) (w x))) :
-    (∫ x, inner ℂ (f x) (u x)) =
-      (∫ x, inner ℂ (f x) (v x)) + ∫ x, inner ℂ (f x) (w x) := by
-  calc
-    _ = ∫ x, (inner ℂ (f x) (v x) + inner ℂ (f x) (w x)) := by
-      apply integral_congr_ae
-      filter_upwards [] with x
-      exact (congrArg (inner ℂ (f x)) (hs x)).trans (inner_add_right (f x) (v x) (w x))
-    _ = _ := integral_add hv hw
+private theorem anticommutator_inner_split (M : AlgebraData 2) (ε : ℝ)
+    (f : SmoothCore 2) (x : Boson 2) :
+    inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x) =
+      inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x) +
+        inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x) :=
+  (congrArg (fun z : Fermion 2 => inner ℂ (f x) z) (anticommutator_value_split M ε f x)).trans
+    (inner_add_right (𝕜 := ℂ) (f x) (originalRegulatedGeneratorValue M ε f x)
+      (originalRegulatedCutoffCorrectionValue M ε f x))
 
-#check integral_inner_split
+#check anticommutator_inner_split
+
+private theorem integral_scalar_split (u v w : Boson 2 → ℂ)
+    (hs : ∀ x, u x = v x + w x)
+    (hv : Integrable v) (hw : Integrable w) :
+    (∫ x, u x) = (∫ x, v x) + ∫ x, w x := by
+  have h : (∫ x, u x) = ∫ x, (v x + w x) :=
+    integral_congr_ae (μ := (volume : Measure (Boson 2))) (Filter.Eventually.of_forall hs)
+  exact h.trans (integral_add (μ := (volume : Measure (Boson 2))) (f := v) (g := w) hv hw)
+
+#check integral_scalar_split
 
 /-- Split the exact complex weighted anticommutator integral into its two integrable terms. -/
 theorem originalRegulatedAnticommutator_integral_split (M : AlgebraData 2) {ε : ℝ}
@@ -121,9 +128,11 @@ theorem originalRegulatedAnticommutator_integral_split (M : AlgebraData 2) {ε :
     (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)) =
       (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)) +
       ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x) :=
-  integral_inner_split f (originalRegulatedAnticommutatorValue M ε f)
-    (originalRegulatedGeneratorValue M ε f) (originalRegulatedCutoffCorrectionValue M ε f)
-    (anticommutator_value_split M ε f) (generator_inner_integrable M hε f)
+  integral_scalar_split
+    (fun x => inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x))
+    (fun x => inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x))
+    (fun x => inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x))
+    (anticommutator_inner_split M ε f) (generator_inner_integrable M hε f)
     (correction_inner_integrable M hε f)
 
 #print axioms originalRegulatedAnticommutator_integral_split
