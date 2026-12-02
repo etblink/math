@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor c8c3fd945377da74b37fffc6e7de3ac39a5073ed HEAD
+            git merge-base --is-ancestor db30d60282781a58c662b37a87b05e73c5af9a4c HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -473,7 +473,7 @@ jobs:
               ".github/workflows/bfss-g18hbd36-regulated-core-coefficients-strict.yml": "2faa27bac30d19c7e257faa02940359cc9a9f59a",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_R2_GREEN_QUALIFIED_2026_12_01.md": "29090552b46ffa75c810c628b5e43168d95f1232",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean": "d7320101971790d7fe56bfda1b011ae3e5d1b9d9",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD37RegulatedAnticommutator.lean": "f8fd45521974b492c976b1ac94991dc3c5c5a4e3",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD37RegulatedAnticommutator.lean": "65d5330af8afb30781c4e4aa01bee541e69431d7",
               "lean/diagnostics/P3AuxHardyG18HBD37OriginalRegulatedAnticommutatorAudit.lean": "9b722bc6d3de5fb7ab8dcb578a4a271dadbdfa57",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "3373e9bf227012eb2ae94054f2bb6db04135badc",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R1_RED_DIAGNOSIS_2026_12_01.md": "b0c7566340fbe05319b13312124af1ffa119c33d",
@@ -481,7 +481,9 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R2_RED_DIAGNOSIS_2026_12_01.md": "e6ed03e62c4aea377ae0725893c265f2704aa5e8",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R3_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "8b4ff0be882937e676e97e8bd623a1d8862cf1fe",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R3_RED_DIAGNOSIS_2026_12_01.md": "55d1fbe586df1131b0f704631dbf350869beb2b7",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R4_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "e1839599b718e87f062291b23a50f7429ae0122e"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R4_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "e1839599b718e87f062291b23a50f7429ae0122e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R4_RED_DIAGNOSIS_2026_12_01.md": "b868d76fdec2b0df2a9892fcb7d45ceca58ed80a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R5_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "dcb03615a8d153e6c7f3851cf9ade5250d27e38c"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

@@ -121,20 +121,24 @@ private theorem charge_tau_sum_apply (Q : SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
   simp only [LinearMap.sum_apply, map_sum, _root_.sum_apply, Finset.sum_add_distrib]
 
 private theorem sum_plane_charge_apply
-    (Q : SpinIndex → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
+    (Q Tau : SpinIndex → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
     (T : SpinIndex → Fin 4 → SmoothCore 2 →ₗ[ℂ] SmoothCore 2)
-    (f : SmoothCore 2) (x : Boson 2) (G : Fin 4 → Fermion 2)
+    (f : SmoothCore 2) (x : Boson 2) (G : Fin 4 → Fermion 2) (generator : Fermion 2)
+    (hTau : ∀ a, Tau a = ∑ t : Fin 4, T a t)
     (hplane : ∀ t : Fin 4, (∑ a : SpinIndex,
-      (Q a (T a t f) x + T a t (Q a f) x)) = G t) :
-    (∑ a : SpinIndex,
-      (Q a ((∑ t : Fin 4, T a t) f) x + (∑ t : Fin 4, T a t) (Q a f) x)) =
-      ∑ t : Fin 4, G t := by
+      (Q a (T a t f) x + T a t (Q a f) x)) = G t)
+    (hGenerator : (∑ t : Fin 4, G t) = generator) :
+    (∑ a : SpinIndex, (Q a (Tau a f) x + Tau a (Q a f) x)) = generator := by
   calc
-    _ = ∑ a : SpinIndex, ∑ t : Fin 4, (Q a (T a t f) x + T a t (Q a f) x) :=
-      Finset.sum_congr rfl (fun a _ => charge_tau_sum_apply (Q a) (T a) f x)
+    _ = ∑ a : SpinIndex, ∑ t : Fin 4, (Q a (T a t f) x + T a t (Q a f) x) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [hTau a]
+      exact charge_tau_sum_apply (Q a) (T a) f x
     _ = ∑ t : Fin 4, ∑ a : SpinIndex, (Q a (T a t f) x + T a t (Q a f) x) :=
       Finset.sum_comm
-    _ = _ := Finset.sum_congr rfl (fun t _ => hplane t)
+    _ = ∑ t : Fin 4, G t := Finset.sum_congr rfl (fun t _ => hplane t)
+    _ = _ := hGenerator
 
 private theorem originalPlaneChargeTauCore_sum_apply (M : AlgebraData 2)
     (f : SmoothCore 2) (x : Boson 2) (t : Fin 4) :
@@ -154,9 +158,10 @@ theorem originalFourPlaneTauCore_anticommutator (M : AlgebraData 2)
       (M.charge a (originalFourPlaneTauCore M a f) x +
         originalFourPlaneTauCore M a (M.charge a f) x)) =
       originalFourPlaneGeneratorValue M f x := by
-  have h := sum_plane_charge_apply M.charge (originalPlaneTauCore M) f x
-    (originalPlaneGeneratorValue M f x) (originalPlaneChargeTauCore_sum_apply M f x)
-  unfold originalFourPlaneTauCore originalFourPlaneGeneratorValue
+  have h := sum_plane_charge_apply M.charge (originalFourPlaneTauCore M)
+    (originalPlaneTauCore M) f x (originalPlaneGeneratorValue M f x)
+    (originalFourPlaneGeneratorValue M f x) (fun _ => rfl)
+    (originalPlaneChargeTauCore_sum_apply M f x) rfl
   exact h
 
 /-- The four-plane pointwise identity with the original reciprocal-square cutoff. -/
