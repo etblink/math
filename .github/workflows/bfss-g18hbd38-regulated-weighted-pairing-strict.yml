@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 5f2117aa6f6c2ebea56b9cf1161d28379b254f84 HEAD
+            git merge-base --is-ancestor 6b9e0dc19caaaabe05b55c90e00a0295ab97e368 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -486,7 +486,7 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R5_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "dcb03615a8d153e6c7f3851cf9ade5250d27e38c",
               ".github/workflows/bfss-g18hbd37-regulated-anticommutator-strict.yml": "4fe360447edb7fe8bfb00580238061aa55ecb25b",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R5_GREEN_QUALIFIED_2026_12_01.md": "5ad823fb9b516621c2425524c7f1582dab72c16d",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean": "51d79d77464fbc1f4bbca9ecc65c06978bbd7562",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean": "720546bea0b284322916ae61933ef63a60a9dd80",
               "lean/diagnostics/P3AuxHardyG18HBD38OriginalRegulatedWeightedPairingAudit.lean": "21b0fa25fced8c5f230620a5751bbb9ca2fc418f",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_01.md": "53b5ebc9333f8314f82fa67161aea5424bc7804e",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_1_RUNNER_SHUTDOWN_2026_12_02.md": "a358a6f8d5b01bb006cfbebd11d4031cd96ea31c",
@@ -503,6 +503,8 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R6_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "c0ea9fbbb1d0a555e744f6b95f4143777fbe9a49",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R6_RED_DIAGNOSIS_2026_12_02.md": "0529f9c005d9c4415932a435fdf758f21e08d5f1",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R7_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "a819ac19f724f0d85b4883f8842eadd0b072c18c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R7_RED_DIAGNOSIS_2026_12_02.md": "4fbf944b8c9dee6f3baaad2bb3876992129cede2",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R8_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "930668cb1f53597db9f0ffb80276b476bd2b8e24",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_VERIFICATION_PROCEDURE_REVIEW_2026_12_02.md": "82611779dab365a6e29a03358459dba9d9388861"
           }
           assert s in pins and t in pins

@@ -22,6 +22,15 @@ def originalRegulatedWeightedTau (M : AlgebraData 2) {ε : ℝ} (hε : 0 < ε)
   (realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε)).comp
     (originalFourPlaneTauCore M a)
 
+private theorem originalRegulatedWeightedTau_core (M : AlgebraData 2) {ε : ℝ}
+    (hε : 0 < ε) (a : SpinIndex) (f : SmoothCore 2) :
+    originalRegulatedWeightedTau M hε a f =
+      realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε)
+        (originalFourPlaneTauCore M a f) :=
+  LinearMap.comp_apply
+    (realCutoff (regulatedHardyWeight ε) (regulatedHardyWeight_contDiff hε))
+    (originalFourPlaneTauCore M a) f
+
 private theorem originalRegulatedWeightedTau_apply (M : AlgebraData 2) {ε : ℝ}
     (hε : 0 < ε) (a : SpinIndex) (f : SmoothCore 2) (x : Boson 2) :
     originalRegulatedWeightedTau M hε a f x =
@@ -123,7 +132,9 @@ private theorem originalRegulatedWeightedAnticommutator_apply (M : AlgebraData 2
       (originalFourPlaneTauCore M a g)) x
   let q' : SpinIndex → Fermion 2 := fun a =>
     (regulatedHardyWeight ε x : ℂ) • originalFourPlaneTauCore M a (M.charge a g) x
-  have hp (a : SpinIndex) : p a = p' a := rfl
+  have hp (a : SpinIndex) : p a = p' a :=
+    congrArg (fun u : SmoothCore 2 => M.charge a u x)
+      (originalRegulatedWeightedTau_core M hε a g)
   have hq (a : SpinIndex) : q a = q' a :=
     originalRegulatedWeightedTau_apply M hε a (M.charge a g) x
   have hpoint := originalRegulatedFourPlaneAnticommutator M hε g x
