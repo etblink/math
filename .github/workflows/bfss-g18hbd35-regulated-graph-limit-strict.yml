@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor fb9665bcf6cd726d075dfcc79f5c004410ee82dd HEAD
+            git merge-base --is-ancestor d230fa8d9501153e2449f24ed4effa1cc1edeeb4 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -439,9 +439,11 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R2_FIXED_SECOND_CHARGE_SPIN_COLUMN_CONTRACT_2026_12_01.md": "0d930fe310ed51b2484d9d33e44d82e8e32c7929",
               ".github/workflows/bfss-g18hbd34-fixed-second-charge-spin-column-strict.yml": "48ea33d066c3682c193c0afbc4bc68501a5155b9",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R2_GREEN_QUALIFIED_2026_12_01.md": "cdd572f8c0dd263b69358bd72c5e5d18d0673d3e",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD35RegulatedGraphLimit.lean": "bec63b6231587d944e0b415066a513e5b106ccbe",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD35RegulatedGraphLimit.lean": "c5701d73f58cc382701da1f427229fbae3d81399",
               "lean/diagnostics/P3AuxHardyG18HBD35OriginalRegulatedGraphLimitAudit.lean": "c1de5fae6c4e6f27932931338860a6d6fa51c016",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_REGULATED_GRAPH_LIMIT_CONTRACT_2026_12_01.md": "3ea65b4a4f0ba1a9cb59040b6004d477cfda3030"
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_REGULATED_GRAPH_LIMIT_CONTRACT_2026_12_01.md": "3ea65b4a4f0ba1a9cb59040b6004d477cfda3030",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_R1_RED_DIAGNOSIS_2026_12_01.md": "2744d58dcc793653842bc63ce0d809bfa3704eef",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_R2_REGULATED_GRAPH_LIMIT_CONTRACT_2026_12_01.md": "9e012fc7e5b7bfe77b3c346cd0a1b3dd10c735cc"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

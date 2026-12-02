@@ -125,6 +125,8 @@ theorem pairedRegulatedHardy_graph_limit {ε : ℝ} (hε : 0 < ε) (a : SpinInde
     exact regulatedHardy_of_mixedEstimate (sq_nonneg _) (sq_nonneg _) hmix
   exact (closure_minimal hsubset hclosed) hp
 
+set_option maxHeartbeats 800000 in
+-- Allow reduction of the concrete physical subspace and native charge coercions.
 /-- The graph-limit estimate on the actual original second-charge domain. -/
 theorem pairedSecondChargeHardy_of_core_limits {ε : ℝ} (hε : 0 < ε)
     (u : (H₀).domain) (a : SpinIndex)
@@ -139,11 +141,13 @@ theorem pairedSecondChargeHardy_of_core_limits {ε : ℝ} (hε : 0 < ε)
   have heq : w = z := Subtype.ext (hw.trans hz.symm)
   have hout : Q₀ a w = H₀ u :=
     (congrArg (fun v : (Q₀ a).domain => Q₀ a v) heq).trans hzout
+  let point : FullL2 2 × FullL2 2 :=
+    ((Q₀ a (pairedIndividualInput a (X₀ u)) : FullL2 2), (H₀ u : FullL2 2))
+  have hpoint : point ∈ closure (pairedRegulatedCorePairs hε a) := happrox
   rw [hw, hout]
-  change ‖originalReciprocalFullL2CLM hε
-      (Q₀ a (pairedIndividualInput a (X₀ u)) : FullL2 2)‖ ^ 2 ≤
-    regulatedHardyConstant * ‖(H₀ u : FullL2 2)‖ ^ 2
-  exact pairedRegulatedHardy_graph_limit hε a happrox
+  change ‖originalReciprocalFullL2CLM hε point.1‖ ^ 2 ≤
+    regulatedHardyConstant * ‖point.2‖ ^ 2
+  exact pairedRegulatedHardy_graph_limit hε a (p := point) hpoint
 
 #print axioms regulatedHardyConstant_lt_rational
 #print axioms regulatedHardy_of_mixedEstimate
