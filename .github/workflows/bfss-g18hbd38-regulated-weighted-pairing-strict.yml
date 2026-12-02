@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 8f64744c60e7da590cd84e3773a9c6169a02d814 HEAD
+            git merge-base --is-ancestor 9a142d47acffb61fd7d52802d3fe5df7e72f9b0d HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -487,15 +487,19 @@ jobs:
               ".github/workflows/bfss-g18hbd37-regulated-anticommutator-strict.yml": "4fe360447edb7fe8bfb00580238061aa55ecb25b",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R5_GREEN_QUALIFIED_2026_12_01.md": "5ad823fb9b516621c2425524c7f1582dab72c16d",
               "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean": "9e12d1d9b14fc4c17b727b6e89afa9c3ae4bc34d",
-              "lean/diagnostics/P3AuxHardyG18HBD38OriginalRegulatedWeightedPairingAudit.lean": "265a8cd964a3d8261c8855970b3334e385134eca",
-              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_01.md": "53b5ebc9333f8314f82fa67161aea5424bc7804e"
+              "lean/diagnostics/P3AuxHardyG18HBD38OriginalRegulatedWeightedPairingAudit.lean": "21b0fa25fced8c5f230620a5751bbb9ca2fc418f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_01.md": "53b5ebc9333f8314f82fa67161aea5424bc7804e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_1_RUNNER_SHUTDOWN_2026_12_02.md": "a358a6f8d5b01bb006cfbebd11d4031cd96ea31c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_2_RUNNER_COMMUNICATION_LOSS_2026_12_02.md": "10859fd712212521ca25b1b2399cbeda0ed1055f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_3_RUNNER_SHUTDOWN_2026_12_02.md": "f766d4d45953eb6fa83ad117443a5ce61766ac5b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R2_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "b5023298c09a6f3ae33da50c24a7003ffd8ca703"
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
               assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
           expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD37RegulatedAnticommutator"], ["originalRegulatedWeightedTau_symmetric","originalRegulatedWeightedAnticommutatorPairing","originalRegulatedWeightedAnticommutator_diagonal_re"]),
-                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD38RegulatedWeightedPairing","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF1OriginalNativeChargeForm"], ["original_paired_regulated_weighted_pairing"])}
+                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD38RegulatedWeightedPairing","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe"], ["original_paired_regulated_weighted_pairing"])}
           for p,(imports, roots) in expected.items():
               text=Path(p).read_text()
               assert re.findall(r"(?m)^import (\S+)$",text)==imports
@@ -535,7 +539,7 @@ jobs:
           E="$RUNNER_TEMP/bfss-g18hbd38"
           source "$HOME/.elan/env"
           cd lean
-          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD38RegulatedWeightedPairing OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF1OriginalNativeChargeForm 2>&1 | tee "$E/native-source.log"
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD38RegulatedWeightedPairing OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe 2>&1 | tee "$E/native-source.log"
           timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true "${G18HBD38_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
           python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
           import os,re

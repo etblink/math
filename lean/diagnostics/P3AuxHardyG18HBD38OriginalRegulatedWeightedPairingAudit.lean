@@ -1,5 +1,5 @@
 import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD38RegulatedWeightedPairing
-import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSCSQF1OriginalNativeChargeForm
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe
 
 set_option autoImplicit false
 set_option warningAsError true
