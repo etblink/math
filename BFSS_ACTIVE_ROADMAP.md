@@ -20,7 +20,7 @@ Our aim is to discover which mathematical and physical claims withstand scrutiny
 
 ## Open proof obligations
 
-1. Identify the literal signed spatial half- and quarter-turn actions with the orbital isometries at the corresponding finite-flow angles. The row convention of G18HBD8 gives the literal quarter-turn signs. Then establish the G18HBD43 intertwining equations for the required smooth graph approximants.
+1. Identify the literal signed spatial half- and quarter-turn actions with the orbital isometries at the corresponding finite-flow angles. [G18HBD45 R1 candidate](research/computational/python-first-20261124/bfss-physical-implication/G18HBD45_ORBITAL_FINITE_TURNS_CONTRACT_2026_12_02.md) stages both pointwise isometry identities and the original smooth-core pullbacks. Then establish the G18HBD43 intertwining equations for the required smooth graph approximants.
 2. Establish the generator eigenvalue on those approximants and prove the regulated generator estimate. G18HBD42 is paused after six unsuccessful builds. [R6 diagnosis and strategy decision](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)
 3. Bind the exact fixed-trial arithmetic to the native weighted charge form and apply the range-duality endpoint. [Fixed-trial premise map](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_PREMISE_MAP_AND_REPLAY_2026_11_29.md) · [Weighted-form source review](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_WEIGHTED_FORM_SOURCE_REVIEW_2026_11_29.md)
 
