@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 16af9e171be80bcc36d8f32ae91758b9cf28e80b
+            test "$(git rev-parse HEAD^)" = ca6c307bb54db05cdddad58debf0d5f382852e96
             git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD53SecondChargeJointApproximation.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD53OriginalSecondChargeJointApproximationAudit.lean'
@@ -53,7 +53,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD53SecondChargeJointApproximation.lean'
           audit = os.environ["G18HBD53_CONSUMER"]
           expected = {
-              native: ('6891e16af57d21632e47f787640165e90df86d98', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD1BOriginalIndividualHardy','Mathlib.Topology.MetricSpace.Pseudo.Pi'], ['pairedSecondChargeJointInput_diagonal', 'pairedSecondChargeJoint_core_near']),
+              native: ('17a2be8c35371d1dd3b7cb163c51f2d5db8f44a0', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSRD1BOriginalIndividualHardy','Mathlib.Topology.MetricSpace.Pseudo.Pi'], ['pairedSecondChargeJointInput_diagonal', 'pairedSecondChargeJoint_core_near']),
               audit: ('14829fa1eb5cde5d20a7b6dc96219bc8df2c198f', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD53SecondChargeJointApproximation'], ['original_paired_second_charge_joint_core_near']),
           }
           for path, (pin, imports, roots) in expected.items():
