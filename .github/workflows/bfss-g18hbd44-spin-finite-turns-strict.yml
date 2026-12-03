@@ -1,0 +1,678 @@
+name: BFSS G18HBD44 original spin finite turns strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-g18hbd44-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  g18hbd44:
+    runs-on: ubuntu-latest
+    env:
+      G18HBD44_CONSUMER: lean/diagnostics/P3AuxHardyG18HBD44OriginalSpinFiniteTurnsAudit.lean
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd44"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            git merge-base --is-ancestor 501b558bb83dcf0d36953712898d653817105432 HEAD
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          s = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean"
+          t = os.environ["G18HBD44_CONSUMER"]
+          pins = {
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HAGenericExponential.lean": "b88c8eb21affd541f5f4dc2f83049e4a643c68e6",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean": "56b0983a51366ca7029a00b237d1ef96b06500d4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBOriginalMajoranaCovariance.lean": "369f8d6daf472e0f9b3eb5db9c4bd2053c474971",
+              "lean/diagnostics/P3AuxHardyG18HBOriginalMajoranaIndependentAudit.lean": "1e1847c87c23b3b6a9bfdaeb44371a12b608b935",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md": "1629a3c4e77df0f4e37e7ad819041d33b5799899",
+              ".github/workflows/bfss-g18hb-original-majorana-strict.yml": "62fc6bf52222f27c63bdfe7e27078ca08039b57c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HA_R1_GREEN_QUALIFIED_2026_11_29.md": "9bd68b03c9d58acc0e5afd6f32aa98f4fa0dd706",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18G_R3_GREEN_QUALIFIED_2026_11_29.md": "a5c83552921200b321e98c1f7d153b519bf0d21a",
+              "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+              "lean/lake-manifest.json": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+              "lean/OAI/MathematicalPhysics/BFSS/Core.lean": "9882359ced78b0a3bd7e2f057974bd0a031b3e60",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean": "152204ef15a6569534e0503824a697cb9ae8e4ce",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean": "7abc03723b3111e4a03389b722054e50d6a9bf30",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1C1OriginalSource48SkewKMajoranaCovariance.lean": "c2e7a7c665121283cde13ae5dabc183362b6b420",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD0ConditionalNativeIntertwining.lean": "5111e3c3910eeb293d8f64ba6756575855c847a9",
+              "lean/diagnostics/P3AuxHardyG18HBD0PairedConditionalIntertwiningAudit.lean": "88e69ce8f6fdbac65fe51f7758a0bbde96a3d32f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD0_CONDITIONAL_NATIVE_INTERTWINING_CONTRACT_2026_11_29.md": "b23172730adf46fdb08a86269bfbff160d45f96a",
+              ".github/workflows/bfss-g18hbd0-conditional-native-intertwining-strict.yml": "621d7589941f4ba74f91d9f7ac7b505d79c63bd8",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0NOriginalSource48RealComplexCoefficientAdapter.lean": "c5841055363a6eef713f35e568409dd2fa2b6c9e",
+              "research/quantum-information/BFSS_QIT_SCC_W0C2B0N_R1_GREEN_44260119108_ACCEPTANCE_2026_11_17.md": "bbc8c0e2b7e9564e2fa6f9cc68815cb492b1c79c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD0_R1_GREEN_QUALIFIED_2026_11_29.md": "52c1d7857904fda4c58b2b7b3832bb38fa70bb63",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD1OriginalScaledCommutator.lean": "49a67611c63b955ffababe188cbafa3792f8d576",
+              "lean/diagnostics/P3AuxHardyG18HBD1PairedFiniteIntertwiningAudit.lean": "ae3aa9ed9d2c484f6801dfa855136a3b91ecfa92",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD1_ORIGINAL_SCALED_COMMUTATOR_CONTRACT_2026_11_29.md": "44d69ed8b2acb2b509dfb0a25b44c50c069535e0",
+              ".github/workflows/bfss-g18hbd1-original-scaled-commutator-strict.yml": "1772142dab5379d2bea8af3442cf3c1e653df0a1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD1_R1_GREEN_QUALIFIED_2026_11_29.md": "dc2ec934cb9ffc3c2e3d772921b34ad00a2d7af5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean": "8b54255c710ee104d3799f9cfce9524256f01bbc",
+              "lean/diagnostics/P3AuxHardyG18HBD2PairedMajoranaConjugationAudit.lean": "3a2241ea9869dc2d0ed1d698fcbe96dd5b6c9887",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_ORIGINAL_MAJORANA_CONJUGATION_CONTRACT_2026_11_29.md": "0f32a09031f472c9321422c63b371c1eae8ab14b",
+              ".github/workflows/bfss-g18hbd2-original-majorana-conjugation-strict.yml": "54713623f57ab60bd437514ddb5cbc959d08fe7a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD2_R1_GREEN_QUALIFIED_2026_11_29.md": "0c102b38cbf2cd66b23c644fb329b736fe0904fa",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean": "cb8ca8dfa91878befb779b13c92985f1b8fdf77d",
+              "lean/diagnostics/P3AuxHardyG18HBD3PairedSpinColorExponentialAudit.lean": "0070745d839701d84e34f334bdff4536ae3158e0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "530c02d12f07b18d9ba079d777de76e2853410b4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R1_RED_DIAGNOSIS_2026_11_29.md": "d21ac8d28576b2a1b57309cc0bc8475e21aa9088",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_SPIN_COLOR_EXPONENTIAL_CONTRACT_2026_11_29.md": "54582b5ee7562409a0f300c8ca2432b9d7f19569",
+              ".github/workflows/bfss-g18hbd3-spin-color-exponential-strict.yml": "f74c9ecfb9779c1ddcb86b5d1f7af482cc07ebc0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD3_R2_GREEN_QUALIFIED_2026_11_29.md": "b5d340fc634f4ca14d9260f97820f75b14925370",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean": "3f037a7ecb327512d76484bc3d8490c7e77c5fcd",
+              "lean/diagnostics/P3AuxHardyG18HBD4PairedThetaConjugationAudit.lean": "b6a28ddb6f2a56ecd1678fdbb252dbb583224576",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "b6f22ee69137f0aa36a143afa0448fac60cc539b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R1_RED_DIAGNOSIS_2026_11_29.md": "d8a68f8bc1a22415d0b46e948226075e435103ca",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_PAIRED_THETA_CONJUGATION_CONTRACT_2026_11_29.md": "f2700c4888965e3ef60587f2efc0bc31f613f940",
+              ".github/workflows/bfss-g18hbd4-paired-theta-conjugation-strict.yml": "55531d3fe764e599e69c786f186fe5031c58c72d",
+              "lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean": "c262821f5532953048c9b2f3ecfbc04fa3b73f43",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD4_R2_GREEN_QUALIFIED_2026_11_29.md": "12e9b7831ae4498ce759afacafdaeba3f0780f3c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean": "95b83a9f3b8f021e0b624482ce58b6ddf169d5b6",
+              "lean/diagnostics/P3AuxHardyG18HBD5PairedSourceGammaIntertwiningAudit.lean": "a6f597d06704aad6578cb52b28d687045a2a53ca",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "f9ff8a30c8f7783a5650bb902715d362e06143cc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R1_RED_DIAGNOSIS_2026_11_29.md": "aefaa14da8e17009af3e767bbcb81c4a7d7ae698",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R2_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "774f349ebfbbaf8de45a96bac172220c96dcf345",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R2_RED_DIAGNOSIS_2026_11_29.md": "2cde5257701510903271e387f3dcca9fb1701f03",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_SOURCE_GAMMA_INTERTWINING_CONTRACT_2026_11_29.md": "e1b8a26d6f6ccf736235277442136f9efc94e00d",
+              ".github/workflows/bfss-g18hbd5-source-gamma-intertwining-strict.yml": "01a050648b3fe0cd2382c6ed3eb875ae751cadeb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD5_R3_GREEN_QUALIFIED_2026_11_29.md": "bda84e705135b79e9352ebf0c2c3c1b51a1bf9ef",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD6SourceGammaTwoIntertwining.lean": "08d3883bc2b54fa92cfe03b9eed2d6e6ab495775",
+              "lean/diagnostics/P3AuxHardyG18HBD6PairedGammaTwoIntertwiningAudit.lean": "b640977b071f949fe9f55f85c7e88136de9358da",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_SOURCE_GAMMA_TWO_INTERTWINING_CONTRACT_2026_11_29.md": "1dacf3318e8caaefe7d578de1bbbcb0e302e3de7",
+              ".github/workflows/bfss-g18hbd6-source-gamma-two-intertwining-strict.yml": "c3eb94d3f479fc79b880f95dce8e7140902eae31",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD6_R1_GREEN_QUALIFIED_2026_11_29.md": "f8c71c586689d74671034917339189280b4fda52",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD7RealPlaneRotations.lean": "711828286070d2991c5b3decdbb4598b32788c73",
+              "lean/diagnostics/P3AuxHardyG18HBD7PairedRealPlaneRotationsAudit.lean": "9f6381cfe89ec94d56b71613d051062e1da5a487",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD7_REAL_PLANE_ROTATIONS_CONTRACT_2026_11_29.md": "31dd2de08252fa9f4a38691af516a450e2a39f31",
+              ".github/workflows/bfss-g18hbd7-real-plane-rotations-strict.yml": "f514e5e85c21d54d977aad4b55d62362ca8ddbcf",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD7_R1_GREEN_QUALIFIED_2026_11_29.md": "f14454da105e05db2ed69fb01342c1dce9229cbf",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean": "70d1ebf828977d687122c2b854188480eb09ced0",
+              "lean/diagnostics/P3AuxHardyG18HBD8OriginalBosonPlaneIsometryAudit.lean": "16cc002a96a59079a6838793d31ee9e96a67525c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD8_ORBITAL_PLANE_ISOMETRY_CONTRACT_2026_11_29.md": "7502a7b898829cdaf5bd89c2e54d5e766aaaf89a",
+              ".github/workflows/bfss-g18hbd8-orbital-plane-isometry-strict.yml": "54ad44b959238e60a3ffd5abf59951c94ace0b7d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD8_R1_GREEN_QUALIFIED_2026_11_30.md": "615298dfb42e8a8aeac7a8d608ab7fe1bf78ec71",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD9OrbitalSmoothCorePullback.lean": "2d1dc571c8fcdb5123a0291be4c2c4a5a817edb1",
+              "lean/diagnostics/P3AuxHardyG18HBD9OriginalSmoothCorePullbackAudit.lean": "53b7735aa7b5099150894735a1e219db7f2c7a2b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md": "a236a5232920703a37526fde2fb6cdaa2703394a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R1_RED_DIAGNOSIS_2026_11_30.md": "bd2acfdd705ea819328cddc44838616b61152a72",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_ORBITAL_SMOOTH_CORE_PULLBACK_CONTRACT_2026_11_30.md": "c0621d6971fbeb2fd3be29d9aaf6866569958ea3",
+              ".github/workflows/bfss-g18hbd9-orbital-smooth-core-pullback-strict.yml": "05bc70296af8b49e3bd54ac7cc29772a0e2ca65d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD9_R2_GREEN_QUALIFIED_2026_11_30.md": "fb304bd92521f8329bd632850f8322edfe0b9810",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD10OrbitalCoordinateDerivative.lean": "ba3d82a74099b1c19a2d90dfd4cff5367dcaa7ab",
+              "lean/diagnostics/P3AuxHardyG18HBD10OriginalCoordinateDerivativeAudit.lean": "7c27a4e09e008dc5a8669b2a57f3bb9f7a351b6d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_ORBITAL_COORDINATE_DERIVATIVE_CONTRACT_2026_11_30.md": "28c371c162208878138d53948e914d792a0d6638",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_R1_RED_DIAGNOSIS_2026_11_30.md": "6df2ebe5fb1475405abda29f2e566a59dec19a08",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_R2_ORBITAL_COORDINATE_DERIVATIVE_CONTRACT_2026_11_30.md": "b8ae589d34f6978c1da24574519ebe4bec5e0a42",
+              ".github/workflows/bfss-g18hbd10-orbital-coordinate-derivative-strict.yml": "beca9fbbafecc39ae6cdccbf0fb9cfd60d6e3547",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD10_R2_GREEN_QUALIFIED_2026_11_30.md": "9248967515f793889dbd9b1ba0bb74db940d47cc",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD11PairedSmoothCoreAction.lean": "4f3bc1ebcca06e22078fb0ac5de88b067cb247e5",
+              "lean/diagnostics/P3AuxHardyG18HBD11OriginalSmoothCoreActionAudit.lean": "1ca8b362b244de8ab742daab58505b876a1d6637",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD11_PAIRED_SMOOTH_CORE_ACTION_CONTRACT_2026_11_30.md": "9c328fda366bff19283ae5bbfbf73ab4f75579a5",
+              ".github/workflows/bfss-g18hbd11-paired-smooth-core-action-strict.yml": "a4b726494fbf9eb94e8c4c3d149b02a9d1affd56",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD11_R1_GREEN_QUALIFIED_2026_11_30.md": "397826365cacee4222522f4c276edf63a46f92b4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD12PairedCoreOrbitalIntertwining.lean": "220eb2ab657f8bbae322ff28b5b49cb71bb3104b",
+              "lean/diagnostics/P3AuxHardyG18HBD12OriginalCoreOrbitalIntertwiningAudit.lean": "812eb165e25a12794f59cca141d14a867a95df5e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD12_PAIRED_CORE_ORBITAL_INTERTWINING_CONTRACT_2026_11_30.md": "164652d76415feab09447b0391d989cc56ea11bc",
+              ".github/workflows/bfss-g18hbd12-paired-core-orbital-intertwining-strict.yml": "dd4167d8a7569b2aecb7f121d4899606e05bfdd1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD12_R1_GREEN_QUALIFIED_2026_11_30.md": "8d57b927b93ebe1939022d106192de3a588b05e6",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD13KineticGammaContraction.lean": "bbc5bd32842fc2c49b23d5a97f0013e3e8c9d774",
+              "lean/diagnostics/P3AuxHardyG18HBD13PairedKineticGammaContractionAudit.lean": "4e4a0d52d718cb4ac04fc407650e2298efeb6cd2",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD13_KINETIC_GAMMA_CONTRACTION_CONTRACT_2026_11_30.md": "551644ad611dbc5b6341a8b6bea9197586cb9a47",
+              ".github/workflows/bfss-g18hbd13-kinetic-gamma-contraction-strict.yml": "0bd5e0474e31642c0b402309872ce34349f48de0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD13_R1_GREEN_QUALIFIED_2026_11_30.md": "9c11e71a6ca84aeb835438375449c608c0dfc0d8",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD14KineticEntriesAndOperator.lean": "a9b4cba1817662b7317308dc7fc3c46c73b6929e",
+              "lean/diagnostics/P3AuxHardyG18HBD14PairedKineticEntriesAndOperatorAudit.lean": "acd502cdbb1bd7bca9170459327f057cd603d184",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_KINETIC_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md": "f81e0342200bf3941cce4ab4353a2b3ebc157e79",
+              ".github/workflows/bfss-g18hbd14-kinetic-entries-and-operator-strict.yml": "b9203e5c6ab44df69bc77c0201ab89d1526bc5ac",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD14_R1_GREEN_QUALIFIED_2026_11_30.md": "97ec1ea4fba65647d741d2a3e3712ac683de1e14",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD15PairedKineticCovariance.lean": "72aca86717eee78c01b1708fd8f8fba452f03e01",
+              "lean/diagnostics/P3AuxHardyG18HBD15OriginalPairedKineticCovarianceAudit.lean": "e3a854a185d71c12281836dbcd1e2ee09f9d5edb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "b8fd4e131812e1d81971008e69a33011561e1f06",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R1_RED_DIAGNOSIS_2026_11_30.md": "0ef8d0cfa5a3dbdbcafb409b210c43f5b8d98bdd",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R2_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "4a81fa70dfd6939deae1799df2d8ae35ad07bc2f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R2_RED_DIAGNOSIS_2026_11_30.md": "243d29e80445000d80a21f117f6a68744177dd11",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R3_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "b62e0d2bfa7a3d6fa65298a14b0855f6f968295d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R3_RED_DIAGNOSIS_2026_11_30.md": "7518d828fed7e8364fbd35d0481258b36971fd12",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "6db70ac58e9061e818cf058442589f71611a6e58",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R4_RED_DIAGNOSIS_2026_11_30.md": "e618507d4364e41e39558a8c22f1ec2293c2a18a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_PAIRED_KINETIC_COVARIANCE_CONTRACT_2026_11_30.md": "10c499f2d22b2e1f2381bc7182f64d992529031d",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD16PotentialGammaTwoContraction.lean": "e23c92f044d9d263fa048ec1173ff19522be7a70",
+              "lean/diagnostics/P3AuxHardyG18HBD16PairedPotentialGammaTwoContractionAudit.lean": "520b7e809380153ad1727820e8440ac07af4abe8",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD15_R5_GREEN_QUALIFIED_2026_11_30.md": "96bb24515428ac110737ebcc6ab3e42e826f76a9",
+              ".github/workflows/bfss-g18hbd15-paired-kinetic-covariance-strict.yml": "d68078f7e92d12323d7dde3f072a5d564b2ce14e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "eee43626ed5fe0201351f12c4a861d2a383f8820",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R1_RED_DIAGNOSIS_2026_11_30.md": "29547ce30e202a12e40edafef1cf3d1351ba0d81",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R2_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "429bf6b1e5a817b1127bc60f931f675af5c0d488",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R2_RED_DIAGNOSIS_2026_11_30.md": "0d83a6a84babf6fa5b74e602b4d88f84d4ff9369",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R3_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "f182d277daa7aad64d8b11acc95427d08e8fd2e5",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R3_RED_DIAGNOSIS_2026_11_30.md": "ed90794bb3907459fae29e7583922a7c728b7954",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_POTENTIAL_GAMMATWO_CONTRACTION_CONTRACT_2026_11_30.md": "06f72bc4c8daefd82db9221541d4ddd4ca98e7bb",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD17PotentialEntriesAndOperator.lean": "601087902ba339625942d65dac45f7b62d41d54b",
+              "lean/diagnostics/P3AuxHardyG18HBD17PairedPotentialEntriesAndOperatorAudit.lean": "841ad923fd45f0769c0eae719e064e691f6a5a8c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD16_R4_GREEN_QUALIFIED_2026_11_30.md": "ceaa094316a506e872ad85e37324967c89e4d658",
+              ".github/workflows/bfss-g18hbd16-potential-gammatwo-contraction-strict.yml": "4ac857930199ec8744df7da879fb00baa02ffbb0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_POTENTIAL_ENTRIES_AND_OPERATOR_CONTRACT_2026_11_30.md": "350dfd4f7dcac9d29be2a96097c8701ce2798246",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD18PairedPotentialCovariance.lean": "93e83261a7d2a7cd84306ab7cad4788485a1911e",
+              "lean/diagnostics/P3AuxHardyG18HBD18OriginalPairedPotentialCovarianceAudit.lean": "df95874cce57ba2b8cfe427444db94aae0576d75",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD17_R1_GREEN_QUALIFIED_2026_11_30.md": "04e2a2c4cd7380e6603bc88dcad8bed9642d9800",
+              ".github/workflows/bfss-g18hbd17-potential-entries-and-operator-strict.yml": "a5f4ed5655e6083b8973a192e4f62ae0781ce247",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "b29d3bccf2612bb432a1e8d88945589783b2b5b9",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R1_RED_DIAGNOSIS_2026_11_30.md": "2515524df36d48701276707ab3c2660baef670cc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R2_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "7ee2919115fe128bdce174ff8edd4d14e9b02474",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R2_RED_DIAGNOSIS_2026_11_30.md": "2fdaf99e27df61501a6cb2e7c0de656477ea0542",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R3_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "1ccc6e194849caa3fadf7e25fbff24927efd6e27",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R3_RED_DIAGNOSIS_2026_11_30.md": "4c3503950d8494399bf1a5fb8e72c6b1a55f8321",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R4_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "ad7fe5c8bd2fbd20bdd81d4a16e049f1b1ef5e14",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R4_RED_DIAGNOSIS_2026_11_30.md": "d2ec49cab29b101e9f9893a94616fbf9dadc087d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R5_PAIRED_POTENTIAL_COVARIANCE_CONTRACT_2026_11_30.md": "7bccb24a6097392a71091e06500f86c6e4d0538b",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD19PairedChargeCovariance.lean": "1e26c734ffbb7245ea3c695ac22450b328624338",
+              "lean/diagnostics/P3AuxHardyG18HBD19OriginalPairedChargeCovarianceAudit.lean": "ef6b368e5b7daba432bfd13439c77e7245852c28",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD18_R5_GREEN_QUALIFIED_2026_11_30.md": "ad6dcbfd16bee05718c05d676fcda6adfc11b533",
+              ".github/workflows/bfss-g18hbd18-paired-potential-covariance-strict.yml": "3c5cb77e5c39d537172ce12e9480f28b348d4817",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_PAIRED_CHARGE_COVARIANCE_CONTRACT_2026_11_30.md": "f1783edfe21b87e6347d96b89c4bbc841825efb3",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean": "7aa77db98a60cf7d4b4d752a840f9a6c9b380112",
+              "lean/diagnostics/P3AuxHardyG18HBD20OriginalPairedPlaneL2ActionAudit.lean": "155d0ea0ae80959bab91a4a01d16e0b8dd642d12",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD19_R1_GREEN_QUALIFIED_2026_11_30.md": "b78331b10559cd1069a01fbfd57fa31de4bf76a0",
+              ".github/workflows/bfss-g18hbd19-paired-charge-covariance-strict.yml": "2246fd27af50ad87597be075871f2d4d7376dd46",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "912e088414f365ccb83e3493ba00db6e81b0ae4f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R1_RED_DIAGNOSIS_2026_11_30.md": "f84e3b7eb2d80b81aea5ae38e966767e9b5a748e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_PAIRED_PLANE_L2_ACTION_CONTRACT_2026_11_30.md": "898e22d492f4dbc17d92ecd621bea5cbd85670d3",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD21PairedClosedGraphPullback.lean": "a81f663ef8dcb2b791baaf0e205fcf279b8e2ecc",
+              "lean/diagnostics/P3AuxHardyG18HBD21OriginalPairedClosedGraphPullbackAudit.lean": "71a3ba570435779fea3832a490997f3ceabbf39e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD20_R2_GREEN_QUALIFIED_2026_11_30.md": "4f735183af46d969ed666690b4dba71a1d8912fd",
+              ".github/workflows/bfss-g18hbd20-paired-plane-l2-action-strict.yml": "f02dcee82574f67eca49f3bdd880f7966bd64c38",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md": "e7699f9522f90cc9487e7ef3e0a531d87fc9f1e5",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R1_RED_DIAGNOSIS_2026_11_30.md": "4d81ce671e848f80afc7b586c644afcae1cf58bc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R2_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md": "7e112693d81285d2fab0d1382981832f22993f1f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R2_RED_DIAGNOSIS_2026_11_30.md": "67ca31c8eb37907a5e6987dcdffceaee5d020a07",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R3_PAIRED_CLOSED_GRAPH_PULLBACK_CONTRACT_2026_11_30.md": "4365263c0c0621948641ed2eeaef2218f13b2ae4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD22PairedClosedGraphPushforward.lean": "9fd4bc291da9b8332937d0576e1c06af20dc1d46",
+              "lean/diagnostics/P3AuxHardyG18HBD22OriginalPairedClosedGraphPushforwardAudit.lean": "689aa14da03e68e979dd0cd0288386508fb3f0af",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD21_R3_GREEN_QUALIFIED_2026_11_30.md": "567fcf323c5e98e647e46029b0e704da4a92e05c",
+              ".github/workflows/bfss-g18hbd21-paired-closed-graph-pullback-strict.yml": "07f36989f69d5fdb2b5d13e523ff0d46d11091a0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_PAIRED_CLOSED_GRAPH_PUSHFORWARD_CONTRACT_2026_11_30.md": "58a0173bbb17bccbe602c8540186bc4a24e2cccb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_R1_RED_DIAGNOSIS_2026_11_30.md": "40f79a698523c2ececd6cea2f18b335195032564",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_R2_PAIRED_CLOSED_GRAPH_PUSHFORWARD_CONTRACT_2026_11_30.md": "5a8352e0de2dd358453060872c7fa81f131daa9e",
+              ".github/workflows/bfss-g18hbd22-paired-closed-graph-pushforward-strict.yml": "372b61502716d6d9942f8cc61d534f4da129a5b0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD22_R2_GREEN_QUALIFIED_2026_11_30.md": "2442354286ff66a3aa13ead72014fae070230fc2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD23PairedOrbitalGaugeCommutation.lean": "c6042d67a8bfc77e8e85a935639505820798cf12",
+              "lean/diagnostics/P3AuxHardyG18HBD23OriginalPairedOrbitalGaugeCommutationAudit.lean": "ebf0b4d00d6b6b113f919a21a9a92ce52356f6f0",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4JExactGaugeDataAssemblyProbe.lean": "e20c76fb22bc09d16dbcd8657333227cb34ed1ea",
+              "lean/OAI/MathematicalPhysics/BFSS/CovariantFields.lean": "a2a5430550524a57f2fb7d519169050053e886bb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "e684be2541e4de68b06a1eee0e637c5830163aa6",
+              "lean/OAI/MathematicalPhysics/BFSS/ColorLie.lean": "3c4bbd6b4a3ba21a0f05892e90665a8c2033640c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R1_RED_DIAGNOSIS_2026_11_30.md": "1e46b500c46dad5368637ae2294fdc7403816ca4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_PAIRED_ORBITAL_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "ca92b46ebf9a10f8c6674f0d6b5b4d35e18e95db",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSBIL0COriginalFockQuadraticGaugeInvariant.lean": "cfd3e1eeed420ce92ca54821816f4a53e073ad4a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSBIL0BOriginalFockColorPairGaugeInvariant.lean": "73ee506ee0ee972006476ab632683fa167c646d5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSBIL0AOriginalGaugeColorRowOrthogonality.lean": "87fe338d00fef6ef5fd34110f42da6ce445e6235",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean": "d7d460fc8d2806234816e8bd2088f9cebb6addd4",
+              ".github/workflows/bfss-g18hbd23-paired-orbital-gauge-commutation-strict.yml": "7d9a357fbf40cc983c912fcd636e4c5ee1c5b589",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD23_R2_GREEN_QUALIFIED_2026_11_30.md": "8e53e4c047e2ca91a1f5f0d3b5f11b3682f3afd2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean": "88371c85fbfc9ba9c46e15ec55a2c36b344bdb0b",
+              "lean/diagnostics/P3AuxHardyG18HBD24OriginalPairedFermionGeneratorGaugeCommutationAudit.lean": "6b05f5829f117648e0970764c708f0b42da36219",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "fd35685920e3652205c70395db7fcb648c245477",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R1_RED_DIAGNOSIS_2026_11_30.md": "1faee3d367d862f51f6f4fb0766909033e5bee0f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R2_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "965a4886311ff0b31cff47b550263cd275825759",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R2_RED_DIAGNOSIS_2026_11_30.md": "210fcc29b856a7d760869fc501adb78e74185a39",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R3_PAIRED_FERMION_GENERATOR_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "f053ae6055c84223c1e6a992ca4815ac933d58b8",
+              ".github/workflows/bfss-g18hbd24-paired-fermion-generator-gauge-commutation-strict.yml": "c5b9bbe8c668228828d054692076ab078c42cd79",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD25PairedFermionFiberGaugeCommutation.lean": "e7a071a5d76e59ec37d8c8721971bcedb85801a0",
+              "lean/diagnostics/P3AuxHardyG18HBD25OriginalPairedFermionFiberGaugeCommutationAudit.lean": "f8316320a83e7d7b7062ae1c47774969033b899b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD24_R3_GREEN_QUALIFIED_2026_11_30.md": "f36a58e3393cea75d04a078a333081b5c9d5a73e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD25_PAIRED_FERMION_FIBER_GAUGE_COMMUTATION_CONTRACT_2026_11_30.md": "16a3c9c31859f5e8f4d9027df20f36747eeb4617",
+              "lean/OAI/MathematicalPhysics/BFSS/GaugeCore.lean": "e4990dadf1d8bde849e351467282ab3f14989c3b",
+              ".github/workflows/bfss-g18hbd25-paired-fermion-fiber-gauge-commutation-strict.yml": "469d9bed3682c2cd5f8840a4fb1483a69709ac6c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD26PairedInvariantCoreTransport.lean": "ffc9aed4d2d81afa5a780392367c5b5aea88e708",
+              "lean/diagnostics/P3AuxHardyG18HBD26OriginalPairedInvariantCoreTransportAudit.lean": "a21d5f520bc35769e6a88abce8472341896f8f11",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD25_R1_GREEN_QUALIFIED_2026_11_30.md": "4bd4deecc20679041a2b63d177e113652a61c026",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD26_PAIRED_INVARIANT_CORE_TRANSPORT_CONTRACT_2026_11_30.md": "784c7918a895a6493eb83c2570750bd6b31d6979",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AUOriginalMinimalClosedChargeLinearPMapProbe.lean": "389bd4318cbc389db226691bbccecaa78c6c6c3e",
+              ".github/workflows/bfss-g18hbd26-paired-invariant-core-transport-strict.yml": "9f7bf762a2eeead2599b9bb43bd4237ece19096a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD27PairedPhysicalClosedGraphTransport.lean": "45909f81e03ff034bb863dc0de55b2644fc0cd3d",
+              "lean/diagnostics/P3AuxHardyG18HBD27OriginalPairedPhysicalClosedGraphTransportAudit.lean": "a8c6c51da920901bd785d8d37539be5abb3b8b27",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD26_R1_GREEN_QUALIFIED_2026_11_30.md": "a323184ff978bd2ffb60b9fb083b1b076c640f0d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_PAIRED_PHYSICAL_CLOSED_GRAPH_TRANSPORT_CONTRACT_2026_11_30.md": "3d445ae290d4617ad057153452d4faee3e779cf3",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R1_RED_DIAGNOSIS_2026_11_30.md": "80654377c8c35431123654bbdead637ae2e27dd5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8APOriginalPhysicalClosedGraphParityProbe.lean": "e7bb0949c970b08ebc15cc6a2f7df4e7f6cec172",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R2_PAIRED_PHYSICAL_CLOSED_GRAPH_TRANSPORT_CONTRACT_2026_11_30.md": "cbb2ae7c1384b39a631f994e496dc45f4a5f2049",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R2_RED_DIAGNOSIS_2026_11_30.md": "b9a61d011f442c30a13b162fa6d492536211b972",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R3_PAIRED_PHYSICAL_CLOSED_GRAPH_TRANSPORT_CONTRACT_2026_11_30.md": "0d0d6b19ca6d4f47b01e9039ae5964204c6a2b06",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R3_RED_DIAGNOSIS_2026_11_30.md": "8a8703cf412492b1126285b418234ce396751e80",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R4_PAIRED_PHYSICAL_CLOSED_GRAPH_TRANSPORT_CONTRACT_2026_11_30.md": "f73f21af72bf398a10fba165e34774854dc8f798",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R4_RED_DIAGNOSIS_2026_11_30.md": "d3673e84d22a7c79f39bb28d84ec4f44f4236d4e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R5_PAIRED_PHYSICAL_CLOSED_GRAPH_TRANSPORT_CONTRACT_2026_11_30.md": "cda2a52b66f950771cf21d4ff33d89689b6a6f1c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AYOriginalPhysicalHilbertChargeGraphProbe.lean": "a9f27a48852ac570aedc8e0ab88d683250e6b138",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AXOriginalPhysicalHilbertParityUnitaryProbe.lean": "7c1511c493adef1d92238e6b58b8002f1b2f1709",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AWOriginalMinimalChargeHilbertFormParityProbe.lean": "1bd30c5118e2f649de4ab35e1c85c1867be98922",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8ALOriginalFullL2PhysicalParityProbe.lean": "5a0e974220f696ddbd961dc4859212e3e4f002a6",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8ANOriginalOppositeGammaGaugeDataProbe.lean": "b4635175c98f138fb0bd5e190eefd88faa6437e8",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AJOriginalFullL2ParityUnitaryProbe.lean": "6e8036ffa70641a057dc539ed8d6d2dcafc8b59b",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AVOriginalMinimalChargeOperatorActionParityProbe.lean": "90053f1537448cd9a443c59d29fccee495cbc1af",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8ATOriginalPiLp16OutputParityUnitaryProbe.lean": "23d1fedd1e17c4d885f67ef600e71fcc00ca5d0d",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AKOriginalFullL2ParityBosonGaugeProbe.lean": "aa29877581f8cad46fb2a3f813491bc182320b76",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8ADOppositeGammaOrientationProbe.lean": "125f6c6aa46d600c3e6a47ee4ba928683a80da75",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AIOriginalFullL2ParityLiftProbe.lean": "b7a9dcc79e8a0d6a1b96a3087da8c88918dd1cb0",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8ASOriginalPhysicalClosedChargeGraphEnergyParityProbe.lean": "b5b6b33a6335ef4fa83221f8bf91f8c483546d80",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AFOriginalSmoothParityInvolutionProbe.lean": "c9f71c6929121226788181ce3547979dcfe6afef",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AQOriginalPhysicalClosedChargeDomainParityProbe.lean": "6457f8219b852b5a8d6d00690083756bbaa135a9",
+              ".github/workflows/bfss-g18hbd27-paired-physical-closed-graph-transport-strict.yml": "49868d5fe4a2e43595e23dd4965c4a5528e1da7c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD27_R5_GREEN_QUALIFIED_2026_11_30.md": "07dd7c94e91a4b71f14e06cfa323487d8d56d119",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD28PairedNativeChargeColumnTransport.lean": "7caa136c3afbf0ea6169a8c5e204321b1a7c2cc2",
+              "lean/diagnostics/P3AuxHardyG18HBD28OriginalPairedNativeChargeColumnTransportAudit.lean": "bdee9182fd503b885d95993e0c4b4e51e0983dab",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_PAIRED_NATIVE_CHARGE_COLUMN_TRANSPORT_CONTRACT_2026_11_30.md": "f67b75c3d236c859b613dbd7e03ec5334e04f16c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_R1_RED_DIAGNOSIS_2026_11_30.md": "d895d5dedafa8187d90d255b763c400552dfe1bb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_R2_PAIRED_NATIVE_CHARGE_COLUMN_TRANSPORT_CONTRACT_2026_11_30.md": "a7aee1f754bc0d4c1d7f67e20f5e35e577fce61a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean": "0afafb8eae4b5efdbd4f95eff2ae1e9352dfe7c5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BDOriginalPhysicalChargeAdjointSquareSelfAdjointProbe.lean": "9bedf73dded2229062dce43184c7b1bd11b2ef22",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean": "a31a2a04c8c63061fa1d3a447283c2ee261d92d6",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BBOriginalPhysicalHilbertChargeAdjointProbe.lean": "044eef08490bcd2f15e95bb3cf1287704f5254de",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BAOriginalPhysicalChargeUnconditionalDensityProbe.lean": "3ab254088e3fa2aea7622807b6b10e7eabc6fc8a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B10CFullHaarCoreCompatibilityAndDensityProbe.lean": "7b116f1efa2dd62cc5188b3ff2d2cf38ecd7bd9a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AZOriginalPhysicalChargeDomainDensityReductionProbe.lean": "b69166ba7b1118e3542ba826e73aa4f95f575c3c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B10B2SmoothTestInnerFubiniProbe.lean": "44bd2ca4b67ff83f6d793b876df7778b52ec9dc3",
+              "lean/OAI/MathematicalPhysics/BFSS/ClosedProfiles.lean": "f51be190cb41621492561a58201833a5d6df6779",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B10B1JointHaarFubiniIntegrabilityProbe.lean": "3d6a5818fa3f1530d30e1b2dc00f733875fc0f85",
+              "lean/OAI/MathematicalPhysics/BFSS/ProfileExtraction.lean": "7b4497eb8df8ba871efa095ddeed42a553223f23",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B10AProjectedSmoothCoreDensityProbe.lean": "fc9d962a0c4b0fd25787a5d7328898df6e751e24",
+              "lean/OAI/MathematicalPhysics/BFSS/NormExhaustion.lean": "7373827cc1dcce82b97f3b633be407ca95991c6e",
+              "lean/OAI/MathematicalPhysics/BFSS/WeightedCompactness.lean": "368cdf0386dfa39e4be2af08300ef7f8bdf481bb",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B9CGenuineGaugeHaarProjectionProbe.lean": "15e1526b266d4e895857532cb372a32dc328ac97",
+              "lean/OAI/MathematicalPhysics/BFSS/MeasuredFields.lean": "eb64e7ecd6bb08b90d7e41a6b4d88f768cf8c7f3",
+              "lean/OAI/MathematicalPhysics/BFSS/OrbitCutoffs.lean": "a225da768010d70c5ee85af31a60fcfc7510af7a",
+              "lean/OAI/MathematicalPhysics/BFSS/RellichCompactness.lean": "d7641afe2857b7d253d225a510e142e5af1fbc7f",
+              "lean/OAI/MathematicalPhysics/BFSS/SmallPatches.lean": "349d05c9af6e8fc39e0190430cbe479a01639290",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B9BFullL2HaarCLMProbe.lean": "9965705fe751df2f2fa5133de58d554ae028a309",
+              "lean/OAI/MathematicalPhysics/BFSS/CoreCompactness.lean": "68e019ae80e5ae2d76049a82c0bf6dd5a601d872",
+              "lean/OAI/MathematicalPhysics/BFSS/LocalBounds.lean": "d989bbf9f8489c5ab786634641587f9ddf2b735d",
+              "lean/OAI/MathematicalPhysics/BFSS/RellichSmoothing.lean": "359b844bce3b7f85eef3bddbd82e46712b265793",
+              "lean/OAI/MathematicalPhysics/BFSS/OrbitDensity.lean": "4e4bbcfdea9f5ffea0ed81176376a2a99e934226",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B9AFullL2HaarExistenceBoundProbe.lean": "7a448ad7d2ef1a0540b1340db51ffc064b327149",
+              "lean/OAI/MathematicalPhysics/BFSS/SliceDensity.lean": "4a2405ec7729db7a4508a5ab5d04b782df25246b",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B8CBosonStrongContinuityProbe.lean": "ea5c16e6c27cff122f1d576e48692fe910567956",
+              "lean/OAI/MathematicalPhysics/BFSS/GaugeAverages.lean": "93ef971d4e71ee6aa58a3d331179ceedf769dfbb",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B8BFermionContinuousReductionProbe.lean": "786cfd636f9b106b4c2cda90845a07f2fc71abca",
+              "lean/OAI/MathematicalPhysics/BFSS/SliceIntegrals.lean": "17d407209b64b465b3d89beffc717f9705ccb9b7",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B8AFixedPointSpaceProbe.lean": "136f461a29d5fe99453da0df081d824c33f6c7cf",
+              "lean/OAI/MathematicalPhysics/BFSS/NormalTubes.lean": "5f3bc2631cf7aabe0061ac6816f00474fd5a9ada",
+              "lean/OAI/MathematicalPhysics/BFSS/NormalCharts.lean": "ced5896e52d93dfb192c54fe7d7f8da1dfe801f5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B7SourceFullL2GaugeIsometryAndFixednessProbe.lean": "351d2d226c53a3cff8a5e1d08c2d3e24c63a0f86",
+              "lean/OAI/MathematicalPhysics/BFSS/GaugeOrbits.lean": "d6343a145884b289716c04b2bdc6acb99bfa839a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B6SourceFullL2GaugeActionProbe.lean": "02a0e02fde11ae8b0b6162df9a7f7a3df9a0800b",
+              "lean/OAI/MathematicalPhysics/BFSS/DistanceBounds.lean": "8f5e7ec56eff5565a09eeba7683599d6deaf84e0",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B5SourceProjectionAlgebraProbe.lean": "e0af6e28099d56fe304d5ecf0552d47cf7710bb4",
+              "lean/OAI/MathematicalPhysics/BFSS/MassiveMoments.lean": "2fd223d0da1a85c3be52bb2b9c68f4f12d10957e",
+              "lean/OAI/MathematicalPhysics/BFSS/GaugeGeometry.lean": "db8cf65e11799d156c1fc698ec885ae81c013414",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B4SourceSmoothInvariantCoreProbe.lean": "2e26998cb83f80abdf274ab6cae45ceadd1dd8b2",
+              "lean/OAI/MathematicalPhysics/BFSS/PotentialBounds.lean": "06afe0a2fa0c6d65439ad15e4e6031f1d43260b7",
+              "lean/OAI/MathematicalPhysics/BFSS/TaylorBounds.lean": "72ef91a1ca57203746aa05a3bb6f6c4f52248c43",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B3JJointOperatorSmoothHaarProbe.lean": "a89fb9d73ad82f40b13c216863867939235cb52c",
+              "lean/OAI/MathematicalPhysics/BFSS/DeformedCharge.lean": "c27c913c44090100f0c714e3eb34e25205f4d2d3",
+              "lean/OAI/MathematicalPhysics/BFSS/NormalLinearization.lean": "e92baa890518bcc66493a4931eac087f276e5581",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B3SmoothHaarReductionProbe.lean": "66a705087e81a04798a6bb4c320b774987a8eccf",
+              "lean/OAI/MathematicalPhysics/BFSS/Cutoffs.lean": "7fe937b9af79f4ea7a8f994fa37d510608464c2b",
+              "lean/OAI/MathematicalPhysics/BFSS/MixedEnergy.lean": "cc00f5b2ce4bb1811162e4bf2d9c773a9779ef8e",
+              "lean/OAI/MathematicalPhysics/BFSS/NormalPotential.lean": "60d6896f07a77a46eda5b243c278cbcfccf7d00c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B2HaarAverageContinuitySupportProbe.lean": "2b937ef9d679594b2847a16fd004008851c479b3",
+              "lean/OAI/Analysis/VlasovMaxwell/Regularity/SmoothIntegral.lean": "ce728ce2d792379588654f746e8e78651b2aa41a",
+              "lean/OAI/MathematicalPhysics/BFSS/CliffordSymbols.lean": "cc01379653404c4ede3d551fd8d823e079543b21",
+              "lean/OAI/MathematicalPhysics/BFSS/Kinetic.lean": "14045947b1860b28cbbd82c3f2b40967e795d5a8",
+              "lean/OAI/MathematicalPhysics/BFSS/PotentialSquares.lean": "a42500d241692b42532482fe8fad639bbdc17881",
+              "lean/OAI/MathematicalPhysics/BFSS/NormalCocycle.lean": "b60bef3dd30de44a970fba5745eff67474662e5e",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B1SourceHaarEquivariantAverageProbe.lean": "aced28b2b6f6593022777db34d2964d8d58c104b",
+              "lean/OAI/Analysis/Laughlin/Spin/Haar.lean": "cdd09985144a5fd0160fd3ca38a0b97e8bbf98a8",
+              "lean/OAI/MathematicalPhysics/BFSS/PotentialBasis.lean": "bc9b526284166efcba5a8e296adc79ba88e6764d",
+              "lean/OAI/MathematicalPhysics/BFSS/ColorMatrices.lean": "1c1c2a838c48c0aea2a1c1640da5d412f22e3f0c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2AClosedPhysicalGraphProbe.lean": "56edc9a394cf59149e040c05c76f7bdf65991984",
+              "lean/OAI/Analysis/Laughlin/Spin/Compact.lean": "12f9bc16ec017d7410b12e1a27520a4e1d2b96f8",
+              "lean/OAI/Analysis/Laughlin/Spin/CompactAverage.lean": "587f043bb953da63190093e596ca50e56d8b84a2",
+              "lean/OAI/MathematicalPhysics/BFSS/MassIdentity.lean": "331351401561e09a661068e83eb34cb6d8a96138",
+              "lean/OAI/MathematicalPhysics/BFSS/MassiveCoercivity.lean": "1a9a8fe629e69f3946602a786c2e63c2ca354462",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD3BFullChargeGaugePreservationProbe.lean": "532648ee147e218aba4e69ae2f79dd7da63cd9a8",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD1RestrictedSourceGraphProbe.lean": "01c33519d617209ac589eb4cdc71db400778e8ec",
+              "lean/OAI/Analysis/Laughlin/Spin/TensorAction.lean": "c06eefd08d551785aaf7a92d03c3bcb6d80da08e",
+              "lean/OAI/Analysis/Laughlin/Spin/MatrixAverage.lean": "35d65a25cd4d189c875905652a53f488e0ebc025",
+              "lean/OAI/MathematicalPhysics/BFSS/GammaIdentity.lean": "45e58da900a7691b88e5760a483b8adff1c7f015",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD3AKineticGaugeContractionProbe.lean": "f7c62fd77655a67e06b4c727c30186858877a2e6",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9DSourcePotentialMultiplierProbe.lean": "cc0f4624239160dc39a7a191a519786e71df6abd",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K10ASourceClosedJointChargeGraphProbe.lean": "bf51bd95f1c7096de5b7fab05bf4c5ef90624447",
+              "lean/OAI/MathematicalPhysics/BFSS/GammaWords.lean": "d12051e70de679f5458dbd456667a32c7b407ce4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9COrderedPairCoefficientProbe.lean": "1010bbfc6618718d98fbaf8cab065f4478759f94",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9BSourcePairAndChargeReductionProbe.lean": "e066601ddb02e78493eb91582ce2dcb0e6fa3ca1",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4K9ASourceChargeCoefficientCrosswalkProbe.lean": "6d0f99d61340b6a052e733c0b964b8c4dcf69457",
+              ".github/workflows/bfss-g18hbd28-paired-native-charge-column-transport-strict.yml": "e84e6351c5c81a7dd1f42e678e72e2e3701d362a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD28_R2_GREEN_QUALIFIED_2026_11_30.md": "5650fa55301215221257404f732617d128eb2557",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD29PairedHamiltonianTransport.lean": "0250ea63464650c3f3deec45ccc0e8c786433b9f",
+              "lean/diagnostics/P3AuxHardyG18HBD29OriginalPairedHamiltonianTransportAudit.lean": "59163119e9e6059ea5fea7c77b71b8f75b8762f3",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_PAIRED_HAMILTONIAN_TRANSPORT_CONTRACT_2026_11_30.md": "895f58d675c6197c62d1021574cafebe39a5423c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R1_RED_DIAGNOSIS_2026_11_30.md": "8ede409570c6cfe296f7dad397dfd42f11b59c83",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R2_PAIRED_HAMILTONIAN_TRANSPORT_CONTRACT_2026_11_30.md": "9cc9cd573390eade7fc9d72cc9b88edd03c9f33b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R2_RED_DIAGNOSIS_2026_12_01.md": "e1089512d360db5a9ca122847b3f328620c1e929",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R3_PAIRED_HAMILTONIAN_TRANSPORT_CONTRACT_2026_12_01.md": "0c9f1d047c7287669cf759a538e02252a0ce8822",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R3_RED_DIAGNOSIS_2026_12_01.md": "c69414b813f337bff61fe5e21ab44757fc4bb818",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R4_PAIRED_HAMILTONIAN_TRANSPORT_CONTRACT_2026_12_01.md": "22e728c16b309f68acd01de21cbcd8bdb0dee8f1",
+              ".github/workflows/bfss-g18hbd29-paired-hamiltonian-transport-strict.yml": "12a066f1520c3dd16398ab2c441d7bbafc38b1be",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD29_R4_GREEN_QUALIFIED_2026_12_01.md": "3037253091eeea567c8d0edf3da2901ef3a33d05",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD30PairedHamiltonianAveraging.lean": "c2195e96f50e8bfd7ddc266d3d84695b9492bcee",
+              "lean/diagnostics/P3AuxHardyG18HBD30OriginalPairedHamiltonianAveragingAudit.lean": "034e468e3e4e785d378864fecb9bc43b62b045e1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_PAIRED_HAMILTONIAN_AVERAGING_CONTRACT_2026_12_01.md": "a0c41d4d9b59d2f05510f5aee6e5d216ff0cb1af",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R1_RED_DIAGNOSIS_2026_12_01.md": "527d641e38b7487ded104e469cd6e676b00ef3ce",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R2_PAIRED_HAMILTONIAN_AVERAGING_CONTRACT_2026_12_01.md": "92c1b4dc215cea1c1cfe6e910f74e0f409f4e434",
+              ".github/workflows/bfss-g18hbd30-paired-hamiltonian-averaging-strict.yml": "8ffb4b196d8a4ff73c1b694b12b67174169ae852",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD30_R2_GREEN_QUALIFIED_2026_12_01.md": "2a2dc4ee5cc7847285a8cf0d3f1f890272c455ea",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD31PairedCompactRotationGroup.lean": "bbba71552d63d5da160f5aa94227be60a34f169b",
+              "lean/diagnostics/P3AuxHardyG18HBD31OriginalPairedCompactRotationGroupAudit.lean": "9b55917f31ae907363b29e734651f5af06a1559e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "3e5159d0073abf3e4489ededca9cf217cbfa640c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R1_RED_DIAGNOSIS_2026_12_01.md": "3d795f8afe5c65c1e2a551d59fe219be59413ffa",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R2_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "e4ac008c3e86c7e3343fe5a22e820993ffcfa651",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R2_RED_DIAGNOSIS_2026_12_01.md": "4cb2cc45a515e2573967c3458789652e704b122f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R3_PAIRED_COMPACT_ROTATION_GROUP_CONTRACT_2026_12_01.md": "5d0a14fe0f47f60b0d529032e27220884605256f",
+              ".github/workflows/bfss-g18hbd31-paired-compact-rotation-group-strict.yml": "edaba527dca869a578b8a2c8ef0179615e093db1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD31_R3_GREEN_QUALIFIED_2026_12_01.md": "bb12688788bf7d01ebf72ad84c017ab2d4022671",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD32PairedRotationL2Action.lean": "b356bea7e41771f7747971516d0002fe0f4478f8",
+              "lean/diagnostics/P3AuxHardyG18HBD32OriginalPairedRotationL2ActionAudit.lean": "6d89f7d120ce984c33f48d7913e3f93a811b3ae2",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "64ca9d8966b4567ff79d246a7d52f8231b81854b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R1_RED_DIAGNOSIS_2026_12_01.md": "0561b29534d11bc3c98df0e395909d4489422828",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R2_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "461945e05105b671cd286705360dd3075040179c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R2_RED_DIAGNOSIS_2026_12_01.md": "bf48f1a7ea902e08f7bcc68318e823ee27770c88",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R3_PAIRED_ROTATION_L2_ACTION_CONTRACT_2026_12_01.md": "8de8f8c7e4d9b796d383271faec1420a54bdb2a1",
+              ".github/workflows/bfss-g18hbd32-paired-rotation-l2-action-strict.yml": "44c6048bd243a8d89ad52347e1f82b111b578369",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD32_R3_GREEN_QUALIFIED_2026_12_01.md": "3ca971a6e890520a06a67d91c48971f578e5595f",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD33PairedRotationHaarProjection.lean": "b0038aaaebd99a6217b90d665b4d605fcde74bea",
+              "lean/diagnostics/P3AuxHardyG18HBD33OriginalPairedRotationHaarProjectionAudit.lean": "14cce2fa683af7e4a2e61ad589e428b8f0f61e98",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD33_PAIRED_ROTATION_HAAR_PROJECTION_CONTRACT_2026_12_01.md": "c5e5d4536ab702ad52ac8d192c340a3adc7cf64f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD33_R1_RED_DIAGNOSIS_2026_12_01.md": "58dd3875dfc9f3b4bb611de82ecfc4006ee58f01",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD33_R2_PAIRED_ROTATION_HAAR_PROJECTION_CONTRACT_2026_12_01.md": "73b8d615f95497831c54f4da218065c931c06062",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1AOriginalWeightedRange.lean": "c29dd8b147b3918205e411ed9afd0a78d1707e4c",
+              "lean/diagnostics/BFSSRD1AOriginalWeightedRangeIndependentAudit.lean": "c4bd4debe3c4930f8f6bc4cf9915dd9f1d41e6c1",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD0RangeDuality.lean": "543d9e5ce9f757bbc0684bce4a5e6b95d2b4c687",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF2OriginalCommonSquare.lean": "ca2776b68a78a9306d3143743316bc258b7b889c",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF1OriginalNativeChargeForm.lean": "4ebad73518a7eb148c6d8909c6ed3c94cc65f5fd",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxCertP0OriginalReciprocalHilbertPairing.lean": "f3b4645d85cd611b48cc6f480857659c0b5934c2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxRADC2BOriginalReciprocalHilbertOutputLift.lean": "45aa19082616ae874bf642f336d9a7c5fa1fd6f9",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxRADC3OriginalPhysicalWeightedChargeGraph.lean": "6aff6416d341738a1f55e6aaad107f4726f1e34f",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD1A_R3_GREEN_QUALIFIED_2026_11_28.md": "3114d10c3a48065d43f0dcff939f6aaf38754301",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD1B_R1_CANDIDATE_CONTRACT_2026_11_28.md": "9bdad4d277ce8a44c9b8bc3ea8e65158adac37f8",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD0_R2_GREEN_QUALIFIED_2026_11_28.md": "f9cfe1484f6af8e4c2a4feb83c765fd772882bcd",
+              ".github/workflows/bfss-rd1a-original-weighted-range-strict.yml": "6eba3ea31ce210eabf55877eaa7cebaa5613cd90",
+              ".github/workflows/bfss-rd0-range-duality-strict.yml": "da5c19bdbf2dca45ae421048ae992d1cefe3fd13",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1BOriginalIndividualHardy.lean": "bd8ad800340dc41e643746700660dc67df052f7d",
+              "lean/diagnostics/BFSSRD1BOriginalIndividualHardyIndependentAudit.lean": "d567414f6aea5ea40383db11beced57cbeeecb83",
+              ".github/workflows/bfss-g18hbd33-paired-rotation-haar-projection-strict.yml": "6362015198212ed27ca004159a0bfd42cb6403a5",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD33_R2_GREEN_QUALIFIED_2026_12_01.md": "c952fea6c1b56a416b16f6bb22f2f4507ea683c8",
+              "research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_COMPACT_REDUCTION_AND_SECOND_CHARGE_HARDY_2026_11_29.md": "a11f4512166a5f3c905f740b2b82f7a405e90a71",
+              "research/computational/python-first-20261124/bfss-physical-implication/RD1B_R1_GREEN_QUALIFIED_2026_11_28.md": "1c19fd89af93dbe9f270731c23ef305ca14e12ba",
+              ".github/workflows/bfss-rd1b-original-individual-hardy-strict.yml": "0c810433004e9a70f1f4a294f1873754b83069b2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD34FixedSecondChargeSpinColumn.lean": "3e9254b91e9ac80c37e454b619bc0507e84eb94b",
+              "lean/diagnostics/P3AuxHardyG18HBD34OriginalFixedSecondChargeSpinColumnAudit.lean": "99d0dbf314dbba6382e7eeb47c801fdb1db644e3",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_FIXED_SECOND_CHARGE_SPIN_COLUMN_CONTRACT_2026_12_01.md": "05e19cbd28db7b9f21ad6fde564ca1e08218d72f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R1_RED_DIAGNOSIS_2026_12_01.md": "a8c18c2d20ff0bf5a27c7248a0f63c1f8b42644f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R2_FIXED_SECOND_CHARGE_SPIN_COLUMN_CONTRACT_2026_12_01.md": "0d930fe310ed51b2484d9d33e44d82e8e32c7929",
+              ".github/workflows/bfss-g18hbd34-fixed-second-charge-spin-column-strict.yml": "48ea33d066c3682c193c0afbc4bc68501a5155b9",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD34_R2_GREEN_QUALIFIED_2026_12_01.md": "cdd572f8c0dd263b69358bd72c5e5d18d0673d3e",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD35RegulatedGraphLimit.lean": "c5701d73f58cc382701da1f427229fbae3d81399",
+              "lean/diagnostics/P3AuxHardyG18HBD35OriginalRegulatedGraphLimitAudit.lean": "c1de5fae6c4e6f27932931338860a6d6fa51c016",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_REGULATED_GRAPH_LIMIT_CONTRACT_2026_12_01.md": "3ea65b4a4f0ba1a9cb59040b6004d477cfda3030",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_R1_RED_DIAGNOSIS_2026_12_01.md": "2744d58dcc793653842bc63ce0d809bfa3704eef",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_R2_REGULATED_GRAPH_LIMIT_CONTRACT_2026_12_01.md": "9e012fc7e5b7bfe77b3c346cd0a1b3dd10c735cc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G17_R1_CANDIDATE_CONTRACT_2026_11_28.md": "7d4dd487a31dcd2b3753e23d3b1c9bf8036c333a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG5OriginalPotentialTauCAR.lean": "9ada3167a5de3be647c51f0740b5998d4e6ea45a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean": "a4e71f5d41e505a93e4e7cb70494d4c0a8e774cd",
+              ".github/workflows/bfss-g16-d1b3-tau-coefficient-strict.yml": "70ed52fdbf8e038c0eb6d5c3cd5954f264a54507",
+              "research/computational/python-first-20261124/bfss-physical-implication/G16_D1B3_R2_GREEN_QUALIFIED_2026_11_28.md": "ff09104f133d66e02bad3f36765304dbd2801705",
+              "research/computational/python-first-20261124/bfss-physical-implication/COMPACT_FLOW_COLUMN_HARDY_SOURCE_AUDIT_2026_11_28.md": "543958f212e692e31f6c9acf47f7405884cfae68",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16TauCoefficientJoin.lean": "859e96c12be792883b53fe528f2ccedbf40b5f64",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean": "a67f8740586588c6d4ee9c9148574c81c14d4937",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG17TauMoment.lean": "01d104d5fe885b61db726181c5e9da84b03c5f67",
+              "lean/diagnostics/P3AuxHardyG17TauMomentIndependentAudit.lean": "cb90a20066d9539501531089870721df90b29511",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG14OriginalCoreAnticommutatorCollapse.lean": "ef1fd6b67dd01c4dc893ef683ab7c75db44973c5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyX0OriginalXiNormAndCutoff.lean": "82505cfb51e833fdddb97b456812a3a086989f1d",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG15OriginalTauCoefficientNormReduction.lean": "1a6765a57f4dcea2a1d7f05ac5d37dbbade9bdfc",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0B1OriginalReciprocalLpInfinity.lean": "d1cbb8077799236e5e1b82704270bdb9ab9153b4",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0B2AOriginalReciprocalFullL2BoundedAction.lean": "e2a02b551486cfbc2a723f5b5ff0b282177c5e76",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxG0B0OriginalReciprocalFullL2AEMultiplication.lean": "670cc600fdc42a03d21de759e8b46b6cb1306874",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxG0AOriginalRadialGaugeInvariance.lean": "2e89826685d77551405cb17f707ae3b47ecc80e1",
+              ".github/workflows/bfss-g17-tau-moment-strict.yml": "0f284200325009e579f8f86192373bc8a5c5252e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G17_R1_GREEN_QUALIFIED_2026_11_29.md": "a1964465202ae1074893541920c90b055aa99ba4",
+              ".github/workflows/bfss-g18hbd35-regulated-graph-limit-strict.yml": "5c3501b3f0cdf6dd93930d76168a6c7fbf4b06f0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD35_R2_GREEN_QUALIFIED_2026_12_01.md": "d4fffd8ebf8426c78e60cdf465502d3117f0b31a",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD36RegulatedCoreCoefficients.lean": "ef66256593f41969676735053a81de0b1a607283",
+              "lean/diagnostics/P3AuxHardyG18HBD36OriginalRegulatedCoreCoefficientsAudit.lean": "48f9291cb85d3a669a884400d5f57ae12e4d8c8d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_REGULATED_CORE_COEFFICIENTS_CONTRACT_2026_12_01.md": "f038e2893284551a93e0a96f023fb11d593b8e0b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_R1_RED_DIAGNOSIS_2026_12_01.md": "32d7563141366b1c7a4e921ad1cb21c6b5ac341a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_R2_REGULATED_CORE_COEFFICIENTS_CONTRACT_2026_12_01.md": "495984c2241204f373a157a1889a5f448b0b5da6",
+              ".github/workflows/bfss-g18hbd36-regulated-core-coefficients-strict.yml": "2faa27bac30d19c7e257faa02940359cc9a9f59a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD36_R2_GREEN_QUALIFIED_2026_12_01.md": "29090552b46ffa75c810c628b5e43168d95f1232",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG7OriginalTauSmoothCore.lean": "d7320101971790d7fe56bfda1b011ae3e5d1b9d9",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD37RegulatedAnticommutator.lean": "65d5330af8afb30781c4e4aa01bee541e69431d7",
+              "lean/diagnostics/P3AuxHardyG18HBD37OriginalRegulatedAnticommutatorAudit.lean": "9b722bc6d3de5fb7ab8dcb578a4a271dadbdfa57",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "3373e9bf227012eb2ae94054f2bb6db04135badc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R1_RED_DIAGNOSIS_2026_12_01.md": "b0c7566340fbe05319b13312124af1ffa119c33d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R2_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "bc492dcf51e85552bcb0f53d2730463769ccfbdb",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R2_RED_DIAGNOSIS_2026_12_01.md": "e6ed03e62c4aea377ae0725893c265f2704aa5e8",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R3_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "8b4ff0be882937e676e97e8bd623a1d8862cf1fe",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R3_RED_DIAGNOSIS_2026_12_01.md": "55d1fbe586df1131b0f704631dbf350869beb2b7",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R4_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "e1839599b718e87f062291b23a50f7429ae0122e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R4_RED_DIAGNOSIS_2026_12_01.md": "b868d76fdec2b0df2a9892fcb7d45ceca58ed80a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R5_REGULATED_ANTICOMMUTATOR_CONTRACT_2026_12_01.md": "dcb03615a8d153e6c7f3851cf9ade5250d27e38c",
+              ".github/workflows/bfss-g18hbd37-regulated-anticommutator-strict.yml": "4fe360447edb7fe8bfb00580238061aa55ecb25b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD37_R5_GREEN_QUALIFIED_2026_12_01.md": "5ad823fb9b516621c2425524c7f1582dab72c16d",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean": "720546bea0b284322916ae61933ef63a60a9dd80",
+              "lean/diagnostics/P3AuxHardyG18HBD38OriginalRegulatedWeightedPairingAudit.lean": "21b0fa25fced8c5f230620a5751bbb9ca2fc418f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_01.md": "53b5ebc9333f8314f82fa67161aea5424bc7804e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_1_RUNNER_SHUTDOWN_2026_12_02.md": "a358a6f8d5b01bb006cfbebd11d4031cd96ea31c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_2_RUNNER_COMMUNICATION_LOSS_2026_12_02.md": "10859fd712212521ca25b1b2399cbeda0ed1055f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R1_ATTEMPT_3_RUNNER_SHUTDOWN_2026_12_02.md": "f766d4d45953eb6fa83ad117443a5ce61766ac5b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R2_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "b5023298c09a6f3ae33da50c24a7003ffd8ca703",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R2_RUNNER_SHUTDOWN_2026_12_02.md": "f1f5f74264292d3d43f6f38da5fbf0d1e58324ee",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R3_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "581445e7c5553a3deafc8a5687748baf4edbf356",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R3_A2_RED_DIAGNOSIS_2026_12_02.md": "8c6f2d8862040867cdf29936dd5fed1f3e3aa30e",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R4_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "72ee1e2ce6fb8b4e2547107cc6a00864e1a48ce7",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R4_RED_DIAGNOSIS_2026_12_02.md": "ba40e07b47109957c4d2d751472bf963b561bb44",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R5_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "9376e2e148e064ca6c5d90fb36626e522655effd",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R5_RED_DIAGNOSIS_2026_12_02.md": "1d84cd0b589c97dfd4efc7890556b50d3d843825",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R6_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "c0ea9fbbb1d0a555e744f6b95f4143777fbe9a49",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R6_RED_DIAGNOSIS_2026_12_02.md": "0529f9c005d9c4415932a435fdf758f21e08d5f1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R7_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "a819ac19f724f0d85b4883f8842eadd0b072c18c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R7_RED_DIAGNOSIS_2026_12_02.md": "4fbf944b8c9dee6f3baaad2bb3876992129cede2",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R8_REGULATED_WEIGHTED_PAIRING_CONTRACT_2026_12_02.md": "930668cb1f53597db9f0ffb80276b476bd2b8e24",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_VERIFICATION_PROCEDURE_REVIEW_2026_12_02.md": "82611779dab365a6e29a03358459dba9d9388861",
+              ".github/workflows/bfss-g18hbd38-regulated-weighted-pairing-strict.yml": "dd2c7f14319b2d17bf42a7400ede0ec2cd65389d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD38_R8_GREEN_QUALIFIED_2026_12_02.md": "35a9880f9c25fc871e221bddc465a03545dfb134",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD39RegulatedChargeTauBound.lean": "4113cc8501c152f802d743052b23d5501ad64802",
+              "lean/diagnostics/P3AuxHardyG18HBD39OriginalRegulatedChargeTauBoundAudit.lean": "d3de0c6610d1a9ea46fd20d586f50a50c2d4da53",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD39_REGULATED_CHARGE_TAU_BOUND_CONTRACT_2026_12_02.md": "b9b07785b9de02bab806e344326d677ae47bb258",
+              ".github/workflows/bfss-g18hbd39-regulated-charge-tau-bound-strict.yml": "e0b6b84a335ff2460c917b4c0cebd7ead2d13860",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD39_R1_GREEN_QUALIFIED_2026_12_02.md": "f0ec8d8d882ad7ee8f15107410b4d2d3a2598a74",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD40RegulatedXiTauBound.lean": "6808cd2bad20a3a7ae73f3689882defc4bc3d7fe",
+              "lean/diagnostics/P3AuxHardyG18HBD40OriginalRegulatedXiTauBoundAudit.lean": "dfc6561e7304e76f378f1cbb3e3cf85bc31cd487",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_REGULATED_XI_TAU_BOUND_CONTRACT_2026_12_02.md": "6d06b5c8adfde63249b77d8ea32d86f8d95b5afc",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_R1_RED_DIAGNOSIS_2026_12_02.md": "f0722974b08a74055690bc189930ca2ecddc0733",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_REGULATED_XI_TAU_BOUND_CONTRACT_2026_12_02.md": "5726d343ec6738331007113b634e6f77fe09f81c",
+              ".github/workflows/bfss-g18hbd40-regulated-xi-tau-bound-strict.yml": "9168afd137cc009baa511067a7f5d636dd1a6cd0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_GREEN_QUALIFIED_2026_12_02.md": "c7afb30785957deb681163e463cc8064285638bf",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD41RegulatedCutoffCorrection.lean": "a464f1cd56e6445db636ec0cc471881c8143603f",
+              "lean/diagnostics/P3AuxHardyG18HBD41OriginalRegulatedCutoffCorrectionAudit.lean": "d275bba9794e910faa1fe7da7b656355ca69aed4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md": "034e93507d2d0b1605ddbdca776fb5bc29ecc7d7",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R1_RED_DIAGNOSIS_2026_12_02.md": "42c2fa887c88a493dedd61016b375d4804bf65b1",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md": "2d8c0299230f4ddc883cb62f896b03bf6ff52bf9",
+              ".github/workflows/bfss-g18hbd41-regulated-cutoff-correction-strict.yml": "e648ff40bbb19b67defb0e5bea2d95cec89ad43f",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_GREEN_QUALIFIED_2026_12_02.md": "c6ef60b73846dabff84fb8f2debe12ee9454b0a3",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18BComplexStarCommutant.lean": "564e64447da4084df54091055db4f6bfc61f505d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18B_R1_GREEN_QUALIFIED_2026_11_29.md": "cda478f2aa1032e9050c7c68c02e6214114c6ea1",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean": "e692ec046deafc65c15b5e6938cccf0f126cd42c",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18C_R3_GREEN_QUALIFIED_2026_11_29.md": "55d3f64a8262486659e40ed8fe5a6f8d0eca06ba",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18DMomentIsometryCovariance.lean": "e5864177380f053ea7c6c62f5f6d12cec4b6e048",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18D_R1_GREEN_QUALIFIED_2026_11_29.md": "55c8657eac8e2361f7845c0fa9c4dfedde7cc5df",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18ESignedSpatialRotation.lean": "0f22eb7927b698a7111e21fc82adcdc2b955ec91",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18E_R2_GREEN_QUALIFIED_2026_11_29.md": "20876131f5c759098a0b8fc5335843ac509e9ab2",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean": "25cae49247311d7c08a52c4ea2f96d3ea6b4ec7a",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18F_R2_GREEN_QUALIFIED_2026_11_29.md": "073f1f95d2fb0023339837b637099f59f419fa82",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD43RegulatedMomentFromTurns.lean": "c5d8c7b404d6216b5c05fdad2001a7b6461b7630",
+              "lean/diagnostics/P3AuxHardyG18HBD43OriginalRegulatedMomentFromTurnsAudit.lean": "95daa37c24381203e4cc3795b8f11fa566c64b9b",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD43_REGULATED_NINTH_AXIS_MOMENT_CONTRACT_2026_12_02.md": "15c8668076408bcbc34a3f098c5a2ae91a83a16c",
+              ".github/workflows/bfss-g18hbd43-regulated-ninth-axis-moment-strict.yml": "58f20bbe9c0325c53d90f0cdadd404cf241c7ab4",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD43_R1_GREEN_QUALIFIED_2026_12_02.md": "18525fb8898b698573f00cb124bf43981c8af7c5",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean": "e57139bb2372947a5c9f532c02639fb196221c7d",
+              "lean/diagnostics/P3AuxHardyG18HBD44OriginalSpinFiniteTurnsAudit.lean": "cfbd271e96291b74bc904fe9d0fe6b1dc7889a87",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD44_SPIN_FINITE_TURNS_CONTRACT_2026_12_02.md": "246e03db31d1a2f4a50756dcca4647dfff885e97",
+          }
+          assert s in pins and t in pins
+          for p, expected in pins.items():
+              got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
+              assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18FSpinRotation","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD7RealPlaneRotations","Mathlib.Analysis.SpecialFunctions.Exponential","Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic","Mathlib.LinearAlgebra.Complex.Module"], ["realSpinPlaneRotation_pi_map","realSpinPlaneRotation_pi_div_two_map"]),
+                      t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD44SpinFiniteTurns","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe"], ["original_paired_spin_half_turn","original_paired_spin_quarter_turn"])}
+          for p,(imports, roots) in expected.items():
+              text=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",text)==imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$",text)==roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"(?m)^\s*(sorry|admit|axiom|unsafe|native_decide)\b",text)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("BFSS_G18HBD44_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean "$G18HBD44_CONSUMER" .github/workflows/bfss-g18hbd44-spin-finite-turns-strict.yml > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 3
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd44"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd44"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18FSpinRotation OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD7RealPlaneRotations Mathlib.Analysis.SpecialFunctions.Exponential Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.LinearAlgebra.Complex.Module OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe 2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' BFSS_G18HBD44_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking G18HBD44
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-g18hbd44-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-g18hbd44/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native G18HBD44 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd44"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_G18HBD44_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Check the independent consumer and qualify
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd44"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true "${G18HBD44_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-g18hbd44"
+          expected = {
+              "native-source.log": [
+                  "FCP.BFSSP3AuxHardyG18HBD44.realSpinPlaneRotation_pi_map",
+                  "FCP.BFSSP3AuxHardyG18HBD44.realSpinPlaneRotation_pi_div_two_map"
+              ],
+              "strict-axioms.log": [
+                  "FCP.BFSSP3AuxHardyG18HBD44Independent.original_paired_spin_half_turn",
+                  "FCP.BFSSP3AuxHardyG18HBD44Independent.original_paired_spin_quarter_turn"
+              ]
+          }
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_G18HBD44_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_G18HBD44_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_G18HBD44_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-g18hbd44-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-g18hbd44/
+          if-no-files-found: warn
+          retention-days: 30
