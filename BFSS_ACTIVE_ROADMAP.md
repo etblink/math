@@ -1,6 +1,6 @@
 # Current research roadmap
 
-Updated December 2, 2026 Pacific. Canonical branch `main`.
+Updated December 3, 2026 Pacific. Canonical branch `main`.
 
 Our aim is to discover which mathematical and physical claims withstand scrutiny and which fail. The current BFSS investigation asks whether a fixed, literal trial has strictly positive squared overlap with the kernel of the original paired `SU(2)` Hamiltonian. Standard Model evidence remains an empirical benchmark. SCC/QIT, Hopf, IBI and cross-framework comparisons remain part of the research program. [Truth-first charter](research/methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) · [Research guide](research/README.md)
 
@@ -19,11 +19,12 @@ Our aim is to discover which mathematical and physical claims withstand scrutiny
 | Original orbital finite turns | The original orbital isometries and smooth-core pullbacks agree with the literal half and positive quarter turns. [G18HBD45 R3](research/computational/python-first-20261124/bfss-physical-implication/G18HBD45_R3_GREEN_QUALIFIED_2026_12_02.md) |
 | Smooth-column covariance and moment | Paired compact covariance in L² for original smooth columns implies the literal pointwise turn equations and the regulated one-ninth moment. [G18HBD46 R3](research/computational/python-first-20261124/bfss-physical-implication/G18HBD46_R3_GREEN_QUALIFIED_2026_12_02.md) |
 | Spin-column Haar average | The original Hilbert-space average intertwines the compact action and fixes the actual second-charge column of a rotation-fixed state. [G18HBD47 R2](research/computational/python-first-20261124/bfss-physical-implication/G18HBD47_R2_GREEN_QUALIFIED_2026_12_02.md) |
+| Smooth column orbits | Individual smooth rotation orbits have the exact qualified L² images. The pointwise orbit integral vanishes outside a common support ball. [G18HBD48 R1](research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_GREEN_QUALIFIED_2026_12_03.md) |
 | Range duality | RD0, RD1A and RD1B qualify the abstract kernel argument and the conditional original weighted-graph adapters. The integrated application needs the individual Hardy estimates on the stated inputs and the source-bound weighted trial estimate. [RD1B qualification](research/computational/python-first-20261124/bfss-physical-implication/RD1B_R1_GREEN_QUALIFIED_2026_11_28.md) |
 
 ## Open proof obligations
 
-1. Construct smooth compactly supported representatives of the G18HBD47 spin-column averages. Prove convergence of those columns and their charge outputs to the actual second-charge graph inputs. G18HBD46 then supplies the literal pointwise intertwining equations and the regulated one-ninth moment. [G18HBD48 R1 candidate](research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_SMOOTH_COLUMN_ORBIT_CONTRACT_2026_12_02.md) stages the smooth orbit, its exact L² image, and the support bound for the pointwise integral.
+1. Prove smoothness of the G18HBD48 pointwise orbit integral and identify its L² image with the G18HBD47 Haar average. Establish gauge equivariance and simultaneous convergence of the columns and charge outputs to the actual second-charge graph inputs.
 2. Establish the generator eigenvalue on those approximants and prove the regulated generator estimate. G18HBD42 is paused after six unsuccessful builds. [R6 diagnosis and strategy decision](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)
 3. Bind the exact fixed-trial arithmetic to the native weighted charge form and apply the range-duality endpoint. [Fixed-trial premise map](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_PREMISE_MAP_AND_REPLAY_2026_11_29.md) · [Weighted-form source review](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_WEIGHTED_FORM_SOURCE_REVIEW_2026_11_29.md)
 
