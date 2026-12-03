@@ -23,7 +23,7 @@ Our aim is to discover which mathematical and physical claims withstand scrutiny
 
 ## Open proof obligations
 
-1. Construct smooth compactly supported representatives of the G18HBD47 spin-column averages. Prove convergence of those columns and their charge outputs to the actual second-charge graph inputs. G18HBD46 then supplies the literal pointwise intertwining equations and the regulated one-ninth moment.
+1. Construct smooth compactly supported representatives of the G18HBD47 spin-column averages. Prove convergence of those columns and their charge outputs to the actual second-charge graph inputs. G18HBD46 then supplies the literal pointwise intertwining equations and the regulated one-ninth moment. [G18HBD48 R1 candidate](research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_SMOOTH_COLUMN_ORBIT_CONTRACT_2026_12_02.md) stages the smooth orbit, its exact L² image, and the support bound for the pointwise integral.
 2. Establish the generator eigenvalue on those approximants and prove the regulated generator estimate. G18HBD42 is paused after six unsuccessful builds. [R6 diagnosis and strategy decision](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)
 3. Bind the exact fixed-trial arithmetic to the native weighted charge form and apply the range-duality endpoint. [Fixed-trial premise map](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_PREMISE_MAP_AND_REPLAY_2026_11_29.md) · [Weighted-form source review](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_WEIGHTED_FORM_SOURCE_REVIEW_2026_11_29.md)
 
