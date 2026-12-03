@@ -43,8 +43,8 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = aa39b5566cc73846ee79c40df75f12ca7ca841d0
-            git diff --exit-code HEAD^ HEAD -- lean \
+            test "$(git rev-parse HEAD^)" = d7caef7c092ffa811c9f54a5c2cfaeb515b9e28d
+            git diff --exit-code aa39b5566cc73846ee79c40df75f12ca7ca841d0 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD54OriginalCompactJointGraphActionAudit.lean'
             python3 - <<'PY'
@@ -68,7 +68,7 @@ jobs:
           assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
           print("BFSS_G18HBD54_EXACT_PREFLIGHT_PASS")
           PY
-            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean "$G18HBD54_CONSUMER" .github/workflows/bfss-g18hbd54-second-charge-joint-approximation-strict.yml > "$E/tested-blobs.txt"
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean "$G18HBD54_CONSUMER" .github/workflows/bfss-g18hbd54-compact-joint-graph-action-strict.yml > "$E/tested-blobs.txt"
             test "$(wc -l < "$E/tested-blobs.txt")" -eq 3
             sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
           } 2>&1 | tee "$E/preflight.log"

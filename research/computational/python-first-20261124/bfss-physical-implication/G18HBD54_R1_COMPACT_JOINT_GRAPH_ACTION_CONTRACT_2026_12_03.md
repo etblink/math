@@ -10,6 +10,6 @@ The independent consumer checks membership for the explicit input and all sixtee
 | --- | --- |
 | Native source | `b6f6a5b97f7433af6f9d0513543274a4eac18eda` |
 | Independent consumer | `8310f5fb7362ebca22fecb66d678ec8092333ba6` |
-| Manual strict workflow | `463bc79c462420f12d6cfea7125ec54b261fbc2d` |
+| Manual strict workflow | `67f81cc73eeba6a59307dece04f7c0c3489d08a2` |
 
-The preflight checks the exact approved full candidate SHA on `main`, the baseline parent, the frozen Lean tree and both candidate source blobs. The gate builds the exact imports of G18HBD27 and G18HBD34, uses the pinned Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, and separately checks three native roots and the independent consumer under strict warnings and the allowed axiom set.
+The preflight checks the exact approved full candidate SHA on `main`, the parent of the workflow correction, the Lean tree against the frozen baseline and both candidate source blobs. The gate builds the exact imports of G18HBD27 and G18HBD34, uses the pinned Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, and separately checks three native roots and the independent consumer under strict warnings and the allowed axiom set.
