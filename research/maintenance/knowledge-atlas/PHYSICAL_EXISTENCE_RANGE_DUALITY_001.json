@@ -1883,7 +1883,8 @@
       "evidence_blob": "07dd7c94e91a4b71f14e06cfa323487d8d56d119",
       "candidate_revision": "R5",
       "dependents": [
-        "PE-G18HBD28"
+        "PE-G18HBD28",
+        "PE-G18HBD54"
       ],
       "red_history": [
         {
@@ -2093,7 +2094,8 @@
         "PE-G18HBD33",
         "PE-G18HBD34",
         "PE-G18HBD47",
-        "PE-G18HBD52"
+        "PE-G18HBD52",
+        "PE-G18HBD54"
       ],
       "red_history": [
         {
@@ -2153,7 +2155,8 @@
         "PE-G18HBD46",
         "PE-G18HBD47",
         "PE-G18HBD48",
-        "PE-G18HBD52"
+        "PE-G18HBD52",
+        "PE-G18HBD54"
       ],
       "red_history": [
         {
@@ -2256,7 +2259,8 @@
       "dependents": [
         "PE-G18HBD35",
         "PE-G18HBD46",
-        "PE-G18HBD47"
+        "PE-G18HBD47",
+        "PE-G18HBD54"
       ],
       "red_history": [
         {
@@ -3258,6 +3262,32 @@
       "evidence_blob": "71296f9a68997c89609d2b5cb8f6c15abd655ef2",
       "run_id": 47217836812,
       "tested_commit": "e658550c1005ad60f6b8ff5dabaefc1ba898010e"
+    },
+    {
+      "id": "PE-G18HBD54",
+      "title": "Compact paired rotation action on the original closed joint graph",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [
+        "PE-G18HBD27",
+        "PE-G18HBD31",
+        "PE-G18HBD32",
+        "PE-G18HBD34"
+      ],
+      "scope": "Acts by the original full-L² rotation on the input and by the original spin matrix on the row of rotated charge outputs. The candidate extends plane-word preservation to the exact compact group. The independent consumer checks the explicit rotated graph pair. Haar integration and graph convergence remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD54OriginalCompactJointGraphActionAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD54.pairedRotationGraphAction_continuous",
+        "FCP.BFSSP3AuxHardyG18HBD54.pairedRotationGraphAction_mul",
+        "FCP.BFSSP3AuxHardyG18HBD54.pairedRotationGraphAction_mem_physicalClosedGraph",
+        "FCP.BFSSP3AuxHardyG18HBD54Independent.original_compact_rotated_joint_graph_mem"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R1_COMPACT_JOINT_GRAPH_ACTION_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "c627ce2882e45d28488af5662e6a573c71328ba8"
     }
   ],
   "source_blobs": {
@@ -3514,6 +3544,10 @@
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD53_R3_SECOND_CHARGE_JOINT_APPROXIMATION_CONTRACT_2026_12_03.md": "202e3a477cdcf4ea67d438d6f7350307c262883b",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD53_R3_GREEN_QUALIFIED_2026_12_03.md": "71296f9a68997c89609d2b5cb8f6c15abd655ef2",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD53_R3_GREEN_47217836812.zip": "b9481490472c3e6c5512b135bda9bb940079d241",
-    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD53_R3_DEPENDENCIES_47217836812.zip": "05a29385aae79524899919eb7d48463be8d78fc1"
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD53_R3_DEPENDENCIES_47217836812.zip": "05a29385aae79524899919eb7d48463be8d78fc1",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean": "b6f6a5b97f7433af6f9d0513543274a4eac18eda",
+    "lean/diagnostics/P3AuxHardyG18HBD54OriginalCompactJointGraphActionAudit.lean": "8310f5fb7362ebca22fecb66d678ec8092333ba6",
+    ".github/workflows/bfss-g18hbd54-compact-joint-graph-action-strict.yml": "463bc79c462420f12d6cfea7125ec54b261fbc2d",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R1_COMPACT_JOINT_GRAPH_ACTION_CONTRACT_2026_12_03.md": "c627ce2882e45d28488af5662e6a573c71328ba8"
   }
 }
