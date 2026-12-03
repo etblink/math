@@ -20,7 +20,8 @@ theorem original_pointwise_column_average_toLp_eq (η : SpinIndex → SmoothCore
   let u : FullL2 2 := pairedSpinColumnAverage (fun b => coreToL2 (η b)) a
   have hae : (u : Boson 2 → Fermion 2) =ᵐ[volume] pairedPointwiseColumnAverage η a :=
     pairedSpinColumnAverage_ae_eq_pointwise η R hη a
-  have hmem := (Lp.memLp u).congr hae
+  have hmem : MemLp (pairedPointwiseColumnAverage η a) 2 (volume : Measure (Boson 2)) :=
+    (memLp_congr_ae hae).mp (Lp.memLp u)
   refine ⟨hmem, Lp.ext ?_⟩
   exact (MemLp.coeFn_toLp hmem).trans hae.symm
 
