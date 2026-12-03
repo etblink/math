@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 3e751376dfc15982d0a4740b090807b96a22de1d HEAD
+            git merge-base --is-ancestor ab0f0105e27589cc2ddb075c4e39a5a60f6c3fe4 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -602,9 +602,14 @@ jobs:
               ".github/workflows/bfss-g18hbd48-smooth-column-orbit-strict.yml": "48d774c665de3a4358f0e56d371e8620a399b17d",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_GREEN_QUALIFIED_2026_12_03.md": "79554adbee720c6d11613f3bcbdc5f69868f879e",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_original_job_144093034622.log": "7db16b67fed0b82d4bc35860308a4a2ad3b25e86",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD49PointwiseHaarAverage.lean": "36da199408475729599cf2c2e1222b6ca667d523",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD49PointwiseHaarAverage.lean": "eca021e40e9d64981dace1436b47ea5cedac8eef",
               "lean/diagnostics/P3AuxHardyG18HBD49OriginalPointwiseAverageMemLpAudit.lean": "c84be788f92d8eff44ac4745df1a849cafe480fa",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "7674066efe8d3a3b3d4162bdc836e1b6d448fe4d",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R1_RED_DIAGNOSIS_2026_12_03.md": "613d02dff2d2de86200bf7506efdc4507f58c2c0",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R2_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "d506f835a8996c23f6b025732b5c545de1de1c88",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R1_original_job_144124286435.log": "b93e81c928d85862d99f4906ca659fa5a26d51b9",
+              "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R1_DEPENDENCIES_47069291539.zip": "32c4f6b2613d3610d773b655768682bd03d1fc01",
+              "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R1_RED_47069291539.zip": "db652ed45b70f849c65299d52171cd28a406ca38",
           }
           assert s in pins and t in pins
           for p, expected in pins.items():
