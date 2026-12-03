@@ -39,17 +39,32 @@ theorem pairedSecondChargeJointInput_diagonal (u : (H₀).domain) (a : SpinIndex
     exact hw.symm
   rw [paired_native_output, hinput, hwH]
 
-private theorem choose_nearby_family {I F E : Type*} [PseudoMetricSpace E]
-    (seed : F → E) (target : I → E)
-    (hmem : ∀ a, target a ∈ closure (Set.range seed)) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ η : I → F, ∀ a, dist (seed (η a)) (target a) < δ := by
-  have hnear (a : I) : ∃ f : F, dist (seed f) (target a) < δ := by
-    obtain ⟨f, hf⟩ := Metric.mem_closure_range_iff.mp (hmem a) δ hδ
-    exact ⟨f, (dist_comm (seed f) (target a)).le.trans_lt hf⟩
+set_option maxHeartbeats 600000 in
+private theorem source_joint_core_near {N : ℕ} {I : Type*} (M : AlgebraData N) (G : M.GaugeData)
+    (v : I → (originalMinimalPhysicalHilbertChargeColumn M G).domain) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ η : I → G.invariantCore, ∀ a,
+      dist (coreToL2 (η a).val, M.chargeVector (η a).val)
+        (((v a : G.physicalSpace) : FullL2 N),
+          originalMinimalHilbertOutputEquiv (originalMinimalPhysicalHilbertChargeColumn M G (v a))) < δ := by
+  let target (a : I) : FullL2 N × (SpinIndex → FullL2 N) :=
+    (((v a : G.physicalSpace) : FullL2 N),
+      originalMinimalHilbertOutputEquiv (originalMinimalPhysicalHilbertChargeColumn M G (v a)))
+  have hnear (a : I) : ∃ f : G.invariantCore,
+      dist (coreToL2 f.val, M.chargeVector f.val) (target a) < δ := by
+    have hc : target a ∈ (originalMinimalClosedGraph M G : Set (FullL2 N × (SpinIndex → FullL2 N))) :=
+      source_column_point M G (v a)
+    have hp : target a ∈ closure (originalPhysicalCoreGraphSet M G) :=
+      (originalMinimalClosedGraph_set_eq M G) ▸ hc
+    obtain ⟨q, hq, hdist⟩ := Metric.mem_closure_iff.mp hp δ hδ
+    have hseed : q ∈ Set.range (fun f : G.invariantCore =>
+        (coreToL2 f.val, M.chargeVector f.val)) := hq
+    obtain ⟨f, hf⟩ := hseed
+    have heq : (coreToL2 f.val, M.chargeVector f.val) = q := hf
+    refine ⟨f, ?_⟩
+    rw [heq, dist_comm]
+    exact hdist
   choose η hη using hnear
   exact ⟨η, hη⟩
-
-private abbrev JointGraphPoint := FullL2 2 × (SpinIndex → FullL2 2)
 
 set_option maxHeartbeats 600000 in
 /-- One family of smooth invariant seeds approximates all the joint graph pairs. -/
@@ -58,20 +73,8 @@ theorem pairedSecondChargeJoint_core_near (u : (H₀).domain) {δ : ℝ} (hδ : 
       dist (coreToL2 (η a).val, pairedAlgebraData.chargeVector (η a).val)
         ((Q₀ a (pairedIndividualInput a (X₀ u)) : FullL2 2),
           originalMinimalHilbertOutputEquiv (T₀ (pairedSecondChargeJointInput u a))) < δ := by
-  let seed (f : pairedGaugeData.invariantCore) : JointGraphPoint :=
-    (coreToL2 f.val, pairedAlgebraData.chargeVector f.val)
-  let target (a : SpinIndex) : JointGraphPoint :=
-    ((Q₀ a (pairedIndividualInput a (X₀ u)) : FullL2 2),
-      originalMinimalHilbertOutputEquiv (T₀ (pairedSecondChargeJointInput u a)))
-  have hs : originalPhysicalCoreGraphSet pairedAlgebraData pairedGaugeData = Set.range seed := rfl
-  have hgraph : (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set JointGraphPoint) =
-      closure (Set.range seed) :=
-    (originalMinimalClosedGraph_set_eq pairedAlgebraData pairedGaugeData).trans
-      (congrArg (fun s : Set JointGraphPoint => closure s) hs)
-  have htarget (a : SpinIndex) :
-      target a ∈ (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData : Set JointGraphPoint) :=
-    source_column_point pairedAlgebraData pairedGaugeData (pairedSecondChargeJointInput u a)
-  exact choose_nearby_family seed target (fun a => hgraph ▸ htarget a) hδ
+  exact source_joint_core_near pairedAlgebraData pairedGaugeData
+    (pairedSecondChargeJointInput u) hδ
 
 #print axioms pairedSecondChargeJointInput_diagonal
 #print axioms pairedSecondChargeJoint_core_near
