@@ -36,7 +36,9 @@ private theorem smoothCore_eq_of_coreToL2_eq {f g : SmoothCore 2}
   rw [h] at hf
   have hfg : (f : Boson 2 → Fermion 2) =ᵐ[volume] (g : Boson 2 → Fermion 2) :=
     hf.symm.trans (coreToL2_ae g)
-  exact DFunLike.coe_injective (MeasureTheory.eq_of_ae_eq hfg f.continuous g.continuous)
+  have hpoint : (f : Boson 2 → Fermion 2) = (g : Boson 2 → Fermion 2) :=
+    (Continuous.ae_eq_iff_eq (volume : Measure (Boson 2)) f.continuous g.continuous).mp hfg
+  exact DFunLike.coe_injective hpoint
 
 #check smoothCore_eq_of_coreToL2_eq
 
@@ -80,12 +82,21 @@ theorem pairedSmoothColumn_half_turn (η : SpinIndex → SmoothCore 2)
     (a : SpinIndex) (X : Boson 2) :
     halfFiber pairedAlgebraData i (η a (halfSpatial i X)) =
       momentColumn (fun b Y => η b Y) (fun b => halfSpin pairedAlgebraData i b a) X := by
-  have h := pairedPlaneColumn_pointwise η hc ⟨i, hi⟩ Real.pi a X
-  change planeFiber pairedAlgebraData i Real.pi (η a (orbitalPlaneIsometry i Real.pi X)) =
-    momentColumn (fun b Y => η b Y)
-      (fun b => ((realSpinPlaneRotation pairedAlgebraData i Real.pi).map Complex.ofReal) b a) X at h
-  rw [orbitalPlaneIsometry_pi, realSpinPlaneRotation_pi_map pairedAlgebraData i hi] at h
-  exact h
+  have hspin (b : SpinIndex) :
+      (↑(realSpinPlaneRotation pairedAlgebraData i Real.pi b a) : ℂ) =
+        halfSpin pairedAlgebraData i b a :=
+    congrArg (fun A : Matrix SpinIndex SpinIndex ℂ => A b a)
+      (realSpinPlaneRotation_pi_map pairedAlgebraData i hi)
+  calc
+    halfFiber pairedAlgebraData i (η a (halfSpatial i X)) =
+        planeFiber pairedAlgebraData i Real.pi (η a (orbitalPlaneIsometry i Real.pi X)) :=
+      congrArg (fun Y : Boson 2 => planeFiber pairedAlgebraData i Real.pi (η a Y))
+        (orbitalPlaneIsometry_pi i X).symm
+    _ = momentColumn (fun b Y => η b Y)
+        (fun b => (↑(realSpinPlaneRotation pairedAlgebraData i Real.pi b a) : ℂ)) X :=
+      pairedPlaneColumn_pointwise η hc ⟨i, hi⟩ Real.pi a X
+    _ = _ := congrArg (fun v : SpinIndex → ℂ => momentColumn (fun b Y => η b Y) v X)
+      (funext hspin)
 
 #print axioms pairedSmoothColumn_half_turn
 
@@ -94,13 +105,21 @@ theorem pairedSmoothColumn_quarter_turn (η : SpinIndex → SmoothCore 2)
     (a : SpinIndex) (X : Boson 2) :
     quarterFiber pairedAlgebraData i (η a (quarterSpatial i X)) =
       momentColumn (fun b Y => η b Y) (fun b => quarterSpin pairedAlgebraData i b a) X := by
-  have h := pairedPlaneColumn_pointwise η hc ⟨i, hi⟩ (Real.pi / 2) a X
-  change planeFiber pairedAlgebraData i (Real.pi / 2)
-      (η a (orbitalPlaneIsometry i (Real.pi / 2) X)) =
-    momentColumn (fun b Y => η b Y)
-      (fun b => ((realSpinPlaneRotation pairedAlgebraData i (Real.pi / 2)).map Complex.ofReal) b a) X at h
-  rw [orbitalPlaneIsometry_pi_div_two, realSpinPlaneRotation_pi_div_two_map pairedAlgebraData i hi] at h
-  exact h
+  have hspin (b : SpinIndex) :
+      (↑(realSpinPlaneRotation pairedAlgebraData i (Real.pi / 2) b a) : ℂ) =
+        quarterSpin pairedAlgebraData i b a :=
+    congrArg (fun A : Matrix SpinIndex SpinIndex ℂ => A b a)
+      (realSpinPlaneRotation_pi_div_two pairedAlgebraData i hi)
+  calc
+    quarterFiber pairedAlgebraData i (η a (quarterSpatial i X)) =
+        planeFiber pairedAlgebraData i (Real.pi / 2) (η a (orbitalPlaneIsometry i (Real.pi / 2) X)) :=
+      congrArg (fun Y : Boson 2 => planeFiber pairedAlgebraData i (Real.pi / 2) (η a Y))
+        (orbitalPlaneIsometry_pi_div_two i X).symm
+    _ = momentColumn (fun b Y => η b Y)
+        (fun b => (↑(realSpinPlaneRotation pairedAlgebraData i (Real.pi / 2) b a) : ℂ)) X :=
+      pairedPlaneColumn_pointwise η hc ⟨i, hi⟩ (Real.pi / 2) a X
+    _ = _ := congrArg (fun v : SpinIndex → ℂ => momentColumn (fun b Y => η b Y) v X)
+      (funext hspin)
 
 #print axioms pairedSmoothColumn_quarter_turn
 end
