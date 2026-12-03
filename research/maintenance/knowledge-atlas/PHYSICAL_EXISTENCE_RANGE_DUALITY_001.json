@@ -391,7 +391,8 @@
       "evidence_blob": "55d3f64a8262486659e40ed8fe5a6f8d0eca06ba",
       "candidate_revision": "R3",
       "dependents": [
-        "PE-G18D"
+        "PE-G18D",
+        "PE-G18HBD43"
       ],
       "red_history": [
         {
@@ -437,7 +438,8 @@
       "evidence_blob": "55c8657eac8e2361f7845c0fa9c4dfedde7cc5df",
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18E"
+        "PE-G18E",
+        "PE-G18HBD43"
       ],
       "run_id": 46284962891,
       "tested_commit": "ebbf07ca8824738ab56bfada71d11207fc4c39ee"
@@ -465,7 +467,8 @@
       "evidence_blob": "20876131f5c759098a0b8fc5335843ac509e9ab2",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18F"
+        "PE-G18F",
+        "PE-G18HBD43"
       ],
       "red_history": [
         {
@@ -503,7 +506,8 @@
       "evidence_blob": "073f1f95d2fb0023339837b637099f59f419fa82",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18G"
+        "PE-G18G",
+        "PE-G18HBD43"
       ],
       "red_history": [
         {
@@ -546,7 +550,8 @@
         "PE-G18HB",
         "PE-G18HBD3",
         "PE-G18HBD20",
-        "PE-G18HBD24"
+        "PE-G18HBD24",
+        "PE-G18HBD43"
       ],
       "red_history": [
         {
@@ -2368,7 +2373,8 @@
       "dependents": [
         "PE-G18HBD38",
         "PE-G18HBD40",
-        "PE-G18HBD42"
+        "PE-G18HBD42",
+        "PE-G18HBD43"
       ],
       "red_history": [
         {
@@ -2664,7 +2670,7 @@
     {
       "id": "PE-G18HBD42",
       "title": "Original regulated four-plane generator form estimate",
-      "status": "STAGED_UNTESTED",
+      "status": "RED_BLOCKED",
       "prerequisites": [
         "PE-G18HBD37",
         "PE-G18HBD38",
@@ -2681,8 +2687,8 @@
         "FCP.BFSSP3AuxHardyG18HBD42.originalRegulatedGenerator_integral_re_le",
         "FCP.BFSSP3AuxHardyG18HBD42Independent.original_paired_regulated_generator_integral_re_le"
       ],
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md",
-      "evidence_blob": "4c675cfec38d6914f946319355457414dea3a22f",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md",
+      "evidence_blob": "b0d08ba1f092356bf4ecc9aaaf0238e3a53cd3f0",
       "candidate_revision": "R6",
       "dependents": [],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_REGULATED_GENERATOR_ESTIMATE_CONTRACT_2026_12_02.md",
@@ -2742,8 +2748,47 @@
           "consumer_blob": "5f424e20838ea386357c5f2604178556cd5a6b5f",
           "workflow_blob": "19a12dc0d245c473fe9b3686d32742f30ab55d10",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R5_RED_DIAGNOSIS_2026_12_02.md"
+        },
+        {
+          "run_id": 47005813834,
+          "attempt": 1,
+          "tested_commit": "aa71a6c75c4bd0c74bcd1a8f76e77db79d4e14b7",
+          "classification": "NATIVE_COMMAND_TIMEOUT_BEFORE_NAMED_INTEGRAL_SPLIT_CHECKPOINT",
+          "cause": "The named corePairIntegral definition printed; the generic split over its applications did not. Native exit 124 before public estimates or axiom reports. No Lean diagnostic; independent consumer skipped.",
+          "source_blob": "1f8d072ed53a1aa77fba4456b95b6a60d97cf16b",
+          "consumer_blob": "5f424e20838ea386357c5f2604178556cd5a6b5f",
+          "workflow_blob": "93173993752b4f903059f9e5b31536fef76091d8",
+          "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md"
         }
       ]
+    },
+    {
+      "id": "PE-G18HBD43",
+      "title": "Regulated ninth-axis moment from signed turns on original smooth columns",
+      "status": "STAGED_UNTESTED",
+      "prerequisites": [
+        "PE-G18C",
+        "PE-G18D",
+        "PE-G18E",
+        "PE-G18F",
+        "PE-G18G",
+        "PE-G18HBD37"
+      ],
+      "scope": "Derive the exact regulated one-ninth moment for every complex linear combination of original smooth columns given literal pointwise half- and quarter-turn intertwining. Compact support supplies matrix-entry and column integrability. Identifying the finite flow with the signed and spin actions and constructing the actual covariant smooth graph approximants remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD43RegulatedMomentFromTurns.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD43OriginalRegulatedMomentFromTurnsAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD43.originalRegulatedNinthMoment_of_turns",
+        "FCP.BFSSP3AuxHardyG18HBD43Independent.original_paired_regulated_ninth_moment_of_turns"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD43_REGULATED_NINTH_AXIS_MOMENT_CONTRACT_2026_12_02.md",
+      "evidence_blob": "15c8668076408bcbc34a3f098c5a2ae91a83a16c",
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD43_REGULATED_NINTH_AXIS_MOMENT_CONTRACT_2026_12_02.md",
+      "candidate_contract_blob": "15c8668076408bcbc34a3f098c5a2ae91a83a16c"
     }
   ],
   "source_blobs": {
@@ -2874,6 +2919,8 @@
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD41RegulatedCutoffCorrection.lean": "a464f1cd56e6445db636ec0cc471881c8143603f",
     "lean/diagnostics/P3AuxHardyG18HBD41OriginalRegulatedCutoffCorrectionAudit.lean": "d275bba9794e910faa1fe7da7b656355ca69aed4",
     "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD42RegulatedGeneratorEstimate.lean": "1f8d072ed53a1aa77fba4456b95b6a60d97cf16b",
-    "lean/diagnostics/P3AuxHardyG18HBD42OriginalRegulatedGeneratorEstimateAudit.lean": "5f424e20838ea386357c5f2604178556cd5a6b5f"
+    "lean/diagnostics/P3AuxHardyG18HBD42OriginalRegulatedGeneratorEstimateAudit.lean": "5f424e20838ea386357c5f2604178556cd5a6b5f",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD43RegulatedMomentFromTurns.lean": "c5d8c7b404d6216b5c05fdad2001a7b6461b7630",
+    "lean/diagnostics/P3AuxHardyG18HBD43OriginalRegulatedMomentFromTurnsAudit.lean": "95daa37c24381203e4cc3795b8f11fa566c64b9b"
   }
 }
