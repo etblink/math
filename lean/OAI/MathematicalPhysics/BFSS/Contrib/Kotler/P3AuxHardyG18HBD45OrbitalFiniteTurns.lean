@@ -37,10 +37,12 @@ private theorem exp_on_plane {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [A
   have hMul (x y : ℝ × ℂ) : L (x * y) = L x * L y := by
     rw [hL (x * y), hL x, hL y]
     change (x.1 * y.1) • Q + (x.2 * y.2).re • P + (x.2 * y.2).im • J = _
-    rw [Complex.mul_re, Complex.mul_im]
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_smul,
-      hPP, hPJ, hJP, hJJ, hQQ, hQP, hPQ, hQJ, hJQ, smul_zero, smul_neg,
-      add_zero, zero_add, sub_smul, add_smul, sub_eq_add_neg] <;> abel
+    have scaled_mul (s r : ℝ) (a b : A) :
+        (s • a) * (r • b) = (s * r) • (a * b) := by
+      rw [smul_mul_assoc, mul_smul_comm, smul_smul]
+    rw [Complex.mul_re, Complex.mul_im, sub_smul, add_smul]
+    simp only [add_mul, mul_add, scaled_mul, hPP, hPJ, hJP, hJJ, hQQ,
+      hQP, hPQ, hQJ, hJQ, smul_zero, smul_neg, add_zero, zero_add, sub_eq_add_neg] <;> abel
   let F : (ℝ × ℂ) →ₐ[ℝ] A := AlgHom.ofLinearMap L hOne hMul
   have hF (x : ℝ × ℂ) : F x = x.1 • Q + x.2.re • P + x.2.im • J := hL x
   have hContinuous : Continuous F := by
@@ -83,6 +85,7 @@ private theorem plane_products (i : SpaceIndex) (hi : i ≠ 8) :
   · simp [planeProjection, add_mul, mul_add, hi, Ne.symm hi]
   · simp [planeProjection, realSpatialPlaneGenerator, add_mul, mul_sub, hi, Ne.symm hi]
   · simp [planeProjection, realSpatialPlaneGenerator, sub_mul, mul_add, hi, Ne.symm hi]
+    abel
   · simp [planeProjection, realSpatialPlaneGenerator, sub_mul, mul_sub, hi, Ne.symm hi] <;> abel
 
 private theorem rotation_trig (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ) :
@@ -118,7 +121,7 @@ private theorem single_column_sum (r c k : SpaceIndex) (X : Boson 2) (C : ColorI
   by_cases h : c = k
   · subst k
     simp [Matrix.single_apply, ite_mul, Finset.sum_ite_eq]
-  · simp [Matrix.single_apply, h]
+  · simp [h]
 
 /-- The original orbital half turn agrees with the literal spatial sign changes. -/
 theorem orbitalPlaneIsometry_pi (i : SpaceIndex) (X : Boson 2) :
