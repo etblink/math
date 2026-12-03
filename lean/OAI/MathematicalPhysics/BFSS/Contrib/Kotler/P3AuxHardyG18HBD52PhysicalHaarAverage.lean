@@ -53,6 +53,7 @@ private theorem pairedRotationL2_core_mem_physical (g : PairedRotationGroup)
       pairedPlaneWordAction w (coreToL2 f)) ⊆ (P₀ : Set (FullL2 2)) := by
     rintro _ ⟨w, rfl⟩
     obtain ⟨k, hk, heq⟩ := pairedPlaneWord_invariantCore w hf
+    change pairedPlaneWordAction w (coreToL2 f) ∈ P₀
     rw [← heq]
     change coreToL2 k ∈ P₀ at hk
     exact hk

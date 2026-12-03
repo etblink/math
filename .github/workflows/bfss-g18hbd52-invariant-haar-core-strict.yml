@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = ae1b921dbabf5fe93cb03aadddb3fcf139c2ba07
+            test "$(git rev-parse HEAD^)" = 30fd450d20b73e1250789c39a7e3ed927aed24fb
             git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD52PhysicalHaarAverage.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD52OriginalInvariantHaarCoreAudit.lean'
@@ -53,7 +53,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD52PhysicalHaarAverage.lean'
           audit = os.environ["G18HBD52_CONSUMER"]
           expected = {
-              native: ('49ecf375befda3bafd6eeeaef25121a12c7ef686', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD50PointwiseHaarL2','OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD26PairedInvariantCoreTransport'], 'pairedSpinColumnAverage_mem_physical'),
+              native: ('9ceaf7656c18b007c8390e4fd2166b16cca03a96', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD50PointwiseHaarL2','OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD26PairedInvariantCoreTransport'], 'pairedSpinColumnAverage_mem_physical'),
               audit: ('bd7ad4e6f52fd84fff909c2f3974ed8b59fe0e06', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD52PhysicalHaarAverage','diagnostics.P3AuxHardyG18HBD51OriginalSmoothHaarCoreAudit'], 'original_pointwise_column_average_invariantCore'),
           }
           for path, (pin, imports, root) in expected.items():
