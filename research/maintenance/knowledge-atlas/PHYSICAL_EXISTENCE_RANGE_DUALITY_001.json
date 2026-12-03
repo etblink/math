@@ -142,7 +142,8 @@
       "candidate_revision": "R1",
       "dependents": [
         "PE-G18HBD34",
-        "PE-G18HBD35"
+        "PE-G18HBD35",
+        "PE-G18HBD53"
       ],
       "run_id": 46215272072,
       "tested_commit": "94605f4226466dd7749d86c32df76fe0f919618c"
@@ -3207,6 +3208,28 @@
       "evidence_blob": "d6eecd7e934bd5f068e5bb4540f928eae9350e01",
       "run_id": 47193860181,
       "tested_commit": "c104c42e97dfbb6a9fa16add9c3d12b1f8cd47d9"
+    },
+    {
+      "id": "PE-G18HBD53",
+      "title": "Simultaneous invariant-core seed approximation of the original second-charge joint graph",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [
+        "PE-RD1B"
+      ],
+      "scope": "For each original Hamiltonian-domain input and a common positive tolerance, the candidate places every second-charge input in the common native charge domain and supplies invariant-core seeds approximating all inputs and all joint charge outputs. The audit checks the common support ball and the diagonal estimates against the actual Hamiltonian output. Strict qualification pending. Transport of these estimates through compact Haar averaging remains open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD53SecondChargeJointApproximation.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD53OriginalSecondChargeJointApproximationAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD53.pairedSecondChargeJointInput_diagonal",
+        "FCP.BFSSP3AuxHardyG18HBD53.pairedSecondChargeJoint_core_near",
+        "FCP.BFSSP3AuxHardyG18HBD53Independent.original_paired_second_charge_joint_core_near"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD53_SECOND_CHARGE_JOINT_APPROXIMATION_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "eea10541687227ae9db4f4081d50f6b7eb8367e2"
     }
   ],
   "source_blobs": {
@@ -3446,6 +3469,10 @@
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD52_R2_GREEN_QUALIFIED_2026_12_03.md": "d6eecd7e934bd5f068e5bb4540f928eae9350e01",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD52_R2_original_job_144566429847.log": "4a4408f22fe329f395fdc3d1b42aa63284b98548",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD52_R2_GREEN_47193860181.zip": "6b2c13a1fa6cfdc6ccb8983549af1c16bafee788",
-    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD52_R2_DEPENDENCIES_47193860181.zip": "ecc022b507381ed236d7312b081be2a39ba88e70"
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD52_R2_DEPENDENCIES_47193860181.zip": "ecc022b507381ed236d7312b081be2a39ba88e70",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD53SecondChargeJointApproximation.lean": "6891e16af57d21632e47f787640165e90df86d98",
+    "lean/diagnostics/P3AuxHardyG18HBD53OriginalSecondChargeJointApproximationAudit.lean": "14829fa1eb5cde5d20a7b6dc96219bc8df2c198f",
+    ".github/workflows/bfss-g18hbd53-second-charge-joint-approximation-strict.yml": "2c47d6c2186b842acf5362cd2063b2bf31fb0630",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD53_SECOND_CHARGE_JOINT_APPROXIMATION_CONTRACT_2026_12_03.md": "eea10541687227ae9db4f4081d50f6b7eb8367e2"
   }
 }
