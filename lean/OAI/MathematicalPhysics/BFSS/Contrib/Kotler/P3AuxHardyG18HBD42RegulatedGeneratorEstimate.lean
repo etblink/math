@@ -122,21 +122,36 @@ private theorem integral_scalar_split (u v w : Boson 2 → ℂ)
 
 #check integral_scalar_split
 
-set_option maxHeartbeats 50000 in
+private def corePairIntegral (f : SmoothCore 2) (v : Boson 2 → Fermion 2) : ℂ :=
+  ∫ x : Boson 2, inner ℂ (f x) (v x)
+
+#check corePairIntegral
+
+private theorem corePairIntegral_split (f : SmoothCore 2) (u v w : Boson 2 → Fermion 2)
+    (hs : ∀ x : Boson 2, inner ℂ (f x) (u x) = inner ℂ (f x) (v x) + inner ℂ (f x) (w x))
+    (hv : Integrable (fun x : Boson 2 => inner ℂ (f x) (v x)))
+    (hw : Integrable (fun x : Boson 2 => inner ℂ (f x) (w x))) :
+    corePairIntegral f u = corePairIntegral f v + corePairIntegral f w := by
+  unfold corePairIntegral
+  exact integral_scalar_split
+    (fun x : Boson 2 => inner ℂ (f x) (u x))
+    (fun x : Boson 2 => inner ℂ (f x) (v x))
+    (fun x : Boson 2 => inner ℂ (f x) (w x)) hs hv hw
+
+#check corePairIntegral_split
+
 /-- Split the exact complex weighted anticommutator integral into its two integrable terms. -/
 theorem originalRegulatedAnticommutator_integral_split (M : AlgebraData 2) {ε : ℝ}
     (hε : 0 < ε) (f : SmoothCore 2) :
-    (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)) =
-      (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)) +
-      (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x)) := by
-  let u : Boson 2 → ℂ := fun x => inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)
-  let v : Boson 2 → ℂ := fun x => inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)
-  let w : Boson 2 → ℂ := fun x => inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x)
-  change (∫ x, u x) = (∫ x, v x) + (∫ x, w x)
-  have hs : ∀ x : Boson 2, u x = v x + w x := anticommutator_inner_split M ε f
-  have hv : Integrable v := generator_inner_integrable M hε f
-  have hw : Integrable w := correction_inner_integrable M hε f
-  exact integral_scalar_split u v w hs hv hw
+    corePairIntegral f (originalRegulatedAnticommutatorValue M ε f) =
+      corePairIntegral f (originalRegulatedGeneratorValue M ε f) +
+        corePairIntegral f (originalRegulatedCutoffCorrectionValue M ε f) :=
+  corePairIntegral_split f
+    (originalRegulatedAnticommutatorValue M ε f)
+    (originalRegulatedGeneratorValue M ε f)
+    (originalRegulatedCutoffCorrectionValue M ε f)
+    (anticommutator_inner_split M ε f) (generator_inner_integrable M hε f)
+    (correction_inner_integrable M hε f)
 
 #check originalRegulatedAnticommutator_integral_split
 
@@ -148,18 +163,18 @@ theorem originalRegulatedGenerator_integral_re_le (M : AlgebraData 2) {ε : ℝ}
     (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)).re ≤
       8 * Real.sqrt (M.coreForm f * ‖originalReciprocalFullL2CLM hε (coreToL2 f)‖ ^ 2 / 28) +
       2 * Real.sqrt (8 / 28 : ℝ) * ‖originalReciprocalFullL2CLM hε (coreToL2 f)‖ ^ 2 := by
-  let g : ℂ := ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)
-  let c : ℂ := ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x)
+  let t : ℂ := corePairIntegral f (originalRegulatedAnticommutatorValue M ε f)
+  let g : ℂ := corePairIntegral f (originalRegulatedGeneratorValue M ε f)
+  let c : ℂ := corePairIntegral f (originalRegulatedCutoffCorrectionValue M ε f)
   let A : ℝ := ‖originalReciprocalFullL2CLM hε (coreToL2 f)‖ ^ 2
   let B : ℝ := 8 * Real.sqrt (M.coreForm f * A / 28)
   let D : ℝ := 2 * Real.sqrt (8 / 28 : ℝ) * A
-  have hre : (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)).re =
-      g.re + c.re :=
-    (congrArg Complex.re (originalRegulatedAnticommutator_integral_split M hε f)).trans
-      (Complex.add_re g c)
+  have hsplit : t = g + c := originalRegulatedAnticommutator_integral_split M hε f
+  have hre : t.re = g.re + c.re :=
+    (congrArg Complex.re hsplit).trans (Complex.add_re g c)
   have hsum : g.re + c.re ≤ B := by
     calc
-      g.re + c.re = _ := hre.symm
+      g.re + c.re = t.re := hre.symm
       _ = _ := originalRegulatedWeightedAnticommutator_diagonal_re M hε f
       _ ≤ B := originalRegulatedMixedChargeTau_le M hε f hiso
   have hc : |c.re| ≤ D := originalRegulatedCutoffCorrection_integral_abs_re_le M hε f hiso
