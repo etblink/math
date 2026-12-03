@@ -4,6 +4,8 @@
 
 ## December 2 housekeeping
 
+The research index and atlas guide now lead through [G18HBD45 R3](../computational/python-first-20261124/bfss-physical-implication/G18HBD45_R3_GREEN_QUALIFIED_2026_12_02.md). The [refreshed workflow and G18HBD log inventory](WORKFLOW_AND_G18HBD_LOG_INVENTORY_G18HBD45_R3_2026_12_02.json) records 63 manual-dispatch workflows and 107 distinct job-log blobs at the tested R3 commit. It also records the decoded qualification log added with the receipt.
+
 The [current roadmap](../../BFSS_ACTIVE_ROADMAP.md) leads with the qualified compact reduction, the regulated Hardy frontier through [G18HBD40 R2](../computational/python-first-20261124/bfss-physical-implication/G18HBD40_R2_GREEN_QUALIFIED_2026_12_02.md), and the next proof obligations. The [physical-existence atlas](knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) retains the detailed dependencies, receipts, and RED diagnoses. The [roadmap snapshot](https://github.com/etblink/math/blob/e3e16fff89321849272244c51b74b73e319446c3/BFSS_ACTIVE_ROADMAP.md) preserves the previous chronology.
 
 The [workflow and G18HBD log inventory](WORKFLOW_AND_G18HBD_LOG_INVENTORY_2026_12_02.json) pins exact retrieval paths, Git blobs, and byte sizes at `e3e16fff8932`. At that snapshot all 58 workflow trigger headers specify manual dispatch, and 93 distinct G18HBD job-log blobs total 32,645,519 bytes. The G18HBD40 qualification preserves its new decoded job log and links both its GREEN and R1 RED archives. The [November 28 scoped release](MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md) governs further proof gates.
