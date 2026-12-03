@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give the scoped status and evidence through G18HBD43 R1. The physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. The historical G18H and G18HB RED_BLOCKED records and the qualified W0C2B0N donor retain their recorded scope.",
+  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give the scoped status and evidence through G18HBD48 R1 and identify G18HBD49 R1 as a staged candidate. The physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. The historical G18H and G18HB RED_BLOCKED records and the qualified W0C2B0N donor retain their recorded scope.",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -3030,11 +3030,35 @@
       "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_GREEN_QUALIFIED_2026_12_03.md",
       "evidence_blob": "79554adbee720c6d11613f3bcbdc5f69868f879e",
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD49"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_SMOOTH_COLUMN_ORBIT_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "20dcc1da4a265168f6f7e11b26f0b5f17489e055",
       "run_id": 47060058545,
       "tested_commit": "86e01a32e9f50da5e41429dd1e6082e1e3fdd42a"
+    },
+    {
+      "id": "PE-G18HBD49",
+      "title": "Continuity and square integrability of the original pointwise Haar average",
+      "status": "STAGED",
+      "prerequisites": [
+        "PE-G18HBD48"
+      ],
+      "scope": "Check joint continuity in the paired rotation and bosonic coordinate, continuity of the pointwise normalized Haar average, and square integrability from a common support ball. Smoothness, equality of the resulting L² class with the qualified Haar average, physical gauge equivariance, and graph-norm approximation remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD49PointwiseHaarAverage.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD49OriginalPointwiseAverageMemLpAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD49.pairedSmoothColumnOrbit_jointContinuous",
+        "FCP.BFSSP3AuxHardyG18HBD49.pairedPointwiseColumnAverage_continuous",
+        "FCP.BFSSP3AuxHardyG18HBD49Independent.original_pointwise_column_average_memLp"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "7674066efe8d3a3b3d4162bdc836e1b6d448fe4d"
     }
   ],
   "source_blobs": {
@@ -3221,6 +3245,9 @@
     "lean/diagnostics/P3AuxHardyG18HBD48OriginalColumnOrbitSupportAudit.lean": "61571386a940cec8cd84ad47a6c9d54ce8d59dd1",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_SMOOTH_COLUMN_ORBIT_CONTRACT_2026_12_02.md": "20dcc1da4a265168f6f7e11b26f0b5f17489e055",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_GREEN_QUALIFIED_2026_12_03.md": "79554adbee720c6d11613f3bcbdc5f69868f879e",
-    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_original_job_144093034622.log": "7db16b67fed0b82d4bc35860308a4a2ad3b25e86"
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_original_job_144093034622.log": "7db16b67fed0b82d4bc35860308a4a2ad3b25e86",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD49PointwiseHaarAverage.lean": "36da199408475729599cf2c2e1222b6ca667d523",
+    "lean/diagnostics/P3AuxHardyG18HBD49OriginalPointwiseAverageMemLpAudit.lean": "c84be788f92d8eff44ac4745df1a849cafe480fa",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "7674066efe8d3a3b3d4162bdc836e1b6d448fe4d"
   }
 }
