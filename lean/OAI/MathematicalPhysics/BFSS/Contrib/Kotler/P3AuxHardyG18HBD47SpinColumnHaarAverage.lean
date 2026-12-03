@@ -115,8 +115,7 @@ theorem pairedSpinColumnAverage_intertwines (y : SpinIndex → FullL2 2)
   have hterm (b : SpinIndex) :
       Integrable (fun g => (↑(spinMatrix h b a) : ℂ) • pairedSpinColumnOrbit y g b)
         pairedRotationHaar :=
-    (continuous_const.smul (pairedSpinColumnOrbit_continuous y b)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
+    Integrable.smul (↑(spinMatrix h b a) : ℂ) (pairedSpinColumnOrbit_integrable y b)
   calc
     _ = ∫ g, pairedRotationAction h (pairedSpinColumnOrbit y g a) ∂pairedRotationHaar :=
       ((pairedRotationAction h).integral_comp_comm (pairedSpinColumnOrbit_integrable y a)).symm
