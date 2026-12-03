@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor 501b558bb83dcf0d36953712898d653817105432 HEAD
+            git merge-base --is-ancestor 9d29d66212dc9398c75b04302ea15f23fa416d41 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -542,9 +542,14 @@ jobs:
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD43_REGULATED_NINTH_AXIS_MOMENT_CONTRACT_2026_12_02.md": "15c8668076408bcbc34a3f098c5a2ae91a83a16c",
               ".github/workflows/bfss-g18hbd43-regulated-ninth-axis-moment-strict.yml": "58f20bbe9c0325c53d90f0cdadd404cf241c7ab4",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD43_R1_GREEN_QUALIFIED_2026_12_02.md": "18525fb8898b698573f00cb124bf43981c8af7c5",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean": "e57139bb2372947a5c9f532c02639fb196221c7d",
-              "lean/diagnostics/P3AuxHardyG18HBD44OriginalSpinFiniteTurnsAudit.lean": "cfbd271e96291b74bc904fe9d0fe6b1dc7889a87",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean": "1a8bc186f269ca52b7f7f8e6b8ea815b580e9ef1",
+              "lean/diagnostics/P3AuxHardyG18HBD44OriginalSpinFiniteTurnsAudit.lean": "a00e00ded283c442fd017f0f53591658ced097b2",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD44_SPIN_FINITE_TURNS_CONTRACT_2026_12_02.md": "246e03db31d1a2f4a50756dcca4647dfff885e97",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD44_R1_RED_DIAGNOSIS_2026_12_02.md": "b0a61c560e7f7febb42c0fd0635ce7c483884503",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD44_R2_SPIN_FINITE_TURNS_CONTRACT_2026_12_02.md": "ab7ac8f06ec4e87bc9938a152eb98cb3c35ef085",
+              "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD44_R1_RED_47015623640.zip": "1aa56fdf7f3a5d4a93063c6c8f5ccf411354ff44",
+              "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD44_R1_DEPENDENCIES_47015623640.zip": "3109edb12736333a87fbcbd00b1431e32bfa14d2",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD44_R1_original_job_143944285580.log": "28d405ef212d2fc17720f3c529fba3fb7279e54a",
           }
           assert s in pins and t in pins
           for p, expected in pins.items():

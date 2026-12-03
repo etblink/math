@@ -83,7 +83,7 @@ theorem realSpinPlaneRotation_pi_div_two_map (M : AlgebraData 2) (i : SpaceIndex
       Real.sqrt 2 / 2 * Real.sqrt 2 = Real.sqrt 2 ^ 2 / 2 := by ring
       _ = 1 := by norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   rw [spinRotation_trig M i hi, hangle, Real.cos_pi_div_four, Real.sin_pi_div_four, hs,
-    ← smul_add, quarterSpin, if_neg hi]
+    ← smul_add, quarterSpin, ite_eq_right hi]
   change complexify ((1 / Real.sqrt 2 : ℝ) • ((1 : GammaMatrix) + M.gamma i * M.gamma 8)) =
     (1 / Real.sqrt 2 : ℝ) • ((1 : CMat) + complexify (M.gamma i * M.gamma 8))
   rw [complexify_real_smul, map_add, map_one]

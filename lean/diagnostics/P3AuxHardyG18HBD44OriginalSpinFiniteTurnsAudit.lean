@@ -21,7 +21,7 @@ theorem original_paired_spin_quarter_turn (i : SpaceIndex) (hi : i ≠ 8) :
     (realSpinPlaneRotation pairedAlgebraData i (Real.pi / 2)).map Complex.ofReal =
       (1 / Real.sqrt 2 : ℝ) •
         ((1 : CMat) + (pairedAlgebraData.gamma i * pairedAlgebraData.gamma 8).map Complex.ofReal) := by
-  simpa only [quarterSpin, if_neg hi, halfSpin] using
+  simpa only [quarterSpin, ite_eq_right hi, halfSpin] using
     realSpinPlaneRotation_pi_div_two_map pairedAlgebraData i hi
 
 #print axioms original_paired_spin_quarter_turn
