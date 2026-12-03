@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            git merge-base --is-ancestor ab0f0105e27589cc2ddb075c4e39a5a60f6c3fe4 HEAD
+            git merge-base --is-ancestor 57a1ce5637427ebcddb72ad494e8548cda4f7457 HEAD
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -602,11 +602,16 @@ jobs:
               ".github/workflows/bfss-g18hbd48-smooth-column-orbit-strict.yml": "48d774c665de3a4358f0e56d371e8620a399b17d",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_GREEN_QUALIFIED_2026_12_03.md": "79554adbee720c6d11613f3bcbdc5f69868f879e",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD48_R1_original_job_144093034622.log": "7db16b67fed0b82d4bc35860308a4a2ad3b25e86",
-              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD49PointwiseHaarAverage.lean": "eca021e40e9d64981dace1436b47ea5cedac8eef",
+              "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD49PointwiseHaarAverage.lean": "7827bb040c23b9ef905cc5f720087db4d8e83a67",
               "lean/diagnostics/P3AuxHardyG18HBD49OriginalPointwiseAverageMemLpAudit.lean": "c84be788f92d8eff44ac4745df1a849cafe480fa",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "7674066efe8d3a3b3d4162bdc836e1b6d448fe4d",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R1_RED_DIAGNOSIS_2026_12_03.md": "613d02dff2d2de86200bf7506efdc4507f58c2c0",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R2_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "d506f835a8996c23f6b025732b5c545de1de1c88",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R2_RED_DIAGNOSIS_2026_12_03.md": "3512bae4163cbeb3c5ac2342e717e6297d6509d9",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R3_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "8e4c9dbb1c0e4151ad128d5f4b184f0491cc5718",
+              "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R2_original_job_144161433283.log": "6db57a3e15809e491ae422c1656c0fe58b1aa911",
+              "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R2_DEPENDENCIES_47080075457.zip": "f8b68360327778a676447e998d916e7680ec0247",
+              "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R2_RED_47080075457.zip": "11385d8871f16a988e54714963e27543cb9cd980",
               "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R1_original_job_144124286435.log": "b93e81c928d85862d99f4906ca659fa5a26d51b9",
               "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R1_DEPENDENCIES_47069291539.zip": "32c4f6b2613d3610d773b655768682bd03d1fc01",
               "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R1_RED_47069291539.zip": "db652ed45b70f849c65299d52171cd28a406ca38",
@@ -615,7 +620,7 @@ jobs:
           for p, expected in pins.items():
               got = subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()
               assert got == expected, ("FROZEN_SOURCE_DRIFT",p,got,expected)
-          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD48SmoothColumnOrbit","Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions"], ["pairedSmoothColumnOrbit_jointContinuous","pairedPointwiseColumnAverage_continuous"]),
+          expected = {s: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD48SmoothColumnOrbit","Mathlib.MeasureTheory.Integral.Bochner.Set"], ["pairedSmoothColumnOrbit_jointContinuous","pairedPointwiseColumnAverage_continuous"]),
                       t: (["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD49PointwiseHaarAverage"], ["original_pointwise_column_average_memLp"])}
           for p,(imports, roots) in expected.items():
               text=Path(p).read_text()
@@ -656,7 +661,7 @@ jobs:
           E="$RUNNER_TEMP/bfss-g18hbd49"
           source "$HOME/.elan/env"
           cd lean
-          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD48SmoothColumnOrbit @mathlib/+Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions 2>&1 | tee "$E/dependencies.log"
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD48SmoothColumnOrbit @mathlib/+Mathlib.MeasureTheory.Integral.Bochner.Set 2>&1 | tee "$E/dependencies.log"
           printf '%s\n' BFSS_G18HBD49_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
       - name: Save dependency evidence before checking G18HBD49

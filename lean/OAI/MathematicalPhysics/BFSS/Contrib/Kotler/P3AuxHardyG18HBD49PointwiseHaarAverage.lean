@@ -1,5 +1,5 @@
 import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD48SmoothColumnOrbit
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-! Continuity of the original smooth column orbit and its pointwise Haar integral. -/
 set_option autoImplicit false
@@ -52,17 +52,24 @@ private theorem pairedOrbital_uncurry_continuous :
 set_option maxHeartbeats 600000 in
 private theorem pairedAmbientCoreAction_uncurry_continuous (f : SmoothCore 2) :
     Continuous (fun p : RotationAmbient × Boson 2 => pairedAmbientCoreAction p.1 f p.2) := by
+  let args : RotationAmbient × Boson 2 → SpatialRotation × Boson 2 :=
+    fun p => (p.1.1, p.2)
+  let orbital : SpatialRotation × Boson 2 → Boson 2 :=
+    fun p => pairedAmbientOrbitalIsometry p.1 p.2
+  let fock : RotationAmbient × Boson 2 → (Fermion 2 →L[ℂ] Fermion 2) :=
+    fun p => (p.1.2.2 : Fermion 2 →L[ℂ] Fermion 2)
   have hSpatial : Continuous (fun g : RotationAmbient => g.1) := continuous_fst
-  have hOrbitalArgs : Continuous (fun p : RotationAmbient × Boson 2 => (p.1.1, p.2)) :=
-    (hSpatial.comp continuous_fst).prodMk continuous_snd
-  have hR : Continuous (fun p : RotationAmbient × Boson 2 =>
-      pairedAmbientOrbitalIsometry p.1.1 p.2) :=
-    pairedOrbital_uncurry_continuous.comp hOrbitalArgs
-  have hFock : Continuous (fun p : RotationAmbient × Boson 2 =>
-      (p.1.2.2 : Fermion 2 →L[ℂ] Fermion 2)) :=
+  have hArgs : Continuous args := (hSpatial.comp continuous_fst).prodMk continuous_snd
+  have hOrbital : Continuous orbital := pairedOrbital_uncurry_continuous
+  have hOrbitalAt : Continuous (orbital ∘ args) := hOrbital.comp hArgs
+  have hPull : Continuous ((f : Boson 2 → Fermion 2) ∘ (orbital ∘ args)) :=
+    f.continuous.comp hOrbitalAt
+  have hFock : Continuous fock :=
     continuous_subtype_val.comp (continuous_snd.comp (continuous_snd.comp continuous_fst))
   simp only [pairedAmbientCoreAction_apply]
-  exact hFock.clm_apply (f.continuous.comp hR)
+  change Continuous (fun p : RotationAmbient × Boson 2 =>
+    fock p (((f : Boson 2 → Fermion 2) ∘ (orbital ∘ args)) p))
+  exact hFock.clm_apply hPull
 
 theorem pairedSmoothColumnOrbit_jointContinuous (η : SpinIndex → SmoothCore 2) (a : SpinIndex) :
     Continuous (fun p : PairedRotationGroup × Boson 2 => pairedSmoothColumnOrbit η p.1 a p.2) := by
@@ -103,34 +110,22 @@ def pairedPointwiseColumnAverage (η : SpinIndex → SmoothCore 2) (a : SpinInde
 set_option maxHeartbeats 600000 in
 theorem pairedPointwiseColumnAverage_continuous (η : SpinIndex → SmoothCore 2) (a : SpinIndex) :
     Continuous (pairedPointwiseColumnAverage η a) := by
-  have hOrbit := pairedSmoothColumnOrbit_jointContinuous η a
-  have hSlice (X : Boson 2) : Continuous (fun g : PairedRotationGroup =>
-      pairedSmoothColumnOrbit η g a X) := by
-    have hConst : Continuous (fun _ : PairedRotationGroup => X) := continuous_const
-    have hPair : Continuous (fun g : PairedRotationGroup => (g, X)) :=
-      continuous_id.prodMk hConst
-    exact hOrbit.comp hPair
-  let F : Boson 2 → C(PairedRotationGroup, Fermion 2) := fun X =>
-    ⟨fun g => pairedSmoothColumnOrbit η g a X, hSlice X⟩
-  have hF : Continuous F := by
-    apply ContinuousMap.continuous_of_continuous_uncurry
-    change Continuous (fun p : Boson 2 × PairedRotationGroup => pairedSmoothColumnOrbit η p.2 a p.1)
-    have hSwap : Continuous (fun p : Boson 2 × PairedRotationGroup => (p.2, p.1)) :=
-      continuous_snd.prodMk continuous_fst
+  let orbit : PairedRotationGroup × Boson 2 → Fermion 2 :=
+    fun p => pairedSmoothColumnOrbit η p.1 a p.2
+  let swap : Boson 2 × PairedRotationGroup → PairedRotationGroup × Boson 2 :=
+    fun p => (p.2, p.1)
+  let integrand : Boson 2 → PairedRotationGroup → Fermion 2 :=
+    fun X g => orbit (swap (X, g))
+  have hOrbit : Continuous orbit := pairedSmoothColumnOrbit_jointContinuous η a
+  have hSwap : Continuous swap := continuous_snd.prodMk continuous_fst
+  have hUncurry : Continuous (Function.uncurry integrand) := by
+    change Continuous (orbit ∘ swap)
     exact hOrbit.comp hSwap
-  let J : C(PairedRotationGroup, Fermion 2) →L[ℂ] Lp (Fermion 2) 1 pairedRotationHaar :=
-    ContinuousMap.toLp 1 pairedRotationHaar ℂ
-  have hIntegral : Continuous (fun f : Lp (Fermion 2) 1 pairedRotationHaar =>
-      ∫ g, f g ∂pairedRotationHaar) := MeasureTheory.continuous_integral
-  have hInt : Continuous (fun X : Boson 2 => ∫ g, J (F X) g ∂pairedRotationHaar) :=
-    hIntegral.comp (J.continuous.comp hF)
-  have heq : (fun X : Boson 2 => ∫ g, J (F X) g ∂pairedRotationHaar) =
-      pairedPointwiseColumnAverage η a := by
-    funext X
-    apply integral_congr_ae
-    exact ContinuousMap.coeFn_toLp (p := 1) (𝕜 := ℂ) pairedRotationHaar (F X)
-  rw [← heq]
-  exact hInt
+  have hIntegral : Continuous (fun X : Boson 2 =>
+      ∫ g in (Set.univ : Set PairedRotationGroup), integrand X g ∂pairedRotationHaar) :=
+    continuous_parametric_integral_of_continuous (μ := pairedRotationHaar) hUncurry isCompact_univ
+  change Continuous (fun X : Boson 2 => ∫ g, integrand X g ∂pairedRotationHaar)
+  simpa only [Measure.restrict_univ] using hIntegral
 
 #print axioms pairedPointwiseColumnAverage_continuous
 
