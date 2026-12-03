@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give the scoped status and evidence through G18HBD49 R3. The physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. The historical G18H and G18HB RED_BLOCKED records and the qualified W0C2B0N donor retain their recorded scope.",
+  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give the scoped status and evidence through G18HBD49 R3 and identify G18HBD50 R1 as a staged candidate. The physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. The historical G18H and G18HB RED_BLOCKED records and the qualified W0C2B0N donor retain their recorded scope.",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -3056,7 +3056,9 @@
         "FCP.BFSSP3AuxHardyG18HBD49Independent.original_pointwise_column_average_memLp"
       ],
       "candidate_revision": "R3",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD50"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R3_POINTWISE_HAAR_AVERAGE_CONTRACT_2026_12_03.md",
       "candidate_contract_blob": "8e4c9dbb1c0e4151ad128d5f4b184f0491cc5718",
       "red_history": [
@@ -3087,6 +3089,28 @@
       "evidence_blob": "2dc2aea9d908b916ad4741c19e97e9553cb777c4",
       "run_id": 47140800299,
       "tested_commit": "b2acf17c38701ffdeb7996b5450d5a936397befa"
+    },
+    {
+      "id": "PE-G18HBD50",
+      "title": "Identification of the pointwise Haar average in original full L²",
+      "status": "STAGED",
+      "prerequisites": [
+        "PE-G18HBD49"
+      ],
+      "scope": "Use compact support and Fubini to identify the pointwise Haar average almost everywhere with the qualified Hilbert-space average. The independent consumer checks equality as elements of the original L² space. Smoothness, physical gauge equivariance and graph-norm approximation remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD50PointwiseHaarL2.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD50OriginalPointwiseHaarL2Audit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD50.pairedSmoothColumnOrbit_coreToL2_integrable",
+        "FCP.BFSSP3AuxHardyG18HBD50.pairedSpinColumnAverage_ae_eq_pointwise",
+        "FCP.BFSSP3AuxHardyG18HBD50Independent.original_pointwise_column_average_toLp_eq"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD50_POINTWISE_HAAR_L2_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "f54d2df191aa35aff399348e51b959a1a31a4be3"
     }
   ],
   "source_blobs": {
@@ -3291,6 +3315,9 @@
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R3_GREEN_47140800299.zip": "8b23473547265472f2c7e620a02626f849881727",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD49_R3_DEPENDENCIES_47140800299.zip": "f3e2f2fb4db6a43472c9ff959cc7708fa34496ab",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD49_R3_GREEN_QUALIFIED_2026_12_03.md": "2dc2aea9d908b916ad4741c19e97e9553cb777c4",
-    ".github/workflows/bfss-g18hbd49-pointwise-haar-average-strict.yml": "00c0a3c7e3bb0264ba80182be9fe20fbddb5c6c9"
+    ".github/workflows/bfss-g18hbd49-pointwise-haar-average-strict.yml": "00c0a3c7e3bb0264ba80182be9fe20fbddb5c6c9",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD50PointwiseHaarL2.lean": "3a5fa5cb33ec79871a2f7ad9c29be0993cd7184b",
+    "lean/diagnostics/P3AuxHardyG18HBD50OriginalPointwiseHaarL2Audit.lean": "d46227a622ea4ac51d55638c4d57e6520bcc63ca",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD50_POINTWISE_HAAR_L2_CONTRACT_2026_12_03.md": "f54d2df191aa35aff399348e51b959a1a31a4be3"
   }
 }
