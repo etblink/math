@@ -109,7 +109,7 @@ theorem pairedSmoothColumn_quarter_turn (η : SpinIndex → SmoothCore 2)
       (↑(realSpinPlaneRotation pairedAlgebraData i (Real.pi / 2) b a) : ℂ) =
         quarterSpin pairedAlgebraData i b a :=
     congrArg (fun A : Matrix SpinIndex SpinIndex ℂ => A b a)
-      (realSpinPlaneRotation_pi_div_two pairedAlgebraData i hi)
+      (FCP.BFSSP3AuxHardyG18HBD44.realSpinPlaneRotation_pi_div_two_map pairedAlgebraData i hi)
   calc
     quarterFiber pairedAlgebraData i (η a (quarterSpatial i X)) =
         planeFiber pairedAlgebraData i (Real.pi / 2) (η a (orbitalPlaneIsometry i (Real.pi / 2) X)) :=
