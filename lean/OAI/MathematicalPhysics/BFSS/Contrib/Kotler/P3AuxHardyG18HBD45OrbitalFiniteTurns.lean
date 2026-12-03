@@ -42,7 +42,8 @@ private theorem exp_on_plane {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [A
       rw [smul_mul_assoc, mul_smul_comm, smul_smul]
     rw [Complex.mul_re, Complex.mul_im, sub_smul, add_smul]
     simp only [add_mul, mul_add, scaled_mul, hPP, hPJ, hJP, hJJ, hQQ,
-      hQP, hPQ, hQJ, hJQ, smul_zero, smul_neg, add_zero, zero_add, sub_eq_add_neg] <;> abel
+      hQP, hPQ, hQJ, hJQ, smul_zero, smul_neg, add_zero, zero_add, sub_eq_add_neg]
+    abel
   let F : (ℝ × ℂ) →ₐ[ℝ] A := AlgHom.ofLinearMap L hOne hMul
   have hF (x : ℝ × ℂ) : F x = x.1 • Q + x.2.re • P + x.2.im • J := hL x
   have hContinuous : Continuous F := by
@@ -86,7 +87,8 @@ private theorem plane_products (i : SpaceIndex) (hi : i ≠ 8) :
   · simp [planeProjection, realSpatialPlaneGenerator, add_mul, mul_sub, hi, Ne.symm hi]
   · simp [planeProjection, realSpatialPlaneGenerator, sub_mul, mul_add, hi, Ne.symm hi]
     abel
-  · simp [planeProjection, realSpatialPlaneGenerator, sub_mul, mul_sub, hi, Ne.symm hi] <;> abel
+  · simp [planeProjection, realSpatialPlaneGenerator, sub_mul, mul_sub, hi, Ne.symm hi]
+    abel
 
 private theorem rotation_trig (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ) :
     realSpatialPlaneRotation i t =
