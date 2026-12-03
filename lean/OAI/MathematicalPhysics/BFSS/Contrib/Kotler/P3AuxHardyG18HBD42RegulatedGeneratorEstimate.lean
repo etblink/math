@@ -122,18 +122,23 @@ private theorem integral_scalar_split (u v w : Boson 2 → ℂ)
 
 #check integral_scalar_split
 
+set_option maxHeartbeats 50000 in
 /-- Split the exact complex weighted anticommutator integral into its two integrable terms. -/
 theorem originalRegulatedAnticommutator_integral_split (M : AlgebraData 2) {ε : ℝ}
     (hε : 0 < ε) (f : SmoothCore 2) :
     (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)) =
       (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)) +
-      ∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x) :=
-  integral_scalar_split
-    (fun x => inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x))
-    (fun x => inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x))
-    (fun x => inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x))
-    (anticommutator_inner_split M ε f) (generator_inner_integrable M hε f)
-    (correction_inner_integrable M hε f)
+      (∫ x : Boson 2, inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x)) := by
+  let u : Boson 2 → ℂ := fun x => inner ℂ (f x) (originalRegulatedAnticommutatorValue M ε f x)
+  let v : Boson 2 → ℂ := fun x => inner ℂ (f x) (originalRegulatedGeneratorValue M ε f x)
+  let w : Boson 2 → ℂ := fun x => inner ℂ (f x) (originalRegulatedCutoffCorrectionValue M ε f x)
+  change (∫ x, u x) = (∫ x, v x) + (∫ x, w x)
+  have hs : ∀ x : Boson 2, u x = v x + w x := anticommutator_inner_split M ε f
+  have hv : Integrable v := generator_inner_integrable M hε f
+  have hw : Integrable w := correction_inner_integrable M hε f
+  exact integral_scalar_split u v w hs hv hw
+
+#check originalRegulatedAnticommutator_integral_split
 
 #print axioms originalRegulatedAnticommutator_integral_split
 
