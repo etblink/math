@@ -2156,7 +2156,8 @@
         "PE-G18HBD47",
         "PE-G18HBD48",
         "PE-G18HBD52",
-        "PE-G18HBD54"
+        "PE-G18HBD54",
+        "PE-G18HBD56"
       ],
       "red_history": [
         {
@@ -3287,7 +3288,8 @@
       ],
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18HBD55"
+        "PE-G18HBD55",
+        "PE-G18HBD56"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R2_COMPACT_JOINT_GRAPH_ACTION_CONTRACT_2026_12_03.md",
       "candidate_contract_blob": "9901cab4e02d0e51a8eace04bec53c1ddbe33e1d",
@@ -3312,12 +3314,12 @@
     {
       "id": "PE-G18HBD55",
       "title": "Haar average of the original compactly rotated joint graph columns",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD47",
         "PE-G18HBD54"
       ],
-      "scope": "The candidate integrates original joint graph pairs with the inverse spin action on the outer columns. The average remains in the graph and its first projection equals the existing full-L² spin-column average. Graph norm convergence and literal smooth representative output identification remain open.",
+      "scope": "Haar integration of the rotated joint graph pairs preserves the original minimal closed graph. Its first projection equals the existing full-L² spin-column average. Quantitative convergence and output identification remain open.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD55JointGraphHaarAverage.lean",
         "lean/diagnostics/P3AuxHardyG18HBD55OriginalJointGraphHaarAverageAudit.lean"
@@ -3329,9 +3331,38 @@
         "FCP.BFSSP3AuxHardyG18HBD55Independent.original_spin_average_joint_graph_pair"
       ],
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD56"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_JOINT_GRAPH_HAAR_AVERAGE_CONTRACT_2026_12_03.md",
-      "candidate_contract_blob": "957c885ac24b619258ed78a03db633ce17782454"
+      "candidate_contract_blob": "957c885ac24b619258ed78a03db633ce17782454",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_GREEN_QUALIFIED_2026_12_03.md",
+      "evidence_blob": "71df5f654ea2b1d23673a983e541a9a874ebac9c",
+      "run_id": 47243043370,
+      "tested_commit": "1e969d54eacb29f5e15247f191e7f6dc16023912"
+    },
+    {
+      "id": "PE-G18HBD56",
+      "title": "Uniform stability estimate for the original joint graph Haar average",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [
+        "PE-G18HBD32",
+        "PE-G18HBD54",
+        "PE-G18HBD55"
+      ],
+      "scope": "The candidate bounds the distance of two original joint graph averages by 256 times the maximum seed distance. The independent consumer checks both input and every charge output. Strict qualification and literal smooth output identification remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD56JointGraphHaarEstimate.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD56OriginalJointGraphHaarEstimateAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD56.pairedGraphColumnAverage_dist_le",
+        "FCP.BFSSP3AuxHardyG18HBD56Independent.original_graph_average_input_and_outputs_dist_le"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD56_R1_JOINT_GRAPH_HAAR_ESTIMATE_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "8f30f9636a49a89042c58fe8c6ac7c9a4fb0e93a"
     }
   ],
   "source_blobs": {
@@ -3603,6 +3634,13 @@
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R2_GREEN_QUALIFIED_2026_12_03.md": "e931c53dae3d8f8aed90bfc43d013ff189b83f65",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_JOINT_GRAPH_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "957c885ac24b619258ed78a03db633ce17782454",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R2_GREEN_47236210616.zip": "b492360a3e356872e424fe78d241ab89e8c6d435",
-    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R2_DEPENDENCIES_47236210616.zip": "158341ffc7c8c76b680c29351d84f498c512479f"
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R2_DEPENDENCIES_47236210616.zip": "158341ffc7c8c76b680c29351d84f498c512479f",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD56JointGraphHaarEstimate.lean": "a8e8747f015ea1b4277669c8f942fa4742fbb8d9",
+    "lean/diagnostics/P3AuxHardyG18HBD56OriginalJointGraphHaarEstimateAudit.lean": "914e1649e56baaf1f19bd28f2a7652c8c314a21a",
+    ".github/workflows/bfss-g18hbd56-joint-graph-haar-estimate-strict.yml": "6f6c81ebfd27dc3761c696b3e3521b647119edcf",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_GREEN_QUALIFIED_2026_12_03.md": "71df5f654ea2b1d23673a983e541a9a874ebac9c",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD56_R1_JOINT_GRAPH_HAAR_ESTIMATE_CONTRACT_2026_12_03.md": "8f30f9636a49a89042c58fe8c6ac7c9a4fb0e93a",
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD55_R1_GREEN_47243043370.zip": "8f2740b661c0c6236385720b8319c990ea1bf531",
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD55_R1_DEPENDENCIES_47243043370.zip": "d596dedb994e7a500e22f996e0864c6ee8950e01"
   }
 }
