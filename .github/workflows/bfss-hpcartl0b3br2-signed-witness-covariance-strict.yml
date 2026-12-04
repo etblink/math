@@ -1,0 +1,194 @@
+name: BFSS HPC ART-L0B3B R2 original signed witness covariance strict
+
+'on':
+  push:
+    branches:
+      - research/hopf-persistence-conjecture-20261203
+    paths:
+      - .github/workflows/bfss-hpcartl0b3br2-signed-witness-covariance-strict.yml
+      - lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean
+      - lean/diagnostics/HPCARTL0B3BR2OriginalSignedWitnessCovarianceAudit.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-hpcartl0b3br2-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  artl0a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Frozen original-source preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3br2"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/research/hopf-persistence-conjecture-20261203
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            git merge-base --is-ancestor cda59eb0440f3f86faa191bf631b72fbf58e9e15 HEAD
+            git diff --exit-code cda59eb0440f3f86faa191bf631b72fbf58e9e15 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean' \
+              ':(exclude)lean/diagnostics/HPCARTL0B3BR2OriginalSignedWitnessCovarianceAudit.lean'
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          base = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/"
+          files = {
+              base+"HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean": "176f91999ca1fccd52934ea94e27595039a76ae7",
+              "lean/diagnostics/HPCARTL0B3BR2OriginalSignedWitnessCovarianceAudit.lean": "709799876cce281398b080cb1820979ede9761e0",
+              base+"HPCARTL0B3BOriginalSignedWitnessCovariance.lean": "e74210c4418acf9f806505f369d0967f0b69963b",
+              "lean/diagnostics/HPCARTL0B3BOriginalSignedWitnessCovarianceAudit.lean": "0d272fcd0fc1f931ccd4dd6303046dfadcd6e47d",
+              base+"HPCARTL0B3AR3OriginalPlaneColorSum.lean": "d49e8238115f221cf68d94e95c83661e82e6ab78",
+              "lean/diagnostics/HPCARTL0B3AR3OriginalPlaneColorSumAudit.lean": "2159b6fe9b981b594ea3e69580640ed867f1c890",
+              base+"HPCARTL0B3AR2OriginalPlaneColorSum.lean": "ee90773a580c2c86e1941b5ba966381e2c7eddac",
+              "lean/diagnostics/HPCARTL0B3AR2OriginalPlaneColorSumAudit.lean": "d2f31d6bfa85bf1d40e8ad030a96a8a6aa4e5a54",
+              "lean/diagnostics/HPCARTL0B3ARotatedAxisDiagnostic.lean": "2180cfaadbc38c018c76a0320b0a872589146ec2",
+              "lean/diagnostics/HPCARTL0B3AAxisBoundaryDiagnostic.lean": "fb015ab20346c4b727de4d0a46f3901d5cd789b6",
+              base+"C48C1A1c0OriginalS1JAxisGammaColorSum.lean": "27d5b3f9da9f0253ce29aa17495cb26c85a63b00",
+              base+"HPCARTL0B3AOriginalPlaneColorSum.lean": "00acc3a5ddfe6160933304e6feb0b83f1f0a4580",
+              "lean/diagnostics/HPCARTL0B3AOriginalPlaneColorSumAudit.lean": "eec89dfbbe7798198b18f46fa1c5aa46ccd03a3f",
+              base+"C48C1A1aOriginalGaugeFockMajoranaAxisCovariance.lean": "e04fafcb831df875623c744e015adfa6f078bc9a",
+              base+"HPCARTL0B2BOriginalEpsilonPairCovariance.lean": "49bc613a6570877993a95cb1324b02422ce4dcc8",
+              "lean/diagnostics/HPCARTL0B2BOriginalEpsilonPairCovarianceAudit.lean": "0a65f485a1d1af05ff259074d857ad476fb68dab",
+              base+"HPCARTL0B2AR2OriginalSignedColorCovariance.lean": "a7d133a48d858110d9c4b2c9cbc91d801e38cd8e",
+              "lean/diagnostics/HPCARTL0B2AR3OriginalSignedColorCovarianceAudit.lean": "6d2699c36ef6f41a9c8ebaf5a01201215225dda2",
+              "lean/diagnostics/HPCARTL0B2AR2OriginalSignedColorCovarianceAudit.lean": "3c5ff17dffd5d863ac23539d8d3c40a7a99fe0e5",
+              base+"HPCARTL0B1R2OriginalPlaneAxisCovariance.lean": "dd80de0450edc61405931411812676546ddc80b9",
+              "lean/diagnostics/HPCARTL0B1R2OriginalPlaneAxisCovarianceAudit.lean": "8c14ded857d09ab2491274c8b87df29ee54b6ced",
+              base+"IBIG0B1NativeDetOne.lean": "0b82625932304f9e03f07850cef674689475fc09",
+              base+"IBIG0B1SourceColumnsTriple.lean": "7022f0759fd761791132857e8c07bf8b442d9c43",
+              base+"SU2ColorCrossProbe.lean": "209b3808222730ca5e817d83ed32253a67513f7f",
+              base+"OperatorDependencies/SU2BFSSG3AAdjointColorRepresentationProbe.lean": "553869f1287c64893398c3b79c04fe010023bd08",
+              base+"HPCARTL0AR6IR2OriginalPlaneInvolution.lean": "11b4b30ea7e1257c3d4d5ba39496e57d723a3988",
+              "lean/diagnostics/HPCARTL0AR6IR2OriginalPlaneInvolutionAudit.lean": "21fe8b612c2686d0af6d14c175fcc449d89b316c",
+              base+"C48C1A1d0OriginalGaugeUnitaryS1JAxisIntertwiner.lean": "4d418ade58f8c3c1d998f623f5a5697723cb3d29",
+              base+"OperatorDependencies/SU2BFSSG4EFermionHilbertUnitaryProbe.lean": "7247844122ab870d31e92903db4c2ab561f98112",
+              base+"HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean": "4537f020949ab47810755cbe3c4e1543d8d3b543",
+              "lean/diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean": "4d662f40069e935273622680d42dc9e25c39e3c7",
+              base+"HPCARTL0AR6POriginalPlanePolarization.lean": "cb23a117d534925c11099db39489052d4fa8db3f",
+              "lean/diagnostics/HPCARTL0AR6POriginalPlanePolarizationAudit.lean": "5e8cb65c6f9e275aef09d6fb2bca9bb52a5edbe3",
+              base+"SU2BFSSSource48FockGammaSelfAdjointProbe.lean": "98889cb8607ccc64091165fbca585acb898b9ddc",
+              base+"SU2BFSSSource48AllVectorFockCliffordSquareProbe.lean": "86436ee9a4f3b097bc9cbc4521d5fc582dbd7feb",
+          }
+          for p,sha in files.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==sha,p
+          for p in list(files)[:2]:
+              t=Path(p).read_text()
+              assert "set_option autoImplicit false" in t and "set_option warningAsError true" in t
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b",t)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("HPC_ART_L0B3BR2_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean lean/diagnostics/HPCARTL0B3BR2OriginalSignedWitnessCovarianceAudit.lean .github/workflows/bfss-hpcartl0b3br2-signed-witness-covariance-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3br2"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+
+      - name: Build exact imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3br2"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.HPCARTL0B3AR3OriginalPlaneColorSum \
+            2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' HPC_ART_L0B3BR2_DEPENDENCIES_READY > "$E/dependency-status.txt"
+
+      - name: Save dependency evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: hpcartl0b3br2-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-hpcartl0b3br2/
+          retention-days: 30
+
+      - name: Compile native source
+        shell: bash
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3br2"
+          source "$HOME/.elan/env"
+          cd lean
+          src="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean"
+          obj=".lake/build/lib/lean/${src%.lean}.olean"
+          test ! -e "$obj"
+          mkdir -p "$(dirname "$obj")"
+          status=0
+          timeout --kill-after=10s 300s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$obj" "$src" 2>&1 | tee "$E/native.log" || status=$?
+          echo "native_exit=$status" > "$E/native-status.txt"
+          test "$status" -eq 0
+          test -s "$obj"
+          sha256sum "$obj" > "$E/native-olean-sha256.txt"
+
+      - name: Independent consumer and strict axioms
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3br2"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 420s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true diagnostics/HPCARTL0B3BR2OriginalSignedWitnessCovarianceAudit.lean 2>&1 | tee "$E/consumer.log"
+          python3 - <<'PY' | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-hpcartl0b3br2"
+          assert (e/"native-status.txt").read_text().strip()=="native_exit=0"
+          assert (e/"dependency-status.txt").read_text().strip()=="HPC_ART_L0B3BR2_DEPENDENCIES_READY"
+          roots={
+              "native.log":["FCP.BFSSHPCARTL0B3BR2."+n for n in ["fourColor_sum_swap","signedPair_eval_contract","originalEpsilonPair_complex","orderedWitness_eval","orderedWitness_transport_eval","rotatedOrderedWitness_eval","rotatedOrderedWitness_eval_contract","orderedWitness_forward","originalOrderedWitness_covariant","sourceSignedWitness_eval","colorVector_combine_eval","originalSignedWitness_covariant"]],
+              "consumer.log":["FCP.BFSSHPCARTL0B3BR2Independent."+n for n in ["signedWitness_normalization","signedWitness_color_two_covariant"]]
+          }
+          for f,ns in roots.items():
+              log=(e/f).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(f,bad)
+              for n in ns:
+                  reports=re.findall(re.escape("'"+n+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
+                  assert len(reports)==1,(n,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"},n
+          print("HPC_ART_L0B3BR2_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hpcartl0b3br2-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-hpcartl0b3br2/
+          if-no-files-found: warn
+          retention-days: 30
