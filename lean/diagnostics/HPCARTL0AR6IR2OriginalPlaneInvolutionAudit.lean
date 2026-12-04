@@ -4,13 +4,13 @@ set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 250000
 
-namespace FCP.BFSSHPCARTL0AR6IR2R2Independent
+namespace FCP.BFSSHPCARTL0AR6IR2Independent
 noncomputable section
 
 open OAI.BFSSQuantum
 open FCP.BFSSS1V0
 open FCP.BFSSHPCARTL0AR6S
-open FCP.BFSSHPCARTL0AR6IR2R2
+open FCP.BFSSHPCARTL0AR6IR2
 
 private abbrev Op := Fermion 2 →L[ℂ] Fermion 2
 
@@ -26,4 +26,4 @@ theorem originalPlaneWitness_star_mul_self (v w : Source48Vector)
 #print axioms originalPlaneWitness_star_mul_self
 
 end
-end FCP.BFSSHPCARTL0AR6IR2R2Independent
+end FCP.BFSSHPCARTL0AR6IR2Independent
