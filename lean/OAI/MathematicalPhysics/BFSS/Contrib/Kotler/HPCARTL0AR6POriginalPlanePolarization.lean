@@ -46,9 +46,9 @@ theorem operatorPair_anticommute (a b : Op)
 
 #print axioms operatorPair_anticommute
 
+set_option maxRecDepth 2048 in
 /-- Single original-source binding. No generic ring instance
 inference and no nested source-expression normalization. -/
-set_option maxRecDepth 2048 in
 theorem originalPlane_pair_anticommute (v w : Source48Vector)
     (hv : source48Quadratic v = 1) (hw : source48Quadratic w = 1)
     (hvw : source48Quadratic (v + w) = 2) :
