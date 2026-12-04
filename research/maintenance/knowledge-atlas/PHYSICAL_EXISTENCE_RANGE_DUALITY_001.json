@@ -2996,7 +2996,8 @@
       "evidence_blob": "a45cd2e361bb77f690aa508b69bddaabc9204408",
       "candidate_revision": "R2",
       "dependents": [
-        "PE-G18HBD48"
+        "PE-G18HBD48",
+        "PE-G18HBD55"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD47_R2_SPIN_COLUMN_HAAR_AVERAGE_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "2e3131dfa1761083b908479e791baacdb0688c24",
@@ -3266,14 +3267,14 @@
     {
       "id": "PE-G18HBD54",
       "title": "Compact paired rotation action on the original closed joint graph",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD27",
         "PE-G18HBD31",
         "PE-G18HBD32",
         "PE-G18HBD34"
       ],
-      "scope": "Acts by the original full-L² rotation on the input and by the original spin matrix on the row of rotated charge outputs. The candidate extends plane-word preservation to the exact compact group. The independent consumer checks the explicit rotated graph pair. Haar integration and graph convergence remain open.",
+      "scope": "The compact paired rotation action transforms the original full-L² input and all sixteen charge outputs. The original minimal closed joint graph is invariant; the independent consumer checks the explicit pair. Haar integration and convergence remain open.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean",
         "lean/diagnostics/P3AuxHardyG18HBD54OriginalCompactJointGraphActionAudit.lean"
@@ -3285,7 +3286,9 @@
         "FCP.BFSSP3AuxHardyG18HBD54Independent.original_compact_rotated_joint_graph_mem"
       ],
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD55"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R2_COMPACT_JOINT_GRAPH_ACTION_CONTRACT_2026_12_03.md",
       "candidate_contract_blob": "9901cab4e02d0e51a8eace04bec53c1ddbe33e1d",
       "red_history": [
@@ -3300,7 +3303,35 @@
           "workflow_blob": "67f81cc73eeba6a59307dece04f7c0c3489d08a2",
           "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R1_RED_DIAGNOSIS_2026_12_03.md"
         }
-      ]
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R2_GREEN_QUALIFIED_2026_12_03.md",
+      "evidence_blob": "e931c53dae3d8f8aed90bfc43d013ff189b83f65",
+      "run_id": 47236210616,
+      "tested_commit": "466dffc80bc6a06d37a811b725fc8828ea012986"
+    },
+    {
+      "id": "PE-G18HBD55",
+      "title": "Haar average of the original compactly rotated joint graph columns",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [
+        "PE-G18HBD47",
+        "PE-G18HBD54"
+      ],
+      "scope": "The candidate integrates original joint graph pairs with the inverse spin action on the outer columns. The average remains in the graph and its first projection equals the existing full-L² spin-column average. Graph norm convergence and literal smooth representative output identification remain open.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD55JointGraphHaarAverage.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD55OriginalJointGraphHaarAverageAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD55.pairedGraphColumnOrbit_integrable",
+        "FCP.BFSSP3AuxHardyG18HBD55.pairedGraphColumnAverage_fst",
+        "FCP.BFSSP3AuxHardyG18HBD55.pairedGraphColumnAverage_mem_physicalClosedGraph",
+        "FCP.BFSSP3AuxHardyG18HBD55Independent.original_spin_average_joint_graph_pair"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_JOINT_GRAPH_HAAR_AVERAGE_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "957c885ac24b619258ed78a03db633ce17782454"
     }
   ],
   "source_blobs": {
@@ -3565,6 +3596,13 @@
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R1_RED_DIAGNOSIS_2026_12_03.md": "628bb2e2d8e604e7ca6504d1a943f46a3a0a9e68",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R2_COMPACT_JOINT_GRAPH_ACTION_CONTRACT_2026_12_03.md": "9901cab4e02d0e51a8eace04bec53c1ddbe33e1d",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R1_RED_47225674071.zip": "98fdcd68c21d01855ec30427f313c5fa80b77adc",
-    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R1_DEPENDENCIES_47225674071.zip": "2565136dce50d526e4ef0232147ef12e2d498bb1"
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R1_DEPENDENCIES_47225674071.zip": "2565136dce50d526e4ef0232147ef12e2d498bb1",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD55JointGraphHaarAverage.lean": "037878839cc8f57a742f8065d20bf5f23ac4b005",
+    "lean/diagnostics/P3AuxHardyG18HBD55OriginalJointGraphHaarAverageAudit.lean": "38bdfc65654c41b24138a046d55a1afcb8111522",
+    ".github/workflows/bfss-g18hbd55-joint-graph-haar-average-strict.yml": "1e2c7e948011129b15f1ea680c8bfc6ac75a7044",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD54_R2_GREEN_QUALIFIED_2026_12_03.md": "e931c53dae3d8f8aed90bfc43d013ff189b83f65",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_JOINT_GRAPH_HAAR_AVERAGE_CONTRACT_2026_12_03.md": "957c885ac24b619258ed78a03db633ce17782454",
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R2_GREEN_47236210616.zip": "b492360a3e356872e424fe78d241ab89e8c6d435",
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD54_R2_DEPENDENCIES_47236210616.zip": "158341ffc7c8c76b680c29351d84f498c512479f"
   }
 }
