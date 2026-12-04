@@ -43,8 +43,8 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = d7caef7c092ffa811c9f54a5c2cfaeb515b9e28d
-            git diff --exit-code aa39b5566cc73846ee79c40df75f12ca7ca841d0 HEAD -- lean \
+            test "$(git rev-parse HEAD^)" = 404031fb2449bff1608f28760ce231c0b0d49f5c
+            git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD54OriginalCompactJointGraphActionAudit.lean'
             python3 - <<'PY'
@@ -53,7 +53,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD54CompactJointGraphAction.lean'
           audit = os.environ["G18HBD54_CONSUMER"]
           expected = {
-              native: ('b6f6a5b97f7433af6f9d0513543274a4eac18eda', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD27PairedPhysicalClosedGraphTransport','OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD34FixedSecondChargeSpinColumn'], ['pairedRotationGraphAction_continuous', 'pairedRotationGraphAction_mul', 'pairedRotationGraphAction_mem_physicalClosedGraph']),
+              native: ('33d3e95fdf521760d2cc82a1d8d9588d7d792889', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD27PairedPhysicalClosedGraphTransport','OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD34FixedSecondChargeSpinColumn'], ['pairedRotationGraphAction_continuous', 'pairedRotationGraphAction_mul', 'pairedRotationGraphAction_mem_physicalClosedGraph']),
               audit: ('8310f5fb7362ebca22fecb66d678ec8092333ba6', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD54CompactJointGraphAction'], ['original_compact_rotated_joint_graph_mem']),
           }
           for path, (pin, imports, roots) in expected.items():

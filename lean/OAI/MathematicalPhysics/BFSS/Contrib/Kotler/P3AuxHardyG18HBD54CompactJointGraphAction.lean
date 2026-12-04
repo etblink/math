@@ -13,7 +13,7 @@ open FCP.BFSSSU2GaugeG1A FCP.BFSSSU2GaugeG4J
 open FCP.BFSSSU2PhysicalDomainL6H5E8AP FCP.BFSSSU2PhysicalDomainL6H5E8AU
 open FCP.BFSSP3AuxHardyG18HBD20 FCP.BFSSP3AuxHardyG18HBD21
 open FCP.BFSSP3AuxHardyG18HBD22 FCP.BFSSP3AuxHardyG18HBD27
-open FCP.BFSSP3AuxHardyG18HBD31 FCP.BFSSP3AuxHardyG18HBD32
+open FCP.BFSSP3AuxHardyG18HBD30 FCP.BFSSP3AuxHardyG18HBD31 FCP.BFSSP3AuxHardyG18HBD32
 open FCP.BFSSP3AuxHardyG18HBD34
 open scoped BigOperators Matrix.Norms.L2Operator
 
@@ -94,43 +94,61 @@ private theorem graphAction_inv_generator (i : RotationIndex) (t : ℝ) (p : Pai
   simp only [pairedRotationGraphAction, pairedPlaneGraphPullback, rotationL2_inv_generator, spin_inv]
   rfl
 
-local notation "G₀" => originalMinimalClosedGraph pairedAlgebraData pairedGaugeData
-
-private theorem graphAction_word_mem {p : PairedGraphCarrier} (hp : p ∈ G₀)
-    (w : List PairedPlaneStep) : pairedRotationGraphAction (pairedRotationWord w) p ∈ G₀ := by
+private theorem graphAction_word_mem (S : Set PairedGraphCarrier)
+    (hPush : ∀ (i : RotationIndex) (t : ℝ), Set.MapsTo (pairedPlaneGraphPushforward i.val t) S S)
+    (hPull : ∀ (i : RotationIndex) (t : ℝ), Set.MapsTo (pairedPlaneGraphPullback i.val t) S S)
+    (p : PairedGraphCarrier) (hp : p ∈ S)
+    (w : List PairedPlaneStep) : pairedRotationGraphAction (pairedRotationWord w) p ∈ S := by
   induction w with
   | nil =>
-    change pairedRotationGraphAction 1 p ∈ G₀
+    change pairedRotationGraphAction 1 p ∈ S
     rw [graphAction_one]
     exact hp
   | cons s w ih =>
     obtain ⟨i, t, inverse⟩ := s
     cases inverse
     · change pairedRotationGraphAction (pairedRotationGenerator (i, t) * pairedRotationWord w)
-        p ∈ G₀
+        p ∈ S
       rw [pairedRotationGraphAction_mul, graphAction_generator]
-      exact pairedPlaneGraphPushforward_mem_physicalClosedGraph i.val i.property t ih
+      exact hPush i t ih
     · change pairedRotationGraphAction ((pairedRotationGenerator (i, t))⁻¹ * pairedRotationWord w)
-        p ∈ G₀
+        p ∈ S
       rw [pairedRotationGraphAction_mul, graphAction_inv_generator]
-      exact pairedPlaneGraphPullback_mem_physicalClosedGraph i.val i.property t ih
+      exact hPull i t ih
 
 private theorem originalGraph_isClosed {N : ℕ} (M : AlgebraData N) (G : M.GaugeData) :
     IsClosed (originalMinimalClosedGraph M G : Set (FullL2 N × (SpinIndex → FullL2 N))) := by
   rw [originalMinimalClosedGraph_set_eq M G]
   exact isClosed_closure
 
+private theorem mem_of_continuous_word_orbit {X : Type*} [TopologicalSpace X]
+    (S : Set X) (hS : IsClosed S) (orbit : RotationAmbient → X) (hOrbit : Continuous orbit)
+    (hWords : ∀ w : List PairedPlaneStep, orbit (pairedRotationWord w) ∈ S)
+    (g : pairedCompactRotationGroup) : orbit (g : RotationAmbient) ∈ S := by
+  have hRange : Set.range (fun w : List PairedPlaneStep => orbit (pairedRotationWord w)) ⊆ S := by
+    rintro _ ⟨w, rfl⟩
+    exact hWords w
+  exact closure_minimal hRange hS (pairedCompactRotation_eval_mem_wordClosure orbit hOrbit g)
+
+local notation "G₀" => (originalMinimalClosedGraph pairedAlgebraData pairedGaugeData :
+  Set PairedGraphCarrier)
+
+set_option maxHeartbeats 600000 in
 /-- A single approximating word controls the input and every output coordinate. -/
 theorem pairedRotationGraphAction_mem_physicalClosedGraph (g : pairedCompactRotationGroup)
     {p : PairedGraphCarrier} (hp : p ∈ G₀) :
-    pairedRotationGraphAction (g : RotationAmbient) p ∈ G₀ := by
-  have horbit := pairedCompactRotation_eval_mem_wordClosure
-    (fun h => pairedRotationGraphAction h p) (pairedRotationGraphAction_continuous p) g
-  have hword : Set.range (fun w => pairedRotationGraphAction (pairedRotationWord w) p) ⊆
-      (G₀ : Set PairedGraphCarrier) := by
-    rintro _ ⟨w, rfl⟩
-    exact graphAction_word_mem hp w
-  exact (closure_minimal hword (originalGraph_isClosed pairedAlgebraData pairedGaugeData)) horbit
+    pairedRotationGraphAction (g : RotationAmbient) p ∈ G₀ :=
+  mem_of_continuous_word_orbit (X := PairedGraphCarrier) G₀
+    (originalGraph_isClosed pairedAlgebraData pairedGaugeData)
+    (fun h => pairedRotationGraphAction h p) (pairedRotationGraphAction_continuous p)
+    (graphAction_word_mem G₀
+      (by
+        intro i t q hq
+        exact pairedPlaneGraphPushforward_mem_physicalClosedGraph i.val i.property t (p := q) hq)
+      (by
+        intro i t q hq
+        exact pairedPlaneGraphPullback_mem_physicalClosedGraph i.val i.property t (p := q) hq)
+      p hp) g
 
 #print axioms pairedRotationGraphAction_continuous
 #print axioms pairedRotationGraphAction_mul
