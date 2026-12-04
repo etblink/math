@@ -2998,7 +2998,8 @@
       "candidate_revision": "R2",
       "dependents": [
         "PE-G18HBD48",
-        "PE-G18HBD55"
+        "PE-G18HBD55",
+        "PE-G18HBD57"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD47_R2_SPIN_COLUMN_HAAR_AVERAGE_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "2e3131dfa1761083b908479e791baacdb0688c24",
@@ -3194,7 +3195,9 @@
         "FCP.BFSSP3AuxHardyG18HBD52Independent.original_pointwise_column_average_invariantCore"
       ],
       "candidate_revision": "R2",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD57"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD52_R2_INVARIANT_HAAR_CORE_CONTRACT_2026_12_03.md",
       "candidate_contract_blob": "62601d9a638501d367dcf7495acd2ca9c3c1420c",
       "red_history": [
@@ -3332,7 +3335,8 @@
       ],
       "candidate_revision": "R1",
       "dependents": [
-        "PE-G18HBD56"
+        "PE-G18HBD56",
+        "PE-G18HBD57"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_JOINT_GRAPH_HAAR_AVERAGE_CONTRACT_2026_12_03.md",
       "candidate_contract_blob": "957c885ac24b619258ed78a03db633ce17782454",
@@ -3344,13 +3348,13 @@
     {
       "id": "PE-G18HBD56",
       "title": "Uniform stability estimate for the original joint graph Haar average",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [
         "PE-G18HBD32",
         "PE-G18HBD54",
         "PE-G18HBD55"
       ],
-      "scope": "The candidate bounds the distance of two original joint graph averages by 256 times the maximum seed distance. The independent consumer checks both input and every charge output. Strict qualification and literal smooth output identification remain open.",
+      "scope": "The distance between whole graph averages is at most 256 times the maximum seed distance. The independent consumer checks the input and all charge-output coordinates.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD56JointGraphHaarEstimate.lean",
         "lean/diagnostics/P3AuxHardyG18HBD56OriginalJointGraphHaarEstimateAudit.lean"
@@ -3360,9 +3364,40 @@
         "FCP.BFSSP3AuxHardyG18HBD56Independent.original_graph_average_input_and_outputs_dist_le"
       ],
       "candidate_revision": "R1",
-      "dependents": [],
+      "dependents": [
+        "PE-G18HBD57"
+      ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD56_R1_JOINT_GRAPH_HAAR_ESTIMATE_CONTRACT_2026_12_03.md",
-      "candidate_contract_blob": "8f30f9636a49a89042c58fe8c6ac7c9a4fb0e93a"
+      "candidate_contract_blob": "8f30f9636a49a89042c58fe8c6ac7c9a4fb0e93a",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD56_R1_GREEN_QUALIFIED_2026_12_03.md",
+      "evidence_blob": "178c342ff62067d5f36a7720f0872de03385f575",
+      "run_id": 47248797119,
+      "tested_commit": "7eea16cd44f4b44a24283f0045cdca380048c182"
+    },
+    {
+      "id": "PE-G18HBD57",
+      "title": "Literal original smooth representatives of averaged graph columns",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [
+        "PE-G18HBD47",
+        "PE-G18HBD52",
+        "PE-G18HBD55",
+        "PE-G18HBD56"
+      ],
+      "scope": "The candidate matches the averaged graph output to the original charges of the smooth invariant-core representative. For a covariant target graph column, the audit transfers a joint seed tolerance to the literal smooth graph pairs, preserving the common support ball and covariance.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD57JointGraphHaarRepresentatives.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD57OriginalJointGraphHaarRepresentativesAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD57.pairedGraphColumnAverage_eq_core_pair",
+        "FCP.BFSSP3AuxHardyG18HBD57.pairedGraphColumnAverage_eq_self_of_input_intertwines",
+        "FCP.BFSSP3AuxHardyG18HBD57Independent.original_smooth_haar_columns_near_intertwining_graph"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD57_R1_JOINT_GRAPH_HAAR_REPRESENTATIVES_CONTRACT_2026_12_03.md",
+      "candidate_contract_blob": "b1c5bd24343eea97dd2d405b08ebcab3e79b1dea"
     }
   ],
   "source_blobs": {
@@ -3641,6 +3676,13 @@
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD55_R1_GREEN_QUALIFIED_2026_12_03.md": "71df5f654ea2b1d23673a983e541a9a874ebac9c",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD56_R1_JOINT_GRAPH_HAAR_ESTIMATE_CONTRACT_2026_12_03.md": "8f30f9636a49a89042c58fe8c6ac7c9a4fb0e93a",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD55_R1_GREEN_47243043370.zip": "8f2740b661c0c6236385720b8319c990ea1bf531",
-    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD55_R1_DEPENDENCIES_47243043370.zip": "d596dedb994e7a500e22f996e0864c6ee8950e01"
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD55_R1_DEPENDENCIES_47243043370.zip": "d596dedb994e7a500e22f996e0864c6ee8950e01",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD57JointGraphHaarRepresentatives.lean": "817a00044dd07a041b9260bb88de7f8001879000",
+    "lean/diagnostics/P3AuxHardyG18HBD57OriginalJointGraphHaarRepresentativesAudit.lean": "4688c038805db63a3ca81401bd86653ac3aa1910",
+    ".github/workflows/bfss-g18hbd57-joint-graph-haar-representatives-strict.yml": "1290d4d30d3c1728c73d16dcb39faee9cd1c4794",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD56_R1_GREEN_QUALIFIED_2026_12_03.md": "178c342ff62067d5f36a7720f0872de03385f575",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD57_R1_JOINT_GRAPH_HAAR_REPRESENTATIVES_CONTRACT_2026_12_03.md": "b1c5bd24343eea97dd2d405b08ebcab3e79b1dea",
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD56_R1_GREEN_47248797119.zip": "87261945551e064809b8d570a2325add1295de2d",
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD56_R1_DEPENDENCIES_47248797119.zip": "014521a051c514ccb7fdf2caa8201fcb28fc9927"
   }
 }
