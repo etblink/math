@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give scoped status through G18HBD59, qualified G18HBD60 pointwise R3, Integral R3 RED and scalar integration R1 candidate. Physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. Earlier RED_BLOCKED records and qualified W0C2B0N donor retain scope.",
+  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give scoped status through G18HBD59, qualified G18HBD60 pointwise R3 and scalar integration R1, Integral R3 RED and source premises R1 candidate. Physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. Earlier RED_BLOCKED records and qualified W0C2B0N donor retain scope.",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -2353,7 +2353,8 @@
         "PE-G18HBD37",
         "PE-G18HBD39",
         "PE-G18HBD40",
-        "PE-G18HBD60"
+        "PE-G18HBD60",
+        "PE-G18HBD60-SOURCE-PREMISES"
       ],
       "red_history": [
         {
@@ -2403,7 +2404,8 @@
         "PE-G18HBD40",
         "PE-G18HBD42",
         "PE-G18HBD43",
-        "PE-G18HBD60-POINTWISE"
+        "PE-G18HBD60-POINTWISE",
+        "PE-G18HBD60-SOURCE-PREMISES"
       ],
       "red_history": [
         {
@@ -2473,7 +2475,8 @@
         "PE-G18HBD39",
         "PE-G18HBD41",
         "PE-G18HBD42",
-        "PE-G18HBD60"
+        "PE-G18HBD60",
+        "PE-G18HBD60-SOURCE-PREMISES"
       ],
       "red_history": [
         {
@@ -2681,7 +2684,8 @@
       "dependents": [
         "PE-G18HBD42",
         "PE-G18HBD60",
-        "PE-G18HBD60-POINTWISE"
+        "PE-G18HBD60-POINTWISE",
+        "PE-G18HBD60-SOURCE-PREMISES"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "2d8c0299230f4ddc883cb62f896b03bf6ff52bf9",
@@ -3491,9 +3495,10 @@
         "PE-G18HBD39",
         "PE-G18HBD41",
         "PE-G18HBD60-POINTWISE",
-        "PE-G18HBD60-SCALAR"
+        "PE-G18HBD60-SCALAR",
+        "PE-G18HBD60-SOURCE-PREMISES"
       ],
-      "scope": "The candidate substitutes the pointwise four-plane eigenvalue two into the original anticommutator before integration. Combined with the literal ninth-axis moment, it gives the mixed estimate. The independent consumer checks the conditional regulated Hardy constant on the paired smooth core. Composite integration stopped after later Integral R3 timeout; R1 source and original contract remain historical. Pointwise R3 is separately strict-qualified; the standalone scalar R1 candidate does not discharge this endpoint.",
+      "scope": "The candidate substitutes the pointwise four-plane eigenvalue two into the original anticommutator before integration. Combined with the literal ninth-axis moment, it gives the mixed estimate. The independent consumer checks the conditional regulated Hardy constant on the paired smooth core. Composite integration stopped after later Integral R3 timeout; R1 source and original contract remain historical. Pointwise R3 is separately strict-qualified; standalone scalar R1 is strict-qualified but does not discharge this endpoint; source premises R1 is pending.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60RegulatedEigenTwoEstimate.lean",
         "lean/diagnostics/P3AuxHardyG18HBD60OriginalRegulatedEigenTwoHardyAudit.lean"
@@ -3551,9 +3556,9 @@
     {
       "id": "PE-G18HBD60-SCALAR",
       "title": "Standalone scalar integration of pointwise eigenvalue-two pairing",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "INTEGRATED_STRICT",
       "prerequisites": [],
-      "scope": "Generic Mathlib-only real/complex integral identity under the exact pointwise, integrability and mass premises. Extracted from elaborated but not separately qualified Integral R3 helper; independent residual consumer. No original BFSS source import or physical conclusion.",
+      "scope": "Strict-qualified generic real/complex integral identity under exact pointwise, integrability and mass premises; independent residual consumer, Mathlib-only imports. No original carrier specialization or physical conclusion.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60ScalarIntegration.lean",
         "lean/diagnostics/P3AuxHardyG18HBD60ScalarIntegrationAudit.lean"
@@ -3567,7 +3572,38 @@
         "PE-G18HBD60"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_RED_SCALAR_R1_CONTRACT_2026_12_04.md",
-      "candidate_contract_blob": "cb717c6c39244bc1482d8e8e127674b522cfda9e"
+      "candidate_contract_blob": "cb717c6c39244bc1482d8e8e127674b522cfda9e",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_SCALAR_R1_GREEN_SOURCE_PREMISES_R1_CONTRACT_2026_12_04.md",
+      "evidence_blob": "a28268c3fe246f05b1b0ace93892d2961bfaf19b",
+      "run_id": 47490131572,
+      "tested_commit": "f696cb744cea75cb34fdf8589655e2fc4aa268b0"
+    },
+    {
+      "id": "PE-G18HBD60-SOURCE-PREMISES",
+      "title": "Original regulated cutoff and reciprocal mass integrability",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [
+        "PE-G18HBD36",
+        "PE-G18HBD37",
+        "PE-G18HBD38",
+        "PE-G18HBD41"
+      ],
+      "scope": "Exact extracted private proofs from Integral R3, now separate public source roots. Independent paired consumer checks complex integrability of doubled mass plus cutoff. No integrated anticommutator equality or generator premise discharge.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60SourcePremises.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD60SourcePremisesAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD60SourcePremises.originalRegulatedCutoff_inner_integrable",
+        "FCP.BFSSP3AuxHardyG18HBD60SourcePremises.originalRegulatedMass_integrable",
+        "FCP.BFSSP3AuxHardyG18HBD60SourcePremisesIndependent.original_paired_mass_cutoff_integrable"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD60"
+      ],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_SCALAR_R1_GREEN_SOURCE_PREMISES_R1_CONTRACT_2026_12_04.md",
+      "candidate_contract_blob": "a28268c3fe246f05b1b0ace93892d2961bfaf19b"
     }
   ],
   "source_blobs": {
@@ -3884,6 +3920,11 @@
     "lean/diagnostics/P3AuxHardyG18HBD60ScalarIntegrationAudit.lean": "bbd20a97e438e667809be4f691fd662dbd506dc1",
     ".github/workflows/bfss-g18hbd60-scalar-integration-strict.yml": "9117e1703bd7abd64c0f30761b78c72aa957a99c",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_RED_SCALAR_R1_CONTRACT_2026_12_04.md": "cb717c6c39244bc1482d8e8e127674b522cfda9e",
-    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_original_job_145529909552.log": "5fd4ec4b52a94b8b5772901c6125ab90847212e3"
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_original_job_145529909552.log": "5fd4ec4b52a94b8b5772901c6125ab90847212e3",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60SourcePremises.lean": "abadf00820c4bc8e44beb2f8a968d9331d7e69f2",
+    "lean/diagnostics/P3AuxHardyG18HBD60SourcePremisesAudit.lean": "a09b907038670cf5fd2aa34fbf63c8c1836238cd",
+    ".github/workflows/bfss-g18hbd60-source-premises-strict.yml": "35cab59ea24afd64f36b1162e1166e548181b06a",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_SCALAR_R1_GREEN_SOURCE_PREMISES_R1_CONTRACT_2026_12_04.md": "a28268c3fe246f05b1b0ace93892d2961bfaf19b",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_SCALAR_R1_original_job_145580737471.log": "ff733435040072e475c813e8ac2a2e0e57995184"
   }
 }
