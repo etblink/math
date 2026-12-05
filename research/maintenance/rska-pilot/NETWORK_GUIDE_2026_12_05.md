@@ -36,3 +36,7 @@ December 5, 2026. Extends v1 by seven scoped records, preserving every existing 
 ## Independent virtual wrapper replay
 
 [Validation and practical review](NETWORK_V2_PRACTICAL_REVIEW_2026_12_05.md) · [machine-readable receipt](network-v2-virtual-replay.json). All 37 pinned Git identities matched; seven text blobs independently hashed; eight virtual wrapper checks passed. The native checkout limitation remains. Do not interpret a pinned historical view as a live qualification registry.
+
+## V3 — active physical-existence route reconciliation
+
+December 5, 2026. [Active-route review](NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_05.md). `node research/maintenance/rska-pilot/network.mjs frontier` lists classified work queue; `node research/maintenance/rska-pilot/network.mjs route PE-EXIST fixed52-range-duality-dec05` retrieves the current two-branch proposed route. Earlier alternatives remain available. The explicit frontier, not every ancestor, is the active work queue. 296 records, 2748 lookup keys, 541 partial prerequisite edges, 33 typed relations; 23 retrieval and 10 mutation checks passed in isolated execution. All v2 lookup associations retained; 23 new Git reference identities matched baseline directory listings. Native checkout verification remains outstanding. No Lean or new mathematics.

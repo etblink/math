@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 5 active-route reconciliation
+
+[RSKA v3 active-route review](rska-pilot/NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_05.md) recovers exact individual charge-norm donor, separates literal mixed graph predicate from Hardy conclusion, indexes fixed52 arithmetic/source binding, and adds current alternative route and classified frontier. 296 scoped records; no new mathematical gate; bounded release review next.
+
 ## December 5 knowledge-network practical review
 
 [RSKA v2 unified search guide](rska-pilot/NETWORK_GUIDE_2026_12_05.md) and [virtual replay](rska-pilot/NETWORK_V2_PRACTICAL_REVIEW_2026_12_05.md) preserve 287 records and 2715 keys across the existing atlas and overlay, with explicit QIT/IBI/Hopf donors and distinct analytical evidence. All 37 pinned identities matched and eight wrapper controls passed virtually; native checkout verification remains outstanding. Continue bounded navigation and active-route reconciliation, no new mathematical gate.
