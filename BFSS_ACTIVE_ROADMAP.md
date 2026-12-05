@@ -1,6 +1,6 @@
 # Current research roadmap
 
-Updated December 4, 2026 Pacific. Canonical branch `main`.
+Updated December 5, 2026 Pacific. Canonical branch `main`.
 
 Our aim is to discover which mathematical and physical claims withstand scrutiny and which fail. The current BFSS investigation asks whether a fixed, literal trial has strictly positive squared overlap with the kernel of the original paired `SU(2)` Hamiltonian. Standard Model evidence remains an empirical benchmark. SCC/QIT, Hopf, IBI and cross-framework comparisons remain part of the research program. [Truth-first charter](research/methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) · [Research guide](research/README.md)
 
@@ -31,12 +31,12 @@ Our aim is to discover which mathematical and physical claims withstand scrutiny
 | Approximation by smooth Haar representatives | G18HBD57 R1 identifies literal charge outputs and qualifies simultaneous tolerance transfer for covariant target graph columns. [R1 qualification](research/computational/python-first-20261124/bfss-physical-implication/G18HBD57_R1_GREEN_QUALIFIED_2026_12_03.md) |
 | Actual second-charge smooth approximation | G18HBD58 R1 qualifies simultaneous invariant-core approximation of the actual Haar-fixed second-charge graph columns, including the Hamiltonian diagonal. [R1 qualification](research/computational/python-first-20261124/bfss-physical-implication/G18HBD58_R1_GREEN_QUALIFIED_2026_12_03.md) |
 | Regulated moment of actual approximants | G18HBD59 R1 qualifies the literal ninth-axis Hardy premise for the actual smooth second-charge approximants and their invariant-core linear combinations. [R1 qualification](research/computational/python-first-20261124/bfss-physical-implication/G18HBD59_R1_GREEN_QUALIFIED_2026_12_03.md) |
-| Regulated estimate given the four-plane eigenvalue | Pointwise R3, scalar R1 and source premises R2 remain strict-qualified. Integrated join R1 RED (#47494794496): pointwise checkpoint succeeded; unknown coreToL2 in mass adapter, then timeout. [R2 namespace-only contract](research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRATED_JOIN_R1_RED_R2_CONTRACT_2026_12_04.md) fully qualifies the original map in both source and consumer. Mixed bound and generator derivation remain open. |
+| Regulated estimate given the four-plane eigenvalue | Pointwise R3, scalar R1 and source premises R2 strict-qualified. Integrated join R2 RED_BLOCKED (#47496492982): both typed checkpoints passed; native timeout before public root. [Architecture stop and Boson scalar interface R1 contract](research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRATED_JOIN_R2_RED_BOSON_SCALAR_INTERFACE_R1_CONTRACT_2026_12_05.md) preserves the analytical deduction and isolates original-measure specialization without fermionic expressions. Conditional native integrated join, mixed bound and generator derivation remain open. |
 | Range duality | RD0, RD1A and RD1B qualify the abstract kernel argument and the conditional original weighted-graph adapters. The integrated application needs the individual Hardy estimates on the stated inputs and the source-bound weighted trial estimate. [RD1B qualification](research/computational/python-first-20261124/bfss-physical-implication/RD1B_R1_GREEN_QUALIFIED_2026_11_28.md) |
 
 ## Open proof obligations
 
-1. Qualify the source-exact integrated join and then mixed Hardy estimate. Establish the source eigenvalue and transfer the estimate to the individual second-charge pairs.
+1. Qualify the isolated original-measure scalar interface, then bind exact original scalar inputs and mixed Hardy estimate without retrying the blocked composite architecture. Establish the source eigenvalue and transfer the estimate to the individual second-charge pairs.
 2. Close the regulated Hardy estimate on the second-charge graph limits. G18HBD42 is paused after six unsuccessful builds. [R6 diagnosis and strategy decision](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)
 3. Bind the exact fixed-trial arithmetic to the native weighted charge form and apply the range-duality endpoint. [Fixed-trial premise map](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_PREMISE_MAP_AND_REPLAY_2026_11_29.md) · [Weighted-form source review](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_WEIGHTED_FORM_SOURCE_REVIEW_2026_11_29.md)
 
