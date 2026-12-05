@@ -1,0 +1,192 @@
+name: BFSS G18HBD60 integral R2 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-g18hbd60-integral-r2-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  g18hbd60:
+    runs-on: ubuntu-latest
+    env:
+      G18HBD60_INTEGRAL_R2_CONSUMER: lean/diagnostics/P3AuxHardyG18HBD60IntegralR2OriginalAudit.lean
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd60-integral-r2"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$(git rev-parse HEAD^)" = dd638df18331ab24cd958143f416268f10cdef37
+            git diff --exit-code HEAD^ HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR2.lean' \
+              ':(exclude)lean/diagnostics/P3AuxHardyG18HBD60IntegralR2OriginalAudit.lean'
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-g18hbd60-integral-r2-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR2.lean'
+          audit = os.environ["G18HBD60_INTEGRAL_R2_CONSUMER"]
+          expected = {
+              native: ('2d95464d5cf64201ffe27b0484e8f0575bc8966a', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD60R3RegulatedEigenTwoPointwise'], ['originalRegulatedEigenTwo_diagonal_re']),
+              audit: ('d4994f519c84984888e163d9c326f7a578c4e16c', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD60IntegralR2'], ['original_paired_diagonal_cutoff_sub_eq']),
+          }
+          for path, (pin, imports, roots) in expected.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+              text = Path(path).read_text()
+              assert re.findall(r"(?m)^import (\S+)$", text) == imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$", text) == roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b", text)
+          donor = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD41RegulatedCutoffCorrection.lean"
+          assert subprocess.check_output(["git", "hash-object", "--no-filters", donor], text=True).strip() == "a464f1cd56e6445db636ec0cc471881c8143603f"
+          pairing = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD38RegulatedWeightedPairing.lean"
+          assert subprocess.check_output(["git", "hash-object", "--no-filters", pairing], text=True).strip() == "720546bea0b284322916ae61933ef63a60a9dd80"
+          pointwise = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R3RegulatedEigenTwoPointwise.lean"
+          assert subprocess.check_output(["git", "hash-object", "--no-filters", pointwise], text=True).strip() == "bc029b590bd9e5157a3a8276d2fc9193bb7960b9"
+          assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR2.lean "$G18HBD60_INTEGRAL_R2_CONSUMER" > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 2
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_G18HBD60_INTEGRAL_R2_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd60-integral-r2"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd60-integral-r2"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD60R3RegulatedEigenTwoPointwise \
+            2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' BFSS_G18HBD60_INTEGRAL_R2_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking G18HBD60 integral R2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-g18hbd60-integral-r2-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-g18hbd60-integral-r2/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native G18HBD60 integral R2 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd60-integral-r2"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR2.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_G18HBD60_INTEGRAL_R2_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Check the independent consumer and qualify
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd60-integral-r2"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 600s lake env lean -DautoImplicit=false -DwarningAsError=true "${G18HBD60_INTEGRAL_R2_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-g18hbd60-integral-r2"
+          expected = {
+              "native-source.log": [
+                  "FCP.BFSSP3AuxHardyG18HBD60IntegralR2.originalRegulatedEigenTwo_diagonal_re"
+              ],
+              "strict-axioms.log": [
+                  "FCP.BFSSP3AuxHardyG18HBD60IntegralR2Independent.original_paired_diagonal_cutoff_sub_eq"
+              ]
+          }
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_G18HBD60_INTEGRAL_R2_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_G18HBD60_INTEGRAL_R2_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_G18HBD60_INTEGRAL_R2_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-g18hbd60-integral-r2-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-g18hbd60-integral-r2/
+          if-no-files-found: warn
+          retention-days: 30
