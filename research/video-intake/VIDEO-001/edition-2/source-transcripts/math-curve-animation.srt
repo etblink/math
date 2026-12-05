@@ -1,0 +1,1851 @@
+1
+00:00:00,280 --> 00:00:01,200
+(Transcribed by TurboScribe. Go Unlimited to remove this message.) Some signals blink.
+
+2
+00:00:01,660 --> 00:00:03,280
+On, off, on again.
+
+3
+00:00:03,940 --> 00:00:05,720
+A few flashes are easy to watch.
+
+4
+00:00:06,320 --> 00:00:09,040
+The interesting question is what rule could produce
+
+5
+00:00:09,040 --> 00:00:10,080
+the whole pattern?
+
+6
+00:00:10,580 --> 00:00:13,460
+To find out, we'll read the mathematics directly
+
+7
+00:00:13,460 --> 00:00:17,020
+from an archived repository, following the same ideas
+
+8
+00:00:17,020 --> 00:00:19,020
+through statements and through code.
+
+9
+00:00:19,380 --> 00:00:21,180
+Here are our two entry points.
+
+10
+00:00:21,720 --> 00:00:24,900
+The archive's digital object identifier on the left,
+
+11
+00:00:24,900 --> 00:00:28,960
+and the source repository, etblink slash math, on
+
+12
+00:00:28,960 --> 00:00:29,460
+the right.
+
+13
+00:00:29,640 --> 00:00:31,159
+We'll look for three things.
+
+14
+00:00:31,800 --> 00:00:35,120
+Definitions that tell us what we're counting, theorems
+
+15
+00:00:35,120 --> 00:00:37,940
+that tell us what follows, and code that
+
+16
+00:00:37,940 --> 00:00:38,960
+lets us try it.
+
+17
+00:00:39,220 --> 00:00:42,780
+The DOI identifies a citable snapshot of the
+
+18
+00:00:42,780 --> 00:00:43,880
+mathematical artifact.
+
+19
+00:00:44,820 --> 00:00:48,080
+Even if the working repository changes, the identifier
+
+20
+00:00:48,080 --> 00:00:50,880
+lets another reader refer back to the same
+
+21
+00:00:50,880 --> 00:00:51,900
+archived version.
+
+22
+00:00:51,900 --> 00:00:54,580
+The repository does a different job.
+
+23
+00:00:55,200 --> 00:00:57,600
+It turns claims in prose into things we
+
+24
+00:00:57,600 --> 00:00:58,740
+can run and check.
+
+25
+00:00:59,320 --> 00:01:01,460
+We can pick an input, run the code,
+
+26
+00:01:01,800 --> 00:01:03,720
+and compare what comes back with what the
+
+27
+00:01:03,720 --> 00:01:05,140
+mathematics predicts.
+
+28
+00:01:05,520 --> 00:01:08,260
+A citation tells us which version we're reading.
+
+29
+00:01:08,960 --> 00:01:11,660
+A calculation can test a particular case.
+
+30
+00:01:12,400 --> 00:01:14,380
+Neither takes the place of a proof.
+
+31
+00:01:14,740 --> 00:01:17,180
+Those three boxes give us a roadmap for
+
+32
+00:01:17,180 --> 00:01:18,220
+what comes next.
+
+33
+00:01:18,640 --> 00:01:21,160
+First, sequences and recurrences.
+
+34
+00:01:21,880 --> 00:01:24,340
+Rules for getting the next term from earlier
+
+35
+00:01:24,340 --> 00:01:24,920
+terms.
+
+36
+00:01:25,320 --> 00:01:28,800
+Then generating functions, which package a whole sequence
+
+37
+00:01:28,800 --> 00:01:30,100
+into one expression.
+
+38
+00:01:30,600 --> 00:01:33,460
+From there, closed forms let us go straight
+
+39
+00:01:33,460 --> 00:01:34,160
+to a term.
+
+40
+00:01:34,620 --> 00:01:37,020
+Growth rates tell us what happens far down
+
+41
+00:01:37,020 --> 00:01:37,580
+the sequence.
+
+42
+00:01:38,220 --> 00:01:41,160
+Finally, we'll compare the formulas with the numbers
+
+43
+00:01:41,160 --> 00:01:42,180
+the code produces.
+
+44
+00:01:42,660 --> 00:01:44,600
+Let's begin with the first blink.
+
+45
+00:01:44,920 --> 00:01:46,160
+Take a row of boxes.
+
+46
+00:01:46,960 --> 00:01:49,940
+Write 0 for off or 1 for on.
+
+47
+00:01:50,500 --> 00:01:52,640
+Read left to right to get a binary
+
+48
+00:01:52,640 --> 00:01:53,160
+string.
+
+49
+00:01:53,700 --> 00:01:56,020
+A blink string has one extra rule.
+
+50
+00:01:56,680 --> 00:01:58,500
+No two consecutive ones.
+
+51
+00:01:59,120 --> 00:02:01,460
+Between any two blinks, there has to be
+
+52
+00:02:01,460 --> 00:02:01,900
+a 0.
+
+53
+00:02:02,420 --> 00:02:03,780
+Start with one box.
+
+54
+00:02:04,340 --> 00:02:05,960
+0 and 1 both work.
+
+55
+00:02:06,440 --> 00:02:07,979
+There's no neighbor to worry about.
+
+56
+00:02:08,360 --> 00:02:10,940
+With two boxes, there are four possibilities.
+
+57
+00:02:11,740 --> 00:02:13,480
+Cross out just the double one.
+
+58
+00:02:13,900 --> 00:02:16,020
+Three boxes give eight possibilities.
+
+59
+00:02:16,640 --> 00:02:18,800
+The pair can appear at either end.
+
+60
+00:02:18,800 --> 00:02:20,860
+101 stays.
+
+61
+00:02:21,560 --> 00:02:23,020
+Its ones are separated.
+
+62
+00:02:23,720 --> 00:02:26,000
+Four boxes give 16 candidates.
+
+63
+00:02:26,780 --> 00:02:27,900
+Scan across the rows.
+
+64
+00:02:28,600 --> 00:02:31,920
+Cross out every string containing adjacent ones, no
+
+65
+00:02:31,920 --> 00:02:33,540
+matter where the pair appears.
+
+66
+00:02:34,000 --> 00:02:36,720
+Keep only the blink strings in columns by
+
+67
+00:02:36,720 --> 00:02:37,200
+length.
+
+68
+00:02:37,840 --> 00:02:40,820
+Let r of n count the survivors at
+
+69
+00:02:40,820 --> 00:02:41,600
+length n.
+
+70
+00:02:42,200 --> 00:02:44,040
+Count down the first two columns.
+
+71
+00:02:44,760 --> 00:02:47,420
+At length 1, both strings survived.
+
+72
+00:02:47,420 --> 00:02:50,320
+At length 2, 3 survived.
+
+73
+00:02:50,760 --> 00:02:53,060
+At length 3, we count 5.
+
+74
+00:02:53,500 --> 00:02:56,100
+And at length 4, the longest list has
+
+75
+00:02:56,100 --> 00:02:56,580
+8.
+
+76
+00:02:57,260 --> 00:03:01,600
+So our sequence begins 2, 3, 5, 8.
+
+77
+00:03:01,980 --> 00:03:03,700
+Compare the first three counts.
+
+78
+00:03:04,340 --> 00:03:06,440
+2 plus 3 makes 5.
+
+79
+00:03:07,020 --> 00:03:07,660
+Shift right.
+
+80
+00:03:08,300 --> 00:03:10,240
+3 plus 5 makes 8.
+
+81
+00:03:10,860 --> 00:03:13,420
+Both counts are sums of their two predecessors.
+
+82
+00:03:14,060 --> 00:03:15,120
+Does that keep working?
+
+83
+00:03:15,760 --> 00:03:16,760
+Our conjecture.
+
+84
+00:03:16,760 --> 00:03:20,460
+From length 3 onward, add the two preceding
+
+85
+00:03:20,460 --> 00:03:21,000
+counts.
+
+86
+00:03:21,620 --> 00:03:23,220
+Four cases suggest the rule.
+
+87
+00:03:23,780 --> 00:03:25,220
+Next, we'll prove it.
+
+88
+00:03:25,680 --> 00:03:28,120
+To prove the rule, take a valid string
+
+89
+00:03:28,120 --> 00:03:31,000
+of length n, with n at least 3.
+
+90
+00:03:31,680 --> 00:03:33,360
+We only need to look at its last
+
+91
+00:03:33,360 --> 00:03:33,700
+bit.
+
+92
+00:03:34,220 --> 00:03:36,780
+The string either ends in 0 or ends
+
+93
+00:03:36,780 --> 00:03:37,300
+in 1.
+
+94
+00:03:38,000 --> 00:03:40,380
+Every valid string goes down one of these
+
+95
+00:03:40,380 --> 00:03:43,260
+two branches, and none can go down both.
+
+96
+00:03:43,680 --> 00:03:45,860
+Start with the strings ending in 0.
+
+97
+00:03:46,500 --> 00:03:49,440
+Peel off that last 0, and what's left
+
+98
+00:03:49,440 --> 00:03:51,880
+is a valid string of length n minus
+
+99
+00:03:51,880 --> 00:03:52,320
+1.
+
+100
+00:03:52,820 --> 00:03:54,080
+And it works in reverse.
+
+101
+00:03:54,740 --> 00:03:57,040
+Append a 0 to any valid string of
+
+102
+00:03:57,040 --> 00:03:57,640
+that length.
+
+103
+00:03:58,140 --> 00:04:01,260
+It can't create adjacent ones, so each shorter
+
+104
+00:04:01,260 --> 00:04:04,320
+string gives exactly one string in this branch.
+
+105
+00:04:04,620 --> 00:04:05,960
+Now look at the final one.
+
+106
+00:04:06,560 --> 00:04:08,660
+Its neighbor cannot also be a 1.
+
+107
+00:04:09,280 --> 00:04:11,060
+So this time we know not just the
+
+108
+00:04:11,060 --> 00:04:13,040
+last bit, but the last two.
+
+109
+00:04:13,600 --> 00:04:14,880
+0, 1.
+
+110
+00:04:14,880 --> 00:04:16,519
+Remove both bits.
+
+111
+00:04:17,180 --> 00:04:19,779
+Any valid string of length n minus 2
+
+112
+00:04:19,779 --> 00:04:21,040
+can go in front of them.
+
+113
+00:04:21,680 --> 00:04:24,120
+The 0 keeps its last bit apart from
+
+114
+00:04:24,120 --> 00:04:24,920
+the final one.
+
+115
+00:04:25,520 --> 00:04:28,760
+Again, each choice gives exactly one string.
+
+116
+00:04:29,280 --> 00:04:32,420
+The branches don't overlap, and together they cover
+
+117
+00:04:32,420 --> 00:04:33,800
+every valid string.
+
+118
+00:04:34,440 --> 00:04:35,600
+So add their counts.
+
+119
+00:04:36,260 --> 00:04:39,040
+a of n equals a of n minus
+
+120
+00:04:39,040 --> 00:04:41,980
+1 plus a of n minus 2.
+
+121
+00:04:41,980 --> 00:04:44,880
+The two starting counts are 2 at length
+
+122
+00:04:44,880 --> 00:04:47,220
+1 and 3 at length 2.
+
+123
+00:04:48,000 --> 00:04:51,380
+From there, the recurrence determines every later count.
+
+124
+00:04:51,840 --> 00:04:54,400
+Think of a generating function as a clothesline.
+
+125
+00:04:55,040 --> 00:04:57,620
+Its pegs are the powers of x, starting
+
+126
+00:04:57,620 --> 00:04:58,560
+at power 0.
+
+127
+00:04:59,280 --> 00:05:01,940
+On each peg, we hang the corresponding number
+
+128
+00:05:01,940 --> 00:05:03,000
+from our sequence.
+
+129
+00:05:03,440 --> 00:05:07,860
+2, 3, 5, 8, 13, and so on.
+
+130
+00:05:07,860 --> 00:05:10,860
+Add the terms, and we have one function
+
+131
+00:05:10,860 --> 00:05:13,460
+that stores the entire infinite sequence.
+
+132
+00:05:13,900 --> 00:05:16,240
+The coefficient of x to the n is
+
+133
+00:05:16,240 --> 00:05:18,680
+just entry n, counting from 0.
+
+134
+00:05:19,120 --> 00:05:20,700
+Now multiply by x.
+
+135
+00:05:21,220 --> 00:05:23,780
+Each exponent goes up by 1, but the
+
+136
+00:05:23,780 --> 00:05:24,980
+numbers don't change.
+
+137
+00:05:25,480 --> 00:05:27,900
+So the whole sequence slides one slot to
+
+138
+00:05:27,900 --> 00:05:30,540
+the right, leaving the constant slot empty.
+
+139
+00:05:31,160 --> 00:05:33,920
+Multiply by x squared, and the same thing
+
+140
+00:05:33,920 --> 00:05:34,840
+happens twice.
+
+141
+00:05:35,280 --> 00:05:38,080
+Now each column holds coefficients of the very
+
+142
+00:05:38,080 --> 00:05:41,260
+same power, so we can subtract straight down.
+
+143
+00:05:41,700 --> 00:05:44,780
+At x squared, that's 5 minus 3 minus
+
+144
+00:05:44,780 --> 00:05:46,180
+2, 0.
+
+145
+00:05:46,800 --> 00:05:49,660
+The recurrence says every entry from here on
+
+146
+00:05:49,660 --> 00:05:51,600
+is the sum of the two before it.
+
+147
+00:05:52,000 --> 00:05:54,400
+So every later column cancels as well.
+
+148
+00:05:54,880 --> 00:05:56,760
+Only the first two columns survive.
+
+149
+00:05:57,480 --> 00:06:00,260
+The constant is 2, and the coefficient of
+
+150
+00:06:00,260 --> 00:06:03,040
+x is 3 minus 2, or 1.
+
+151
+00:06:03,040 --> 00:06:06,580
+That's the whole remainder, 2 plus x.
+
+152
+00:06:07,080 --> 00:06:10,180
+Factoring out the generating function and dividing gives
+
+153
+00:06:10,180 --> 00:06:10,920
+this fraction.
+
+154
+00:06:11,600 --> 00:06:13,600
+The starting values supply the numerator.
+
+155
+00:06:14,460 --> 00:06:16,300
+The recurrence supplies the denominator.
+
+156
+00:06:17,300 --> 00:06:21,160
+One short expression holds all infinitely many coefficients.
+
+157
+00:06:21,900 --> 00:06:24,340
+The denominator is where the powers are hiding.
+
+158
+00:06:25,000 --> 00:06:27,160
+Set it equal to 0, and put the
+
+159
+00:06:27,160 --> 00:06:29,020
+quadratic in its usual form.
+
+160
+00:06:29,020 --> 00:06:32,720
+The quadratic formula gives minus 1 plus or
+
+161
+00:06:32,720 --> 00:06:35,260
+minus the square root of 5, all over
+
+162
+00:06:35,260 --> 00:06:35,660
+2.
+
+163
+00:06:36,000 --> 00:06:37,160
+Take the reciprocals.
+
+164
+00:06:37,700 --> 00:06:40,520
+The positive one is phi, the golden ratio.
+
+165
+00:06:41,080 --> 00:06:42,560
+The negative one is psi.
+
+166
+00:06:43,380 --> 00:06:46,120
+They give us two factors, each with constant
+
+167
+00:06:46,120 --> 00:06:46,900
+term 1.
+
+168
+00:06:47,500 --> 00:06:49,820
+With a numerator of degree at most 1,
+
+169
+00:06:50,360 --> 00:06:52,700
+partial fractions separate the two factors.
+
+170
+00:06:53,380 --> 00:06:56,580
+To find each weight, multiply away its factor,
+
+171
+00:06:56,940 --> 00:06:58,820
+then plug in that factor's root.
+
+172
+00:06:59,020 --> 00:07:02,040
+Each fraction is now a geometric series.
+
+173
+00:07:02,660 --> 00:07:05,700
+Across the first row, each step multiplies by
+
+174
+00:07:05,700 --> 00:07:07,080
+phi times x.
+
+175
+00:07:07,780 --> 00:07:10,900
+Across the second, it multiplies by psi times
+
+176
+00:07:10,900 --> 00:07:11,360
+x.
+
+177
+00:07:11,880 --> 00:07:14,000
+Read down the x to the n column
+
+178
+00:07:14,000 --> 00:07:14,780
+and add.
+
+179
+00:07:15,380 --> 00:07:18,120
+That coefficient is a times phi to the
+
+180
+00:07:18,120 --> 00:07:20,960
+n plus b times psi to the n.
+
+181
+00:07:21,340 --> 00:07:24,240
+For strings of length n, include the empty
+
+182
+00:07:24,240 --> 00:07:27,200
+string and shift the earlier series up one
+
+183
+00:07:27,200 --> 00:07:27,560
+power.
+
+184
+00:07:27,560 --> 00:07:30,760
+That makes the numerator 1 plus x.
+
+185
+00:07:31,480 --> 00:07:34,180
+The same partial fractions now give these weights.
+
+186
+00:07:34,720 --> 00:07:37,880
+Substitute the weights, and the exponents become n
+
+187
+00:07:37,880 --> 00:07:38,660
+plus 2.
+
+188
+00:07:39,420 --> 00:07:42,200
+At lengths 1 through 4, the formula gives
+
+189
+00:07:42,200 --> 00:07:44,700
+2, 3, 5 and 8.
+
+190
+00:07:45,380 --> 00:07:48,240
+Each agrees exactly with our brute force count.
+
+191
+00:07:48,880 --> 00:07:50,900
+Which power controls the long run?
+
+192
+00:07:51,500 --> 00:07:54,720
+On this logarithmic scale, each grid step means
+
+193
+00:07:54,720 --> 00:07:55,820
+a factor of 10.
+
+194
+00:07:55,820 --> 00:07:59,720
+We're plotting magnitudes, so both powers start at
+
+195
+00:07:59,720 --> 00:08:00,060
+1.
+
+196
+00:08:00,520 --> 00:08:03,300
+Phi has magnitude greater than 1, so its
+
+197
+00:08:03,300 --> 00:08:04,260
+powers climb.
+
+198
+00:08:05,040 --> 00:08:07,860
+Psi has magnitude less than 1, so its
+
+199
+00:08:07,860 --> 00:08:09,640
+powers collapse towards 0.
+
+200
+00:08:10,360 --> 00:08:13,020
+The minus sign flips the term, but can't
+
+201
+00:08:13,020 --> 00:08:14,100
+stop that collapse.
+
+202
+00:08:14,620 --> 00:08:16,340
+Keep only the amber term.
+
+203
+00:08:16,940 --> 00:08:19,000
+The blue bar measures what we left out.
+
+204
+00:08:19,460 --> 00:08:22,680
+The absolute value of b times psi to
+
+205
+00:08:22,680 --> 00:08:23,180
+the n.
+
+206
+00:08:23,180 --> 00:08:26,160
+Each step shrinks it by the same factor,
+
+207
+00:08:26,620 --> 00:08:30,340
+about 0.62. The error tends to 0.
+
+208
+00:08:30,960 --> 00:08:33,700
+Relative to the growing amber term, it's smaller
+
+209
+00:08:33,700 --> 00:08:34,179
+still.
+
+210
+00:08:34,799 --> 00:08:36,140
+That's what the tilde means.
+
+211
+00:08:36,679 --> 00:08:39,140
+The quotient of the two expressions tends to
+
+212
+00:08:39,140 --> 00:08:39,440
+1.
+
+213
+00:08:39,940 --> 00:08:42,340
+Now divide each count by the one before
+
+214
+00:08:42,340 --> 00:08:42,760
+it.
+
+215
+00:08:43,400 --> 00:08:45,920
+These dots are the first 10 ratios for
+
+216
+00:08:45,920 --> 00:08:46,840
+our string counts.
+
+217
+00:08:47,320 --> 00:08:51,060
+The dashed line marks phi, about 1.618.
+
+218
+00:08:51,460 --> 00:08:54,440
+The ratios alternate around the line because the
+
+219
+00:08:54,440 --> 00:08:55,900
+correction changes sign.
+
+220
+00:08:56,560 --> 00:08:58,600
+Each successive dot lands closer.
+
+221
+00:08:59,320 --> 00:09:02,040
+In the limit, one more symbol multiplies the
+
+222
+00:09:02,040 --> 00:09:03,040
+count by phi.
+
+223
+00:09:03,440 --> 00:09:05,980
+That's exponential growth with rate phi.
+
+224
+00:09:06,780 --> 00:09:09,960
+For a homogenous linear recurrence with constant coefficients,
+
+225
+00:09:10,620 --> 00:09:13,520
+the exponential rate is the largest modulus among
+
+226
+00:09:13,520 --> 00:09:16,060
+characteristic roots that actually contribute.
+
+227
+00:09:16,060 --> 00:09:19,780
+Initial conditions can remove a root and ties
+
+228
+00:09:19,780 --> 00:09:21,980
+can stop the ratios from converging.
+
+229
+00:09:22,760 --> 00:09:24,880
+The limit superior of the nth root of
+
+230
+00:09:24,880 --> 00:09:28,200
+the magnitude still captures the exponential rate.
+
+231
+00:09:28,620 --> 00:09:30,680
+How many ways can you tile a strip?
+
+232
+00:09:31,360 --> 00:09:33,180
+Blue squares cover one cell.
+
+233
+00:09:33,800 --> 00:09:35,320
+Amber dominoes cover two.
+
+234
+00:09:35,880 --> 00:09:38,120
+For a single cell, there is just one
+
+235
+00:09:38,120 --> 00:09:38,640
+choice.
+
+236
+00:09:39,220 --> 00:09:42,200
+Two cells take two squares or one domino.
+
+237
+00:09:42,660 --> 00:09:45,360
+With three, the domino can fit at either
+
+238
+00:09:45,360 --> 00:09:47,200
+end, or we can leave it out.
+
+239
+00:09:47,800 --> 00:09:49,180
+That gives three tilings.
+
+240
+00:09:49,780 --> 00:09:52,360
+For four cells, count by dominoes.
+
+241
+00:09:52,840 --> 00:09:56,220
+One tiling with none, three with exactly one,
+
+242
+00:09:56,540 --> 00:09:57,640
+and one with two.
+
+243
+00:09:58,140 --> 00:09:58,920
+Five in all.
+
+244
+00:09:59,400 --> 00:10:01,640
+Now choose vertices along a path.
+
+245
+00:10:02,280 --> 00:10:03,560
+Amber means chosen.
+
+246
+00:10:04,340 --> 00:10:06,920
+Neighbors cannot both be chosen, but the two
+
+247
+00:10:06,920 --> 00:10:08,320
+ends of this path can.
+
+248
+00:10:08,800 --> 00:10:11,040
+And choosing nothing always counts.
+
+249
+00:10:11,040 --> 00:10:14,980
+For 1, 2, 3, and 4 vertices, there
+
+250
+00:10:14,980 --> 00:10:18,120
+are 2, 3, 5, and 8 choices.
+
+251
+00:10:18,860 --> 00:10:21,520
+Those middle numbers look familiar, but they belong
+
+252
+00:10:21,520 --> 00:10:22,520
+to different sizes.
+
+253
+00:10:23,460 --> 00:10:25,700
+Slide the path counts down one row.
+
+254
+00:10:26,280 --> 00:10:29,080
+The empty path has one choice, the empty
+
+255
+00:10:29,080 --> 00:10:29,500
+set.
+
+256
+00:10:30,220 --> 00:10:32,600
+Now a strip matches a path with one
+
+257
+00:10:32,600 --> 00:10:33,560
+fewer position.
+
+258
+00:10:34,160 --> 00:10:35,140
+Why one fewer?
+
+259
+00:10:35,800 --> 00:10:37,140
+Look between the cells.
+
+260
+00:10:37,140 --> 00:10:40,080
+Write a 1 at each seam crossed by
+
+261
+00:10:40,080 --> 00:10:43,040
+a domino, and a 0 wherever two tiles
+
+262
+00:10:43,040 --> 00:10:43,500
+meet.
+
+263
+00:10:43,940 --> 00:10:46,580
+Two neighboring ones would need dominoes sharing a
+
+264
+00:10:46,580 --> 00:10:46,860
+cell.
+
+265
+00:10:47,600 --> 00:10:49,900
+So the 1s are exactly a choice of
+
+266
+00:10:49,900 --> 00:10:52,680
+non-adjacent vertices on the path of seams.
+
+267
+00:10:53,140 --> 00:10:55,700
+Here are all five tilings of length 4.
+
+268
+00:10:56,360 --> 00:10:58,560
+Each slides across to its own string.
+
+269
+00:10:59,320 --> 00:11:00,320
+Run the rule backward.
+
+270
+00:11:01,060 --> 00:11:03,640
+Join cells at every 1, then fill the
+
+271
+00:11:03,640 --> 00:11:04,560
+rest with squares.
+
+272
+00:11:05,340 --> 00:11:07,620
+Nothing is lost or counted twice.
+
+273
+00:11:08,340 --> 00:11:10,980
+A bijection proves more than equal totals.
+
+274
+00:11:11,540 --> 00:11:13,600
+It shows that these are the very same
+
+275
+00:11:13,600 --> 00:11:15,260
+counting problem in disguise.
+
+276
+00:11:15,920 --> 00:11:18,360
+To compute the next term, keep the last
+
+277
+00:11:18,360 --> 00:11:19,420
+two terms together.
+
+278
+00:11:20,100 --> 00:11:22,560
+The recurrence adds them, then the new pair
+
+279
+00:11:22,560 --> 00:11:24,860
+keeps the sum and the more recent term.
+
+280
+00:11:25,220 --> 00:11:27,140
+One matrix does both jobs.
+
+281
+00:11:27,700 --> 00:11:30,140
+In the top row, the two 1s tell
+
+282
+00:11:30,140 --> 00:11:32,540
+us to take one copy of each input.
+
+283
+00:11:32,540 --> 00:11:35,440
+Add them, and the top output is our
+
+284
+00:11:35,440 --> 00:11:36,200
+next term.
+
+285
+00:11:36,740 --> 00:11:39,200
+The bottom row keeps the first input and
+
+286
+00:11:39,200 --> 00:11:40,080
+drops the second.
+
+287
+00:11:40,820 --> 00:11:43,280
+That's how the pair moves forward without losing
+
+288
+00:11:43,280 --> 00:11:45,200
+the term we'll need on the next step.
+
+289
+00:11:45,580 --> 00:11:48,040
+Start with the pair of known terms, in
+
+290
+00:11:48,040 --> 00:11:49,300
+newest first order.
+
+291
+00:11:50,060 --> 00:11:52,720
+Each arrow applies exactly the same matrix.
+
+292
+00:11:53,420 --> 00:11:55,240
+There's nothing new to work out as the
+
+293
+00:11:55,240 --> 00:11:56,140
+pair moves along.
+
+294
+00:11:56,720 --> 00:12:00,640
+After n steps, we've applied n exactly n
+
+295
+00:12:00,640 --> 00:12:01,120
+times.
+
+296
+00:12:01,120 --> 00:12:04,460
+So the entire chain is one matrix power
+
+297
+00:12:04,460 --> 00:12:06,080
+acting on the initial pair.
+
+298
+00:12:06,420 --> 00:12:07,300
+Here's the shortcut.
+
+299
+00:12:07,900 --> 00:12:10,300
+Square m, and you've built a 2-step
+
+300
+00:12:10,300 --> 00:12:10,680
+jump.
+
+301
+00:12:11,320 --> 00:12:13,220
+Square that result for 4 steps.
+
+302
+00:12:13,800 --> 00:12:15,480
+One more squaring gives 8.
+
+303
+00:12:15,920 --> 00:12:19,100
+Each multiplication doubles how far you can jump.
+
+304
+00:12:19,600 --> 00:12:22,380
+For 13 steps, take the jumps of 8,
+
+305
+00:12:22,660 --> 00:12:23,720
+4 and 1.
+
+306
+00:12:24,400 --> 00:12:26,780
+The binary digits tell us which powers to
+
+307
+00:12:26,780 --> 00:12:29,060
+use, so we don't have to build every
+
+308
+00:12:29,060 --> 00:12:30,200
+intermediate state.
+
+309
+00:12:30,200 --> 00:12:34,760
+Compare 64 ordinary updates with 6 squarings and
+
+310
+00:12:34,760 --> 00:12:36,300
+one final application.
+
+311
+00:12:37,100 --> 00:12:38,660
+Both reach the same pair.
+
+312
+00:12:39,380 --> 00:12:42,360
+For this example, the multiplication count falls from
+
+313
+00:12:42,360 --> 00:12:43,960
+64 to 7.
+
+314
+00:12:44,560 --> 00:12:47,060
+That's what makes the repository's code fast.
+
+315
+00:12:47,620 --> 00:12:50,520
+It squares once per binary place and applies
+
+316
+00:12:50,520 --> 00:12:52,180
+only the selected powers.
+
+317
+00:12:52,860 --> 00:12:56,480
+The operation count grows logarithmically, even though exact
+
+318
+00:12:56,480 --> 00:12:58,940
+answers themselves can get very large.
+
+319
+00:12:58,940 --> 00:13:01,240
+Can a whole sum be hidden in a
+
+320
+00:13:01,240 --> 00:13:02,080
+single term?
+
+321
+00:13:02,740 --> 00:13:05,800
+Take our sequence, starting with 2 and 3,
+
+322
+00:13:06,160 --> 00:13:08,860
+where each later term adds the previous two.
+
+323
+00:13:09,500 --> 00:13:11,660
+The claim is that the sum through n
+
+324
+00:13:11,660 --> 00:13:14,660
+is the term two places ahead, minus 3.
+
+325
+00:13:14,900 --> 00:13:16,620
+Try the first three cases.
+
+326
+00:13:17,300 --> 00:13:19,500
+2 matches 5 minus 3.
+
+327
+00:13:20,060 --> 00:13:22,940
+2 plus 3 matches 8 minus 3.
+
+328
+00:13:23,340 --> 00:13:27,100
+And adding 5 gives 10, which matches 13
+
+329
+00:13:27,100 --> 00:13:27,860
+minus 3.
+
+330
+00:13:27,860 --> 00:13:31,320
+Three matches suggest a pattern, but the proof
+
+331
+00:13:31,320 --> 00:13:32,460
+needs a way forward.
+
+332
+00:13:33,260 --> 00:13:35,320
+Strong induction has three parts.
+
+333
+00:13:35,980 --> 00:13:38,920
+Establish a base case, assume the claim through
+
+334
+00:13:38,920 --> 00:13:42,260
+some index, and prove the very next case.
+
+335
+00:13:42,760 --> 00:13:44,940
+At 1, the sum is just the first
+
+336
+00:13:44,940 --> 00:13:45,980
+term, 2.
+
+337
+00:13:46,660 --> 00:13:48,940
+On the other side, the third term is
+
+338
+00:13:48,940 --> 00:13:49,520
+5.
+
+339
+00:13:50,160 --> 00:13:53,080
+5 minus 3 is also 2, so the
+
+340
+00:13:53,080 --> 00:13:54,120
+base case holds.
+
+341
+00:13:54,120 --> 00:13:57,520
+Now assume the identity holds at every index
+
+342
+00:13:57,520 --> 00:13:58,900
+from 1 through n.
+
+343
+00:13:59,540 --> 00:14:01,160
+That is the strong hypothesis.
+
+344
+00:14:02,100 --> 00:14:04,660
+For this particular proof, the case at n
+
+345
+00:14:04,660 --> 00:14:06,200
+is the only one we need.
+
+346
+00:14:06,480 --> 00:14:08,420
+Add the next term to both sides.
+
+347
+00:14:09,040 --> 00:14:11,820
+On the left, the sum simply extends one
+
+348
+00:14:11,820 --> 00:14:12,340
+place.
+
+349
+00:14:12,920 --> 00:14:15,500
+On the right, we now have two consecutive
+
+350
+00:14:15,500 --> 00:14:18,320
+terms, with the same subtraction as before.
+
+351
+00:14:18,600 --> 00:14:21,500
+The recurrence turns those two terms into the
+
+352
+00:14:21,500 --> 00:14:23,180
+term at n plus 3.
+
+353
+00:14:23,180 --> 00:14:26,520
+That's exactly the claimed formula at n plus
+
+354
+00:14:26,520 --> 00:14:26,900
+1.
+
+355
+00:14:27,420 --> 00:14:28,800
+The step is complete.
+
+356
+00:14:29,240 --> 00:14:32,160
+Checking finitely many cases can reveal a pattern.
+
+357
+00:14:32,760 --> 00:14:34,860
+It cannot close the infinite gap.
+
+358
+00:14:35,480 --> 00:14:37,940
+The base case gives us a start, and
+
+359
+00:14:37,940 --> 00:14:40,980
+induction guarantees there is no last case where
+
+360
+00:14:40,980 --> 00:14:42,080
+the formula holds.
+
+361
+00:14:42,460 --> 00:14:45,220
+Two methods can return the very same count.
+
+362
+00:14:45,840 --> 00:14:49,120
+At index 32, the recurrence adds integers.
+
+363
+00:14:49,800 --> 00:14:52,900
+The closed form evaluates powers in double precision.
+
+364
+00:14:53,180 --> 00:14:56,040
+Round that result to the nearest integer, and
+
+365
+00:14:56,040 --> 00:14:58,020
+this time, every digit agrees.
+
+366
+00:14:58,740 --> 00:15:00,300
+Now push the index higher.
+
+367
+00:15:00,980 --> 00:15:03,360
+At first, rounding hides the drift.
+
+368
+00:15:04,040 --> 00:15:05,860
+Then the error crosses half a unit.
+
+369
+00:15:06,540 --> 00:15:08,980
+The first wrong digit appears, and the gap
+
+370
+00:15:08,980 --> 00:15:11,140
+grows from one count to thousands.
+
+371
+00:15:11,940 --> 00:15:13,440
+Look at the trailing digits.
+
+372
+00:15:14,140 --> 00:15:17,800
+Double precision has 53 significant bits, or about
+
+373
+00:15:17,800 --> 00:15:19,480
+16 decimal digits.
+
+374
+00:15:20,000 --> 00:15:23,080
+Once the spacing between adjacent floating point numbers
+
+375
+00:15:23,080 --> 00:15:26,660
+exceeds 1, some integers simply have no exact
+
+376
+00:15:26,660 --> 00:15:27,460
+representation.
+
+377
+00:15:28,080 --> 00:15:30,060
+Even relative to the size of the count,
+
+378
+00:15:30,460 --> 00:15:32,140
+the error trends upward here.
+
+379
+00:15:32,860 --> 00:15:34,840
+The vertical axis is logarithmic.
+
+380
+00:15:35,460 --> 00:15:38,560
+The stored golden ratio is already slightly off.
+
+381
+00:15:39,180 --> 00:15:42,420
+Raising that approximation to higher powers amplifies its
+
+382
+00:15:42,420 --> 00:15:43,140
+relative error.
+
+383
+00:15:43,680 --> 00:15:46,540
+The recurrence is exact, but takes one step
+
+384
+00:15:46,540 --> 00:15:47,400
+per index.
+
+385
+00:15:47,400 --> 00:15:50,560
+The closed form is fast at fixed precision,
+
+386
+00:15:50,900 --> 00:15:51,520
+but lossy.
+
+387
+00:15:52,260 --> 00:15:56,020
+Integer matrix powers take logarithmically many steps, using
+
+388
+00:15:56,020 --> 00:15:57,100
+exact arithmetic.
+
+389
+00:15:57,820 --> 00:16:00,280
+That's why archived code should say what it
+
+390
+00:16:00,280 --> 00:16:00,880
+guarantees.
+
+391
+00:16:01,660 --> 00:16:05,700
+Exact integers, or approximations, with a stated precision
+
+392
+00:16:05,700 --> 00:16:06,600
+and range.
+
+393
+00:16:07,300 --> 00:16:10,020
+Agreement on small inputs does not make those
+
+394
+00:16:10,020 --> 00:16:11,080
+guarantees equivalent.
+
+395
+00:16:11,680 --> 00:16:12,840
+Start with the repository.
+
+396
+00:16:13,620 --> 00:16:15,840
+The readme tells us what is being claimed.
+
+397
+00:16:15,840 --> 00:16:17,960
+The proofs tell us why.
+
+398
+00:16:18,500 --> 00:16:20,540
+And the sequence file gives us something we
+
+399
+00:16:20,540 --> 00:16:21,640
+can actually run.
+
+400
+00:16:22,140 --> 00:16:24,960
+Take this recurrence and its golden ratio growth
+
+401
+00:16:24,960 --> 00:16:25,380
+claim.
+
+402
+00:16:25,960 --> 00:16:27,580
+We can turn one part of it into
+
+403
+00:16:27,580 --> 00:16:28,220
+a test.
+
+404
+00:16:28,860 --> 00:16:31,680
+Do different calculations give the same counts?
+
+405
+00:16:32,240 --> 00:16:35,060
+That checks the implementation, not the proof.
+
+406
+00:16:35,360 --> 00:16:38,600
+For lengths 1 through 20, enumerate the binary
+
+407
+00:16:38,600 --> 00:16:41,620
+strings and count those without adjacent ones.
+
+408
+00:16:41,620 --> 00:16:44,760
+Compare that count with the rounded closed form
+
+409
+00:16:44,760 --> 00:16:46,860
+and the integer matrix calculation.
+
+410
+00:16:47,620 --> 00:16:50,040
+Each checkmark means all three agree.
+
+411
+00:16:50,640 --> 00:16:52,020
+But can the test fail?
+
+412
+00:16:52,680 --> 00:16:55,420
+Deliberately add 1 to the matrix result at
+
+413
+00:16:55,420 --> 00:16:56,280
+length 12.
+
+414
+00:16:56,860 --> 00:16:59,480
+The assertion rejects 378.
+
+415
+00:17:00,060 --> 00:17:02,240
+That red row tells us the harness is
+
+416
+00:17:02,240 --> 00:17:05,280
+checking the values, not just printing checkmarks.
+
+417
+00:17:05,700 --> 00:17:07,339
+Remove the deliberate fault.
+
+418
+00:17:07,940 --> 00:17:09,240
+Now follow the chain.
+
+419
+00:17:09,760 --> 00:17:12,480
+From claim to code, from code to test,
+
+420
+00:17:12,859 --> 00:17:15,020
+and from the tested version to an archived
+
+421
+00:17:15,020 --> 00:17:15,540
+snapshot.
+
+422
+00:17:16,339 --> 00:17:20,200
+Its DOI identifies that release, not whatever happens
+
+423
+00:17:20,200 --> 00:17:21,900
+to be on the main branch today.
+
+424
+00:17:22,319 --> 00:17:25,400
+Years later, a stranger can use that permanent
+
+425
+00:17:25,400 --> 00:17:28,120
+identifier to retrieve the same files.
+
+426
+00:17:28,620 --> 00:17:31,860
+With runnable tests and instructions, they can rerun
+
+427
+00:17:31,860 --> 00:17:32,920
+the checks themselves.
+
+428
+00:17:33,560 --> 00:17:35,360
+They do not have to take our word
+
+429
+00:17:35,360 --> 00:17:35,780
+for it.
+
+430
+00:17:35,780 --> 00:17:37,800
+What carried the argument forward?
+
+431
+00:17:38,620 --> 00:17:41,080
+At every step, we changed how we looked
+
+432
+00:17:41,080 --> 00:17:42,180
+at the same problem.
+
+433
+00:17:42,920 --> 00:17:44,900
+We began by counting objects.
+
+434
+00:17:45,440 --> 00:17:47,580
+The count became a recurrence when we saw
+
+435
+00:17:47,580 --> 00:17:50,160
+how larger objects could be built from smaller
+
+436
+00:17:50,160 --> 00:17:50,600
+ones.
+
+437
+00:17:50,940 --> 00:17:53,280
+The recurrence became a generating function.
+
+438
+00:17:54,020 --> 00:17:57,480
+One algebraic equation now held the whole sequence.
+
+439
+00:17:57,920 --> 00:18:00,720
+Extracting its coefficients gave a closed form.
+
+440
+00:18:01,360 --> 00:18:04,740
+Comparing the terms exposed the growth rate, phi,
+
+441
+00:18:05,240 --> 00:18:06,320
+the golden ratio.
+
+442
+00:18:06,800 --> 00:18:09,880
+For fast exact computation, we went back to
+
+443
+00:18:09,880 --> 00:18:10,700
+the recurrence.
+
+444
+00:18:11,360 --> 00:18:13,580
+Writing its step as a matrix let us
+
+445
+00:18:13,580 --> 00:18:15,220
+jump ahead by squaring.
+
+446
+00:18:15,660 --> 00:18:18,760
+Finally, we check the code by comparing independent
+
+447
+00:18:18,760 --> 00:18:19,540
+calculations.
+
+448
+00:18:20,480 --> 00:18:23,880
+Each arrow marks a change of representation, not
+
+449
+00:18:23,880 --> 00:18:24,960
+a change of problem.
+
+450
+00:18:25,400 --> 00:18:26,400
+Now pull back.
+
+451
+00:18:26,960 --> 00:18:30,320
+Replace the original objects with another combinatorial family.
+
+452
+00:18:30,700 --> 00:18:33,940
+If its counts satisfy a constant coefficient linear
+
+453
+00:18:33,940 --> 00:18:37,120
+recurrence, its generating function is rational.
+
+454
+00:18:37,680 --> 00:18:40,000
+The coefficients give exact answers.
+
+455
+00:18:40,680 --> 00:18:43,220
+When a single root dominates, it tells us
+
+456
+00:18:43,220 --> 00:18:44,560
+how those answers grow.
+
+457
+00:18:45,200 --> 00:18:46,580
+The sequence can change.
+
+458
+00:18:47,020 --> 00:18:48,620
+The reasoning can carry over.
+
+459
+00:18:49,080 --> 00:18:52,880
+The DOI on screen identifies the archived snapshot.
+
+460
+00:18:53,640 --> 00:18:56,720
+The repository is etblink slash math.
+
+461
+00:18:56,720 --> 00:19:00,480
+Download the snapshot and re-derive every result
+
+462
+00:19:00,480 --> 00:19:01,240
+independently.
+
+463
+00:19:01,880 --> 00:19:03,960
+See which steps you can prove for yourself.

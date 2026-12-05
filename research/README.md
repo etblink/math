@@ -36,3 +36,7 @@ This is the entry point for the independent downstream research program. We are 
 Counts include evidence and code; they are not theorem counts. These are historical counts, not current working-tree totals. Provenance-preserving cleanup removed duplicate archival payloads; the scientific sources and active computational data remain in place. The original [BFSS Lean source](../lean/OAI/MathematicalPhysics/BFSS/) and [contributions](../contributions/) remain at their existing paths.
 
 - [Canonical provenance-preserving cleanup adoption](maintenance/PROVENANCE_GC_ADOPTION_2026_11_28.md) and [historical evidence retrieval](maintenance/artifact-audit/EVIDENCE_PROVENANCE_INDEX.json).
+
+## Supplementary research intake
+
+- [Research video collection](video-intake/README.md): four source-bound intakes, six historical editions, transcripts, finite replays, negative controls and cross-track donor candidates. Not a theorem qualification index.

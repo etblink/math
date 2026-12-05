@@ -1,0 +1,161 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+Some signals blink. On, off, on again. A few flashes are easy to watch.
+
+The interesting question is what rule could produce the whole pattern? To find out, we'll read the mathematics directly from an archived repository, following the same ideas through statements and through code. Here are our two entry points. The archive's digital object identifier on the left, and the source repository, etblink slash math, on the right.
+
+We'll look for three things. Definitions that tell us what we're counting, theorems that tell us what follows, and code that lets us try it. The DOI identifies a citable snapshot of the mathematical artifact.
+
+Even if the working repository changes, the identifier lets another reader refer back to the same archived version. The repository does a different job. It turns claims in prose into things we can run and check.
+
+We can pick an input, run the code, and compare what comes back with what the mathematics predicts. A citation tells us which version we're reading. A calculation can test a particular case.
+
+Neither takes the place of a proof. Those three boxes give us a roadmap for what comes next. First, sequences and recurrences.
+
+Rules for getting the next term from earlier terms. Then generating functions, which package a whole sequence into one expression. From there, closed forms let us go straight to a term.
+
+Growth rates tell us what happens far down the sequence. Finally, we'll compare the formulas with the numbers the code produces. Let's begin with the first blink.
+
+Take a row of boxes. Write 0 for off or 1 for on. Read left to right to get a binary string.
+
+A blink string has one extra rule. No two consecutive ones. Between any two blinks, there has to be a 0. Start with one box.
+
+0 and 1 both work. There's no neighbor to worry about. With two boxes, there are four possibilities.
+
+Cross out just the double one. Three boxes give eight possibilities. The pair can appear at either end.
+
+101 stays. Its ones are separated. Four boxes give 16 candidates.
+
+Scan across the rows. Cross out every string containing adjacent ones, no matter where the pair appears. Keep only the blink strings in columns by length.
+
+Let r of n count the survivors at length n. Count down the first two columns. At length 1, both strings survived. At length 2, 3 survived.
+
+At length 3, we count 5. And at length 4, the longest list has 8. So our sequence begins 2, 3, 5, 8. Compare the first three counts. 2 plus 3 makes 5. Shift right. 3 plus 5 makes 8. Both counts are sums of their two predecessors.
+
+Does that keep working? Our conjecture. From length 3 onward, add the two preceding counts. Four cases suggest the rule.
+
+Next, we'll prove it. To prove the rule, take a valid string of length n, with n at least 3. We only need to look at its last bit. The string either ends in 0 or ends in 1. Every valid string goes down one of these two branches, and none can go down both.
+
+Start with the strings ending in 0. Peel off that last 0, and what's left is a valid string of length n minus 1. And it works in reverse. Append a 0 to any valid string of that length. It can't create adjacent ones, so each shorter string gives exactly one string in this branch.
+
+Now look at the final one. Its neighbor cannot also be a 1. So this time we know not just the last bit, but the last two. 0, 1. Remove both bits.
+
+Any valid string of length n minus 2 can go in front of them. The 0 keeps its last bit apart from the final one. Again, each choice gives exactly one string.
+
+The branches don't overlap, and together they cover every valid string. So add their counts. a of n equals a of n minus 1 plus a of n minus 2. The two starting counts are 2 at length 1 and 3 at length 2. From there, the recurrence determines every later count.
+
+Think of a generating function as a clothesline. Its pegs are the powers of x, starting at power 0. On each peg, we hang the corresponding number from our sequence. 2, 3, 5, 8, 13, and so on.
+
+Add the terms, and we have one function that stores the entire infinite sequence. The coefficient of x to the n is just entry n, counting from 0. Now multiply by x. Each exponent goes up by 1, but the numbers don't change. So the whole sequence slides one slot to the right, leaving the constant slot empty.
+
+Multiply by x squared, and the same thing happens twice. Now each column holds coefficients of the very same power, so we can subtract straight down. At x squared, that's 5 minus 3 minus 2, 0. The recurrence says every entry from here on is the sum of the two before it.
+
+So every later column cancels as well. Only the first two columns survive. The constant is 2, and the coefficient of x is 3 minus 2, or 1. That's the whole remainder, 2 plus x. Factoring out the generating function and dividing gives this fraction.
+
+The starting values supply the numerator. The recurrence supplies the denominator. One short expression holds all infinitely many coefficients.
+
+The denominator is where the powers are hiding. Set it equal to 0, and put the quadratic in its usual form. The quadratic formula gives minus 1 plus or minus the square root of 5, all over 2. Take the reciprocals.
+
+The positive one is phi, the golden ratio. The negative one is psi. They give us two factors, each with constant term 1. With a numerator of degree at most 1, partial fractions separate the two factors.
+
+To find each weight, multiply away its factor, then plug in that factor's root. Each fraction is now a geometric series. Across the first row, each step multiplies by phi times x. Across the second, it multiplies by psi times x. Read down the x to the n column and add.
+
+That coefficient is a times phi to the n plus b times psi to the n. For strings of length n, include the empty string and shift the earlier series up one power. That makes the numerator 1 plus x. The same partial fractions now give these weights. Substitute the weights, and the exponents become n plus 2. At lengths 1 through 4, the formula gives 2, 3, 5 and 8. Each agrees exactly with our brute force count.
+
+Which power controls the long run? On this logarithmic scale, each grid step means a factor of 10. We're plotting magnitudes, so both powers start at 1. Phi has magnitude greater than 1, so its powers climb. Psi has magnitude less than 1, so its powers collapse towards 0. The minus sign flips the term, but can't stop that collapse.
+
+Keep only the amber term. The blue bar measures what we left out. The absolute value of b times psi to the n. Each step shrinks it by the same factor, about 0.62. The error tends to 0. Relative to the growing amber term, it's smaller still.
+
+That's what the tilde means. The quotient of the two expressions tends to 1. Now divide each count by the one before it. These dots are the first 10 ratios for our string counts.
+
+The dashed line marks phi, about 1.618. The ratios alternate around the line because the correction changes sign. Each successive dot lands closer. In the limit, one more symbol multiplies the count by phi.
+
+That's exponential growth with rate phi. For a homogenous linear recurrence with constant coefficients, the exponential rate is the largest modulus among characteristic roots that actually contribute. Initial conditions can remove a root and ties can stop the ratios from converging.
+
+The limit superior of the nth root of the magnitude still captures the exponential rate. How many ways can you tile a strip? Blue squares cover one cell. Amber dominoes cover two.
+
+For a single cell, there is just one choice. Two cells take two squares or one domino. With three, the domino can fit at either end, or we can leave it out.
+
+That gives three tilings. For four cells, count by dominoes. One tiling with none, three with exactly one, and one with two.
+
+Five in all. Now choose vertices along a path. Amber means chosen.
+
+Neighbors cannot both be chosen, but the two ends of this path can. And choosing nothing always counts. For 1, 2, 3, and 4 vertices, there are 2, 3, 5, and 8 choices.
+
+Those middle numbers look familiar, but they belong to different sizes. Slide the path counts down one row. The empty path has one choice, the empty set.
+
+Now a strip matches a path with one fewer position. Why one fewer? Look between the cells. Write a 1 at each seam crossed by a domino, and a 0 wherever two tiles meet.
+
+Two neighboring ones would need dominoes sharing a cell. So the 1s are exactly a choice of non-adjacent vertices on the path of seams. Here are all five tilings of length 4. Each slides across to its own string.
+
+Run the rule backward. Join cells at every 1, then fill the rest with squares. Nothing is lost or counted twice.
+
+A bijection proves more than equal totals. It shows that these are the very same counting problem in disguise. To compute the next term, keep the last two terms together.
+
+The recurrence adds them, then the new pair keeps the sum and the more recent term. One matrix does both jobs. In the top row, the two 1s tell us to take one copy of each input.
+
+Add them, and the top output is our next term. The bottom row keeps the first input and drops the second. That's how the pair moves forward without losing the term we'll need on the next step.
+
+Start with the pair of known terms, in newest first order. Each arrow applies exactly the same matrix. There's nothing new to work out as the pair moves along.
+
+After n steps, we've applied n exactly n times. So the entire chain is one matrix power acting on the initial pair. Here's the shortcut.
+
+Square m, and you've built a 2-step jump. Square that result for 4 steps. One more squaring gives 8. Each multiplication doubles how far you can jump.
+
+For 13 steps, take the jumps of 8, 4 and 1. The binary digits tell us which powers to use, so we don't have to build every intermediate state. Compare 64 ordinary updates with 6 squarings and one final application. Both reach the same pair.
+
+For this example, the multiplication count falls from 64 to 7. That's what makes the repository's code fast. It squares once per binary place and applies only the selected powers. The operation count grows logarithmically, even though exact answers themselves can get very large.
+
+Can a whole sum be hidden in a single term? Take our sequence, starting with 2 and 3, where each later term adds the previous two. The claim is that the sum through n is the term two places ahead, minus 3. Try the first three cases. 2 matches 5 minus 3. 2 plus 3 matches 8 minus 3. And adding 5 gives 10, which matches 13 minus 3. Three matches suggest a pattern, but the proof needs a way forward.
+
+Strong induction has three parts. Establish a base case, assume the claim through some index, and prove the very next case. At 1, the sum is just the first term, 2. On the other side, the third term is 5. 5 minus 3 is also 2, so the base case holds.
+
+Now assume the identity holds at every index from 1 through n. That is the strong hypothesis. For this particular proof, the case at n is the only one we need. Add the next term to both sides.
+
+On the left, the sum simply extends one place. On the right, we now have two consecutive terms, with the same subtraction as before. The recurrence turns those two terms into the term at n plus 3. That's exactly the claimed formula at n plus 1. The step is complete.
+
+Checking finitely many cases can reveal a pattern. It cannot close the infinite gap. The base case gives us a start, and induction guarantees there is no last case where the formula holds.
+
+Two methods can return the very same count. At index 32, the recurrence adds integers. The closed form evaluates powers in double precision.
+
+Round that result to the nearest integer, and this time, every digit agrees. Now push the index higher. At first, rounding hides the drift.
+
+Then the error crosses half a unit. The first wrong digit appears, and the gap grows from one count to thousands. Look at the trailing digits.
+
+Double precision has 53 significant bits, or about 16 decimal digits. Once the spacing between adjacent floating point numbers exceeds 1, some integers simply have no exact representation. Even relative to the size of the count, the error trends upward here.
+
+The vertical axis is logarithmic. The stored golden ratio is already slightly off. Raising that approximation to higher powers amplifies its relative error.
+
+The recurrence is exact, but takes one step per index. The closed form is fast at fixed precision, but lossy. Integer matrix powers take logarithmically many steps, using exact arithmetic.
+
+That's why archived code should say what it guarantees. Exact integers, or approximations, with a stated precision and range. Agreement on small inputs does not make those guarantees equivalent.
+
+Start with the repository. The readme tells us what is being claimed. The proofs tell us why.
+
+And the sequence file gives us something we can actually run. Take this recurrence and its golden ratio growth claim. We can turn one part of it into a test.
+
+Do different calculations give the same counts? That checks the implementation, not the proof. For lengths 1 through 20, enumerate the binary strings and count those without adjacent ones. Compare that count with the rounded closed form and the integer matrix calculation.
+
+Each checkmark means all three agree. But can the test fail? Deliberately add 1 to the matrix result at length 12. The assertion rejects 378.
+
+That red row tells us the harness is checking the values, not just printing checkmarks. Remove the deliberate fault. Now follow the chain.
+
+From claim to code, from code to test, and from the tested version to an archived snapshot. Its DOI identifies that release, not whatever happens to be on the main branch today. Years later, a stranger can use that permanent identifier to retrieve the same files.
+
+With runnable tests and instructions, they can rerun the checks themselves. They do not have to take our word for it. What carried the argument forward? At every step, we changed how we looked at the same problem.
+
+We began by counting objects. The count became a recurrence when we saw how larger objects could be built from smaller ones. The recurrence became a generating function.
+
+One algebraic equation now held the whole sequence. Extracting its coefficients gave a closed form. Comparing the terms exposed the growth rate, phi, the golden ratio.
+
+For fast exact computation, we went back to the recurrence. Writing its step as a matrix let us jump ahead by squaring. Finally, we check the code by comparing independent calculations.
+
+Each arrow marks a change of representation, not a change of problem. Now pull back. Replace the original objects with another combinatorial family.
+
+If its counts satisfy a constant coefficient linear recurrence, its generating function is rational. The coefficients give exact answers. When a single root dominates, it tells us how those answers grow.
+
+The sequence can change. The reasoning can carry over. The DOI on screen identifies the archived snapshot.
+
+The repository is etblink slash math. Download the snapshot and re-derive every result independently. See which steps you can prove for yourself.
+
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)

@@ -1,0 +1,275 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+Start with six entities. They could be anything. Just looking at the dots, what can you tell about the system they belong to? Think of friendships in a social network, bonds in a molecule, or the wiring between neurons.
+
+Even in a physical field, what matters is how what's happening at one point fits with what's happening elsewhere. Keep the entities exactly where they are and change just the connections. You've changed the system.
+
+So what if we started with the relations themselves? That's the starting point of Kotler's incidence matrix model. Its surprise is a structure we'll call the relational hopfium. We'll take this in two steps.
+
+First, we'll put the relations into a table that records exactly which entities take part in each link. Then we'll look for something the table doesn't show at first glance. Loops that thread through one another and close back on themselves.
+
+Back to our triangle. Its three entities label the rows. Its three links label the columns.
+
+A one means that the entity is an endpoint of that link. Read down a column. Two ones pick out the two ends of a link.
+
+So even without the picture, the table remembers which dots were joined. Now imagine lifting those relations off the page. The loops on the right preview the geometry we're after.
+
+Follow any one of them and it threads through both of the others. A flat table of zeros and ones on one side. A knotted field on the other.
+
+The question for this series is how they can be two descriptions of the same object. Take a graph with four vertices numbered one through four. The five lines are its relations.
+
+Each line joins two distinct vertices. To make its incidence matrix, give each vertex a row and each relation a column. An entry is 1 if that vertex is an endpoint of the relation and 0 otherwise.
+
+Relation 1 joins vertices 1 and 2. Put a 1 in those two rows of the first column. The other two entries are 0. Relation 2 runs from vertex 2 to vertex 3. Now the ones go in rows 2 and 3 in the second column. Relation 3 joins vertices 3 and 4. Those two rows get the ones in column 3. Relation 4 closes the outside of the graph, joining vertices 4 and 1. Notice how far apart those ones are in the table.
+
+Finally, the diagonal joins vertices 1 and 3. That pair of ones completes the last column. Call the completed matrix B. Read down any column. Every relation touches exactly two vertices, so every column adds up to two.
+
+Read across instead, and the ones count the relations meeting that vertex. That's its degree. In the first row, for instance, vertex 1 has degree 3. You can recover each edge from its two ones.
+
+You don't need the drawing or the positions of the dots. This matrix, B, is the entire data set of the model. Let's give each relation a direction.
+
+Choose vertex 1 as the source of the first edge, and vertex 2 as its target. The arrow points from source to target. Make the same kind of choice on every other edge.
+
+The outside arrows go around the square. For the diagonal, let's point from vertex 1 to vertex 3. No edge has moved. Now the two ones in a column get different jobs.
+
+Put minus 1 at the tail and plus 1 at the head. A vertex that isn't on the edge still gets 0. Follow the highlight across. Each arrow has one tail and one head.
+
+Those endpoints pick the two rows that get a minus 1 and a plus 1. Read down any column. Minus 1 and plus 1 cancel, so every column now sums to 0, no matter which way its arrow points. Reverse just the diagonal.
+
+Its old target is now the source. The two entries trade signs, while the zeros stay put. That's exactly what multiplying the entire fifth column by minus 1 does.
+
+That's a gauge choice. We change the bookkeeping, not the graph. The diagonal still connects the very same two vertices.
+
+Put a value at each vertex. Each column reads the head value minus the tail value. This is the signed incidence matrix acting as a discrete derivative.
+
+Its transpose assigns each relation the difference of its endpoints. Think of the signed incidence matrix as a map between two spaces. Upstairs are combinations of relations, or edges.
+
+Downstairs are combinations of elements, or vertices. The map takes an edge combination and returns its boundary. In the edge and vertex bases, that map is precisely the matrix B. Take one relation, R, from vertex 1 to vertex 2. Feed in the unit vector for that edge.
+
+Multiplying by B selects just its column. Minus 1 goes with the tail, plus 1 goes with the head. The boundary of a relation is the difference of its endpoints.
+
+Vertex 2 minus vertex 1. Now follow three relations around a triangle. Add their boundaries, one edge at a time. Each edge leaves an arrival and a departure.
+
+At vertex 2, the arrival from the first edge cancels the departure on the second. The same happens at vertex 3, and then at vertex 1, where the loop closes. The whole cycle has zero boundary.
+
+And the converse holds. Every combination with zero net flow at each vertex is a linear combination of cycles. The null space is exactly the space of loops.
+
+How many independent loops? Choose a spanning forest. It uses one fewer edge than vertices in each component. Every remaining edge creates one independent cycle, giving this dimension, with C, the number of components.
+
+The signed incidence matrix gives us two complementary spaces on the same edges. Its kernel is the cycle space. Its row space is the cut space.
+
+Here are six oriented edges on five vertices. Take the orange loop as one independent cycle. It follows the first four arrows, so those four coordinates are 1. The other two are 0. Now split the vertices into two sets.
+
+Give the green vertices potential 1, and the cyan vertices potential 0. The green edges are exactly those joining different sets. Subtract tail from head. Entering green gives plus 1. Leaving green gives minus 1. Edges within either set give 0. These differences are a combination of rows of B. Put the two vectors side by side in edge order.
+
+For the dot product, multiply each pair of entries. Only edges 2 and 3 contribute. 1 enters the green set, and 1 leaves.
+
+The plus 1 and minus 1 cancel. In general, moving the transpose to the other side puts B on the cycle vector. That gives 0, so every cycle is orthogonal to every cut.
+
+With one connected component, 6 minus 5 plus 1 gives two cycle directions. 5 minus 1 gives four cut directions. Together, they account for all six dimensions.
+
+This is the discrete Hodge decomposition of the relational structure. Every edge assignment splits uniquely into a circulation, and a part given by differences of vertex potentials. Multiply the signed incidence matrix B by its transpose.
+
+The result acts on vertices, and we call it the graph Laplacian. For row 1, column 2, pull out these two strips. Pair entries for the same edge, multiply, then add.
+
+Only the first edge contributes. Minus 1 times 1. Repeat that dot product for every pair of vertices. The result is symmetric.
+
+Swapping the two vertices doesn't change their dot product. On the diagonal, a row meets itself. Every incident edge contributes 1, because either sign squares to 1. So those entries are the vertex degrees.
+
+Off the diagonal, a shared edge contributes minus 1, since its endpoints have opposite signs. With no shared edge, the entry is 0. In short, the Laplacian is the degree matrix minus the adjacency matrix. Now multiply by the all ones vector.
+
+Each row adds to 0. The degree cancels 1 minus 1 for every neighbor. The constant vector is an eigenvector with eigenvalue 0. Line up the eigenvalues from smallest to largest. None are negative.
+
+The Laplacian is a matrix times its own transpose. Each connected component supplies one independent constant mode. Here there's just one component, so only one eigenvalue is 0. The second eigenvalue measures how tightly the graph is connected.
+
+A small gap means the graph is easier to split. All of that spectral information was already in the signed incidence matrix. Multiplying by its transpose made it visible.
+
+A relation can involve more than two elements. An ordinary edge links a pair. This shaded region links all three at once as one hyperedge, not three separate edges.
+
+Take five vertices and three hyperedges. Give each vertex a row and each hyperedge a column. A 1 means that vertex belongs to the hyperedge.
+
+A 0 means it does not. The second hyperedge picks out four vertices. The third picks out three.
+
+Adding down a column simply counts how many vertices that hyperedge contains. 3, 4 and 3. These sums tell us the sizes, but not how a face is attached to its edges. For topology, we keep a different kind of incidence.
+
+Oriented boundaries. The chain spaces are built from faces, edges and vertices. Each boundary map takes us down one level.
+
+Start with the filled triangle. Its boundary follows the rim from A to B, B to C, then C back to A. Add those three directed edges. Take the boundary again.
+
+Every edge gives its head minus its tail. At each vertex, one edge arrives and one leaves, so the two contributions cancel. The boundary of a boundary is zero.
+
+In matrix language, boundary 1 times boundary 2 is the zero map. So every face boundary is a cycle, but not every cycle bounds faces. Homology keeps the cycles that survive after we identify boundaries with zero.
+
+That is how signed incidence alone can reveal holes and compute topological invariance. Take a square made of just four oriented edges. The loop that goes once around it has coefficient 1 on every edge.
+
+Multiply by boundary 1 and the result is zero. The loop lies in the kernel, but there are no faces to take the boundary of. This loop bounds nothing in the complex.
+
+It represents a genuine hole. Now add an oriented diagonal. Boundary 1 gains an edge column, but the original loop is unchanged.
+
+Its coefficient on that new edge is zero. Fill the two triangles. Each face supplies one new column, this time in boundary 2. The rows now stand for edges, and each entry records how that edge occurs in the face boundary.
+
+Add the two columns. Opposite signs cancel along the diagonal, leaving exactly the outer loop. So the same cycle is now the boundary of a 2-chain, and its homology class is zero.
+
+First homology is the kernel of boundary 1 modulo the image of boundary 2. We keep the cycles, but count boundaries as zero. Rank nullity gives the cycle count. 4 minus 3 before filling, 5 minus 3 after.
+
+Subtract the rank of boundary 2. Zero without faces, 2 with them. One hole becomes none. The signed incidence matrices encode the attachments, and their ranks alone give the number of independent one-dimensional holes.
+
+These two closed loops sit near each other, but neither holds the other in place. Pull them sideways, and they come right apart. Their linking number is zero.
+
+To make a link, open the orange loop briefly. Pass an end through the cyan loop, then join the ends again. Now there is no way to pull the two loops apart without letting the strands pass through each other.
+
+This is the hopf link. Turn it around. Different strands come into view, but the orange loop still passes once through the cyan loop.
+
+The linking number is 1. Here is a different pair. The orange loop passes twice through the cyan opening, both times in the same direction. Its linking number is 2. Back to the hopf link.
+
+Flatten the view into a diagram, but leave a gap in the strand that goes underneath. Then, choose a direction around each loop. Read each crossing from the overpassing arrow to the underpassing arrow.
+
+Counterclockwise is positive here. Both crossings are positive. Reverse just one loop, and both signs flip.
+
+Restore the original directions. Add only crossings between the two different loops, then divide by 2. Here, positive 1 plus positive 1 gives 2, so half the sum is 1. Stretch or bend either loop, as long as the loops stay disjoint. This integer cannot change.
+
+It is our first genuinely topological invariant of how two objects are arranged together. Put both loops into one oriented graph. The cyan and orange cycles share no vertices.
+
+The grey bridge connects the graph, but neither cycle uses it. Read the edges in numerical order. Write 1 with an arrow, minus 1 against it, and 0 off the loop.
+
+Orange goes against arrow 7. Both vectors lie in the kernel of the signed vertex edge incidence matrix. Incidence tells us which strings of edges close up. It cannot tell us how loops sit in space.
+
+For this discrete model, we supply extra data. A twist matrix, with a weight for each pair of edges. Put the cyan vector on the left, and the orange vector on the right.
+
+Each term multiplies an entry from each vector by the weight at their row and column. Zeros erase most of the grid. Only two non-zero products survive.
+
+Edge 6 gives positive 2. Edge 7, which orange traverses backwards, gives minus 1. The pairing is 1. Now fill the small triangle above the cyan loop. Slide the top edge across that face, replacing edge 1 by edges 4 and 5. The difference between the two vectors is exactly the signed boundary of the face. Look at the weights after multiplying by orange.
+
+Edges 1 and 4 both contribute 1, and edge 5 contributes 0. The reroute takes away 1 and adds 1 back. The answer does not move. This matrix kills the face boundary on both sides, so adding any multiple of it cannot affect the pairing.
+
+That is the matrix-level shadow of geometric linking. The representatives can change, and the integer stays fixed. Here is a single closed loop in space.
+
+Linking usually asks how two different loops wind around each other. What could it mean for this loop to link with itself? Choose a perpendicular arrow at each point, varying smoothly as you go. That choice is called a framing.
+
+Follow those arrows a little way on either side, and the loop thickens into a ribbon. Open the seam, turn one end through 360 degrees and rejoin it. The arrows now make one full revolution as you travel around the loop.
+
+The two edges close up separately. Look straight down and keep only the edges. Give both the same direction around the ribbon.
+
+Cyan crosses over once, and orange crosses over once. Both crossings are positive. Half their signed sum is 1. That linking number is the self-linking of the framed loop.
+
+It splits into two contributions. Writhe measures the coiling of the centerline, and twist measures how the ribbon turns about it. On the left, the centerline is flat, so its writhe is zero.
+
+All of the self-linking comes from twist. Now take a second copy of that very same ribbon. Coil the copy without cutting it or passing either edge through the other.
+
+As writhe grows, twist falls. At the end point, the ribbon no longer spins locally about its centerline. All the self-linking is writhe.
+
+Writhe and twist can trade places, but their sum stays fixed. That conserved integer is the quantity the Hopfion carries. The Hopf map starts with a point on the 3-sphere.
+
+Write that point as a pair of complex numbers. The squares of their lengths add up to 1. Now divide the first number by the second. Ratios live on the Riemann sphere, the complex plane with one extra point at infinity.
+
+That is where a zero denominator goes. Pick one point on the Riemann sphere. Which pairs give that same ratio? Take any one of them and multiply both entries by the same unit complex number.
+
+The common phase cancels in the ratio. Let it make a full turn and you trace the whole preimage. A circle.
+
+On the right, we see that circle in a stereographic view of the 3-sphere. Now slide the target across the sphere. Its fiber sweeps through space, changing size and tilt in this view.
+
+Each new target picks out a different circle. Keep three targets this time. Match each point with the circle of the same color.
+
+As we turn the view, notice that the circles pass through one another's holes, but their strands never meet. Focus on cyan and white. Fill in the cyan circle with a disc.
+
+The white circle pierces that disc exactly once. That single piercing is the link. The same is true for any two distinct targets.
+
+You can slide them to another pair without letting them coincide, so their fibers stay disjoint and their linking cannot change. That is what the Hopf map does. It organizes the entire 3-sphere into circles, one over each point of the 2-sphere, with every pair linked exactly once.
+
+Look first at the poles of the target sphere. One gives the unit circle. The other gives the upright line through its center.
+
+In this view, that line is a circle that closes at infinity. Now pick an entire latitude. As we go around it, each point contributes a circle.
+
+These circles do not cross. Add more and more of them and a torus comes into view. Follow the bright strand.
+
+It goes once around the central hole and once around the tube. Those are two different turns, but the fiber makes them together in a single trip. Move the latitude away from the circle pole.
+
+A thin tube swells into a larger torus. Each new surface wraps around the ones we have already passed, without touching them. Toward the other pole, the outside escapes to infinity, while the part still in view draws in toward the axis.
+
+Between the two poles, the nested tori sweep out all the space off those two special fibers. Leave three of those tori in view. Take one fiber from each, cyan, magenta and orange.
+
+Turn the whole family and watch how the strands thread through each other, even across different layers. The linking number is one for any two distinct fibers. Not just neighbors on a torus.
+
+Pick any pair, anywhere in the weave, and they link exactly once. So it is not any one circle that we are after. It is the way they all fit together.
+
+The whole of 3-space is woven from linked circles. Imagine a little unit arrow at every point in space. The map, called N, sends each point to its arrow's direction.
+
+Those directions live on a sphere. Choose two directions, A and B. Follow all the arrows pointing exactly toward A, and then all those pointing toward B. In this example, each set traces a closed curve. Turn the view.
+
+One curve threads through the other. The Hopf invariant, H, is their linking number. Here, the linking number of the preimage of A with the preimage of B. Choose a different pair of regular values.
+
+The curves move, but the integer is the same. Even when a regular preimage has several components, we take the linking number of the two complete oriented links. In this projection, the two crossings between the curves have the same positive sign.
+
+Take half their signed sum. The result is 1. But the same integer can be read directly from the field, without choosing any pair. Pull back half the sphere's area form to get the flux field, B. Its flow follows the fibers, unlike the original unit arrows.
+
+Write B as the curl of a potential, A. Then integrate A dot B over space. The factor normalizes the sphere's flux. The minus sign accounts for our chart's orientation relative to the crossing convention.
+
+This integral measures the same linking. Add the point at infinity to regard the domain as the 3-sphere. Every integer occurs, and two maps to the 2-sphere can be continuously deformed into one another exactly when their integers agree.
+
+That is what it means for pi 3 of the 2-sphere to be the integers. Picture a magnet with every local moment pointing up. The arrows all have unit length.
+
+This uniform state is our vacuum. Its Hopf index is zero. Now a tiny core nucleates, where the direction briefly ceases to be defined.
+
+Around it, the arrows tilt and wind into a compact texture. Far away, nothing changes. This is a Hopfian.
+
+Zoom in and give each arrow a color from this direction sphere. Two arrows pointing the same way get the same color, wherever they happen to be in the material. Pick one exact cyan direction.
+
+All the places that point that way trace a closed loop. Now pick the magenta direction. Its loop threads through the cyan one.
+
+The tubes mark equal directions, not paths that the arrows follow. Try to undo the knot. Squeeze the field, then pull it sideways.
+
+The tubes bend and stretch with it, but the link survives. As long as the field stays smooth, keeps unit length, and is fixed far away, the Hopf index cannot change. That is topological protection.
+
+In a real material, decay can still occur. For instance, a defect can destroy the local direction. An energy barrier can make that route costly, leaving the Hopfian metastable.
+
+In magnets, it is the magnetization that twists. In liquid crystals, it is the local molecular axis. Related linking appears in structured light and in knotted fluid flows.
+
+Different fields, the same idea. The knot belongs to the whole texture. Start with four entities and six directed relations.
+
+Each column of the signed incidence matrix says where one arrow leaves and where it arrives. Inside the graph, the three bounded faces give three independent cycles. Put their signed edge vectors into the columns of C. No cycle has a net source or sink, so B times C is zero.
+
+Now assign each cycle its own Hopf fiber. Cyan lifts first, then magenta, then orange. The three circles sit on nested tori.
+
+This is a placement rule, not a property of the graph drawn on paper. Read the lift two colors at a time. Each pair gets a row and column in the linking matrix.
+
+We leave self-linking out, so the diagonal is zero. Cyan and magenta have two positive crossings. Take half their sum, one.
+
+The same link fills both symmetric entries. Turn the view and read cyan with orange. Again, the signed crossings give one.
+
+And magenta with orange gives one as well. Every pair of lifted cycles is linked. Algebraically, the same step is C transpose KC.
+
+Here, K pairs distinct non-tree edges by one and all other pairs by zero. The incidence matrix supplies the cycles. The Hopf lift supplies the pairing.
+
+For this model, add each unordered pair once. Three linked pairs give a relational charge of three. With that lift and counting rule fixed, the combinatorics determines a topological charge of the relational field.
+
+The relational Hopf index. One number summarizing how the relations are woven together. Five vertices, seven arrows.
+
+Read the first incidence column. The arrow from A to B puts minus one at A and plus one at B. Keep the first four edges as a spanning tree. Each orange edge closes a loop with the unique tree path back.
+
+Edge five closes the rim. All five arrows point along the walk, so each gets plus one. Edge six returns against arrows two and one.
+
+Those entries are minus one. Edge seven returns forward along three and four. The identity block proves the cycles are independent.
+
+In the first column of the product, incoming and outgoing signs cancel at every vertex. The other two loops balance too. All 15 entries vanish.
+
+Take this coupling as given. In the product, row five is minus twice row five of C plus three times row six. Minus two, three, zero.
+
+Multiply by C transpose. Row one adds the first five rows of D. Zero, two, one. Row two subtracts the first two and adds row six.
+
+Two, zero, minus one. Only row three contributes to the last sum. One, minus one, zero.
+
+Here is the linking matrix. To count each pair once, add only above the diagonal. Two, plus one, minus one.
+
+The Hopf charge is two. Once the coupling is supplied, the entire computation is pure matrix algebra. No spatial drawing is needed.
+
+An integer basis change with determinant plus or minus one has an integer inverse. The graph stays fixed. Add the first cycle to the second and the old second to the third.
+
+Only the coordinates change. Write the original pair sum as half the trace of W times L. The off-diagonal ones in W count each symmetric pair once. The linking matrix transforms on both sides.
+
+The upper triangle now sums to seven. We must transport the weights too. The weights transform with inverse matrices.
+
+The adjacent factors cancel and cyclicity of the trace cancels the outer pair. Four, plus two, minus four. Still two.
+
+Reverse one arrow. One column of B, one row of the cycle matrix,
+
+(This file is longer than 30 minutes. Go Unlimited at https://turboscribe.ai/ to transcribe files up to 10 hours long.)
