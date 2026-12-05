@@ -32,3 +32,7 @@ December 5, 2026. Extends v1 by seven scoped records, preserving every existing 
 - `drift` reports current working-tree differences from immutable snapshot pins. All queries emit snapshot baseline and drift metadata. The live roadmap alone may change without blocking snapshot retrieval; immutable pin drift fails closed. `check` verifies pinned Git snapshot bytes and core saved report. No checkout or network update is performed by the CLI.
 
 287 records, 2715 keys, 519 editorial edges and 20 non-entailing typed relations; 16 retrieval tests and 7 mutation controls pass. All 280 v1 records and 2298 v1 lookup keys/associations retained. Comparative query results in network-results.json are scoped navigation coverage, not a measured speedup, full recall or proof discovery. Pure engine replayed from exact committed v1 script and proposed v2 script against connector-fetched pinned data; actual native Node wrapper still requires checkout verification. Local GitHub DNS unavailable. Source and receipt pins were matched through connector results; original archived ZIP bytes not freshly rehashed. New source and historical dependencies not requalified.
+
+## Independent virtual wrapper replay
+
+[Validation and practical review](NETWORK_V2_PRACTICAL_REVIEW_2026_12_05.md) · [machine-readable receipt](network-v2-virtual-replay.json). All 37 pinned Git identities matched; seven text blobs independently hashed; eight virtual wrapper checks passed. The native checkout limitation remains. Do not interpret a pinned historical view as a live qualification registry.

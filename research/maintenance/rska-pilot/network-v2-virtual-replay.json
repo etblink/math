@@ -1,0 +1,55 @@
+{
+  "schema": "rska-network-v2-independent-virtual-replay",
+  "baseline": "5a42969bb694d24f89e797d4d7df22fa68ae25b4",
+  "head": "1daa5db7d002ff6073749259d9271a87006ff50b",
+  "source_blobs": {
+    "script": "87bb5b71629c3d599154d2f952d4bc0c5fa1fa2d",
+    "config": "adc20a9a8f9346c16e5116f40d6625c94a0318ec",
+    "report": "c8ab65175688522b055801d0724e724459811b3a"
+  },
+  "verified_git_identities": 37,
+  "independent_utf8_git_hashes": [
+    "research/maintenance/knowledge-atlas/ATLAS_INDEX_V7.json",
+    "research/maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json",
+    "research/maintenance/rska-pilot/overlay.json",
+    "research/maintenance/rska-pilot/refinements.json",
+    "research/maintenance/rska-pilot/network-extension.json",
+    "research/maintenance/rska-pilot/network.mjs",
+    "research/maintenance/rska-pilot/network-results.json"
+  ],
+  "checks": [
+    {
+      "name": "exact committed wrapper check",
+      "pass": true
+    },
+    {
+      "name": "no drift at committed v2",
+      "pass": true
+    },
+    {
+      "name": "snapshot query alias",
+      "pass": true
+    },
+    {
+      "name": "original QIT donor",
+      "pass": true
+    },
+    {
+      "name": "mutable live roadmap drift visible, query survives",
+      "pass": true
+    },
+    {
+      "name": "immutable source drift blocks query",
+      "pass": true
+    },
+    {
+      "name": "snapshot pin corruption blocks query",
+      "pass": true
+    },
+    {
+      "name": "saved core report mutation blocked",
+      "pass": true
+    }
+  ],
+  "limitations": "Exact committed JavaScript executed with virtual Node/Git adapters; four real input JSON files and three script/config/report files independently hashed from connector-returned UTF-8 by a pure SHA-1 implementation checked against abc. Remaining pins checked by GitHub baseline directory identities; virtual hash adapter uses those verified identities, not independent raw byte hashing. No actual checkout or CI; local GitHub DNS unavailable. V2 diff changes no pinned input. The core saved report is checked by CLI; comparative query and v1 preservation results separately replayed during construction, not included in CLI core report check."
+}

@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 5 knowledge-network practical review
+
+[RSKA v2 unified search guide](rska-pilot/NETWORK_GUIDE_2026_12_05.md) and [virtual replay](rska-pilot/NETWORK_V2_PRACTICAL_REVIEW_2026_12_05.md) preserve 287 records and 2715 keys across the existing atlas and overlay, with explicit QIT/IBI/Hopf donors and distinct analytical evidence. All 37 pinned identities matched and eight wrapper controls passed virtually; native checkout verification remains outstanding. Continue bounded navigation and active-route reconciliation, no new mathematical gate.
+
 ## December 5 knowledge-network checkpoint
 
 [G18HBD62 R6 strict GREEN](../computational/python-first-20261124/bfss-physical-implication/G18HBD62_R6_GREEN_QUALIFIED_2026_12_05.md) is recorded. New proof gates paused for bounded knowledge-network housekeeping. QIT/SCC witness separation, finite retrieval tests and provenance preservation are included in the pilot; no scientific promotion or source relocation.
