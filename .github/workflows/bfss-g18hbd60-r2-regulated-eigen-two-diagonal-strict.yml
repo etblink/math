@@ -43,10 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 2656290d6cf13119d1167be1bb75dec1b8feab43
-            git diff --exit-code HEAD^ HEAD -- lean \
-              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R2RegulatedEigenTwoDiagonal.lean' \
-              ':(exclude)lean/diagnostics/P3AuxHardyG18HBD60R2OriginalRegulatedEigenTwoDiagonalAudit.lean'
+            test "$(git rev-parse HEAD^)" = 3ea8ca9c1e6163e57005e39f0c894d55073ac88f
+            git diff --exit-code HEAD^ HEAD -- lean
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-g18hbd60-r2-regulated-eigen-two-diagonal-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
             python3 - <<'PY'
           from pathlib import Path
           import json, os, re, subprocess
@@ -68,11 +69,11 @@ jobs:
           assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
           packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
           assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
-          print("BFSS_G18HBD60R2_EXACT_PREFLIGHT_PASS")
           PY
-            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R2RegulatedEigenTwoDiagonal.lean "$G18HBD60R2_CONSUMER" .github/workflows/bfss-g18hbd60-r2-regulated-eigen-two-estimate-strict.yml > "$E/tested-blobs.txt"
-            test "$(wc -l < "$E/tested-blobs.txt")" -eq 3
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R2RegulatedEigenTwoDiagonal.lean "$G18HBD60R2_CONSUMER" > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 2
             sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_G18HBD60R2_EXACT_PREFLIGHT_PASS
           } 2>&1 | tee "$E/preflight.log"
 
       - name: Restore pinned Lean and Mathlib
