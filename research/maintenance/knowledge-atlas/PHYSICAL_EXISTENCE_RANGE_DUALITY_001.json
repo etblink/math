@@ -2,7 +2,7 @@
   "schema": "physical-existence-analytical-supplement-v1",
   "baseline_atlas": "ATLAS_INDEX_V7.json",
   "baseline_commit": "2e60dec69884c3cb2fd49dce2c0eaf10e534fa18",
-  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give the scoped status and evidence through G18HBD52 R2. The physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. The historical G18H and G18HB RED_BLOCKED records and the qualified W0C2B0N donor retain their recorded scope.",
+  "status_boundary": "Atlas V7 is the historical baseline. Supplemental records give scoped status through G18HBD59, qualified G18HBD60 pointwise R3, Integral R3 RED and scalar integration R1 candidate. Physical endpoint remains AUDITED_COMPUTER_ASSISTED_ARGUMENT. Earlier RED_BLOCKED records and qualified W0C2B0N donor retain scope.",
   "records": [
     {
       "id": "PE-RD0-AN",
@@ -2402,7 +2402,8 @@
         "PE-G18HBD38",
         "PE-G18HBD40",
         "PE-G18HBD42",
-        "PE-G18HBD43"
+        "PE-G18HBD43",
+        "PE-G18HBD60-POINTWISE"
       ],
       "red_history": [
         {
@@ -2679,7 +2680,8 @@
       "candidate_revision": "R2",
       "dependents": [
         "PE-G18HBD42",
-        "PE-G18HBD60"
+        "PE-G18HBD60",
+        "PE-G18HBD60-POINTWISE"
       ],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD41_R2_REGULATED_CUTOFF_CORRECTION_CONTRACT_2026_12_02.md",
       "candidate_contract_blob": "2d8c0299230f4ddc883cb62f896b03bf6ff52bf9",
@@ -3481,15 +3483,17 @@
     {
       "id": "PE-G18HBD60",
       "title": "Original regulated Hardy bound under the literal four-plane eigenvalue two",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "RED_BLOCKED",
       "prerequisites": [
         "PE-G18HBD35",
         "PE-G18HBD36",
         "PE-G18HBD38",
         "PE-G18HBD39",
-        "PE-G18HBD41"
+        "PE-G18HBD41",
+        "PE-G18HBD60-POINTWISE",
+        "PE-G18HBD60-SCALAR"
       ],
-      "scope": "The candidate substitutes the pointwise four-plane eigenvalue two into the original anticommutator before integration. Combined with the literal ninth-axis moment, it gives the mixed estimate. The independent consumer checks the conditional regulated Hardy constant on the paired smooth core.",
+      "scope": "The candidate substitutes the pointwise four-plane eigenvalue two into the original anticommutator before integration. Combined with the literal ninth-axis moment, it gives the mixed estimate. The independent consumer checks the conditional regulated Hardy constant on the paired smooth core. Composite integration stopped after later Integral R3 timeout; R1 source and original contract remain historical. Pointwise R3 is separately strict-qualified; the standalone scalar R1 candidate does not discharge this endpoint.",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60RegulatedEigenTwoEstimate.lean",
         "lean/diagnostics/P3AuxHardyG18HBD60OriginalRegulatedEigenTwoHardyAudit.lean"
@@ -3502,7 +3506,68 @@
       "candidate_revision": "R1",
       "dependents": [],
       "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_R1_REGULATED_EIGEN_TWO_ESTIMATE_CONTRACT_2026_12_03.md",
-      "candidate_contract_blob": "c486e8420881e32c9bda00cbe28c0354ef021239"
+      "candidate_contract_blob": "c486e8420881e32c9bda00cbe28c0354ef021239",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_RED_SCALAR_R1_CONTRACT_2026_12_04.md",
+      "evidence_blob": "cb717c6c39244bc1482d8e8e127674b522cfda9e",
+      "red_history": [
+        {
+          "run_id": 47474274851,
+          "attempt": 1,
+          "tested_commit": "3d3ff2a42566747b1a2dfe7aaaabc7bfdb2f8950",
+          "classification": "NATIVE_COMMAND_TIMEOUT_AFTER_SCALAR_AND_MASS_CHECKPOINTS",
+          "cause": "All 9112 dependency jobs passed. Four private checkpoints printed; no public integrated root report, exit 124, independent audit skipped. Exact failing operation unknown.",
+          "source_blob": "99c36dfacd4385cdb00d9bbe2bcf060ac532efd9",
+          "consumer_blob": "0167d81e05f3aafc52bb4c75123d2fbab7fd13b9",
+          "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_RED_SCALAR_R1_CONTRACT_2026_12_04.md"
+        }
+      ]
+    },
+    {
+      "id": "PE-G18HBD60-POINTWISE",
+      "title": "Original pointwise regulated eigenvalue-two pairing",
+      "status": "INTEGRATED_STRICT",
+      "prerequisites": [
+        "PE-G18HBD37",
+        "PE-G18HBD41"
+      ],
+      "scope": "Pointwise original regulated anticommutator identity and paired subtraction, conditional on literal generator equation; no integration, mixed bound or derivation of generator premise.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R3RegulatedEigenTwoPointwise.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD60R3OriginalRegulatedEigenTwoPointwiseAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD60R3.originalRegulatedEigenTwo_pointwise",
+        "FCP.BFSSP3AuxHardyG18HBD60R3Independent.original_paired_pointwise_cutoff_sub_eq"
+      ],
+      "candidate_revision": "R3",
+      "dependents": [
+        "PE-G18HBD60"
+      ],
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_R3_GREEN_R4_INTEGRAL_CONTRACT_2026_12_04.md",
+      "evidence_blob": "f7fe5866fda6599322cea8c68efe80e3c7fbcd1c",
+      "run_id": 47466264748,
+      "tested_commit": "0879fbe3928504822e8d1f9aad4723f0c4f28d80"
+    },
+    {
+      "id": "PE-G18HBD60-SCALAR",
+      "title": "Standalone scalar integration of pointwise eigenvalue-two pairing",
+      "status": "CANDIDATE_PENDING_CI",
+      "prerequisites": [],
+      "scope": "Generic Mathlib-only real/complex integral identity under the exact pointwise, integrability and mass premises. Extracted from elaborated but not separately qualified Integral R3 helper; independent residual consumer. No original BFSS source import or physical conclusion.",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60ScalarIntegration.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD60ScalarIntegrationAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD60ScalarIntegration.integrate_diagonal_of_pointwise",
+        "FCP.BFSSP3AuxHardyG18HBD60ScalarIntegrationIndependent.integrated_cutoff_sub_eq"
+      ],
+      "candidate_revision": "R1",
+      "dependents": [
+        "PE-G18HBD60"
+      ],
+      "candidate_contract": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_RED_SCALAR_R1_CONTRACT_2026_12_04.md",
+      "candidate_contract_blob": "cb717c6c39244bc1482d8e8e127674b522cfda9e"
     }
   ],
   "source_blobs": {
@@ -3809,6 +3874,16 @@
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD59_R1_GREEN_QUALIFIED_2026_12_03.md": "7233729ccde843f33c22465276b4d8943387ae33",
     "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_R1_REGULATED_EIGEN_TWO_ESTIMATE_CONTRACT_2026_12_03.md": "c486e8420881e32c9bda00cbe28c0354ef021239",
     "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD59_R1_GREEN_47264629590.zip": "3840711d974624f8ad4c7dd85f47fa72f6b5a77d",
-    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD59_R1_DEPENDENCIES_47264629590.zip": "5f3c98a20d8b57eb827d4c13dd7cc3362cafec68"
+    "research/computational/python-first-20261124/bfss-physical-implication/run-evidence/G18HBD59_R1_DEPENDENCIES_47264629590.zip": "5f3c98a20d8b57eb827d4c13dd7cc3362cafec68",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R3RegulatedEigenTwoPointwise.lean": "bc029b590bd9e5157a3a8276d2fc9193bb7960b9",
+    "lean/diagnostics/P3AuxHardyG18HBD60R3OriginalRegulatedEigenTwoPointwiseAudit.lean": "737c1cdb6577927b1dab5c50e8aeae807214e431",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_R3_GREEN_R4_INTEGRAL_CONTRACT_2026_12_04.md": "f7fe5866fda6599322cea8c68efe80e3c7fbcd1c",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR3.lean": "99c36dfacd4385cdb00d9bbe2bcf060ac532efd9",
+    "lean/diagnostics/P3AuxHardyG18HBD60IntegralR3OriginalAudit.lean": "0167d81e05f3aafc52bb4c75123d2fbab7fd13b9",
+    "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60ScalarIntegration.lean": "1365491f7dc246df65ec8a47a9afb0384873ff39",
+    "lean/diagnostics/P3AuxHardyG18HBD60ScalarIntegrationAudit.lean": "bbd20a97e438e667809be4f691fd662dbd506dc1",
+    ".github/workflows/bfss-g18hbd60-scalar-integration-strict.yml": "9117e1703bd7abd64c0f30761b78c72aa957a99c",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_RED_SCALAR_R1_CONTRACT_2026_12_04.md": "cb717c6c39244bc1482d8e8e127674b522cfda9e",
+    "research/computational/python-first-20261124/bfss-physical-implication/G18HBD60_INTEGRAL_R3_original_job_145529909552.log": "5fd4ec4b52a94b8b5772901c6125ab90847212e3"
   }
 }
