@@ -1,4 +1,4 @@
-name: BFSS G18HBD64 moving Fock derivative R1 strict
+name: BFSS G18HBD64 moving Fock derivative R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 16d63a769f4978fe5aa23428e25be72e6084a502
+            test "$(git rev-parse HEAD^)" = 3d5e0a3e9904228e4de79e0a407fb6b2ccd2b208
             git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD64MovingFockDerivative.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD64MovingFockDerivativeAudit.lean'
@@ -56,7 +56,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD64MovingFockDerivative.lean'
           audit = os.environ["G18HBD64_MOVING_FOCK_DERIVATIVE_CONSUMER"]
           expected = {
-              native: ('c47bf9ef39a7df3303a81caedc05d64a6854122b', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD63MovingOrbitalDerivative"], ["complexOperator_apply_hasDerivAt","planeFiber_zero_apply","movingPlaneFiber_hasDerivAt_zero"]),
+              native: ('90f40323370ac8672c5564a30ae44f6fb43ea94c', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD63MovingOrbitalDerivative"], ["complexOperator_apply_hasDerivAt","planeFiber_zero_apply","movingPlaneFiber_hasDerivAt_zero"]),
               audit: ('e0b327f1a36deb47ad25c51d464f67227744fe74', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD64MovingFockDerivative"], ["original_fock_plane_zero_identity","original_moving_fock_zero_derivative"]),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -119,7 +119,7 @@ jobs:
             2>&1 | tee "$E/dependencies.log"
           printf '%s\n' BFSS_G18HBD64_MOVING_FOCK_DERIVATIVE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking G18HBD64 moving Fock derivative R1
+      - name: Save dependency evidence before checking G18HBD64 moving Fock derivative R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -128,7 +128,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native G18HBD64 moving Fock derivative R1 source
+      - name: Compile the exact native G18HBD64 moving Fock derivative R2 source
         shell: bash
         timeout-minutes: 4
         run: |

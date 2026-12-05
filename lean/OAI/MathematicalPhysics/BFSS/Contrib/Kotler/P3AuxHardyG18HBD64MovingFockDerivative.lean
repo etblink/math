@@ -27,12 +27,20 @@ theorem complexOperator_apply_hasDerivAt {H : Type*} [NormedAddCommGroup H]
 
 #print axioms complexOperator_apply_hasDerivAt
 
+private theorem complexExp_zeroAngle {A : Type*} [NormedRing A]
+    [NormedAlgebra ℂ A] (K : A) :
+    NormedSpace.exp ((0 : ℂ) • K) = 1 := by
+  rw [zero_smul, NormedSpace.exp_zero]
+
 attribute [local irreducible] planeK
 
+set_option backward.isDefEq.respectTransparency false in
 theorem planeFiber_zero_apply (M : AlgebraData 2) (i : SpaceIndex) (v : Fermion 2) :
     planeFiber M i 0 v = v := by
-  rw [planeFiber_apply, Complex.ofReal_zero, zero_smul, NormedSpace.exp_zero]
-  <;> rfl
+  rw [planeFiber_apply, Complex.ofReal_zero]
+  have h : NormedSpace.exp ((0 : ℂ) • planeK M i) = (1 : Op) :=
+    complexExp_zeroAngle (planeK M i)
+  exact congrArg (fun T : Op => T v) h
 
 #print axioms planeFiber_zero_apply
 
