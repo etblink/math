@@ -73,18 +73,17 @@ attribute [local irreducible] planeK
 theorem planeUnitary_hasDerivAt_zero (M : AlgebraData 2) (i : SpaceIndex) :
     HasDerivAt (fun t : ℝ => (planeUnitary M i t : Op)) (planeK M i) 0 := by
   let : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
-  let +nondep : NormedAlgebra ℝ Op := NormedAlgebra.restrictScalars ℝ ℂ Op
   change HasDerivAt (fun t : ℝ => NormedSpace.exp ((t : ℂ) • planeK M i))
     (planeK M i) 0
-  have hcurve :
-      (fun t : ℝ => NormedSpace.exp (t • planeK M i)) =
-        (fun t : ℝ => NormedSpace.exp ((t : ℂ) • planeK M i)) := by
-    funext t
-    exact congrArg (fun T : Op => NormedSpace.exp T)
-      (FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul
-        t (planeK M i))
-  rw [← hcurve]
-  exact expCurve_hasDerivAt_zero (planeK M i)
+  have hc : HasDerivAt (fun z : ℂ => NormedSpace.exp (z • planeK M i))
+      (planeK M i) (0 : ℂ) := by
+    simpa only [zero_smul, NormedSpace.exp_zero, one_mul] using
+      (hasDerivAt_exp_smul_const (planeK M i) (0 : ℂ))
+  have hr : HasDerivAt (fun t : ℝ => (t : ℂ)) (1 : ℂ) (0 : ℝ) := by
+    simpa only [Complex.ofRealCLM_apply, Complex.ofReal_one] using
+      (Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ)))
+  simpa only [Function.comp_apply, one_smul] using
+    (hc.scomp_of_eq (0 : ℝ) hr (by simp))
 
 #print axioms planeUnitary_hasDerivAt_zero
 end
