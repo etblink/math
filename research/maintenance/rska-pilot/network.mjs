@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 function network(v,s,o,f,c){
@@ -10,13 +11,14 @@ function network(v,s,o,f,c){
  for(const [id,r] of map)for(const d of deps(id))assert(map.has(d),"missing prerequisite "+id+" "+d);
  for(const r of f.refinements)assert(map.has(r.parent),"missing refinement parent "+r.id);
  const edges=[...o.relations,...c.relations,...f.refinements.flatMap(r=>[{from:r.id,to:r.parent,kind:"refines",scope:r.scope,evidence:r.evidence},...(r.candidate_support||[]).map(x=>({from:r.id,to:x.target,kind:"applicable_to",scope:x.scope,evidence:r.evidence}))])];
- for(const e of edges)assert(map.has(e.from)&&map.has(e.to)&&e.scope&&e.evidence&&["limits","supports","replacement_for","scope_update","supersedes","applicable_to","refines"].includes(e.kind),"invalid relation "+JSON.stringify(e));
+ for(const e of edges)assert(map.has(e.from)&&map.has(e.to)&&e.scope&&e.evidence&&["limits","supports","replacement_for","scope_update","supersedes","applicable_to","refines","donor_for"].includes(e.kind),"invalid relation "+JSON.stringify(e));
+ for(const e of c.relations)assert(typeof e.evidence==="string"&&c.pins[e.evidence],"missing relation evidence pin "+e.from+" "+e.to);
  for(const r of c.records){assert(c.pins[r.evidence_record],"missing receipt pin "+r.id);for(const path of r.source_paths||[])assert(c.pins[path],"missing source pin "+r.id);for(const x of r.red_history||[])assert(c.pins[x.evidence_record],"missing RED receipt pin "+r.id)}
  function closure(id,alt=null){const visited=new Set(),active=new Set();function visit(x){assert(map.has(x),"unknown route node "+x);if(visited.has(x))return;assert(!active.has(x),"cycle "+x);active.add(x);for(const d of alt&&x===id?alt.requires:deps(x))visit(d);active.delete(x);visited.add(x)}visit(id);return [...visited].sort()}
  for(const id of map.keys())closure(id);for(const alt of o.alternatives){assert(map.has(alt.target),"unknown alternative target");closure(alt.target,alt)}
  const keys=new Map();const index=(k,id)=>{if(k===null||k===undefined||k==="")return;const a=keys.get(String(k))||new Set();a.add(id);keys.set(String(k),a)};
  for(const [k,ids] of Object.entries(v.reverse_declaration_index))for(const id of ids){assert(map.has(id),"legacy key lost");index(k,id)}
- for(const [id,r] of map){index(id,id);index(r.run_id||r.source_run,id);for(const k of r.named_roots||[]){index(k,id);index(k.split(".").at(-1),id)}for(const x of r.red_history||[])index(x.run_id,id)}
+ for(const [id,r] of map){index(id,id);index(r.run_id||r.source_run,id);for(const a of r.aliases||[])index(a,id);for(const path of r.source_paths||[])index(path,id);for(const k of r.named_roots||[]){index(k,id);index(k.split(".").at(-1),id)}for(const x of r.red_history||[])index(x.run_id,id)}
  function show(id){assert(map.has(id),"unknown ID "+id);const r=map.get(id);return {origin:origin.get(id),record:r,editorial_prerequisites:deps(id),incoming_relations:edges.filter(e=>e.to===id),outgoing_relations:edges.filter(e=>e.from===id)}}
  const lookup=k=>[...(keys.get(String(k))||[])].sort().map(show);
  const reuse=id=>{show(id);return {donor:show(id),direct_dependents:[...map.keys()].filter(x=>deps(x).includes(id)).sort().map(show),related:edges.filter(e=>e.from===id||e.to===id)}};
@@ -38,7 +40,13 @@ function suite(v,s,o,f,c){
  ["QIT cross-track relation non-entailing",g.reuse("SPIN-W0C1").related.some(e=>e.to==="KN-SCALAR-COMPRESSION"&&e.kind==="applicable_to")],
  ["SM/JUNO holdout",g.closure("SM-JUNO").includes("SCC-PRIVATE")],
  ["IBI exact refinement holdout",ids(g.lookup("FCP.BFSSIBIG0CSO3Hom.originalAdjointSO3Hom_surjective")).includes("IBI-SO3-HOM")],
- ["historical alternative retained",g.route("PE-EXIST","compact-reduced52").alternative.status==="PROPOSED_ANALYTICAL_ROUTE"]
+ ["historical alternative retained",g.route("PE-EXIST","compact-reduced52").alternative.status==="PROPOSED_ANALYTICAL_ROUTE"],
+ ["W0C1 exact donor recovery",["QIT-W0B2B","QIT-W0C0"].every(id=>g.reuse(id).related.some(e=>e.to==="SPIN-W0C1"&&e.kind==="donor_for"))],
+ ["Fock versus spinor commutant",ids(g.search("scalar commutant")).includes("QIT-W0B2B")&&ids(g.search("scalar commutant")).includes("PE-G18B")&&g.map.get("QIT-W0B2B").scope.includes("Not the 16-dimensional spinor commutant")],
+ ["IBI to ART exact donor",g.closure("HOPF-ART-L0B2A").includes("IBI-DET")&&g.reuse("IBI-DET").related.some(e=>e.to==="HOPF-ART-L0B2A"&&e.kind==="donor_for")],
+ ["Hopf all-time alias and evidence ceiling",ids(g.lookup("HPC-ART v0.3")).includes("HOPF-ART-V03")&&g.map.get("HOPF-ART-V03").status==="ANALYTICAL_DERIVATION"&&g.closure("HOPF-ART-V03").includes("PE-SQUARE")],
+ ["Hopf analytical route not physical existence",!g.closure("HOPF-ART-V03").includes("PE-EXIST")&&g.map.get("PE-EXIST").status==="OPEN_PROOF_OBLIGATION"],
+ ["source path recovery",ids(g.lookup(g.map.get("QIT-W0B2B").source_paths[0])).includes("QIT-W0B2B")]
  ];for(const [n,ok] of tests)assert(ok,n);
  const features={qualified:r=>r.status==="INTEGRATED_STRICT",original_fock_carrier:r=>(r.tags||[]).includes("original-fock-carrier"),plane_factor:r=>(r.tags||[]).includes("plane-factor")};
  const pairs=[["PE-G18HBD62-D1","PE-G18HBD62-D2"],["PE-G18HBD62-D2","PE-G18HBD62"],["PE-G18HBD62-R5-RED","PE-G18HBD62"]];
@@ -46,14 +54,33 @@ function suite(v,s,o,f,c){
  assert(incidence.every(p=>p.witnesses.length),"uncovered task pair");
  const ablation=Object.keys(features).map(k=>({removed:k,uncovered:incidence.filter(p=>p.witnesses.every(w=>w===k)).map(p=>[p.a,p.b])}));
  assert(ablation.every(x=>x.uncovered.length),"not deletion minimal");
- const mutations=[["duplicate",x=>x.records[0].id=v.records[0].id],["dangling prerequisite",x=>x.records[0].prerequisites=["MISSING"]],["cycle",x=>x.records[0].prerequisites=["PE-G18HBD62-D2"]],["untyped relation",x=>x.relations[0].kind="proves"],["missing receipt pin",x=>delete x.pins[x.records[0].evidence_record]]];
+ const mutations=[["duplicate",x=>x.records[0].id=v.records[0].id],["dangling prerequisite",x=>x.records[0].prerequisites=["MISSING"]],["cycle",x=>x.records[0].prerequisites=["PE-G18HBD62-D2"]],["untyped relation",x=>x.relations[0].kind="proves"],["missing receipt pin",x=>delete x.pins[x.records[0].evidence_record]],["missing relation evidence pin",x=>x.relations[0].evidence="missing"],["dangling cross-track donor",x=>x.relations.at(-1).from="MISSING"]];
  const negative_controls=mutations.map(([name,mut])=>{let x=JSON.parse(JSON.stringify(c));mut(x);try{network(v,s,o,f,x)}catch(e){return {name,rejected:true,reason:e.message}}throw Error("accepted mutation "+name)});
- return {schema:"rska-network-pilot-report-v1",baseline:c.baseline,counts:g.stats,tests:tests.map(([name,pass])=>({name,pass})),witness_incidence:incidence,ablation,negative_controls,limits:["Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.","Inherited and new rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.","Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."]};
+ return {schema:"rska-network-pilot-report-v2",baseline:c.baseline,counts:g.stats,tests:tests.map(([name,pass])=>({name,pass})),witness_incidence:incidence,ablation,negative_controls,limits:["Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.","Inherited and v1 rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.","Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."]};
 }
 const here=dirname(fileURLToPath(import.meta.url)),base=resolve(here,"../../..");
 const read=p=>JSON.parse(readFileSync(resolve(base,p),"utf8"));
 const cfg=read("research/maintenance/rska-pilot/network-extension.json");
-for(const [p,pin] of Object.entries(cfg.pins)){const bytes=readFileSync(resolve(base,p));const actual=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");if(actual!==pin)throw Error("pin drift "+p)}
-const data=cfg.inputs.map(read),g=network(...data,cfg),r=suite(...data,cfg);
+const digest=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+const snapshot=new Map(),drift=[];
+if(!/^[0-9a-f]{40}$/.test(cfg.baseline))throw Error("invalid baseline");
+for(const [p,pin] of Object.entries(cfg.pins)){
+ if(p.startsWith("/")||p.split("/").includes("..")||!(/^[0-9a-f]{40}$/.test(pin)))throw Error("invalid pin "+p);
+ const bytes=execFileSync("git",["show",cfg.baseline+":"+p],{cwd:base,maxBuffer:16*1024*1024});
+ if(digest(bytes)!==pin)throw Error("snapshot pin drift "+p);
+ snapshot.set(p,bytes);
+ let current=null;try{current=digest(readFileSync(resolve(base,p)))}catch(e){if(e.code!=="ENOENT")throw e}
+ if(current!==pin)drift.push({path:p,expected:pin,current,mutable:(cfg.mutable_paths||[]).includes(p)});
+}
 const [cmd,arg,alt]=process.argv.slice(2);
-if(cmd==="check"){const saved=read("research/maintenance/rska-pilot/network-results.json");if(JSON.stringify(saved)!==JSON.stringify(r))throw Error("report drift");console.log("PASS: unified network, pinned files, finite witness tests, negative controls");}else if(cmd==="lookup")console.log(JSON.stringify(g.lookup(arg),null,2));else if(cmd==="search")console.log(JSON.stringify(g.search(arg),null,2));else if(cmd==="reuse")console.log(JSON.stringify(g.reuse(arg),null,2));else if(cmd==="route")console.log(JSON.stringify(g.route(arg,alt),null,2));else if(cmd==="negative")console.log(JSON.stringify(g.negative(arg),null,2));else if(cmd==="show")console.log(JSON.stringify(g.show(arg),null,2));else if(!cmd||cmd==="report")console.log(JSON.stringify(r,null,2));else throw Error("usage: network.mjs [check|report|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID]");
+const meta={baseline:cfg.baseline,view:"pinned historical snapshot",working_tree_drift:drift};
+if(cmd==="drift"){console.log(JSON.stringify(meta,null,2));}
+else{
+ if(drift.some(x=>!x.mutable))throw Error("current immutable pin drift; inspect drift and rebind explicitly");
+ const data=cfg.inputs.map(p=>JSON.parse(snapshot.get(p).toString("utf8"))),g=network(...data,cfg),r=suite(...data,cfg);
+ const saved=read("research/maintenance/rska-pilot/network-results.json");
+ if(cmd==="check"){const {practical_queries,preserved_v1,...core}=saved;if(JSON.stringify(core)!==JSON.stringify(r))throw Error("core report drift");console.log(JSON.stringify({...meta,result:"PASS: unified snapshot, pinned files, finite witness tests, negative controls"},null,2));}
+ else{let result;
+ if(cmd==="lookup")result=g.lookup(arg);else if(cmd==="search")result=g.search(arg);else if(cmd==="reuse")result=g.reuse(arg);else if(cmd==="route")result=g.route(arg,alt);else if(cmd==="negative")result=g.negative(arg);else if(cmd==="show")result=g.show(arg);else if(!cmd||cmd==="report")result=r;else throw Error("usage: network.mjs [check|drift|report|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID]");
+ console.log(JSON.stringify({...meta,result},null,2));}
+}
