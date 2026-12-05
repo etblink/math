@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 5 knowledge-network checkpoint
+
+[G18HBD62 R6 strict GREEN](../computational/python-first-20261124/bfss-physical-implication/G18HBD62_R6_GREEN_QUALIFIED_2026_12_05.md) is recorded. New proof gates paused for bounded knowledge-network housekeeping. QIT/SCC witness separation, finite retrieval tests and provenance preservation are included in the pilot; no scientific promotion or source relocation.
+
 ## December 5 knowledge-network direction
 
 Owner approved the [research knowledge network intention](knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md). Extend the existing RSKA and atlas as a searchable typed knowledge network; preserve evidence and negative knowledge. Bounded consolidation planned at the G18HBD62 checkpoint; implementation not yet performed.
