@@ -27,7 +27,7 @@ theorem original_orbital_zero_left_derivative (X : Boson 2) (C : ColorIndex 2) :
   have h := orbitalCoordinate_hasDerivAt_zero 0 X 0 C
   simpa only [realSpatialPlaneGenerator, Matrix.sub_apply, sub_mul,
     Finset.sum_sub_distrib, single_column_sum, show (8 : SpaceIndex) ≠ 0 by decide,
-    if_false, if_true, zero_sub] using h
+    ite_false, ite_true, zero_sub] using h
 
 #print axioms original_orbital_zero_left_derivative
 
@@ -36,7 +36,7 @@ theorem original_orbital_zero_right_derivative (X : Boson 2) (C : ColorIndex 2) 
   have h := orbitalCoordinate_hasDerivAt_zero 0 X 8 C
   simpa only [realSpatialPlaneGenerator, Matrix.sub_apply, sub_mul,
     Finset.sum_sub_distrib, single_column_sum, show (0 : SpaceIndex) ≠ 8 by decide,
-    if_false, if_true, sub_zero] using h
+    ite_false, ite_true, sub_zero] using h
 
 #print axioms original_orbital_zero_right_derivative
 

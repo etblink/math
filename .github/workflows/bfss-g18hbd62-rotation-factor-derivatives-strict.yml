@@ -1,4 +1,4 @@
-name: BFSS G18HBD62 rotation factor derivatives R5 strict
+name: BFSS G18HBD62 rotation factor derivatives R6 strict
 
 'on':
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = f93692d0013329bb2d200c5289331e8c1db5a31c
+            test "$(git rev-parse HEAD^)" = 279ee43a7adc2b98ccfb150441f6e2312232038c
             git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62RotationFactorDerivatives.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD62RotationFactorDerivativesAudit.lean'
@@ -57,7 +57,7 @@ jobs:
           audit = os.environ["G18HBD62_FACTOR_DERIVATIVES_CONSUMER"]
           expected = {
               native: ('e650411f314a0561aa26528646f8befb374e34b0', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD61SmoothColumnAllAngles","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62FockRemainderDiagnostic","Mathlib.Analysis.SpecialFunctions.Exponential","Mathlib.Analysis.Normed.Module.FiniteDimension"], ["spatialRotation_hasDerivAt_zero","spinRotation_hasDerivAt_zero","orbitalCoordinate_hasDerivAt_zero","planeUnitary_hasDerivAt_zero"]),
-              audit: ('939441ab2204529af3f04ac67a65e5e88c079195', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62RotationFactorDerivatives"], ["original_orbital_zero_left_derivative","original_orbital_zero_right_derivative","original_spin_zero_derivative","original_fock_zero_derivative"]),
+              audit: ('291270f3ee59f0be7d87f9a4b056ccd0f5a575cf', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62RotationFactorDerivatives"], ["original_orbital_zero_left_derivative","original_orbital_zero_right_derivative","original_spin_zero_derivative","original_fock_zero_derivative"]),
           }
           for path, (pin, imports, roots) in expected.items():
               assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
@@ -120,7 +120,7 @@ jobs:
             2>&1 | tee "$E/dependencies.log"
           printf '%s\n' BFSS_G18HBD62_FACTOR_DERIVATIVES_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking G18HBD62 rotation factor derivatives R5
+      - name: Save dependency evidence before checking G18HBD62 rotation factor derivatives R6
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -129,7 +129,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native G18HBD62 rotation factor derivatives R5 source
+      - name: Compile the exact native G18HBD62 rotation factor derivatives R6 source
         shell: bash
         timeout-minutes: 4
         run: |
