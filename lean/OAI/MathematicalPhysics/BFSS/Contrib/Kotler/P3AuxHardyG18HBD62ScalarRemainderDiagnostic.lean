@@ -26,8 +26,9 @@ theorem complex_exp_real_remainder {A : Type*} [NormedRing A]
   have h := hasDerivAt_iff_tendsto.mp (complex_exp_deriv_zero K)
   have hr : Filter.Tendsto (fun t : ℝ => (t : ℂ))
       (nhds (0 : ℝ)) (nhds (0 : ℂ)) := by
-    simpa only [Complex.ofReal_zero] using
-      (Complex.continuous_ofReal.continuousAt (x := (0 : ℝ)))
+    have hc : ContinuousAt Complex.ofReal (0 : ℝ) :=
+      Complex.continuous_ofReal.continuousAt
+    simpa only [Complex.ofReal_zero] using hc.tendsto
   simpa [Function.comp_def] using h.comp hr
 
 #print axioms complex_exp_real_remainder

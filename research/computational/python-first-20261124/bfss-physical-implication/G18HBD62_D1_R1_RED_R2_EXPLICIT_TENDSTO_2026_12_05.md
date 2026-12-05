@@ -1,0 +1,10 @@
+# G18HBD62 D1 R1 RED — D1 R2 explicit continuity-to-filter interface
+
+December 5, 2026 Pacific. [Run 47554633246](https://github.com/etblink/math/actions/runs/47554633246), job 145781931905, tested 76c2f00f1c08228609aeed1f385a1b2993352d8c. Frozen preflight and pinned Mathlib cache restore passed. No BFSS dependency build. Native complex_exp_deriv_zero passed (propext, Classical.choice, Quot.sound). Sole reported error at line 29: ContinuousAt Complex.ofReal 0 supplied to a Filter.Tendsto goal after simplification. Remainder root reports recovery sorryAx. Native exit 1; independent consumer skipped. No counterexample or timeout.
+
+R2 changes only this leaf: explicitly type hc : ContinuousAt Complex.ofReal (0 : ℝ), then apply hc.tendsto before rewriting Complex.ofReal_zero. Pinned Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 Mathlib/Topology/Continuous.lean verifies ContinuousAt.tendsto : Tendsto f (nhds x) (nhds (f x)); no additional imports, resource changes, theorem statement changes, or instance overrides. The subsequent composition line reported no separate error but is not qualified. Preserve independent consumer and original G18HBD62 R4 source/workflow unchanged. No local Lean compilation; pending CI. A D1 green qualifies only the abstract scalar remainder, not the original Fock derivative. If red, isolate first causal leaf before any full BFSS build.
+
+- [Decoded job log](G18HBD62_D1_R1_original_job_145781931905.log), Git blob 2427909a4b1623ed04a69e3ba91b3e92d8485de0.
+- [Original artifact](https://github.com/etblink/math/actions/runs/47554633246/artifacts/15946894383), 5445 bytes, provider SHA256 c8f72145a6299e3b03be6a29d8f2661ecbaa587c109f99848f0d95645b59c82f; bytes not independently downloaded or rehashed.
+- Native 9b73289e01ba5b6f7f58537933a3806782da6160, unchanged consumer 71b1214cb6cf9214afe03e39e0e50a5d2420267b, workflow 8648017dbbf0bf4ba7b625d0fccf619647d0b8be.
+- Manual dispatch on main with exact new candidate SHA. Strict 3 root reports and consumer required. No change to knowledge-network maintenance decision or physical endpoint.

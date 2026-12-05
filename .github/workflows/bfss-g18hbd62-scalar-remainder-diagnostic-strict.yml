@@ -1,4 +1,4 @@
-name: BFSS G18HBD62 D1 scalar remainder diagnostic strict
+name: BFSS G18HBD62 D1 R2 scalar remainder diagnostic strict
 
 'on':
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
             [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 71135429ebdee9bb8cbe34c4e40466d96ff9aa48
+            test "$(git rev-parse HEAD^)" = 76c2f00f1c08228609aeed1f385a1b2993352d8c
             test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-g18hbd62-scalar-remainder-diagnostic-strict.yml@refs/heads/main"
             test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
             git diff --exit-code HEAD^ HEAD -- lean ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean' ':(exclude)lean/diagnostics/P3AuxHardyG18HBD62ScalarRemainderDiagnosticAudit.lean'
@@ -45,7 +45,7 @@ jobs:
           import json,re,subprocess
           from pathlib import Path
           pins = {
-            'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean': ('985eec0cf2d48354e48a7261c3b9407b8a657adc', ['Mathlib.Analysis.SpecialFunctions.Exponential','Mathlib.Analysis.Complex.Basic'], ['complex_exp_deriv_zero','complex_exp_real_remainder']),
+            'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean': ('9b73289e01ba5b6f7f58537933a3806782da6160', ['Mathlib.Analysis.SpecialFunctions.Exponential','Mathlib.Analysis.Complex.Basic'], ['complex_exp_deriv_zero','complex_exp_real_remainder']),
             'lean/diagnostics/P3AuxHardyG18HBD62ScalarRemainderDiagnosticAudit.lean': ('71b1214cb6cf9214afe03e39e0e50a5d2420267b', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62ScalarRemainderDiagnostic'], ['complex_scalar_remainder_control']),
           }
           for path,(pin,imports,roots) in pins.items():
