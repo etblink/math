@@ -1,5 +1,6 @@
 import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD61SmoothColumnAllAngles
 import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62FockRemainderDiagnostic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
@@ -56,44 +57,14 @@ theorem orbitalCoordinate_hasDerivAt_zero (i : SpaceIndex) (X : Boson 2)
 
 #print axioms orbitalCoordinate_hasDerivAt_zero
 
-private theorem completeOp (H : Type*) [NormedAddCommGroup H]
-    [NormedSpace ℂ H] [CompleteSpace H] :
-    CompleteSpace (H →L[ℂ] H) :=
-  ContinuousLinearMap.instCompleteSpace
-
-private theorem euclideanOp_complete (n : ℕ) :
-    CompleteSpace (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) := by
-  let : CompleteSpace (EuclideanSpace ℂ (Fin n)) :=
-    PiLp.completeSpace 2 (fun _ : Fin n => ℂ)
-  exact completeOp (EuclideanSpace ℂ (Fin n))
-
 attribute [local irreducible] planeK
 
-/-- Export only a scalar-valued remainder limit, before specializing to the original
-Fock operator space (where the real scalar actions have different instances). -/
-set_option backward.isDefEq.respectTransparency false in
-private theorem complexExp_realRemainder_tendsto {A : Type*} [NormedRing A]
-    [NormedAlgebra ℂ A] [CompleteSpace A] (K : A) :
-    Filter.Tendsto (fun t : ℝ => ‖t‖⁻¹ *
-      ‖NormedSpace.exp ((t : ℂ) • K) -
-        NormedSpace.exp ((0 : ℂ) • K) - (t : ℂ) • K‖)
-      (nhds (0 : ℝ)) (nhds (0 : ℝ)) := by
-  letI : NormedAlgebra ℝ A := NormedAlgebra.restrictScalars ℝ ℂ A
-  have h := hasDerivAt_iff_tendsto.mp (expCurve_hasDerivAt_zero K)
-  simpa only [sub_zero] using h
-
-/-- The actual bounded Fock unitary has the source generator as its real-angle derivative. -/
-set_option backward.isDefEq.respectTransparency false in
+/-- Bind the actual original plane unitary to the qualified D2 exponential derivative. -/
 theorem planeUnitary_hasDerivAt_zero (M : AlgebraData 2) (i : SpaceIndex) :
     HasDerivAt (fun t : ℝ => (planeUnitary M i t : Op)) (planeK M i) 0 := by
-  let : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
   change HasDerivAt (fun t : ℝ => NormedSpace.exp ((t : ℂ) • planeK M i))
     (planeK M i) 0
-  rw [hasDerivAt_iff_tendsto]
-  simp only [sub_zero,
-    FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul,
-    Complex.ofReal_zero]
-  exact complexExp_realRemainder_tendsto (planeK M i)
+  exact FCP.BFSSP3AuxHardyG18HBD62D2.original_fock_exp_hasDerivAt_zero (planeK M i)
 
 #print axioms planeUnitary_hasDerivAt_zero
 end

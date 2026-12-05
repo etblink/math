@@ -1,0 +1,663 @@
+﻿2026-12-05T18:51:35.8695503Z Current runner version: '2.338.2'
+2026-12-05T18:51:35.8715116Z ##[group]Runner Image Provisioner
+2026-12-05T18:51:35.8715876Z Hosted Compute Agent
+2026-12-05T18:51:35.8716294Z Version: 20261111.635
+2026-12-05T18:51:35.8716771Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T18:51:35.8717302Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T18:51:35.8718080Z Worker ID: {a4236f7b-7efc-4a3c-bcc9-900417f191d2}
+2026-12-05T18:51:35.8718629Z Region: us-west-2
+2026-12-05T18:51:35.8719031Z Cloud: AWS
+2026-12-05T18:51:35.8719422Z ##[endgroup]
+2026-12-05T18:51:35.8720427Z ##[group]Operating System
+2026-12-05T18:51:35.8720869Z Ubuntu
+2026-12-05T18:51:35.8721283Z 26.04.1
+2026-12-05T18:51:35.8721639Z LTS
+2026-12-05T18:51:35.8722181Z ##[endgroup]
+2026-12-05T18:51:35.8722581Z ##[group]Runner Image
+2026-12-05T18:51:35.8723038Z Image: ubuntu-26.04
+2026-12-05T18:51:35.8723465Z Version: 20261129.15.1
+2026-12-05T18:51:35.8724365Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T18:51:35.8725517Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T18:51:35.8726191Z ##[endgroup]
+2026-12-05T18:51:35.8726973Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T18:51:35.8728894Z Contents: read
+2026-12-05T18:51:35.8729343Z Metadata: read
+2026-12-05T18:51:35.8729729Z ##[endgroup]
+2026-12-05T18:51:35.8731287Z Secret source: Actions
+2026-12-05T18:51:35.8731939Z Cache mode: write
+2026-12-05T18:51:35.8732418Z Prepare workflow directory
+2026-12-05T18:51:35.8964218Z Prepare all required actions
+2026-12-05T18:51:35.9016265Z Getting action download info
+2026-12-05T18:51:36.2789114Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T18:51:37.6970686Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T18:51:38.0063248Z Complete job name: fock-remainder
+2026-12-05T18:51:38.0845551Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T18:51:38.0847240Z with:
+2026-12-05T18:51:38.0848349Z   ref: f93692d0013329bb2d200c5289331e8c1db5a31c
+2026-12-05T18:51:38.0849468Z   persist-credentials: false
+2026-12-05T18:51:38.0850332Z   fetch-depth: 0
+2026-12-05T18:51:38.0851106Z   repository: etblink/math
+2026-12-05T18:51:38.0858012Z   token: ***
+2026-12-05T18:51:38.0858774Z   ssh-strict: true
+2026-12-05T18:51:38.0859531Z   ssh-user: git
+2026-12-05T18:51:38.0860301Z   clean: true
+2026-12-05T18:51:38.0861071Z   sparse-checkout-cone-mode: true
+2026-12-05T18:51:38.0862034Z   fetch-tags: false
+2026-12-05T18:51:38.0862826Z   show-progress: true
+2026-12-05T18:51:38.0863611Z   lfs: false
+2026-12-05T18:51:38.0864335Z   submodules: false
+2026-12-05T18:51:38.0865130Z   set-safe-directory: true
+2026-12-05T18:51:38.0866121Z   allow-unsafe-pr-checkout: false
+2026-12-05T18:51:38.0867321Z ##[endgroup]
+2026-12-05T18:51:42.0864773Z Syncing repository: etblink/math
+2026-12-05T18:51:42.0866368Z ##[group]Getting Git version info
+2026-12-05T18:51:42.0866961Z Working directory is '/home/runner/work/math/math'
+2026-12-05T18:51:42.0868031Z [command]/usr/bin/git version
+2026-12-05T18:51:42.0876359Z git version 2.56.1
+2026-12-05T18:51:42.0889438Z ##[endgroup]
+2026-12-05T18:51:42.0900393Z Temporarily overriding HOME='/home/runner/work/_temp/ef27261b-b116-472a-9d6c-462851724ef2' before making global git config changes
+2026-12-05T18:51:42.0903814Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:51:42.0904458Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-05T18:51:42.1398889Z Deleting the contents of '/home/runner/work/math/math'
+2026-12-05T18:51:42.1400398Z ##[group]Initializing the repository
+2026-12-05T18:51:42.1406392Z [command]/usr/bin/git init /home/runner/work/math/math
+2026-12-05T18:51:42.1849711Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T18:51:42.1850684Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T18:51:42.1851621Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T18:51:42.1852092Z hint: call:
+2026-12-05T18:51:42.1852371Z hint:
+2026-12-05T18:51:42.1852729Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T18:51:42.1853028Z hint:
+2026-12-05T18:51:42.1853373Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T18:51:42.1853828Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T18:51:42.1854225Z hint:
+2026-12-05T18:51:42.1854486Z hint: 	git branch -m <name>
+2026-12-05T18:51:42.1854763Z hint:
+2026-12-05T18:51:42.1855133Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T18:51:42.1873455Z Initialized empty Git repository in /home/runner/work/math/math/.git/
+2026-12-05T18:51:42.1882399Z [command]/usr/bin/git remote add origin https://github.com/etblink/math
+2026-12-05T18:51:42.1941142Z ##[endgroup]
+2026-12-05T18:51:42.1941842Z ##[group]Disabling automatic garbage collection
+2026-12-05T18:51:42.1944269Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T18:51:42.1967131Z ##[endgroup]
+2026-12-05T18:51:42.1967950Z ##[group]Setting up auth
+2026-12-05T18:51:42.1972723Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:51:42.1994611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:51:42.4559825Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:51:42.4591568Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:51:42.4777980Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:51:42.4803832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:51:42.4986639Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T18:51:42.5017118Z ##[endgroup]
+2026-12-05T18:51:42.5018419Z ##[group]Fetching the repository
+2026-12-05T18:51:42.5019665Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-05T18:52:10.8814833Z From https://github.com/etblink/math
+2026-12-05T18:52:10.8815543Z  * [new branch]          archive/pre-consolidation-main-20261128 -> origin/archive/pre-consolidation-main-20261128
+2026-12-05T18:52:10.8816239Z  * [new branch]          archive/pre-consolidation-research-20261128 -> origin/archive/pre-consolidation-research-20261128
+2026-12-05T18:52:10.8816816Z  * [new branch]          archive/pre-gc-evidence-20261128 -> origin/archive/pre-gc-evidence-20261128
+2026-12-05T18:52:10.8817591Z  * [new branch]          contrib/kotler-bfss-consolidated-prep -> origin/contrib/kotler-bfss-consolidated-prep
+2026-12-05T18:52:10.8818392Z  * [new branch]          contrib/kotler-bfss-spin-plane-covariance -> origin/contrib/kotler-bfss-spin-plane-covariance
+2026-12-05T18:52:10.8818977Z  * [new branch]          contribution/bfss-lean-v040-20261105 -> origin/contribution/bfss-lean-v040-20261105
+2026-12-05T18:52:10.8819536Z  * [new branch]          contribution/bfss-v040-follow-up-20261105 -> origin/contribution/bfss-v040-follow-up-20261105
+2026-12-05T18:52:10.8820156Z  * [new branch]          docs/bfss-internal-research-monograph-20261111 -> origin/docs/bfss-internal-research-monograph-20261111
+2026-12-05T18:52:10.8821351Z  * [new branch]          integration/bfss-ibi-qualified-candidate-20261115 -> origin/integration/bfss-ibi-qualified-candidate-20261115
+2026-12-05T18:52:10.8839155Z  * [new branch]          integration/bfss-unified-massless14-candidate-20261122 -> origin/integration/bfss-unified-massless14-candidate-20261122
+2026-12-05T18:52:10.8865000Z  * [new branch]          integration/bfss-unified-r3-target-strict-guard-20261122 -> origin/integration/bfss-unified-r3-target-strict-guard-20261122
+2026-12-05T18:52:10.8866281Z  * [new branch]          integration/bfss-unified-research-20261108 -> origin/integration/bfss-unified-research-20261108
+2026-12-05T18:52:10.8867263Z  * [new branch]          integration/community-20261027-bfss -> origin/integration/community-20261027-bfss
+2026-12-05T18:52:10.8868305Z  * [new branch]          integration/fcp-k1d2-pbw-20261027 -> origin/integration/fcp-k1d2-pbw-20261027
+2026-12-05T18:52:10.8868774Z  * [new branch]          main       -> origin/main
+2026-12-05T18:52:10.8869309Z  * [new branch]          research/bfss-hopfion-gut-counterfactuals-20261121 -> origin/research/bfss-hopfion-gut-counterfactuals-20261121
+2026-12-05T18:52:10.8869997Z  * [new branch]          research/bfss-ibi-p3-potential-consumer-20261115 -> origin/research/bfss-ibi-p3-potential-consumer-20261115
+2026-12-05T18:52:10.8870713Z  * [new branch]          research/bfss-incidence-before-identity-20261111 -> origin/research/bfss-incidence-before-identity-20261111
+2026-12-05T18:52:10.8871341Z  * [new branch]          research/bfss-incidence-unified-20261114 -> origin/research/bfss-incidence-unified-20261114
+2026-12-05T18:52:10.8872040Z  * [new branch]          research/bfss-massless-gauge-domain-boundary-20261122 -> origin/research/bfss-massless-gauge-domain-boundary-20261122
+2026-12-05T18:52:10.8872738Z  * [new branch]          research/bfss-norm0d-d0-continuity-20261111 -> origin/research/bfss-norm0d-d0-continuity-20261111
+2026-12-05T18:52:10.8873407Z  * [new branch]          research/bfss-original-gamma-faithfulness-20261107 -> origin/research/bfss-original-gamma-faithfulness-20261107
+2026-12-05T18:52:10.8874362Z  * [new branch]          research/bfss-p2-original-field-20261111 -> origin/research/bfss-p2-original-field-20261111
+2026-12-05T18:52:10.8875009Z  * [new branch]          research/bfss-spectral-confinement-roadmap-20261106 -> origin/research/bfss-spectral-confinement-roadmap-20261106
+2026-12-05T18:52:10.8875688Z  * [new branch]          research/bfss-spin9-structural-outline-20261115 -> origin/research/bfss-spin9-structural-outline-20261115
+2026-12-05T18:52:10.8876380Z  * [new branch]          research/evidence-led-unification-20261123 -> origin/research/evidence-led-unification-20261123
+2026-12-05T18:52:10.8876957Z  * [new branch]          research/exotic-hopf-persistence-20261205 -> origin/research/exotic-hopf-persistence-20261205
+2026-12-05T18:52:10.8877896Z  * [new branch]          research/fcp-k1d10-negative-action-20261027 -> origin/research/fcp-k1d10-negative-action-20261027
+2026-12-05T18:52:10.8878721Z  * [new branch]          research/fcp-k1d11-exact-kernel-20261027 -> origin/research/fcp-k1d11-exact-kernel-20261027
+2026-12-05T18:52:10.8879522Z  * [new branch]          research/fcp-k1d12-action-laws-20261027 -> origin/research/fcp-k1d12-action-laws-20261027
+2026-12-05T18:52:10.8880239Z  * [new branch]          research/fcp-k1d13-linear-representation-20261027 -> origin/research/fcp-k1d13-linear-representation-20261027
+2026-12-05T18:52:10.8880860Z  * [new branch]          research/fcp-k1d14-gl-kernel-20261027 -> origin/research/fcp-k1d14-gl-kernel-20261027
+2026-12-05T18:52:10.8881551Z  * [new branch]          research/fcp-k1d15-source-quadratic-20261027 -> origin/research/fcp-k1d15-source-quadratic-20261027
+2026-12-05T18:52:10.8882220Z  * [new branch]          research/fcp-k1d16-source-isometry-20261027 -> origin/research/fcp-k1d16-source-isometry-20261027
+2026-12-05T18:52:10.8882839Z  * [new branch]          research/fcp-k1d17-ancestor-cache-pilot-20261028 -> origin/research/fcp-k1d17-ancestor-cache-pilot-20261028
+2026-12-05T18:52:10.8883494Z  * [new branch]          research/fcp-k1d17-isometry-laws-20261028 -> origin/research/fcp-k1d17-isometry-laws-20261028
+2026-12-05T18:52:10.8884229Z  * [new branch]          research/fcp-k1d18-spin48-orientation-20261028 -> origin/research/fcp-k1d18-spin48-orientation-20261028
+2026-12-05T18:52:10.8884839Z  * [new branch]          research/fcp-k1d3-scalar-kernel-20261027 -> origin/research/fcp-k1d3-scalar-kernel-20261027
+2026-12-05T18:52:10.8885416Z  * [new branch]          research/fcp-k1d5-clifford-scalar-20261027 -> origin/research/fcp-k1d5-clifford-scalar-20261027
+2026-12-05T18:52:10.8886013Z  * [new branch]          research/fcp-k1d6-spin48-scalar-norm-20261027 -> origin/research/fcp-k1d6-spin48-scalar-norm-20261027
+2026-12-05T18:52:10.8886603Z  * [new branch]          research/fcp-k1d7-scalar-coeff-20261027 -> origin/research/fcp-k1d7-scalar-coeff-20261027
+2026-12-05T18:52:10.8887233Z  * [new branch]          research/fcp-k1d8-two-sign-upper-bound-20261027 -> origin/research/fcp-k1d8-two-sign-upper-bound-20261027
+2026-12-05T18:52:10.8888071Z  * [new branch]          research/fcp-k1d9-negative-spin-20261027 -> origin/research/fcp-k1d9-negative-spin-20261027
+2026-12-05T18:52:10.8888681Z  * [new branch]          research/hopf-persistence-conjecture-20261203 -> origin/research/hopf-persistence-conjecture-20261203
+2026-12-05T18:52:10.8889270Z  * [new branch]          research/provenance-gc-pilot-20261128 -> origin/research/provenance-gc-pilot-20261128
+2026-12-05T18:52:10.8889778Z  * [new branch]          research/rska-pilot-20261128 -> origin/research/rska-pilot-20261128
+2026-12-05T18:52:10.8890748Z [command]/usr/bin/git rev-parse --verify --quiet f93692d0013329bb2d200c5289331e8c1db5a31c^{object}
+2026-12-05T18:52:10.8891169Z f93692d0013329bb2d200c5289331e8c1db5a31c
+2026-12-05T18:52:10.8891891Z ##[endgroup]
+2026-12-05T18:52:10.8892310Z ##[group]Determining the checkout info
+2026-12-05T18:52:10.8892703Z ##[endgroup]
+2026-12-05T18:52:10.8892952Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T18:52:10.8914071Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T18:52:10.8942069Z ##[group]Checking out the ref
+2026-12-05T18:52:10.8945779Z [command]/usr/bin/git checkout --progress --force f93692d0013329bb2d200c5289331e8c1db5a31c
+2026-12-05T18:52:12.0507284Z Updating files:  17% (31857/182706)
+2026-12-05T18:52:12.1211092Z Updating files:  18% (32888/182706)
+2026-12-05T18:52:12.1848076Z Updating files:  19% (34715/182706)
+2026-12-05T18:52:12.2379071Z Updating files:  20% (36542/182706)
+2026-12-05T18:52:12.2989731Z Updating files:  21% (38369/182706)
+2026-12-05T18:52:12.3686530Z Updating files:  22% (40196/182706)
+2026-12-05T18:52:12.4348139Z Updating files:  23% (42023/182706)
+2026-12-05T18:52:12.4966307Z Updating files:  24% (43850/182706)
+2026-12-05T18:52:12.5530184Z Updating files:  25% (45677/182706)
+2026-12-05T18:52:12.6182220Z Updating files:  26% (47504/182706)
+2026-12-05T18:52:12.6825746Z Updating files:  27% (49331/182706)
+2026-12-05T18:52:12.7429075Z Updating files:  28% (51158/182706)
+2026-12-05T18:52:12.9984465Z Updating files:  29% (52985/182706)
+2026-12-05T18:52:13.0807756Z Updating files:  29% (54099/182706)
+2026-12-05T18:52:13.1929284Z Updating files:  30% (54812/182706)
+2026-12-05T18:52:13.2589964Z Updating files:  31% (56639/182706)
+2026-12-05T18:52:13.7074538Z Updating files:  32% (58466/182706)
+2026-12-05T18:52:13.7796518Z Updating files:  33% (60293/182706)
+2026-12-05T18:52:13.8761823Z Updating files:  34% (62121/182706)
+2026-12-05T18:52:13.9397773Z Updating files:  35% (63948/182706)
+2026-12-05T18:52:13.9980382Z Updating files:  36% (65775/182706)
+2026-12-05T18:52:14.0010102Z Updating files:  36% (67499/182706)
+2026-12-05T18:52:14.0937239Z Updating files:  37% (67602/182706)
+2026-12-05T18:52:14.1624817Z Updating files:  38% (69429/182706)
+2026-12-05T18:52:14.2465279Z Updating files:  39% (71256/182706)
+2026-12-05T18:52:14.3355282Z Updating files:  40% (73083/182706)
+2026-12-05T18:52:14.4155837Z Updating files:  41% (74910/182706)
+2026-12-05T18:52:14.8696999Z Updating files:  42% (76737/182706)
+2026-12-05T18:52:14.9540880Z Updating files:  43% (78564/182706)
+2026-12-05T18:52:14.9980694Z Updating files:  44% (80391/182706)
+2026-12-05T18:52:15.0487108Z Updating files:  44% (81304/182706)
+2026-12-05T18:52:15.1472527Z Updating files:  45% (82218/182706)
+2026-12-05T18:52:15.2371719Z Updating files:  46% (84045/182706)
+2026-12-05T18:52:15.3502354Z Updating files:  47% (85872/182706)
+2026-12-05T18:52:15.4536828Z Updating files:  48% (87699/182706)
+2026-12-05T18:52:15.5230050Z Updating files:  49% (89526/182706)
+2026-12-05T18:52:15.5834688Z Updating files:  50% (91353/182706)
+2026-12-05T18:52:15.6418241Z Updating files:  51% (93181/182706)
+2026-12-05T18:52:15.6974216Z Updating files:  52% (95008/182706)
+2026-12-05T18:52:15.7795530Z Updating files:  53% (96835/182706)
+2026-12-05T18:52:15.8505084Z Updating files:  54% (98662/182706)
+2026-12-05T18:52:15.9189093Z Updating files:  55% (100489/182706)
+2026-12-05T18:52:15.9758088Z Updating files:  56% (102316/182706)
+2026-12-05T18:52:15.9979552Z Updating files:  57% (104143/182706)
+2026-12-05T18:52:16.0642288Z Updating files:  57% (104831/182706)
+2026-12-05T18:52:16.1375634Z Updating files:  58% (105970/182706)
+2026-12-05T18:52:16.2180558Z Updating files:  59% (107797/182706)
+2026-12-05T18:52:16.2721080Z Updating files:  60% (109624/182706)
+2026-12-05T18:52:16.3283631Z Updating files:  61% (111451/182706)
+2026-12-05T18:52:16.6171697Z Updating files:  62% (113278/182706)
+2026-12-05T18:52:16.6805862Z Updating files:  63% (115105/182706)
+2026-12-05T18:52:16.7485041Z Updating files:  64% (116932/182706)
+2026-12-05T18:52:16.8253433Z Updating files:  65% (118759/182706)
+2026-12-05T18:52:16.8762003Z Updating files:  66% (120586/182706)
+2026-12-05T18:52:16.9445398Z Updating files:  67% (122414/182706)
+2026-12-05T18:52:16.9980046Z Updating files:  68% (124241/182706)
+2026-12-05T18:52:17.0210560Z Updating files:  68% (125595/182706)
+2026-12-05T18:52:17.0969633Z Updating files:  69% (126068/182706)
+2026-12-05T18:52:17.1541901Z Updating files:  70% (127895/182706)
+2026-12-05T18:52:17.2065331Z Updating files:  71% (129722/182706)
+2026-12-05T18:52:17.2603015Z Updating files:  72% (131549/182706)
+2026-12-05T18:52:17.3109817Z Updating files:  73% (133376/182706)
+2026-12-05T18:52:17.3628313Z Updating files:  74% (135203/182706)
+2026-12-05T18:52:17.4136452Z Updating files:  75% (137030/182706)
+2026-12-05T18:52:17.4672256Z Updating files:  76% (138857/182706)
+2026-12-05T18:52:17.5211117Z Updating files:  77% (140684/182706)
+2026-12-05T18:52:17.5878455Z Updating files:  78% (142511/182706)
+2026-12-05T18:52:17.6459130Z Updating files:  79% (144338/182706)
+2026-12-05T18:52:17.7080771Z Updating files:  80% (146165/182706)
+2026-12-05T18:52:17.7800867Z Updating files:  81% (147992/182706)
+2026-12-05T18:52:17.8424939Z Updating files:  82% (149819/182706)
+2026-12-05T18:52:17.9007166Z Updating files:  83% (151646/182706)
+2026-12-05T18:52:17.9780901Z Updating files:  84% (153474/182706)
+2026-12-05T18:52:17.9980307Z Updating files:  85% (155301/182706)
+2026-12-05T18:52:18.0522617Z Updating files:  85% (155968/182706)
+2026-12-05T18:52:18.1413013Z Updating files:  86% (157128/182706)
+2026-12-05T18:52:18.2304037Z Updating files:  87% (158955/182706)
+2026-12-05T18:52:18.2955437Z Updating files:  88% (160782/182706)
+2026-12-05T18:52:18.3801357Z Updating files:  89% (162609/182706)
+2026-12-05T18:52:18.4473646Z Updating files:  90% (164436/182706)
+2026-12-05T18:52:18.6549345Z Updating files:  91% (166263/182706)
+2026-12-05T18:52:18.9983057Z Updating files:  92% (168090/182706)
+2026-12-05T18:52:19.1460798Z Updating files:  92% (169720/182706)
+2026-12-05T18:52:19.6340300Z Updating files:  93% (169917/182706)
+2026-12-05T18:52:19.9979936Z Updating files:  94% (171744/182706)
+2026-12-05T18:52:20.0239460Z Updating files:  94% (173443/182706)
+2026-12-05T18:52:20.4374801Z Updating files:  95% (173571/182706)
+2026-12-05T18:52:21.0168784Z Updating files:  96% (175398/182706)
+2026-12-05T18:52:21.2529066Z Updating files:  96% (177035/182706)
+2026-12-05T18:52:21.5822762Z Updating files:  97% (177225/182706)
+2026-12-05T18:52:21.8209959Z Updating files:  98% (179052/182706)
+2026-12-05T18:52:21.9959805Z Updating files:  99% (180879/182706)
+2026-12-05T18:52:21.9960409Z Updating files: 100% (182706/182706)
+2026-12-05T18:52:21.9960696Z Updating files: 100% (182706/182706), done.
+2026-12-05T18:52:22.1516116Z Note: switching to 'f93692d0013329bb2d200c5289331e8c1db5a31c'.
+2026-12-05T18:52:22.1516972Z 
+2026-12-05T18:52:22.1517297Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T18:52:22.1518124Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T18:52:22.1518821Z state without impacting any branches by switching back to a branch.
+2026-12-05T18:52:22.1519261Z 
+2026-12-05T18:52:22.1519502Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T18:52:22.1520135Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T18:52:22.1520618Z 
+2026-12-05T18:52:22.1521424Z   git switch -c <new-branch-name>
+2026-12-05T18:52:22.1521727Z 
+2026-12-05T18:52:22.1521917Z Or undo this operation with:
+2026-12-05T18:52:22.1522140Z 
+2026-12-05T18:52:22.1522445Z   git switch -
+2026-12-05T18:52:22.1522606Z 
+2026-12-05T18:52:22.1522861Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T18:52:22.1523163Z 
+2026-12-05T18:52:22.1523458Z HEAD is now at f93692d00 Qualify G18HBD62 D1 and stage isolated original Fock remainder D2
+2026-12-05T18:52:22.1654515Z ##[endgroup]
+2026-12-05T18:52:22.1718388Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T18:52:22.1728577Z f93692d0013329bb2d200c5289331e8c1db5a31c
+2026-12-05T18:52:22.1730484Z ##[group]Removing auth
+2026-12-05T18:52:22.1731139Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:52:22.1746540Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:52:22.2139785Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:52:22.2159784Z http.https://github.com/.extraheader
+2026-12-05T18:52:22.2165724Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T18:52:22.2218124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:52:22.2632574Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:52:22.2656240Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:52:22.3056818Z ##[endgroup]
+2026-12-05T18:52:22.3276039Z ##[group]Run set -euo pipefail
+2026-12-05T18:52:22.3276523Z [36;1mset -euo pipefail[0m
+2026-12-05T18:52:22.3276893Z [36;1mE="$RUNNER_TEMP/g18hbd62-d2"[0m
+2026-12-05T18:52:22.3277198Z [36;1mmkdir -p "$E"[0m
+2026-12-05T18:52:22.3277621Z [36;1m{[0m
+2026-12-05T18:52:22.3277890Z [36;1m  test "$GITHUB_REF" = refs/heads/main[0m
+2026-12-05T18:52:22.3278203Z [36;1m  [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-05T18:52:22.3278527Z [36;1m  test "$APPROVED_SHA" = "$GITHUB_SHA"[0m
+2026-12-05T18:52:22.3278845Z [36;1m  test "$(git rev-parse HEAD)" = "$APPROVED_SHA"[0m
+2026-12-05T18:52:22.3279255Z [36;1m  test "$(git rev-parse HEAD^)" = c12e0a5244d40c0182c8ba2dbea7c110e9076607[0m
+2026-12-05T18:52:22.3279852Z [36;1m  test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-g18hbd62-fock-remainder-diagnostic-strict.yml@refs/heads/main"[0m
+2026-12-05T18:52:22.3280379Z [36;1m  test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"[0m
+2026-12-05T18:52:22.3281253Z [36;1m  git diff --exit-code HEAD^ HEAD -- lean ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62FockRemainderDiagnostic.lean' ':(exclude)lean/diagnostics/P3AuxHardyG18HBD62FockRemainderDiagnosticAudit.lean'[0m
+2026-12-05T18:52:22.3282244Z [36;1m  git rev-parse HEAD > "$E/tested-sha.txt"[0m
+2026-12-05T18:52:22.3282971Z [36;1m  git ls-tree HEAD -- 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62FockRemainderDiagnostic.lean' 'lean/diagnostics/P3AuxHardyG18HBD62FockRemainderDiagnosticAudit.lean' > "$E/tested-blobs.txt"[0m
+2026-12-05T18:52:22.3283714Z [36;1m  python3 - <<'PY'[0m
+2026-12-05T18:52:22.3283975Z [36;1mimport json,re,subprocess[0m
+2026-12-05T18:52:22.3284259Z [36;1mfrom pathlib import Path[0m
+2026-12-05T18:52:22.3284525Z [36;1mpins = {[0m
+2026-12-05T18:52:22.3285860Z [36;1m  'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62FockRemainderDiagnostic.lean': ('2cfaf35ddc47997ac7d477e34b64d4815312ca41', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62ScalarRemainderDiagnostic','OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe'], ['original_fock_complex_remainder','original_fock_exp_hasDerivAt_zero']),[0m
+2026-12-05T18:52:22.3287941Z [36;1m  'lean/diagnostics/P3AuxHardyG18HBD62FockRemainderDiagnosticAudit.lean': ('fb31b6103aac31584ccb83612c1b43e48b0d78e6', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62FockRemainderDiagnostic'], ['original_fock_identity_angle_derivative']),[0m
+2026-12-05T18:52:22.3288746Z [36;1m}[0m
+2026-12-05T18:52:22.3289070Z [36;1mfor path,(pin,imports,roots) in pins.items():[0m
+2026-12-05T18:52:22.3289575Z [36;1m    assert subprocess.check_output(['git','hash-object','--no-filters',path],text=True).strip()==pin[0m
+2026-12-05T18:52:22.3290106Z [36;1m    s=Path(path).read_text()[0m
+2026-12-05T18:52:22.3290479Z [36;1m    assert re.findall(r'(?m)^import (\S+)$',s)==imports[0m
+2026-12-05T18:52:22.3290864Z [36;1m    assert re.findall(r'(?m)^#print axioms (\S+)$',s)==roots[0m
+2026-12-05T18:52:22.3291304Z [36;1m    assert 'set_option autoImplicit false' in s and 'set_option warningAsError true' in s[0m
+2026-12-05T18:52:22.3291775Z [36;1m    assert not re.search(r'\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b',s)[0m
+2026-12-05T18:52:22.3293119Z [36;1mfor path,pin in {'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean':'9b73289e01ba5b6f7f58537933a3806782da6160','lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe.lean':'a02f767ebf1f569302e27676b8d426850db37af1','lean/OAI/MathematicalPhysics/BFSS/Core.lean':'9882359ced78b0a3bd7e2f057974bd0a031b3e60'}.items():[0m
+2026-12-05T18:52:22.3294565Z [36;1m    assert subprocess.check_output(['git','hash-object','--no-filters',path],text=True).strip()==pin[0m
+2026-12-05T18:52:22.3295185Z [36;1massert Path('lean/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.34.1'[0m
+2026-12-05T18:52:22.3295853Z [36;1massert next(x['rev'] for x in json.loads(Path('lean/lake-manifest.json').read_text())['packages'] if x['name']=='mathlib')=='d13f23b723b8a846827a245b89c10fc7d3f11612'[0m
+2026-12-05T18:52:22.3296371Z [36;1mPY[0m
+2026-12-05T18:52:22.3296630Z [36;1m  echo G18HBD62_D2_EXACT_PREFLIGHT_PASS[0m
+2026-12-05T18:52:22.3296948Z [36;1m} 2>&1 | tee "$E/preflight.log"[0m
+2026-12-05T18:52:22.3323210Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:52:22.3323527Z env:
+2026-12-05T18:52:22.3323889Z   APPROVED_SHA: f93692d0013329bb2d200c5289331e8c1db5a31c
+2026-12-05T18:52:22.3324187Z ##[endgroup]
+2026-12-05T18:52:22.3775872Z G18HBD62_D2_EXACT_PREFLIGHT_PASS
+2026-12-05T18:52:22.3826107Z ##[group]Run set -euo pipefail
+2026-12-05T18:52:22.3826508Z [36;1mset -euo pipefail[0m
+2026-12-05T18:52:22.3826784Z [36;1mE="$RUNNER_TEMP/g18hbd62-d2"[0m
+2026-12-05T18:52:22.3827620Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+2026-12-05T18:52:22.3828250Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-05T18:52:22.3828612Z [36;1mcd lean[0m
+2026-12-05T18:52:22.3828907Z [36;1mtimeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"[0m
+2026-12-05T18:52:22.3829293Z [36;1mlake env lean --version | tee "$E/lean-version.txt"[0m
+2026-12-05T18:52:22.3829671Z [36;1mtest "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1[0m
+2026-12-05T18:52:22.3830125Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612[0m
+2026-12-05T18:52:22.3849462Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:52:22.3849923Z ##[endgroup]
+2026-12-05T18:52:22.5832194Z info: downloading installer
+2026-12-05T18:52:23.1631720Z info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+2026-12-05T18:52:30.6655507Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+2026-12-05T18:52:47.1392088Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: iut: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1393217Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: tate-curves-theta: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1394224Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: genl: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1395147Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: heights: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1396048Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: pi1: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1396951Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: orbicurve-cores: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1397928Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: oka: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1398766Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: tempered-fundamental-groups: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1399704Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: elliptic-curves: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1400594Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: formal-schemes: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1401427Z info: /home/runner/work/math/math/lean/lakefile.lean:290:0: belyi: applied compatibility patch before dependency resolution
+2026-12-05T18:52:47.1402104Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+2026-12-05T18:53:11.3860584Z info: mathlib: checking out revision 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+2026-12-05T18:53:13.6412896Z info: checkdecls: cloning https://github.com/PatrickMassot/checkdecls.git
+2026-12-05T18:53:13.9885728Z info: checkdecls: checking out revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4'
+2026-12-05T18:53:14.0530517Z info: doc-gen4: cloning https://github.com/leanprover/doc-gen4.git
+2026-12-05T18:53:14.5581343Z info: doc-gen4: checking out revision '953c8992d174b4e56955e01e101d46668c68f2bb'
+2026-12-05T18:53:17.1012523Z info: PrimeCert: cloning https://github.com/b-mehta/PrimeCert.git
+2026-12-05T18:53:17.7922142Z info: PrimeCert: checking out revision '0803c2f6bd289c09704c7d352bb8fcf770cbb9b2'
+2026-12-05T18:53:17.8220431Z info: LeanArchitect: cloning https://github.com/hanwenzhu/LeanArchitect.git
+2026-12-05T18:53:18.2492635Z info: LeanArchitect: checking out revision '468e8f58fb4ad6e6ad672a08da6d0d0531e95a97'
+2026-12-05T18:53:19.1349072Z info: leancert: cloning https://github.com/alerad/leancert.git
+2026-12-05T18:53:20.0183754Z info: leancert: checking out revision '7f91b6eb3567437f6cfac03ed279706603ee22f4'
+2026-12-05T18:53:20.0876157Z info: PrimeNumberTheoremAnd: cloning https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git
+2026-12-05T18:53:21.5867559Z info: PrimeNumberTheoremAnd: checking out revision 'c39a751132c88b6e8080b74c74023fd95b3d8be0'
+2026-12-05T18:53:21.7235383Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-05T18:53:21.7676042Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-05T18:53:21.8272054Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-05T18:53:21.8664805Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-05T18:53:21.9432981Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-05T18:53:21.9879398Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-05T18:53:22.0285852Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-05T18:53:22.0692850Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-05T18:53:22.1058392Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-05T18:53:22.1424961Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-05T18:53:22.1861572Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-05T18:53:22.1878698Z info: gromov: cloning https://github.com/Aaron1011/gromov.git
+2026-12-05T18:53:22.9217039Z info: gromov: checking out revision '8db79f13cf211b570e3116301d91379fbc01cf3e'
+2026-12-05T18:53:22.9514712Z info: TauCeti: cloning https://github.com/TauCetiProject/TauCeti.git
+2026-12-05T18:54:00.4244997Z info: TauCeti: checking out revision '3bed7e37f3c504a99e8c07e9f309540812a7aa90'
+2026-12-05T18:54:01.8403619Z info: SphereEversion: cloning https://github.com/leanprover-community/sphere-eversion.git
+2026-12-05T18:54:02.7156281Z info: SphereEversion: checking out revision '9c53f91e2a281199163ecea04dc4976cb79e2076'
+2026-12-05T18:54:02.7480943Z info: schoenflies-lean: cloning https://github.com/alonamaloh/schoenflies-lean
+2026-12-05T18:54:03.4653304Z info: schoenflies-lean: checking out revision '05a43d29cde026618777db3d4e4316204ccca237'
+2026-12-05T18:54:03.5020419Z info: ClassFieldTheory: cloning https://github.com/n-yamaguchi-0729/ClassFieldTheory.git
+2026-12-05T18:54:06.5704314Z info: ClassFieldTheory: checking out revision '2eb22d6485af45f29c5219de6c49f196a61c4f49'
+2026-12-05T18:54:07.0822986Z info: AINTLIB: cloning https://github.com/CBirkbeck/AINTLIB.git
+2026-12-05T18:54:14.5089305Z info: AINTLIB: checking out revision '160e446617a2168c34c95bbe7a76c4105b392434'
+2026-12-05T18:54:14.9887118Z info: AbsorptionCutoff: cloning https://github.com/BennyAvelin/AbsorptionCutoff.git
+2026-12-05T18:54:15.7813965Z info: AbsorptionCutoff: checking out revision '41c45c6d72e979419e46224bb7b4be5cee31f2b5'
+2026-12-05T18:54:15.8449810Z info: StrongPNT: cloning https://github.com/math-inc/strongpnt.git
+2026-12-05T18:54:16.3678991Z info: StrongPNT: checking out revision '2f5835c322314f55f1026ec2f139d704b7c45c69'
+2026-12-05T18:54:16.4017159Z info: carleson: cloning https://github.com/fpvandoorn/carleson.git
+2026-12-05T18:54:17.4801222Z info: carleson: checking out revision '306ae5b29300771aece1aa39f0a939183cc59486'
+2026-12-05T18:54:17.5377309Z info: rellich-kondrachov: cloning https://github.com/abenenson/rellich-kondrachov.git
+2026-12-05T18:54:17.9351348Z info: rellich-kondrachov: checking out revision '70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23'
+2026-12-05T18:54:18.0431194Z info: Zeta3Irrational: cloning https://github.com/ahhwuhu/zeta_3_irrational.git
+2026-12-05T18:54:18.7461049Z info: Zeta3Irrational: checking out revision 'e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1'
+2026-12-05T18:54:18.8612898Z info: fixed-point-theorems: cloning https://github.com/harfe/fixed-point-theorems-lean4.git
+2026-12-05T18:54:19.3236074Z info: fixed-point-theorems: checking out revision '770940ddf9878cf61952ed53d910b92bca841838'
+2026-12-05T18:54:19.3513628Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-05T18:54:19.6918823Z info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+2026-12-05T18:54:19.7193284Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-05T18:54:20.0918503Z info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+2026-12-05T18:54:20.1192698Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-05T18:54:20.6580661Z info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+2026-12-05T18:54:20.6901519Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-05T18:54:21.2272284Z info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+2026-12-05T18:54:21.7616565Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-05T18:54:22.3102205Z info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+2026-12-05T18:54:22.3409435Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-05T18:54:22.7119489Z info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+2026-12-05T18:54:22.7393739Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-05T18:54:25.6676534Z info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+2026-12-05T18:54:25.7099704Z info: leansqlite: cloning https://github.com/leanprover/leansqlite
+2026-12-05T18:54:26.2590051Z info: leansqlite: checking out revision 'f9cdb9eacb5c8b8ecc02ee9fd9e568d7d28c1416'
+2026-12-05T18:54:26.7616791Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-05T18:54:27.1125771Z info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+2026-12-05T18:54:27.1404343Z info: UnicodeBasic: cloning https://github.com/fgdorais/lean4-unicode-basic
+2026-12-05T18:54:29.8939449Z info: UnicodeBasic: checking out revision '0e569d08b6443ce0908d356884c765397253e2f0'
+2026-12-05T18:54:30.1953948Z info: BibtexQuery: cloning https://github.com/dupuisf/BibtexQuery
+2026-12-05T18:54:30.5633375Z info: BibtexQuery: checking out revision '4d8616fd4870d0a3453d845770833eac7951fe1c'
+2026-12-05T18:54:30.5906870Z info: MD4Lean: cloning https://github.com/acmepjz/md4lean
+2026-12-05T18:54:30.9639496Z info: MD4Lean: checking out revision '31907cc18f48a95384f99cee5582c00fb39e0f67'
+2026-12-05T18:54:31.9949678Z ✔ [4/42] Built Cache.Cli (414ms)
+2026-12-05T18:54:32.0891408Z ✔ [5/42] Built Cache.Lean (512ms)
+2026-12-05T18:54:32.0892343Z ✔ [6/42] Built Cache.Cli:c.o (157ms)
+2026-12-05T18:54:32.1893357Z ✔ [7/42] Built Cache.Lean:c.o (157ms)
+2026-12-05T18:54:32.2911082Z ✔ [8/42] Built Cache.Env (441ms)
+2026-12-05T18:54:32.4913564Z ✔ [9/42] Built Cache.Env:c.o (164ms)
+2026-12-05T18:54:32.6914863Z ✔ [10/42] Built Cache.Infra (438ms)
+2026-12-05T18:54:32.7949360Z ✔ [11/42] Built Batteries.Tactic.OpenPrivate (938ms)
+2026-12-05T18:54:32.9923184Z ✔ [12/42] Built Cache.Infra:c.o (226ms)
+2026-12-05T18:54:33.7932058Z ✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (964ms)
+2026-12-05T18:54:33.9933898Z ✔ [14/42] Built Cache.IO (1.2s)
+2026-12-05T18:54:34.6959328Z ✔ [15/42] Built Cache.Hashing (717ms)
+2026-12-05T18:54:35.0955672Z ✔ [16/42] Built Cache.Hashing:c.o (424ms)
+2026-12-05T18:54:35.2958495Z ✔ [17/42] Built Cache.IO:c.o (1.3s)
+2026-12-05T18:54:36.1999388Z ✔ [18/42] Built Cache.Requests (1.5s)
+2026-12-05T18:54:36.7000828Z ✔ [19/42] Built Cache.Marker (556ms)
+2026-12-05T18:54:36.9018902Z ✔ [20/42] Built Cache.Marker:c.o (125ms)
+2026-12-05T18:54:37.5139495Z ✔ [21/42] Built Cache.Upload.Dest (794ms)
+2026-12-05T18:54:37.6094422Z ✔ [22/42] Built Cache.Query (825ms)
+2026-12-05T18:54:37.7109243Z ✔ [23/42] Built Cache.Upload.Dest:c.o (170ms)
+2026-12-05T18:54:38.0108669Z ✔ [24/42] Built Cache.Query:c.o (304ms)
+2026-12-05T18:54:38.4099086Z ✔ [25/42] Built Cache.Upload.Curl (869ms)
+2026-12-05T18:54:38.4128579Z ✔ [26/42] Built Cache.Upload.Rclone (846ms)
+2026-12-05T18:54:38.6108480Z ✔ [27/42] Built Cache.Requests:c.o (2.5s)
+2026-12-05T18:54:38.6118526Z ✔ [28/42] Built Cache.Upload.Curl:c.o (190ms)
+2026-12-05T18:54:38.6128069Z ✔ [29/42] Built Cache.Upload.Rclone:c.o (199ms)
+2026-12-05T18:54:38.9103032Z ✔ [30/42] Built Cache.Warning (888ms)
+2026-12-05T18:54:39.1112586Z ✔ [31/42] Built Cache.Warning:c.o (241ms)
+2026-12-05T18:54:39.2114404Z ✔ [32/42] Built Cache.Upload.Azure (661ms)
+2026-12-05T18:54:39.4116264Z ✔ [33/42] Built Cache.Upload.S3 (824ms)
+2026-12-05T18:54:39.4116898Z ✔ [34/42] Built Cache.Upload.Azure:c.o (128ms)
+2026-12-05T18:54:39.7121452Z ✔ [35/42] Built Cache.Upload.S3:c.o (248ms)
+2026-12-05T18:54:40.0148451Z ✔ [36/42] Built Cache.Upload.Defs (575ms)
+2026-12-05T18:54:40.1134348Z ✔ [37/42] Built Cache.Upload.Defs:c.o (129ms)
+2026-12-05T18:54:40.5138792Z ✔ [38/42] Built Cache.Upload (528ms)
+2026-12-05T18:54:40.6139819Z ✔ [39/42] Built Cache.Upload:c.o (108ms)
+2026-12-05T18:54:41.5149771Z ✔ [40/42] Built Cache.Main (947ms)
+2026-12-05T18:54:42.2147733Z ✔ [41/42] Built Cache.Main:c.o (694ms)
+2026-12-05T18:54:42.8187301Z ✔ [42/42] Built cache:exe (632ms)
+2026-12-05T18:54:47.5236346Z Current branch: HEAD
+2026-12-05T18:54:47.5236976Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-05T18:54:47.5238000Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-05T18:54:47.6255336Z 
+2026-12-05T18:54:47.7338822Z Downloaded: 3 file(s) [attempted 3/8908 = 0%, 1316 KB/s], Decompressed: 1
+2026-12-05T18:54:47.8378723Z Downloaded: 133 file(s) [attempted 133/8908 = 1%, 395 KB/s], Decompressed: 3
+2026-12-05T18:54:47.9397730Z Downloaded: 361 file(s) [attempted 361/8908 = 4%, 3239 KB/s], Decompressed: 53
+2026-12-05T18:54:48.0390292Z Downloaded: 544 file(s) [attempted 544/8908 = 6%, 6148 KB/s], Decompressed: 53
+2026-12-05T18:54:48.1439222Z Downloaded: 775 file(s) [attempted 775/8908 = 8%, 1969 KB/s], Decompressed: 53
+2026-12-05T18:54:48.2394010Z Downloaded: 951 file(s) [attempted 951/8908 = 10%, 573 KB/s], Decompressed: 53
+2026-12-05T18:54:48.3459732Z Downloaded: 1143 file(s) [attempted 1143/8908 = 12%, 1289 KB/s], Decompressed: 53
+2026-12-05T18:54:48.4458956Z Downloaded: 1305 file(s) [attempted 1305/8908 = 14%, 1829 KB/s], Decompressed: 53
+2026-12-05T18:54:48.5518902Z Downloaded: 1472 file(s) [attempted 1472/8908 = 16%, 2716 KB/s], Decompressed: 53
+2026-12-05T18:54:48.6500408Z Downloaded: 1568 file(s) [attempted 1568/8908 = 17%, 1038 KB/s], Decompressed: 259
+2026-12-05T18:54:48.7496085Z Downloaded: 1753 file(s) [attempted 1753/8908 = 19%, 789 KB/s], Decompressed: 259
+2026-12-05T18:54:48.8519310Z Downloaded: 1958 file(s) [attempted 1958/8908 = 21%, 1122 KB/s], Decompressed: 259
+2026-12-05T18:54:48.9529056Z Downloaded: 2148 file(s) [attempted 2148/8908 = 24%, 2695 KB/s], Decompressed: 259
+2026-12-05T18:54:49.0594788Z Downloaded: 2351 file(s) [attempted 2351/8908 = 26%, 2429 KB/s], Decompressed: 259
+2026-12-05T18:54:49.1560595Z Downloaded: 2577 file(s) [attempted 2577/8908 = 28%, 242 KB/s], Decompressed: 259
+2026-12-05T18:54:49.2762093Z Downloaded: 2790 file(s) [attempted 2790/8908 = 31%, 1180 KB/s], Decompressed: 259
+2026-12-05T18:54:49.3809508Z Downloaded: 2977 file(s) [attempted 2977/8908 = 33%, 6034 KB/s], Decompressed: 259
+2026-12-05T18:54:49.4829349Z Downloaded: 3139 file(s) [attempted 3139/8908 = 35%, 1335 KB/s], Decompressed: 259
+2026-12-05T18:54:49.5780385Z Downloaded: 3358 file(s) [attempted 3358/8908 = 37%, 1322 KB/s], Decompressed: 259
+2026-12-05T18:54:49.6819119Z Downloaded: 3577 file(s) [attempted 3577/8908 = 40%, 1384 KB/s], Decompressed: 259
+2026-12-05T18:54:49.7835593Z Downloaded: 3783 file(s) [attempted 3783/8908 = 42%, 924 KB/s], Decompressed: 259
+2026-12-05T18:54:49.8845480Z Downloaded: 3970 file(s) [attempted 3970/8908 = 44%, 618 KB/s], Decompressed: 259
+2026-12-05T18:54:49.9844994Z Downloaded: 4160 file(s) [attempted 4160/8908 = 46%, 2943 KB/s], Decompressed: 259
+2026-12-05T18:54:50.0977832Z Downloaded: 4343 file(s) [attempted 4343/8908 = 48%, 646 KB/s], Decompressed: 259
+2026-12-05T18:54:50.2049301Z Downloaded: 4475 file(s) [attempted 4475/8908 = 50%, 177 KB/s], Decompressed: 259
+2026-12-05T18:54:50.3043993Z Downloaded: 4619 file(s) [attempted 4619/8908 = 51%, 179 KB/s], Decompressed: 259
+2026-12-05T18:54:50.4081504Z Downloaded: 4815 file(s) [attempted 4815/8908 = 54%, 1055 KB/s], Decompressed: 259
+2026-12-05T18:54:50.5108863Z Downloaded: 5003 file(s) [attempted 5003/8908 = 56%, 703 KB/s], Decompressed: 259
+2026-12-05T18:54:50.6128859Z Downloaded: 5197 file(s) [attempted 5197/8908 = 58%, 1896 KB/s], Decompressed: 259
+2026-12-05T18:54:50.7149523Z Downloaded: 5373 file(s) [attempted 5373/8908 = 60%, 4811 KB/s], Decompressed: 259
+2026-12-05T18:54:50.8112735Z Downloaded: 5555 file(s) [attempted 5555/8908 = 62%, 4018 KB/s], Decompressed: 259
+2026-12-05T18:54:50.9137586Z Downloaded: 5724 file(s) [attempted 5724/8908 = 64%, 1258 KB/s], Decompressed: 259
+2026-12-05T18:54:51.0168994Z Downloaded: 5905 file(s) [attempted 5905/8908 = 66%, 2125 KB/s], Decompressed: 259
+2026-12-05T18:54:51.1218751Z Downloaded: 5998 file(s) [attempted 5998/8908 = 67%, 446 KB/s], Decompressed: 259
+2026-12-05T18:54:51.2189470Z Downloaded: 6127 file(s) [attempted 6127/8908 = 68%, 3178 KB/s], Decompressed: 259
+2026-12-05T18:54:51.3193771Z Downloaded: 6291 file(s) [attempted 6291/8908 = 70%, 5597 KB/s], Decompressed: 259
+2026-12-05T18:54:51.4234639Z Downloaded: 6455 file(s) [attempted 6455/8908 = 72%, 1030 KB/s], Decompressed: 259
+2026-12-05T18:54:51.5279405Z Downloaded: 6654 file(s) [attempted 6654/8908 = 74%, 673 KB/s], Decompressed: 259
+2026-12-05T18:54:51.6291462Z Downloaded: 6864 file(s) [attempted 6864/8908 = 77%, 2319 KB/s], Decompressed: 259
+2026-12-05T18:54:51.7321502Z Downloaded: 7065 file(s) [attempted 7065/8908 = 79%, 836 KB/s], Decompressed: 259
+2026-12-05T18:54:51.8326102Z Downloaded: 7279 file(s) [attempted 7279/8908 = 81%, 6488 KB/s], Decompressed: 259
+2026-12-05T18:54:51.9348963Z Downloaded: 7419 file(s) [attempted 7419/8908 = 83%, 380 KB/s], Decompressed: 259
+2026-12-05T18:54:52.0368841Z Downloaded: 7599 file(s) [attempted 7599/8908 = 85%, 230 KB/s], Decompressed: 259
+2026-12-05T18:54:52.1379126Z Downloaded: 7789 file(s) [attempted 7789/8908 = 87%, 1556 KB/s], Decompressed: 259
+2026-12-05T18:54:52.2363471Z Downloaded: 7971 file(s) [attempted 7971/8908 = 89%, 8077 KB/s], Decompressed: 259
+2026-12-05T18:54:52.3383447Z Downloaded: 8158 file(s) [attempted 8158/8908 = 91%, 717 KB/s], Decompressed: 259
+2026-12-05T18:54:52.4421379Z Downloaded: 8319 file(s) [attempted 8319/8908 = 93%, 190 KB/s], Decompressed: 259
+2026-12-05T18:54:52.5648818Z Downloaded: 8538 file(s) [attempted 8538/8908 = 95%, 15197 KB/s], Decompressed: 1511
+2026-12-05T18:54:52.6707355Z Downloaded: 8686 file(s) [attempted 8686/8908 = 97%, 3269 KB/s], Decompressed: 1511
+2026-12-05T18:54:52.7248868Z Downloaded: 8826 file(s) [attempted 8826/8908 = 99%, 2157 KB/s], Decompressed: 1511
+2026-12-05T18:54:52.7250200Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 2157 KB/s], Decompressed: 1511
+2026-12-05T18:55:16.0227141Z Decompressed 8908 file(s)
+2026-12-05T18:55:16.0227893Z Already decompressed 8908 file(s)
+2026-12-05T18:55:17.7819448Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-05T18:55:17.8208707Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-05T18:55:17.8789795Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-05T18:55:17.9225162Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-05T18:55:18.0046569Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-05T18:55:18.0553653Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-05T18:55:18.0994413Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-05T18:55:18.1429622Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-05T18:55:18.1825388Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-05T18:55:18.2240336Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-05T18:55:18.2727773Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-05T18:55:19.9889910Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-05T18:55:20.0514182Z ##[group]Run set -euo pipefail
+2026-12-05T18:55:20.0514541Z [36;1mset -euo pipefail[0m
+2026-12-05T18:55:20.0514828Z [36;1mE="$RUNNER_TEMP/g18hbd62-d2"[0m
+2026-12-05T18:55:20.0515103Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-05T18:55:20.0515362Z [36;1mcd lean[0m
+2026-12-05T18:55:20.0516343Z [36;1mtimeout 540s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62ScalarRemainderDiagnostic OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe 2>&1 | tee "$E/dependencies.log"[0m
+2026-12-05T18:55:20.1024170Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:55:20.1024741Z ##[endgroup]
+2026-12-05T18:55:21.6670566Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-05T18:55:21.7074551Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-05T18:55:21.7664522Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-05T18:55:21.8080994Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-05T18:55:21.8853169Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-05T18:55:21.9312311Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-05T18:55:21.9737160Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-05T18:55:22.0151486Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-05T18:55:22.0528699Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-05T18:55:22.0908406Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-05T18:55:22.1381218Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-05T18:55:26.6480325Z ℹ [8296/8473] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62ScalarRemainderDiagnostic (2.3s)
+2026-12-05T18:55:26.6483390Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean:18:0: 'FCP.BFSSP3AuxHardyG18HBD62D1.complex_exp_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:55:26.6490723Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean:34:0: 'FCP.BFSSP3AuxHardyG18HBD62D1.complex_exp_real_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:55:38.1649183Z ✔ [8925/8926] Built OAI.MathematicalPhysics.BFSS.Core (10s)
+2026-12-05T18:55:41.7793874Z ℹ [8926/8926] Built OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe (3.5s)
+2026-12-05T18:55:41.7795793Z info: OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V52L9E5B0OriginalFockRealComplexOperatorScalarBridgeProbe.lean:40:0: 'FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul' depends on axioms: [propext,
+2026-12-05T18:55:41.7796607Z  Classical.choice,
+2026-12-05T18:55:41.7796847Z  Quot.sound]
+2026-12-05T18:55:41.7867204Z Build completed successfully (8926 jobs).
+2026-12-05T18:55:41.8378279Z ##[group]Run set -euo pipefail
+2026-12-05T18:55:41.8378731Z [36;1mset -euo pipefail[0m
+2026-12-05T18:55:41.8379022Z [36;1mE="$RUNNER_TEMP/g18hbd62-d2"[0m
+2026-12-05T18:55:41.8379402Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-05T18:55:41.8379705Z [36;1mcd lean[0m
+2026-12-05T18:55:41.8380267Z [36;1msrc="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62FockRemainderDiagnostic.lean"[0m
+2026-12-05T18:55:41.8380916Z [36;1mout=".lake/build/lib/lean/${src%.lean}.olean"[0m
+2026-12-05T18:55:41.8381304Z [36;1mtest ! -e "$out"[0m
+2026-12-05T18:55:41.8381658Z [36;1mmkdir -p "$(dirname "$out")"[0m
+2026-12-05T18:55:41.8381923Z [36;1mstatus=0[0m
+2026-12-05T18:55:41.8382478Z [36;1mtimeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$out" "$src" 2>&1 | tee "$E/native.log" || status=$?[0m
+2026-12-05T18:55:41.8383095Z [36;1mecho "native_exit=$status" | tee "$E/status.txt"[0m
+2026-12-05T18:55:41.8383521Z [36;1mtest "$status" = 0[0m
+2026-12-05T18:55:41.8383770Z [36;1mtest -s "$out"[0m
+2026-12-05T18:55:41.8384030Z [36;1msha256sum "$out" > "$E/olean.sha256"[0m
+2026-12-05T18:55:41.8402540Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:55:41.8402982Z ##[endgroup]
+2026-12-05T18:55:43.5774082Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-05T18:55:43.6179182Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-05T18:55:43.6782363Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-05T18:55:43.7183538Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-05T18:55:43.7971785Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-05T18:55:43.8480484Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-05T18:55:43.8931351Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-05T18:55:43.9378056Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-05T18:55:43.9757284Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-05T18:55:44.0142707Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-05T18:55:44.0609220Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-05T18:55:50.3610108Z 'FCP.BFSSP3AuxHardyG18HBD62D2.original_fock_complex_remainder' depends on axioms: [propext,
+2026-12-05T18:55:50.3610762Z  Classical.choice,
+2026-12-05T18:55:50.3611110Z  Quot.sound]
+2026-12-05T18:55:51.9960162Z 'FCP.BFSSP3AuxHardyG18HBD62D2.original_fock_exp_hasDerivAt_zero' depends on axioms: [propext,
+2026-12-05T18:55:51.9961195Z  Classical.choice,
+2026-12-05T18:55:51.9961577Z  Quot.sound]
+2026-12-05T18:55:52.4241079Z native_exit=0
+2026-12-05T18:55:52.4308675Z ##[group]Run set -euo pipefail
+2026-12-05T18:55:52.4309032Z [36;1mset -euo pipefail[0m
+2026-12-05T18:55:52.4309310Z [36;1mE="$RUNNER_TEMP/g18hbd62-d2"[0m
+2026-12-05T18:55:52.4309576Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-05T18:55:52.4309829Z [36;1mcd lean[0m
+2026-12-05T18:55:52.4310162Z [36;1msha256sum -c "$E/olean.sha256"[0m
+2026-12-05T18:55:52.4310774Z [36;1mtimeout 150s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true "diagnostics/P3AuxHardyG18HBD62FockRemainderDiagnosticAudit.lean" 2>&1 | tee "$E/consumer.log"[0m
+2026-12-05T18:55:52.4311436Z [36;1mpython3 - <<'PY' | tee "$E/qualification.log"[0m
+2026-12-05T18:55:52.4311752Z [36;1mimport os,re[0m
+2026-12-05T18:55:52.4312007Z [36;1mfrom pathlib import Path[0m
+2026-12-05T18:55:52.4312300Z [36;1me=Path(os.environ['RUNNER_TEMP'])/'g18hbd62-d2'[0m
+2026-12-05T18:55:52.4313252Z [36;1mexpected={'native.log':['FCP.BFSSP3AuxHardyG18HBD62D2.original_fock_complex_remainder','FCP.BFSSP3AuxHardyG18HBD62D2.original_fock_exp_hasDerivAt_zero'],'consumer.log':['FCP.BFSSP3AuxHardyG18HBD62D2Independent.original_fock_identity_angle_derivative']}[0m
+2026-12-05T18:55:52.4314046Z [36;1mfor fn,names in expected.items():[0m
+2026-12-05T18:55:52.4314307Z [36;1m    s=(e/fn).read_text()[0m
+2026-12-05T18:55:52.4314678Z [36;1m    for bad in ['error:','error(lean.','sorryAx','unsolved goals','unknown identifier']:[0m
+2026-12-05T18:55:52.4315061Z [36;1m        assert bad not in s,(fn,bad)[0m
+2026-12-05T18:55:52.4315383Z [36;1m    for name in names:[0m
+2026-12-05T18:55:52.4315788Z [36;1m        reports=re.findall(re.escape("'"+name+"'")+r' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)',s)[0m
+2026-12-05T18:55:52.4316213Z [36;1m        assert len(reports)==1,(name,reports)[0m
+2026-12-05T18:55:52.4316666Z [36;1m        assert {x.strip() for x in reports[0].split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'}[0m
+2026-12-05T18:55:52.4317141Z [36;1mprint('BFSS_G18HBD62_D2_FOCK_REMAINDER_DIAGNOSTIC_STRICT_GREEN')[0m
+2026-12-05T18:55:52.4317623Z [36;1mPY[0m
+2026-12-05T18:55:52.4335716Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:55:52.4336051Z ##[endgroup]
+2026-12-05T18:55:52.4392443Z .lake/build/lib/lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62FockRemainderDiagnostic.olean: OK
+2026-12-05T18:55:53.9710815Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-05T18:55:54.0075850Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-05T18:55:54.0615117Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-05T18:55:54.0976924Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-05T18:55:54.1717056Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-05T18:55:54.2213916Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-05T18:55:54.2634027Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-05T18:55:54.3043441Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-05T18:55:54.3407012Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-05T18:55:54.3772769Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-05T18:55:54.4216612Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-05T18:56:00.7171889Z 'FCP.BFSSP3AuxHardyG18HBD62D2Independent.original_fock_identity_angle_derivative' depends on axioms: [propext,
+2026-12-05T18:56:00.7172781Z  Classical.choice,
+2026-12-05T18:56:00.7173079Z  Quot.sound]
+2026-12-05T18:56:00.9602861Z BFSS_G18HBD62_D2_FOCK_REMAINDER_DIAGNOSTIC_STRICT_GREEN
+2026-12-05T18:56:00.9710722Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T18:56:00.9711084Z with:
+2026-12-05T18:56:00.9711506Z   name: g18hbd62-d2-f93692d0013329bb2d200c5289331e8c1db5a31c-1
+2026-12-05T18:56:00.9711847Z   path: /home/runner/work/_temp/g18hbd62-d2/
+2026-12-05T18:56:00.9712162Z   if-no-files-found: warn
+2026-12-05T18:56:00.9712405Z   retention-days: 30
+2026-12-05T18:56:00.9712633Z   compression-level: 6
+2026-12-05T18:56:00.9712898Z   overwrite: false
+2026-12-05T18:56:00.9713131Z   include-hidden-files: false
+2026-12-05T18:56:00.9713396Z ##[endgroup]
+2026-12-05T18:56:01.1062033Z (node:4446) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T18:56:01.1062983Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T18:56:01.1136743Z With the provided path, there will be 11 files uploaded
+2026-12-05T18:56:01.1141008Z Artifact name is valid!
+2026-12-05T18:56:01.1141983Z Root directory input is valid!
+2026-12-05T18:56:01.8048808Z Beginning upload of artifact content to blob storage
+2026-12-05T18:56:01.8292540Z (node:4446) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T18:56:02.1711725Z Uploaded bytes 6541
+2026-12-05T18:56:02.2611709Z Finished uploading artifact content to blob storage!
+2026-12-05T18:56:02.2612487Z SHA256 digest of uploaded artifact zip is 67e607f842da5ab5a2ede8b09adc6d788e60fb744b560cb37e3693e720b2b78b
+2026-12-05T18:56:02.2613127Z Finalizing artifact upload
+2026-12-05T18:56:02.6442263Z Artifact g18hbd62-d2-f93692d0013329bb2d200c5289331e8c1db5a31c-1.zip successfully finalized. Artifact ID 15948056797
+2026-12-05T18:56:02.6443035Z Artifact g18hbd62-d2-f93692d0013329bb2d200c5289331e8c1db5a31c-1 has been successfully uploaded! Final size is 6541 bytes. Artifact ID is 15948056797
+2026-12-05T18:56:02.6446767Z Artifact download URL: https://github.com/etblink/math/actions/runs/47556178338/artifacts/15948056797
+2026-12-05T18:56:02.6633485Z Post job cleanup.
+2026-12-05T18:56:02.7314345Z [command]/usr/bin/git version
+2026-12-05T18:56:02.7345849Z git version 2.56.1
+2026-12-05T18:56:02.7372238Z Temporarily overriding HOME='/home/runner/work/_temp/a437fc03-0bf6-4e77-9bc2-913befd4ee3c' before making global git config changes
+2026-12-05T18:56:02.7373317Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:56:02.7374159Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-05T18:56:02.7403643Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:56:02.7429787Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:56:02.7963717Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:56:02.7992399Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:56:02.8408136Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:56:02.8432322Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:56:02.8944182Z Cleaning up orphan processes
+2026-12-05T18:56:02.9259154Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
