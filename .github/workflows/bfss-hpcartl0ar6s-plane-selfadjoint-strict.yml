@@ -1,0 +1,166 @@
+name: BFSS HPC ART-L0A R6S original plane self-adjointness strict
+
+'on':
+  push:
+    branches:
+      - research/hopf-persistence-conjecture-20261203
+    paths:
+      - .github/workflows/bfss-hpcartl0ar6s-plane-selfadjoint-strict.yml
+      - lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean
+      - lean/diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-hpcartl0ar6s-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  artl0a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Frozen original-source preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0ar6s"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/research/hopf-persistence-conjecture-20261203
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            git merge-base --is-ancestor 95b2df8c8148a12b11d06ab48ad44d269410212d HEAD
+            git diff --exit-code 95b2df8c8148a12b11d06ab48ad44d269410212d HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean' \
+              ':(exclude)lean/diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean'
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          base = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/"
+          files = {
+              base+"HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean": "4537f020949ab47810755cbe3c4e1543d8d3b543",
+              "lean/diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean": "4d662f40069e935273622680d42dc9e25c39e3c7",
+              base+"HPCARTL0AR6POriginalPlanePolarization.lean": "cb23a117d534925c11099db39489052d4fa8db3f",
+              "lean/diagnostics/HPCARTL0AR6POriginalPlanePolarizationAudit.lean": "5e8cb65c6f9e275aef09d6fb2bca9bb52a5edbe3",
+              base+"SU2BFSSSource48FockGammaSelfAdjointProbe.lean": "98889cb8607ccc64091165fbca585acb898b9ddc",
+              base+"SU2BFSSSource48AllVectorFockCliffordSquareProbe.lean": "86436ee9a4f3b097bc9cbc4521d5fc582dbd7feb",
+          }
+          for p,sha in files.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==sha,p
+          for p in list(files)[:2]:
+              t=Path(p).read_text()
+              assert "set_option autoImplicit false" in t and "set_option warningAsError true" in t
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b",t)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("HPC_ART_L0AR6S_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean lean/diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean .github/workflows/bfss-hpcartl0ar6s-plane-selfadjoint-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0ar6s"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+
+      - name: Build exact imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0ar6s"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.HPCARTL0AR6POriginalPlanePolarization \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.SU2BFSSSource48FockGammaSelfAdjointProbe \
+            2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' HPC_ART_L0AR6S_DEPENDENCIES_READY > "$E/dependency-status.txt"
+
+      - name: Save dependency evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: hpcartl0ar6s-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-hpcartl0ar6s/
+          retention-days: 30
+
+      - name: Compile native source
+        shell: bash
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0ar6s"
+          source "$HOME/.elan/env"
+          cd lean
+          src="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean"
+          obj=".lake/build/lib/lean/${src%.lean}.olean"
+          test ! -e "$obj"
+          mkdir -p "$(dirname "$obj")"
+          status=0
+          timeout --kill-after=10s 300s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$obj" "$src" 2>&1 | tee "$E/native.log" || status=$?
+          echo "native_exit=$status" > "$E/native-status.txt"
+          test "$status" -eq 0
+          test -s "$obj"
+          sha256sum "$obj" > "$E/native-olean-sha256.txt"
+
+      - name: Independent consumer and strict axioms
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0ar6s"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 420s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean 2>&1 | tee "$E/consumer.log"
+          python3 - <<'PY' | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-hpcartl0ar6s"
+          assert (e/"native-status.txt").read_text().strip()=="native_exit=0"
+          assert (e/"dependency-status.txt").read_text().strip()=="HPC_ART_L0AR6S_DEPENDENCIES_READY"
+          roots={
+              "native.log":["FCP.BFSSHPCARTL0AR6S."+n for n in ["operatorPair_plane_selfAdjoint","originalPlaneWitness_selfAdjoint"]],
+              "consumer.log":["FCP.BFSSHPCARTL0AR6SIndependent."+n for n in ["originalPlaneWitness_square_selfAdjoint"]]
+          }
+          for f,ns in roots.items():
+              log=(e/f).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(f,bad)
+              for n in ns:
+                  reports=re.findall(re.escape("'"+n+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
+                  assert len(reports)==1,(n,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"},n
+          print("HPC_ART_L0AR6S_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hpcartl0ar6s-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-hpcartl0ar6s/
+          if-no-files-found: warn
+          retention-days: 30

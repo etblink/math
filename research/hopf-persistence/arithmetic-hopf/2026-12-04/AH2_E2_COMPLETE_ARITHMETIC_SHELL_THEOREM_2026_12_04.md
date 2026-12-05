@@ -1,0 +1,55 @@
+# AH2-E2 — Complete arithmetic shell reconstruction, including higher dyadic denominators
+
+Date: 2026-12-04 Pacific. Baseline a1b512cdda19c8e378a5fe40fdf5e9d1e119c941; source Gamma9 blob b9b8192055c70f0d001d7982669b9823c55562ed. Internal source-bound analytical derivation complete; independent mathematical audit and novelty review pending. Not Lean-qualified. Builds on AH2_ODD_AND_DYADIC_E1_CLASSIFICATION_2026_12_04.md (AH2-O/E1 and associative comparator proofs). All original arithmetic records and historical formal RED evidence retained.
+
+## 1. Remaining case and theorem
+
+Let q=p.p>0, A=A(p) with A^T A=AA^T=q I, k>0 and gcd(k,p_1,...,p_8)=1. L={v in Z^8: Av in k Z^8}. The previous memorandum established the rank-eight classification for odd k, v2(k)=1, and for dyadic e=v2(k)>=2 whenever t=v2(q)<=e or rank(A mod 2)=4 with t>e. The binary replay proves that primitive rank can only be 1,2,4,8. In the remaining t>e>=2 case, r=rank(A mod 2) is 1 or 2 (rank 8 impossible when q even).
+
+Theorem: in this remaining case, set m=k/2^e, c_m=m^2/gcd(m,q), c=2^(e-1)c_m. The scaled lattice N=c^(-1/2)L is even integral, of determinant 2^(2r), with 2-elementary discriminant group and integral dual norms. It is isometric to D8 for r=1 and D4 orthogonal-sum D4 for r=2. Consequently all original octonionic rational fiber lattices are similar to one of Z^8, E8, D8, D4+D4. All four occur already at k=2. This concerns standard coordinate integrality, not an arbitrary octonionic order.
+
+## 2. Local Smith exponent theorem
+
+Work over Z_2. Choose j with a=p_j odd and put M=A_j^T A. Left multiplication by the orthogonal integral A_j^T preserves Smith factors. Polarization gives M+M^T=2a I, and MM^T=q I, hence M^2-2a M+q I=0. The trace of M is 8a because A_j^T A_i is skew for i!=j.
+
+As t>=3, a^2-q=1 mod 8 has an odd square root u in Z_2 (the standard 2-adic square criterion, also proved by successively lifting an odd square root). The two roots alpha=a+u and beta=a-u have product q, difference 2u of valuation 1, and sum 2a of valuation 1. Thus their valuations are 1 and t-1 in some order; relabel with v2(alpha)=1. They are distinct, so over Q_2, M diagonalizes into the two eigenspaces E_alpha,E_beta. If their dimensions are d_alpha,d_beta, their sum is 8 and the trace relation implies (d_alpha-d_beta)u=0 up to the label sign. Each has dimension 4.
+
+Let W=Z_2^8, P=W intersect E_alpha, Q=W intersect E_beta. The spectral projectors are (M-beta I)/(alpha-beta) and (M-alpha I)/(beta-alpha). Twice each projector maps W into W, so P+Q is a sublattice of W containing 2W. The quotient W/(P+Q) embeds in (P/2P) direct sum (Q/2Q) via x -> (2x_alpha mod 2P,2x_beta mod 2Q). Each coordinate projection on this quotient is injective: if x_alpha belongs to P, then x_beta=x-x_alpha belongs to Q. Thus the quotient is the graph of an isomorphism between two binary subspaces of common dimension s. Lift bases of these subspaces and complete to Z_2 bases p_i of P and q_i of Q so the graph pairs p_i,q_i for i<=s. W has basis consisting of p_i and (p_i+q_i)/2 for i<=s and the unpaired p_i,q_i for i>s. Indeed those elements represent the full quotient and generate P+Q; their number and Q_2 independence give a basis.
+
+On a paired block the matrix is [[alpha,(alpha-beta)/2],[0,beta]], whose off-diagonal entry is a unit and determinant q. Its two Smith valuations are 0,t. On each unpaired eigendirection the valuation is 1 or t-1. Hence s=r and the sorted Smith valuations are exactly (0 repeated r, 1 repeated 4-r, t-1 repeated 4-r, t repeated r). This local result is independent of lattice classification and applies also to rank 4 when t>=3.
+
+For L_2=ker(A mod 2^e) in W, t>e gives index exponent r e+(4-r)(e-1)=4(e-1)+r. This proves the claimed dyadic determinant after normalization by 2^(e-1).
+
+## 3. Even integral form and discriminant
+
+For v,w in L_2 the relation M+M^T=2a I gives 2a(v.w)=(Mv).w+v.(Mw), divisible by 2^e. Thus v.w divisible by 2^(e-1). On the diagonal v^T M v=a||v||^2 is divisible by 2^e. The normalized form is even. These computations use a unit a, not division by 2 modulo 2.
+
+The dot-product dual L_2^* is W+2^(-e) A^T W. To see equality, the dual of the sum W+2^(-e) A^T W is W intersect {v:Av in 2^e W}=L_2; take duals again. Multiplication by 2^e sends L_2^* into L_2, since 2^e W subset L_2 and AA^T=qI with t>e. For the normalized form dot/c the dual on the same rational vector space is c L^*. Locally c differs from 2^(e-1) by an odd unit, so 2c L_2^* subset L_2. This establishes the exponent-two discriminant property.
+
+For y=z+2^(-e) A^T w in L_2^*, its normalized dual norm is c||y||^2. Expand it into c||z||^2, 2c 2^(-e) z.A^T w, and c 2^(-2e) q||w||^2. Each is 2-adically integral: valuations at least e-1,0,t-e-1 respectively. Thus dual norms are integral at 2 (delta=0). At every odd prime, AH2-O's local integrality/index argument shows the normalized lattice is unimodular, since the odd part of c is exactly c_m. Therefore N globally is even integral, det N=2^(2r), its discriminant group is (Z/2)^(2r), and its dual norms are integral. No assertion of equality of embedded lattices under normalization; this is a metric lattice claim.
+
+## 4. Rank-eight classification lemma
+
+Let N be a positive-definite even rank-eight lattice with 2-elementary discriminant group of dimension 2r, integral dual norms, r=1 or 2. The discriminant quadratic form Q_D(x)=||x||^2 mod 2 takes values in F2. Its polar form is 2(x.y) mod 2, nondegenerate by the perfect discriminant pairing. Milgram's formula gives normalized Gauss sum exp(2 pi i*8/8)=1, so the Arf invariant is 0. A nondegenerate binary quadratic form of Arf invariant 0 has a totally singular subspace of dimension r. Its preimage in N^* is an even integral overlattice of index 2^r, determinant 1; it is the unique positive-definite even unimodular rank-eight lattice E8. For clarity, all uses of discriminant forms here use squared norm mod 2Z (equivalently half-norm mod Z for Milgram).
+
+Identify this overlattice with E=E8. We have N subset E subset N^*, so 2E subset 2N^* subset N. Let U=2N^*/2E inside E/2E. Its dimension is r because [N^*:E]=2^r. It is totally singular for the binary form Q_E(x)=||x||^2/2 mod 2: Q_E(2y)=2||y||^2=0 mod 2 by integral dual norms. The lattice N is the inverse image in E of U^perp, using the bilinear form x.z mod 2 on E/2E. Indeed x pairs evenly with 2N^* iff x pairs integrally with N^*, iff x is in N.
+
+The Weyl group W(E8) induces the full orthogonal group of E/2E; Witt's extension theorem gives a single orbit of totally singular r-planes for r=1,2. Hence N is unique up to isometry for each r. Representatives are D8 (index 2) and D4+D4 (index 4), embedded in the standard model E8=D8 union ((1/2,...,1/2)+D8). Their discriminant groups have exponent 2, determinants 4 and 16, and dual norms integral: D_n^*=Z^n union ((1/2,...,1/2)+Z^n) for n=4,8. The respective dimensions and delta therefore match. This completes the proof. The use of classical Milgram, E8 uniqueness, Weyl reduction and Witt extension is explicit, not a new proof of those theorems.
+
+References: Gauss Sums in Algebra and Topology, https://arxiv.org/abs/2208.06319 (Milgram); Griess, Positive definite lattices of rank at most 8, https://www.sciencedirect.com/science/article/pii/S0022314X03001070 ; Griess, Pieces of Eight: Semiselfdual Lattices and a New Foundation for the Theory of Conway and Mathieu Groups, https://webhomes.maths.ed.ac.uk/~v1ranick/papers/griess2.pdf (Weyl group on E8/2E8 and Witt transitivity).
+
+## 5. Closure of AH2 and exact consequences
+
+By the prior memorandum and sections 2-4 every original d=8 congruence lattice is a uniform scaling of Z8, E8, D8, or D4+D4. Each has scalar second moment on every nonempty norm shell by signed permutations, irreducible Weyl symmetry, or independent block symmetries and block exchange. The graph map v -> (Av/k,v) scales inner products by (q+k^2)/k^2, so its image inherits shell isotropy in the continuous fiber plane. The separate north pole and south pole are cubic.
+
+For d=1,2,4 use the prior direct real/complex/quaternionic symmetry proofs; d=2,4 commutant matrices preserve the integral lattice, have irreducible real action, and force all shell moments scalar. The d=4 commuting, skew-orthogonal, and anticommutation identities were independently replayed exactly in this pass.
+
+For rational b, let P_b=(I+Gamma(b))/2, Lambda_b=im(P_b) intersect Z^(2d), and F_b(N)={x in Lambda_b:||x||^2=N}. Every nonempty positive norm shell satisfies sum xx^T=|F_b(N)| N P_b/d. This is AH2 as stated in the original research contract, now with a source-bound complete analytical derivation for all four comparator/source systems. It follows that the traceless harmonic theta tensor vanishes identically and M_b(s)=P_b Z_Lambda_b(s)/d on Re(s)>d/2, hence as meromorphic functions by the classical Epstein continuation. The ordinary scalar theta functions of the four octonionic types determine their unmarked norm counts up to scale. No inference of new RH zero information, uniqueness of unlabelled reconstruction, physical arithmetic quantization, E8 gauge symmetry, or HoE.
+
+## 6. Independent bounded exact replay
+
+Script ah2_e2_exact_smith_discriminant_replay.py, commit 065c566ff72a8af68f8eef617a9d849b86b0975d, executed locally with SymPy exact integers/rationals. Random seed 20261204, targeted 2-adic square-root lifting with parity masks all-odd (r=1) and affine plane of XOR labels at source indices 0,1,2,4 (r=2). For each e in 2,3,4,5,6,8,10,12, sixteen cases per rank, total 256. Mixed denominators m=3,5,9,15: 64 additional tests. Every assertion passed: predicted Smith valuations, HNF basis integrality for pure dyadic, Gram integrality, evenness, predicted determinant, 2G^-1 integral and G^-1 diagonal integral. Example rank 1 p=(3,-3,1,-3,-1,-1,-3,5), e=2,t=6, Smith exponents (0,1,1,1,5,5,5,6); rank 2 p=(15,5,1,-4,1,-4,0,-2), e=2,t=5, exponents (0,0,1,1,4,4,5,5). First exploratory parity mask (0,1,4,6) gave rank 4, not rank 2; corrected to the actual affine plane (0,1,2,4) and reran. This was a test-selection mistake, not a counterexample; rank-4 controls also satisfied the Smith formula. No sampling-based universal conclusion. No external independent referee, and the replay is a separate computation but not a substitute for proof.
+
+## 7. Disposition and next steps
+
+AH2-O/E1/E2 and R/C/H analytically complete internally; keep formal qualification unchanged. AH4 can now move from conjectured tensor factorization to proved factorization, and should derive the full scalar zeta formulas for all four similarity types with correct scale and prime-2 factors; preserve the distinction between scalar arithmetic and marked incidence. Next perform a separate proof/novelty audit and identify an arithmetic invariant discriminating fibers beyond the continuous projector without silently selecting a physically privileged coordinate lattice. No new Lean or CI dispatch, no main modifications, no new claim about the Riemann Hypothesis. ART-TRANSFER retains its original asymptotic source-bound scope.

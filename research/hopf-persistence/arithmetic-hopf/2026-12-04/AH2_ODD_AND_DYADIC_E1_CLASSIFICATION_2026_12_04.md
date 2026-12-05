@@ -1,0 +1,49 @@
+# AH2-O / AH2-E1 — source-bound fiber lattice classification and isotropy
+
+Date: 2026-12-04 Pacific. Owner authorized Project Lead continuation. Baseline 8536dcce3b997a61b0e69839449afba23dc7d0df (ART v0.2). Main at 3bf7f3a20b178db21f5485cd622d4c540522be5b at entry. Source gamma blob b9b8192055c70f0d001d7982669b9823c55562ed. Disposition: internal analytical derivations with exact bounded replay; not Lean-qualified, novelty-certified, or externally reviewed. No modifications to original preserved arithmetic replay, no CI dispatch.
+
+## 1. Setup and reduction
+
+Let d=1,2,4,8, A(p)=sum p_i A_i with the integral signed-permutation Clifford blocks of the preserved arithmetic replay (only d=8 is the original BFSS source). A^T A=A A^T=q I, q=p.p. Write rational b=(2kp,q-k^2)/(q+k^2), k>0, gcd(k,p_1,...,p_d)=1, and L={v integral: A(p)v in k Z^d}. The graph v -> (A(p)v/k,v) multiplies squared lengths and inner products by (q+k^2)/k^2. Thus classification/isotropy of L transfers isometrically up to scale to Lambda_b. North pole and p=0 (then k=1) give cubic lattices. Throughout the nontrivial proof q>0.
+
+For any shell of L, if its moment matrix is a scalar multiple of I, its trace fixes the scalar as shell size times squared norm divided by d. The graph transport gives AH2 exactly with P_b in the ambient 2d coordinates. No new physical dynamics follow.
+
+## 2. AH2-O: complete odd-denominator proof
+
+Put c=k^2/gcd(k,q). For prime l dividing k let e=v_l(k), t=v_l(q). Local work over Z_l; A and A^T have the same sorted Smith exponents a_i. From A^T=q A^{-1}, a_i+a_{d+1-i}=t. Also |det A|=q^(d/2) for d even. For d=1, primitive p is a unit at each l dividing k, so L=kZ and the conclusion is immediate.
+
+If t<=e, each a_i<=t, so the index exponent of L_l in Z_l^d is de-dt/2. Since (Av).(Aw)=q(v.w), the inner products of v,w in L_l are divisible by l^(2e-t), including equality of exponents when t=e.
+
+If t>e and rank(A mod l)=d/2, exactly d/2 exponents are zero and the paired exponents are t. The index exponent is de/2. Mod l^e the image of A^T is contained in ker A (AA^T=q I), and their cardinalities coincide, both l^(de/2). Hence v in L_l has v=A^T z mod l^e, and v.w=z.Aw=0 mod l^e for w in L_l. Inner products are divisible by l^e. This argument also works at l=2 when the rank condition holds.
+
+At an odd prime with t>0, primitivity gives an index j with p_j a unit. Clifford polarization gives A^T A_j + A_j^T A=2p_j I. Therefore ker A mod l is totally isotropic for the nondegenerate dot product, since 2p_j is a unit. Its dimension is at most d/2. The image of A mod l is also totally isotropic by A^T A=0 mod l, giving rank at most d/2. Hence rank is exactly d/2. This establishes the local assertions at every odd prime. At primes not dividing k, L_l=Z_l^d.
+
+Consequently for odd k, [Z^d:L]=c^(d/2) and c divides all inner products. The lattice c^(-1/2)L is integral unimodular and odd: k e_i belongs to L and its rescaled squared norm k^2/c=gcd(k,q) is odd. Use the classical small-rank positive-definite integral unimodular classification (Robert L. Griess Jr., Positive definite lattices of rank at most 8, J. Number Theory, https://www.sciencedirect.com/science/article/pii/S0022314X03001070 ; author's PDF https://sites.lsa.umich.edu/rlg/wp-content/uploads/sites/1335/2024/09/uniqe8.pdf). The odd lattice is Z^d for d<=8. This proves L is isometric to sqrt(c) Z^d and AH2 for every odd k. In particular Z_Lambda_b(s)=[(q+k^2)/gcd(k,q)]^(-s) Z_d(s) in its convergence half-plane. Scalar zeta factorization here adds no independent RH zero information.
+
+The argument in fact proves integrality and unimodularity after scaling by sqrt(c) for any k if either t<=e or rank(A mod 2)=d/2 at the dyadic prime with t>e. Parity can then yield Z^8 or E8. If rank lower and t>e, this argument is insufficient; do not extrapolate.
+
+## 3. AH2-R/C/H: all denominators by direct symmetry
+
+d=1 is automatic. In d=2 the blocks I,J commute with the integral orthogonal skew matrix J. In d=4 the preserved blocks II,JI,ZJ,XJ commute with IJ,JZ,JX (juxtaposition is tensor product of the 2x2 real Pauli letters). The latter three skew-orthogonal matrices mutually anticommute. Direct matrix multiplication proves this (the identities were also replayed in Python). They preserve L for every k. For every nonzero v, the four vectors v,R_1 v,R_2 v,R_3 v form an orthogonal basis; the analogous pair works in d=2. A real symmetric shell moment commutes with all these operators and therefore each eigenspace is invariant; irreducibility forces it scalar. Thus AH2 holds for all rational fibers of the standard real, complex and quaternionic comparator systems. No octonionic associativity assumption.
+
+## 4. AH2-E1: all k with v_2(k)=1, original d=8
+
+The exact source upper-block unsigned row permutations are XOR translations by (1,3,6,2,4,7,5,0) on F_2^3. This follows directly from the literal perm arrays. Mod 2 signs disappear. Hence A(p) mod 2 commutes with all translations. The kernel code K is translation-invariant and its integral inverse image L_(p,2) is invariant under arbitrary coordinate sign changes and transitive XOR permutations. Shell moment matrices are diagonal (signs) with equal diagonal entries (translations). This alone proves AH2 for k=2.
+
+Classification: K is a binary code, L_(p,2) is its Construction A preimage. The exhaustive replay ah2_binary_fiber_classification.js enumerates all 255 nonzero p mod 2, all 256 candidate binary vectors per p, and checks translation invariance for every kernel vector and every translation. It also checks rank and dual-code conditions. For rank 8, L=2 Z^8 (128 masks). For rank 4 the code is self-dual, so L/sqrt(2) is integral unimodular: index 2^4, all inner products even, and parity is even iff the code is doubly even. There are 56 odd and 56 even cases, respectively Z^8 and E8 after scaling. For rank 2, the dual consists of zero, all-ones, and two complementary weight-4 words; the preimage is D4 + D4 (14 masks). For rank 1 the dual is spanned by all-ones; preimage is D8 (one mask). These are exact finite exhaustive statements, not asymptotic random tests. Example p=(0,0,0,0,1,1,1,1), k=2: L/sqrt(2) is E8 and q=4, so the ambient Lambda_b is isometric to 2 E8. No octavian order was substituted for the coordinate lattice.
+
+For k=2m with m odd, apply section 2 to L_(p,m)=B Z^8 for an integral basis B with B^T B=c_m I and c_m=m^2/gcd(m,q) odd. Thus B is invertible modulo 2, and B^T mod 2 preserves the dot product. Both B and B^T preserve binary weight modulo 4: for any integer vector x, ||Bx||^2=c_m ||x||^2 and the squared norm of an integer vector equals its binary weight mod 4. For a weight-0-mod-4 word the property is preserved in both directions. Orthogonal binary matrices fix the all-ones vector because v.v=v.1 over F2. The code defining the pulled-back congruence A(p) B z=0 mod 2 has dual B^T K^perp. It retains the rank, self-duality, doubly-even condition, all-ones, and (for rank 2) the complementary weight-4 pair: these nonzero non-all-ones words cannot acquire weights 0 or 8 and remain weight 0 mod 4. Therefore the same four similarity classes hold for all k=2m. The extra B is a similarity, so shell isotropy transfers.
+
+Every shell of Z^8 and D8 is isotropic by signed permutations; D4+D4 has independent signed permutations within each block and block swap, giving isotropy. E8 is irreducible with reflection group W(E8), so a symmetric moment commuting with that group is scalar (equivalently use the standard D8 subgroup of the E8 model). Thus AH2-E1 is analytically established. No claim that the four similarity types label distinct base directions injectively.
+
+## 5. Exact replay and exploratory higher-power probe
+
+Replay commit b62e4c1f4c2ced6fceb21e650677a49fb92f65ec. Output by dimension: masks 1,3,15,255; translation checks 1,8,160,23552. d=4 output: 8 cubic, 6 odd unimodular, 1 D4; d=2: 2 cubic, 1 odd unimodular; d=1: 1 cubic.
+
+A separate exploratory SymPy exact HNF probe computed a basis by H=HNF([A^T | k I]), B=k H^(-T). This is correct since L is the scaled dual of the lattice generated by the columns of [A^T | k I]. Gram normalization by the gcd of all its entries yielded only (det,even)=(1,false),(1,true),(16,true),(4,true) across the sampled dyadic and mixed denominators. This alone does not establish isometry for determinant 4 or 16, and does not prove general AH2. Preserve these as exploratory observations only, not qualification. The previous conversational sample statistics 1099/832 were not rederived in this pass; use the new exhaustive binary receipt instead.
+
+## 6. Open frontier and stopping rule
+
+All four real dimensions remain represented. Standard d=1,2,4 AH2 complete; source d=8 AH2 complete for odd k, v2(k)=1, and the further sufficient local condition in section 2. Remaining case d=8, e=v2(k)>=2, t=v2(q)>e, rank(A mod 2)<4 (binary ranks 1 or 2). This isolates the exceptional obstruction precisely. Next: classify the 2-adic Smith exponents and scaled discriminant forms, with high denominator targeted counterexample checks, then establish all-shell isotropy or publish counterexample. Do not substitute numerical lattice similarity for a proof.
+
+New scalar E8 fiber formula follows from classical theta_E8=E4: Z_E8(s)=240*2^(-s)*zeta(s)*zeta(s-3) for the norm convention min squared length 2. This supplies an additional known arithmetic family, not a new RH implication. The distinct scalar theta series of the four types can carry arithmetic information beyond the universal projector reconstruction; any physical identification requires a separate choice/derivation of the integral lattice and a transfer of invariants to original gauge-invariant observables. ART-TRANSFER does not supply this. No proof of RH, HoE, gauge E8 or particle stability. No changes to main or new Lean/CI work.

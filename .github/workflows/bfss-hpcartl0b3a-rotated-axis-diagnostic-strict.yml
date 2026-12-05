@@ -1,0 +1,163 @@
+name: BFSS HPC ART-L0B3A focused rotated axis diagnostic
+
+'on':
+  push:
+    branches:
+      - research/hopf-persistence-conjecture-20261203
+    paths:
+      - .github/workflows/bfss-hpcartl0b3a-rotated-axis-diagnostic-strict.yml
+      - lean/diagnostics/HPCARTL0B3ARotatedAxisDiagnostic.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-hpcartl0b3a-rotated-axis-diagnostic-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  artl0a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Frozen original-source preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3a-rotated-axis-diagnostic"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/research/hopf-persistence-conjecture-20261203
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            git merge-base --is-ancestor 8aea5e4fc02d49ce05f8065bd173a76cb1e93b4a HEAD
+            git diff --exit-code 8aea5e4fc02d49ce05f8065bd173a76cb1e93b4a HEAD -- lean \
+              ':(exclude)lean/diagnostics/HPCARTL0B3ARotatedAxisDiagnostic.lean'
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, re
+          base = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/"
+          files = {
+              "lean/diagnostics/HPCARTL0B3ARotatedAxisDiagnostic.lean": "2180cfaadbc38c018c76a0320b0a872589146ec2",
+              base+"HPCARTL0B3AR2OriginalPlaneColorSum.lean": "ee90773a580c2c86e1941b5ba966381e2c7eddac",
+              "lean/diagnostics/HPCARTL0B3AR2OriginalPlaneColorSumAudit.lean": "d2f31d6bfa85bf1d40e8ad030a96a8a6aa4e5a54",
+              base+"HPCARTL0B3AOriginalPlaneColorSum.lean": "00acc3a5ddfe6160933304e6feb0b83f1f0a4580",
+              "lean/diagnostics/HPCARTL0B3AOriginalPlaneColorSumAudit.lean": "eec89dfbbe7798198b18f46fa1c5aa46ccd03a3f",
+              "lean/diagnostics/HPCARTL0B3AAxisBoundaryDiagnostic.lean": "fb015ab20346c4b727de4d0a46f3901d5cd789b6",
+              base+"C48C1A1c0OriginalS1JAxisGammaColorSum.lean": "27d5b3f9da9f0253ce29aa17495cb26c85a63b00",
+              base+"C48C1A1aOriginalGaugeFockMajoranaAxisCovariance.lean": "e04fafcb831df875623c744e015adfa6f078bc9a",
+              base+"HPCARTL0B2BOriginalEpsilonPairCovariance.lean": "49bc613a6570877993a95cb1324b02422ce4dcc8",
+              "lean/diagnostics/HPCARTL0B2BOriginalEpsilonPairCovarianceAudit.lean": "0a65f485a1d1af05ff259074d857ad476fb68dab",
+              base+"HPCARTL0B2AR2OriginalSignedColorCovariance.lean": "a7d133a48d858110d9c4b2c9cbc91d801e38cd8e",
+              "lean/diagnostics/HPCARTL0B2AR3OriginalSignedColorCovarianceAudit.lean": "6d2699c36ef6f41a9c8ebaf5a01201215225dda2",
+              "lean/diagnostics/HPCARTL0B2AR2OriginalSignedColorCovarianceAudit.lean": "3c5ff17dffd5d863ac23539d8d3c40a7a99fe0e5",
+              base+"HPCARTL0B1R2OriginalPlaneAxisCovariance.lean": "dd80de0450edc61405931411812676546ddc80b9",
+              "lean/diagnostics/HPCARTL0B1R2OriginalPlaneAxisCovarianceAudit.lean": "8c14ded857d09ab2491274c8b87df29ee54b6ced",
+              base+"IBIG0B1NativeDetOne.lean": "0b82625932304f9e03f07850cef674689475fc09",
+              base+"IBIG0B1SourceColumnsTriple.lean": "7022f0759fd761791132857e8c07bf8b442d9c43",
+              base+"SU2ColorCrossProbe.lean": "209b3808222730ca5e817d83ed32253a67513f7f",
+              base+"OperatorDependencies/SU2BFSSG3AAdjointColorRepresentationProbe.lean": "553869f1287c64893398c3b79c04fe010023bd08",
+              base+"HPCARTL0AR6IR2OriginalPlaneInvolution.lean": "11b4b30ea7e1257c3d4d5ba39496e57d723a3988",
+              "lean/diagnostics/HPCARTL0AR6IR2OriginalPlaneInvolutionAudit.lean": "21fe8b612c2686d0af6d14c175fcc449d89b316c",
+              base+"C48C1A1d0OriginalGaugeUnitaryS1JAxisIntertwiner.lean": "4d418ade58f8c3c1d998f623f5a5697723cb3d29",
+              base+"OperatorDependencies/SU2BFSSG4EFermionHilbertUnitaryProbe.lean": "7247844122ab870d31e92903db4c2ab561f98112",
+              base+"HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean": "4537f020949ab47810755cbe3c4e1543d8d3b543",
+              "lean/diagnostics/HPCARTL0AR6SOriginalPlaneSelfAdjointAudit.lean": "4d662f40069e935273622680d42dc9e25c39e3c7",
+              base+"HPCARTL0AR6POriginalPlanePolarization.lean": "cb23a117d534925c11099db39489052d4fa8db3f",
+              "lean/diagnostics/HPCARTL0AR6POriginalPlanePolarizationAudit.lean": "5e8cb65c6f9e275aef09d6fb2bca9bb52a5edbe3",
+              base+"SU2BFSSSource48FockGammaSelfAdjointProbe.lean": "98889cb8607ccc64091165fbca585acb898b9ddc",
+              base+"SU2BFSSSource48AllVectorFockCliffordSquareProbe.lean": "86436ee9a4f3b097bc9cbc4521d5fc582dbd7feb",
+          }
+          for p,sha in files.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==sha,p
+          for p in list(files)[:1]:
+              t=Path(p).read_text()
+              assert "set_option autoImplicit false" in t and "set_option warningAsError true" in t
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b",t)
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          print("HPC_ART_L0B3A_ROTATED_AXIS_DIAGNOSTIC_EXACT_PREFLIGHT_PASS")
+          PY
+            git ls-tree HEAD -- lean/diagnostics/HPCARTL0B3ARotatedAxisDiagnostic.lean .github/workflows/bfss-hpcartl0b3a-rotated-axis-diagnostic-strict.yml > "$E/tested-blobs.txt"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3a-rotated-axis-diagnostic"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+
+      - name: Build exact imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3a-rotated-axis-diagnostic"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.C48C1A1c0OriginalS1JAxisGammaColorSum \
+            2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' HPC_ART_L0B3A_ROTATED_AXIS_DIAGNOSTIC_DEPENDENCIES_READY > "$E/dependency-status.txt"
+
+      - name: Save dependency evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: hpcartl0b3a-rotated-axis-diagnostic-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-hpcartl0b3a-rotated-axis-diagnostic/
+          retention-days: 30
+
+      - name: Isolated rotated axis evaluation diagnostic
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-hpcartl0b3a-rotated-axis-diagnostic"
+          source "$HOME/.elan/env"
+          cd lean
+          status=0
+          timeout --kill-after=10s 420s stdbuf -oL -eL lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true diagnostics/HPCARTL0B3ARotatedAxisDiagnostic.lean 2>&1 | tee "$E/diagnostic.log" || status=$?
+          echo "diagnostic_exit=$status" > "$E/diagnostic-status.txt"
+          test "$status" -eq 0
+          python3 - <<'PY' | tee "$E/diagnostic-verdict.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-hpcartl0b3a-rotated-axis-diagnostic"
+          log=(e/"diagnostic.log").read_text()
+          for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+              assert bad not in log,bad
+          for n in ["rotatedAxis_eq_real_sum","rotatedAxis_eval_real_sum","rotatedAxis_eval_complex_sum"]:
+              name="FCP.BFSSHPCARTL0B3ARotatedAxisDiagnostic."+n
+              reports=re.findall(re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
+              assert len(reports)==1,(name,reports)
+              assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"},name
+          print("HPC_ART_L0B3A_ROTATED_AXIS_DIAGNOSTIC_PASS_ONLY")
+          PY
+
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hpcartl0b3a-rotated-axis-diagnostic-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-hpcartl0b3a-rotated-axis-diagnostic/
+          if-no-files-found: warn
+          retention-days: 30
