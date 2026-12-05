@@ -76,8 +76,15 @@ theorem planeUnitary_hasDerivAt_zero (M : AlgebraData 2) (i : SpaceIndex) :
   let +nondep : NormedAlgebra ℝ Op := NormedAlgebra.restrictScalars ℝ ℂ Op
   change HasDerivAt (fun t : ℝ => NormedSpace.exp ((t : ℂ) • planeK M i))
     (planeK M i) 0
-  simpa only [RCLike.real_smul_eq_coe_smul (K := ℂ)] using
-    (expCurve_hasDerivAt_zero (planeK M i))
+  have hcurve :
+      (fun t : ℝ => NormedSpace.exp (t • planeK M i)) =
+        (fun t : ℝ => NormedSpace.exp ((t : ℂ) • planeK M i)) := by
+    funext t
+    exact congrArg (fun T : Op => NormedSpace.exp T)
+      (FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul
+        t (planeK M i))
+  rw [← hcurve]
+  exact expCurve_hasDerivAt_zero (planeK M i)
 
 #print axioms planeUnitary_hasDerivAt_zero
 end
