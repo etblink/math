@@ -1,0 +1,144 @@
+{
+  "schema": "rska-network-pilot-report-v1",
+  "baseline": "e3d50baefca771df87814f50bd4f461a37b740ff",
+  "counts": {
+    "records": 280,
+    "editorial_edges": 512,
+    "typed_relations": 14,
+    "lookup_keys": 2298,
+    "legacy_lookup_keys": 517,
+    "record_counts": {
+      "atlas-v7": 168,
+      "physical-supplement": 90,
+      "rska-overlay": 12,
+      "rska-refinement": 1,
+      "network-extension": 9
+    }
+  },
+  "tests": [
+    {
+      "name": "exact Fock derivative declaration",
+      "pass": true
+    },
+    {
+      "name": "exact spinor scalar commutant",
+      "pass": true
+    },
+    {
+      "name": "reverse reuse spinor commutant",
+      "pass": true
+    },
+    {
+      "name": "moving column prerequisite route",
+      "pass": true
+    },
+    {
+      "name": "negative scalar-instance history",
+      "pass": true
+    },
+    {
+      "name": "same native source RED vs GREEN",
+      "pass": true
+    },
+    {
+      "name": "QIT cross-track relation non-entailing",
+      "pass": true
+    },
+    {
+      "name": "SM/JUNO holdout",
+      "pass": true
+    },
+    {
+      "name": "IBI exact refinement holdout",
+      "pass": true
+    },
+    {
+      "name": "historical alternative retained",
+      "pass": true
+    }
+  ],
+  "witness_incidence": [
+    {
+      "a": "PE-G18HBD62-D1",
+      "b": "PE-G18HBD62-D2",
+      "witnesses": [
+        "original_fock_carrier"
+      ]
+    },
+    {
+      "a": "PE-G18HBD62-D2",
+      "b": "PE-G18HBD62",
+      "witnesses": [
+        "plane_factor"
+      ]
+    },
+    {
+      "a": "PE-G18HBD62-R5-RED",
+      "b": "PE-G18HBD62",
+      "witnesses": [
+        "qualified"
+      ]
+    }
+  ],
+  "ablation": [
+    {
+      "removed": "qualified",
+      "uncovered": [
+        [
+          "PE-G18HBD62-R5-RED",
+          "PE-G18HBD62"
+        ]
+      ]
+    },
+    {
+      "removed": "original_fock_carrier",
+      "uncovered": [
+        [
+          "PE-G18HBD62-D1",
+          "PE-G18HBD62-D2"
+        ]
+      ]
+    },
+    {
+      "removed": "plane_factor",
+      "uncovered": [
+        [
+          "PE-G18HBD62-D2",
+          "PE-G18HBD62"
+        ]
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "duplicate",
+      "rejected": true,
+      "reason": "invalid/duplicate record D-01"
+    },
+    {
+      "name": "dangling prerequisite",
+      "rejected": true,
+      "reason": "missing prerequisite PE-G18HBD62-D1 MISSING"
+    },
+    {
+      "name": "cycle",
+      "rejected": true,
+      "reason": "cycle PE-G18HBD62-D1"
+    },
+    {
+      "name": "untyped relation",
+      "rejected": true,
+      "reason": "invalid relation {\"from\":\"PE-G18HBD62\",\"to\":\"PE-G18HBD62-R5-RED\",\"kind\":\"proves\",\"scope\":\"R6 supersedes the attempt, not its RED evidence.\",\"evidence\":\"research/computational/python-first-20261124/bfss-physical-implication/G18HBD62_R6_GREEN_QUALIFIED_2026_12_05.md\"}"
+    },
+    {
+      "name": "missing receipt pin",
+      "rejected": true,
+      "reason": "missing receipt pin PE-G18HBD62-D1"
+    }
+  ],
+  "limits": [
+    "Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.",
+    "Inherited and new rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.",
+    "Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."
+  ]
+}

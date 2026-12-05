@@ -1,0 +1,59 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+function network(v,s,o,f,c){
+ const assert=(ok,msg)=>{if(!ok)throw Error(msg)}, map=new Map(), origin=new Map();
+ const add=(r,from)=>{assert(r.id&&!map.has(r.id)&&r.scope&&r.status,"invalid/duplicate record "+r.id);map.set(r.id,r);origin.set(r.id,from)};
+ for(const r of v.records)add(r,"atlas-v7");for(const r of s.records)add(r,"physical-supplement");for(const r of o.records)add(r,"rska-overlay");for(const r of f.refinements)add(r,"rska-refinement");for(const r of c.records)add(r,"network-extension");
+ const deps=id=>{const r=map.get(id);assert(r,"unknown ID "+id);return r.prerequisites||r.requires||[]};
+ for(const [id,r] of map)for(const d of deps(id))assert(map.has(d),"missing prerequisite "+id+" "+d);
+ for(const r of f.refinements)assert(map.has(r.parent),"missing refinement parent "+r.id);
+ const edges=[...o.relations,...c.relations,...f.refinements.flatMap(r=>[{from:r.id,to:r.parent,kind:"refines",scope:r.scope,evidence:r.evidence},...(r.candidate_support||[]).map(x=>({from:r.id,to:x.target,kind:"applicable_to",scope:x.scope,evidence:r.evidence}))])];
+ for(const e of edges)assert(map.has(e.from)&&map.has(e.to)&&e.scope&&e.evidence&&["limits","supports","replacement_for","scope_update","supersedes","applicable_to","refines"].includes(e.kind),"invalid relation "+JSON.stringify(e));
+ for(const r of c.records){assert(c.pins[r.evidence_record],"missing receipt pin "+r.id);for(const path of r.source_paths||[])assert(c.pins[path],"missing source pin "+r.id);for(const x of r.red_history||[])assert(c.pins[x.evidence_record],"missing RED receipt pin "+r.id)}
+ function closure(id,alt=null){const visited=new Set(),active=new Set();function visit(x){assert(map.has(x),"unknown route node "+x);if(visited.has(x))return;assert(!active.has(x),"cycle "+x);active.add(x);for(const d of alt&&x===id?alt.requires:deps(x))visit(d);active.delete(x);visited.add(x)}visit(id);return [...visited].sort()}
+ for(const id of map.keys())closure(id);for(const alt of o.alternatives){assert(map.has(alt.target),"unknown alternative target");closure(alt.target,alt)}
+ const keys=new Map();const index=(k,id)=>{if(k===null||k===undefined||k==="")return;const a=keys.get(String(k))||new Set();a.add(id);keys.set(String(k),a)};
+ for(const [k,ids] of Object.entries(v.reverse_declaration_index))for(const id of ids){assert(map.has(id),"legacy key lost");index(k,id)}
+ for(const [id,r] of map){index(id,id);index(r.run_id||r.source_run,id);for(const k of r.named_roots||[]){index(k,id);index(k.split(".").at(-1),id)}for(const x of r.red_history||[])index(x.run_id,id)}
+ function show(id){assert(map.has(id),"unknown ID "+id);const r=map.get(id);return {origin:origin.get(id),record:r,editorial_prerequisites:deps(id),incoming_relations:edges.filter(e=>e.to===id),outgoing_relations:edges.filter(e=>e.from===id)}}
+ const lookup=k=>[...(keys.get(String(k))||[])].sort().map(show);
+ const reuse=id=>{show(id);return {donor:show(id),direct_dependents:[...map.keys()].filter(x=>deps(x).includes(id)).sort().map(show),related:edges.filter(e=>e.from===id||e.to===id)}};
+ const route=(id,a)=>{let alt=null;if(a){alt=o.alternatives.find(x=>x.id===a&&x.target===id);assert(alt,"unknown alternative")}return {target:id,alternative:alt,records:closure(id,alt).map(show)}};
+ const search=q=>{const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);assert(terms.length,"empty query");return [...map.keys()].filter(id=>terms.every(t=>JSON.stringify(map.get(id)).toLowerCase().includes(t))).sort().map(show)};
+ const negative=id=>{const r=show(id);return {record:r,red_history:r.record.red_history||[],negative_relations:edges.filter(e=>(e.from===id||e.to===id)&&["limits","replacement_for","supersedes"].includes(e.kind))}};
+ assert(Object.entries(v.reverse_declaration_index).every(([k,ids])=>ids.every(id=>keys.get(k).has(id))),"legacy lookup loss");
+ return {map,origin,edges,keys,closure,lookup,reuse,route,search,negative,show,stats:{records:map.size,editorial_edges:[...map.keys()].reduce((n,id)=>n+deps(id).length,0),typed_relations:edges.length,lookup_keys:keys.size,legacy_lookup_keys:Object.keys(v.reverse_declaration_index).length,record_counts:Object.fromEntries([...new Set(origin.values())].map(x=>[x,[...origin.values()].filter(y=>x===y).length]))}};
+}
+function suite(v,s,o,f,c){
+ const g=network(v,s,o,f,c),assert=(ok,m)=>{if(!ok)throw Error(m)},ids=x=>x.map(y=>y.record.id);
+ const tests=[
+ ["exact Fock derivative declaration",ids(g.lookup("FCP.BFSSP3AuxHardyG18HBD62D2.original_fock_exp_hasDerivAt_zero")).includes("PE-G18HBD62-D2")],
+ ["exact spinor scalar commutant",ids(g.lookup("FCP.BFSSP3AuxHardyG18B.complex_star_commutant_scalar")).includes("PE-G18B")],
+ ["reverse reuse spinor commutant",ids(g.reuse("PE-G18B").direct_dependents).includes("KN-SCALAR-COMPRESSION")],
+ ["moving column prerequisite route",g.closure("KN-MOVING-COLUMN").includes("PE-G18HBD62-D1")],
+ ["negative scalar-instance history",g.negative("PE-G18HBD62").red_history.some(r=>r.run_id===47539196224)],
+ ["same native source RED vs GREEN",ids(g.lookup("47557166989")).includes("PE-G18HBD62-R5-RED")&&g.map.get("PE-G18HBD62-R5-RED").status==="RED_BLOCKED"&&g.map.get("PE-G18HBD62").status==="INTEGRATED_STRICT"],
+ ["QIT cross-track relation non-entailing",g.reuse("SPIN-W0C1").related.some(e=>e.to==="KN-SCALAR-COMPRESSION"&&e.kind==="applicable_to")],
+ ["SM/JUNO holdout",g.closure("SM-JUNO").includes("SCC-PRIVATE")],
+ ["IBI exact refinement holdout",ids(g.lookup("FCP.BFSSIBIG0CSO3Hom.originalAdjointSO3Hom_surjective")).includes("IBI-SO3-HOM")],
+ ["historical alternative retained",g.route("PE-EXIST","compact-reduced52").alternative.status==="PROPOSED_ANALYTICAL_ROUTE"]
+ ];for(const [n,ok] of tests)assert(ok,n);
+ const features={qualified:r=>r.status==="INTEGRATED_STRICT",original_fock_carrier:r=>(r.tags||[]).includes("original-fock-carrier"),plane_factor:r=>(r.tags||[]).includes("plane-factor")};
+ const pairs=[["PE-G18HBD62-D1","PE-G18HBD62-D2"],["PE-G18HBD62-D2","PE-G18HBD62"],["PE-G18HBD62-R5-RED","PE-G18HBD62"]];
+ const incidence=pairs.map(([a,b])=>({a,b,witnesses:Object.keys(features).filter(k=>features[k](g.map.get(a))!==features[k](g.map.get(b)))}));
+ assert(incidence.every(p=>p.witnesses.length),"uncovered task pair");
+ const ablation=Object.keys(features).map(k=>({removed:k,uncovered:incidence.filter(p=>p.witnesses.every(w=>w===k)).map(p=>[p.a,p.b])}));
+ assert(ablation.every(x=>x.uncovered.length),"not deletion minimal");
+ const mutations=[["duplicate",x=>x.records[0].id=v.records[0].id],["dangling prerequisite",x=>x.records[0].prerequisites=["MISSING"]],["cycle",x=>x.records[0].prerequisites=["PE-G18HBD62-D2"]],["untyped relation",x=>x.relations[0].kind="proves"],["missing receipt pin",x=>delete x.pins[x.records[0].evidence_record]]];
+ const negative_controls=mutations.map(([name,mut])=>{let x=JSON.parse(JSON.stringify(c));mut(x);try{network(v,s,o,f,x)}catch(e){return {name,rejected:true,reason:e.message}}throw Error("accepted mutation "+name)});
+ return {schema:"rska-network-pilot-report-v1",baseline:c.baseline,counts:g.stats,tests:tests.map(([name,pass])=>({name,pass})),witness_incidence:incidence,ablation,negative_controls,limits:["Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.","Inherited and new rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.","Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."]};
+}
+const here=dirname(fileURLToPath(import.meta.url)),base=resolve(here,"../../..");
+const read=p=>JSON.parse(readFileSync(resolve(base,p),"utf8"));
+const cfg=read("research/maintenance/rska-pilot/network-extension.json");
+for(const [p,pin] of Object.entries(cfg.pins)){const bytes=readFileSync(resolve(base,p));const actual=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");if(actual!==pin)throw Error("pin drift "+p)}
+const data=cfg.inputs.map(read),g=network(...data,cfg),r=suite(...data,cfg);
+const [cmd,arg,alt]=process.argv.slice(2);
+if(cmd==="check"){const saved=read("research/maintenance/rska-pilot/network-results.json");if(JSON.stringify(saved)!==JSON.stringify(r))throw Error("report drift");console.log("PASS: unified network, pinned files, finite witness tests, negative controls");}else if(cmd==="lookup")console.log(JSON.stringify(g.lookup(arg),null,2));else if(cmd==="search")console.log(JSON.stringify(g.search(arg),null,2));else if(cmd==="reuse")console.log(JSON.stringify(g.reuse(arg),null,2));else if(cmd==="route")console.log(JSON.stringify(g.route(arg,alt),null,2));else if(cmd==="negative")console.log(JSON.stringify(g.negative(arg),null,2));else if(cmd==="show")console.log(JSON.stringify(g.show(arg),null,2));else if(!cmd||cmd==="report")console.log(JSON.stringify(r,null,2));else throw Error("usage: network.mjs [check|report|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID]");

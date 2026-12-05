@@ -6,6 +6,8 @@ Canonical branch `main`. Start with the [current roadmap](../../../BFSS_ACTIVE_R
 
 ## Current lookup
 
+- [Unified knowledge-network pilot](../rska-pilot/NETWORK_GUIDE_2026_12_05.md) provides a single read-only lookup over Atlas V7, the physical supplement, existing RSKA overlay/refinement and D1–R6 frontier. Its QIT/SCC witness tests are finite and scoped; native checkout verification remains open.
+
 - [Atlas V7](ATLAS_INDEX_V7.json) is the historical unified record and reverse-declaration index. [Relational navigation](../RSKA_ADOPTION_2026_11_28.md) provides a read-only overlay on that baseline.
 - [Current physical-existence supplement](PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) indexes range duality, compact rotation reduction, regulated Hardy prerequisites, and the finite spin and orbital turns through [G18HBD45 R3](../../computational/python-first-20261124/bfss-physical-implication/G18HBD45_R3_GREEN_QUALIFIED_2026_12_02.md). Search the supplemental records' `named_roots` and prerequisites alongside the V7 lookup. Failed attempts remain under their scoped records.
 - Historical reuse entry. The [G18HB stop decision](../../computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md) connects the open literal finite covariance result to existing qualified source and the prospective diagnostic. The recorded donor is for future reuse.
