@@ -2,11 +2,13 @@
 
 This is the entry point for the independent downstream research program. We are seeking truth, not validating a particular framework. Mathematical theorems, finite calculations, conditional arguments and empirical claims have different evidence standards.
 
-**Current state: scoped analytical and local computational research release.** See the [maintenance exit decision](maintenance/MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
+**Current state: December 5 scoped analytical and local computational release.** See the [knowledge-network maintenance exit](maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
 
 ## Find existing knowledge before starting research
 
-- [Scientific knowledge atlas](maintenance/knowledge-atlas/README.md) links the historical declaration index to the [current physical-existence supplement](maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json). Start there for original-Hamiltonian and regulated Hardy dependencies through G18HBD45 R3, including qualification receipts and failed attempts.
+- [Unified knowledge-network guide](maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md): current frontier, exact declaration and alias search, reverse reuse, alternate routes, negative knowledge, and scoped exotic Hopf records.
+
+- [Scientific knowledge atlas](maintenance/knowledge-atlas/README.md) links the historical declaration index to the [current physical-existence supplement](maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json). Start there for original-Hamiltonian and regulated Hardy dependencies with newer G18HBD62 R6 and active-route records in the unified network, including qualification receipts and failed attempts.
 
 - [Machine-readable file inventory](maintenance/RESEARCH_INVENTORY_2026_11_28.json): 5,846 pre-consolidation files with exact Git blob, byte size, location and coarse kind. Not a qualification index.
 - [CI run metadata and evidence index](maintenance/ci-run-index/README.md): 2,319 provider run records (success/failure/cancellation are not theorem status).
@@ -36,6 +38,11 @@ This is the entry point for the independent downstream research program. We are 
 Counts include evidence and code; they are not theorem counts. These are historical counts, not current working-tree totals. Provenance-preserving cleanup removed duplicate archival payloads; the scientific sources and active computational data remain in place. The original [BFSS Lean source](../lean/OAI/MathematicalPhysics/BFSS/) and [contributions](../contributions/) remain at their existing paths.
 
 - [Canonical provenance-preserving cleanup adoption](maintenance/PROVENANCE_GC_ADOPTION_2026_11_28.md) and [historical evidence retrieval](maintenance/artifact-audit/EVIDENCE_PROVENANCE_INDEX.json).
+
+## Hopf persistence — current canonical research
+
+- [ART v0.3 all-time prepared-state transfer](hopf-persistence/HPCART_V0_3_ALL_TIME_TRANSFER_AND_PERSISTENCE_2026_12_04.md): internal analytical result, not arbitrary-state persistence.
+- [HPC-EXOTIC-01](hopf-persistence/HPC_EXOTIC_QUATERNIONIC_FIBRATION_CONDITIONAL_2026_12_05.md) and [HPC-EXOTIC-02](hopf-persistence/HPC_EXOTIC_SYMMETRY_AND_OCTONION_OBSTRUCTION_2026_12_05.md): conditional exotic quaternionic action and classical symmetry/splitting boundaries. Original branch history merged into main; no upstream import or proof promotion.
 
 ## Supplementary research intake
 

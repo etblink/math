@@ -58,7 +58,12 @@ function suite(v,s,o,f,c){
  ["current two-branch route",["KN-INDIVIDUAL-GRAPH-LIMIT","KN-FIXED52-BOUND","PE-RD1B","PE-G18HBD33"].every(id=>g.route("PE-EXIST","fixed52-range-duality-dec05").alternative.requires.includes(id))],
  ["arithmetic confidence separate",g.map.get("KN-INDEPENDENT-ARITH").status==="OPEN_PROOF_OBLIGATION"&&!g.route("PE-EXIST","fixed52-range-duality-dec05").records.some(x=>x.record.id==="KN-INDEPENDENT-ARITH")],
  ["historical RED retained",g.map.get("PE-G18HBD60").status==="RED_BLOCKED"&&g.map.get("PE-G18HBD42").status==="RED_BLOCKED"],
- ["frontier classification",g.frontier().some(x=>x.id==="KN-MOVING-COLUMN"&&x.role==="next gate")&&g.frontier().some(x=>x.id==="PE-EXIST"&&x.classification==="SCIENTIFICALLY_OPEN")]
+ ["frontier classification",g.frontier().some(x=>x.id==="KN-MOVING-COLUMN"&&x.role==="next gate")&&g.frontier().some(x=>x.id==="PE-EXIST"&&x.classification==="SCIENTIFICALLY_OPEN")],
+ ["exotic conditional vs external premise",ids(g.lookup("exotic Hopf")).includes("HOPF-EXOTIC-01")&&g.map.get("HOPF-EXOTIC-01").status==="ANALYTICAL_CONDITIONAL"&&g.map.get("HOPF-EXOTIC-EXTERNAL").status==="EXTERNAL_BUILD_REPORTED"],
+ ["exact symmetry restriction",g.negative("HOPF-EXOTIC-01").negative_relations.some(e=>e.from==="HOPF-EXOTIC-SP2"&&e.kind==="limits")],
+ ["octonionic nonsplitting not ART contradiction",g.negative("HOPF-ART-V03").negative_relations.some(e=>e.from==="HOPF-EULER-NOSPLIT"&&e.kind==="limits")&&g.map.get("HOPF-ART-V03").status==="ANALYTICAL_DERIVATION"],
+ ["all four cases",["real","complex","quaternionic","octonionic"].every(x=>ids(g.lookup(x+" Hopf fibration")).includes("HOPF-FOUR-CASES"))],
+ ["exotic not physical existence dependency",!g.route("PE-EXIST","fixed52-range-duality-dec05").records.some(x=>x.record.id.startsWith("HOPF-EXOTIC")||x.record.id==="HOPF-EULER-NOSPLIT")]
  ];for(const [n,ok] of tests)assert(ok,n);
  const features={qualified:r=>r.status==="INTEGRATED_STRICT",original_fock_carrier:r=>(r.tags||[]).includes("original-fock-carrier"),plane_factor:r=>(r.tags||[]).includes("plane-factor")};
  const pairs=[["PE-G18HBD62-D1","PE-G18HBD62-D2"],["PE-G18HBD62-D2","PE-G18HBD62"],["PE-G18HBD62-R5-RED","PE-G18HBD62"]];
@@ -68,7 +73,7 @@ function suite(v,s,o,f,c){
  assert(ablation.every(x=>x.uncovered.length),"not deletion minimal");
  const mutations=[["duplicate",x=>x.records[0].id=v.records[0].id],["dangling prerequisite",x=>x.records[0].prerequisites=["MISSING"]],["cycle",x=>x.records[0].prerequisites=["PE-G18HBD62-D2"]],["untyped relation",x=>x.relations[0].kind="proves"],["missing receipt pin",x=>delete x.pins[x.records[0].evidence_record]],["missing relation evidence pin",x=>x.relations[0].evidence="missing"],["dangling cross-track donor",x=>x.relations.at(-1).from="MISSING"],["unqualified frontier promotion",x=>x.frontier.find(f=>f.id==="KN-MOVING-COLUMN").classification="ESTABLISHED"],["route evidence drift",x=>x.alternatives[0].evidence=["missing"]],["cyclic alternative",x=>x.alternatives[0].requires=["PE-EXIST"]]];
  const negative_controls=mutations.map(([name,mut])=>{let x=JSON.parse(JSON.stringify(c));mut(x);try{network(v,s,o,f,x)}catch(e){return {name,rejected:true,reason:e.message}}throw Error("accepted mutation "+name)});
- return {schema:"rska-network-pilot-report-v3",baseline:c.baseline,counts:g.stats,tests:tests.map(([name,pass])=>({name,pass})),witness_incidence:incidence,ablation,negative_controls,limits:["Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.","Inherited and v1/v2 rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.","Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."]};
+ return {schema:"rska-network-pilot-report-v4",baseline:c.baseline,counts:g.stats,tests:tests.map(([name,pass])=>({name,pass})),witness_incidence:incidence,ablation,negative_controls,limits:["Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.","Inherited and v1/v2/v3 rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.","Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."]};
 }
 const here=dirname(fileURLToPath(import.meta.url)),base=resolve(here,"../../..");
 const read=p=>JSON.parse(readFileSync(resolve(base,p),"utf8"));
@@ -91,7 +96,7 @@ else{
  if(drift.some(x=>!x.mutable))throw Error("current immutable pin drift; inspect drift and rebind explicitly");
  const data=cfg.inputs.map(p=>JSON.parse(snapshot.get(p).toString("utf8"))),g=network(...data,cfg),r=suite(...data,cfg);
  const saved=read("research/maintenance/rska-pilot/network-results.json");
- if(cmd==="check"){const {practical_queries,preserved_v1,preserved_v2,route_review,...core}=saved;if(JSON.stringify(core)!==JSON.stringify(r))throw Error("core report drift");console.log(JSON.stringify({...meta,result:"PASS: unified snapshot, pinned files, finite witness tests, negative controls"},null,2));}
+ if(cmd==="check"){const {practical_queries,preserved_v1,preserved_v2,preserved_v3,route_review,...core}=saved;if(JSON.stringify(core)!==JSON.stringify(r))throw Error("core report drift");console.log(JSON.stringify({...meta,result:"PASS: unified snapshot, pinned files, finite witness tests, negative controls"},null,2));}
  else{let result;
  if(cmd==="lookup")result=g.lookup(arg);else if(cmd==="search")result=g.search(arg);else if(cmd==="reuse")result=g.reuse(arg);else if(cmd==="route")result=g.route(arg,alt);else if(cmd==="negative")result=g.negative(arg);else if(cmd==="show")result=g.show(arg);else if(cmd==="frontier")result=g.frontier();else if(!cmd||cmd==="report")result=r;else throw Error("usage: network.mjs [check|drift|report|frontier|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID]");
  console.log(JSON.stringify({...meta,result},null,2));}

@@ -37,7 +37,7 @@ Our aim is to discover which mathematical and physical claims withstand scrutiny
 
 ## Open proof obligations
 
-**Checkpoint:** new mathematical gates paused for bounded [knowledge-network housekeeping](research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md) after G18HBD62 R6. No change to the physical-existence claim ceiling.
+**Checkpoint:** bounded knowledge-network housekeeping completed after G18HBD62 R6. [December 5 scoped release](research/maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md) permits analytical/local computational research; the next native candidate remains separately reviewed. [Classified active route](research/maintenance/rska-pilot/NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_05.md) and [unified network](research/maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md) preserve donors and the open source-binding obligations. Exotic Hopf research is canonical but not an existence prerequisite. No change to the physical-existence claim ceiling.
 
 1. Establish the original four-plane generator eigenvalue for the highest-weight covariant smooth column (G18HBD61 all-angle covariance and G18HBD62 factor derivatives qualified; next moving-column chain/product differentiation, non-star-plane transport and finite spin eigenvector). Apply the qualified named mixed estimate, scalar compression and individual core energy identity to the second-charge pairs.
 2. Close the regulated Hardy estimate on the second-charge graph limits. G18HBD42 is paused after six unsuccessful builds. [R6 diagnosis and strategy decision](research/computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)

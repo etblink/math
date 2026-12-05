@@ -1,35 +1,57 @@
 # Foundational research in mathematics and physics
 
-`etblink/math` is an independent research repository. We use mathematical proofs, reproducible computation, and empirical constraints to investigate foundational claims. We record what holds, where an argument fails, and what could distinguish competing explanations. [Research charter](research/methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md)
+`etblink/math` is an independent downstream research repository. We use mathematical proofs, reproducible computation, and empirical constraints to investigate foundational questions. Our aim is truth discovery, not validation of a favored theory. We preserve successful results, counterexamples, failed implementations and unresolved hypotheses with their evidence and scope. [Research charter](research/methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md)
 
-## The current BFSS question
+## Current scientific priority: original SU(2) BFSS
 
-Does an explicitly constructed trial state have positive squared overlap with the zero-energy subspace of the original paired `SU(2)` BFSS Hamiltonian? For regulator `epsilon = 1/4`, an audited computer-assisted argument gives a lower bound of approximately `0.0044495397` for the normalized trial’s squared kernel projection under the audited analytical premises and accepted exact finite certificates. [Analytical audit](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FINAL_ANALYTICAL_AUDIT.md)
+Does an explicitly constructed normalizable trial have positive squared overlap with the zero-energy subspace of the original paired SU(2) Hamiltonian? At positive regulator `epsilon = 1/4` (weight squared `r² + 1/16`), an audited computer-assisted argument yields a conditional lower bound of approximately `0.0044495397` for the normalized trial's squared kernel projection. The integrated native existence theorem and independent executable arithmetic certification remain open. [Analytical audit](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FINAL_ANALYTICAL_AUDIT.md)
 
-Lean results include the common-square identity for the original closed supercharges, full charge covariance on the paired smooth core, and the extension of the plane action to the original Hilbert space. The integrated Lean existence theorem and independent certification of the executable arithmetic remain open. The roadmap tracks the closed-domain covariance, compact reduction, Hardy estimates, and trial-state work that connects these results. [Active BFSS roadmap](BFSS_ACTIVE_ROADMAP.md)
+The original closed charge square, actual compact reduction, smooth graph approximants and four rotation-factor derivatives (G18HBD62 R6) are strictly qualified within their stated scopes. Next: differentiate the moving smooth columns, transport to the four-plane generator, bind scalar compression and individual Hardy estimates, and join the literal weighted fixed52 trial to the range-duality endpoint. [Active roadmap](BFSS_ACTIVE_ROADMAP.md) · [Current route](research/maintenance/rska-pilot/NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_05.md)
 
-## Related research
+## Research tracks
 
-The broader program includes Hopf geometry and Incidence Before Identity, quantum-information approaches to witness completeness and identifiability, and comparisons across candidate frameworks. The Standard Model and precision observations provide empirical benchmarks for claims about nature. [Research tracks](research/README.md)
+| Track | Scope |
+| --- | --- |
+| [BFSS / spectral and computational research](research/computational/python-first-20261124/bfss-physical-implication/) | Original operators, domains, symmetry, fixed trial, Hardy and existence |
+| [Hopf geometry and persistence](research/hopf-persistence/) | Source-bound Gamma9 reconstruction, prepared-state asymptotic dynamics, classical and exotic fibration rigidity |
+| [Quantum information / SCC](research/quantum-information/) | Witness completeness, distinguishability, counterfactual capacity and source transport |
+| [Incidence Before Identity](research/incidence-before-identity/) | Relational structure and source-exact incidence mathematics |
+| [Standard Model](research/standard-model/) | Structural comparison and empirical constraints, not a derived physical model |
+| [Unification](research/unification/) | Testable candidate connections and limitations; no established Theory of Everything |
+
+The Hopf track includes all four classical fibrations (real, complex, quaternionic and octonionic). ART v0.3 is an internal source-bound analytical persistence result for fixed prepared states and a reconstructed rank-eight eigenbundle, not arbitrary-state persistence or a classification. Our [conditional exotic quaternionic Hopf analysis](research/hopf-persistence/HPC_EXOTIC_QUATERNIONIC_FIBRATION_CONDITIONAL_2026_12_05.md) is now part of canonical main: if an exotic smooth S4 exists, a unit-charge free Sp(1) action on standard S7 can have a nonstandard smooth quotient. The upstream existence claim remains externally reported and independently unaudited here. The [symmetry and octonionic splitting review](research/hopf-persistence/HPC_EXOTIC_SYMMETRY_AND_OCTONION_OBSTRUCTION_2026_12_05.md) states separate classical obstructions and explicitly limits transfer to physical Gamma9/Spin(9) geometry.
+
+## Search the research as a network
+
+The Relational Scientific Knowledge Architecture (RSKA) unifies the existing atlas, supplements and scoped overlays. V4 contains 301 records, 541 editorial prerequisite connections, 38 additional typed relations and 2,770 lookup keys. These are partial navigation records, not counts of newly proven theorems. Search exact declarations, donors, historical failures, scoped prerequisites and current obligations before creating new infrastructure.
+
+From a Git checkout with Node.js:
+
+```sh
+node research/maintenance/rska-pilot/network.mjs frontier
+node research/maintenance/rska-pilot/network.mjs reuse PE-G18B
+node research/maintenance/rska-pilot/network.mjs lookup "exotic Hopf"
+node research/maintenance/rska-pilot/network.mjs route PE-EXIST fixed52-range-duality-dec05
+node research/maintenance/rska-pilot/network.mjs check
+```
+
+Queries use a pinned historical snapshot, report current drift and distinguish prerequisites from non-entailing links. Isolated engine checks pass; real checkout validation remains outstanding. [Network guide](research/maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md) · [Owner-aligned architecture](research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md)
 
 ## Start here
 
-| Resource | What you’ll find |
+| Resource | What you'll find |
 | --- | --- |
-| [Research library](research/README.md) | Research tracks, source locations, and evidence indexes |
-| [Scientific knowledge atlas](research/maintenance/knowledge-atlas/README.md) | Scoped results, dependencies, and routes for reusing earlier work |
-| [Physical-existence supplement](research/maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) | Current Lean qualifications, candidate contracts, and failed-run diagnostics |
-| [Evidence provenance index](research/maintenance/artifact-audit/EVIDENCE_PROVENANCE_INDEX.json) | Archived evidence and its retrieval paths |
-| [Repository maintenance register](research/maintenance/README.md) | The canonical `main` branch, historical checkpoints, and workflow provenance |
+| [Research library](research/README.md) | Tracks, evidence and source locations |
+| [Scientific knowledge atlas](research/maintenance/knowledge-atlas/README.md) | Historical scoped results and exact declaration index |
+| [Physical-existence supplement](research/maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) | Source qualifications and negative evidence |
+| [Evidence provenance index](research/maintenance/artifact-audit/EVIDENCE_PROVENANCE_INDEX.json) | Archived evidence retrieval |
+| [Maintenance and release](research/maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md) | Current operational boundary and outstanding technical validation |
+| [Project Lead guidance](AGENTS.md) | Canonical branch, review and qualification policy |
 
 ## Evidence and contributions
 
-We distinguish Lean-checked statements, analytical derivations, exact finite calculations, and empirical findings. A native qualification identifies the tested commit and exact statements, with a separate consumer and recorded axiom reports. We preserve failed runs, counterexamples, and scope limitations alongside successful results. [Evidence rules](research/maintenance/knowledge-atlas/README.md#evidence-rules)
-
-Corrections, independent replays, and narrowly stated proof improvements are welcome. Identify the claim and its source, state the assumptions, and include enough detail to reproduce the result. Describe the tools used and what you independently checked.
+We distinguish strict Lean qualification, internal analytical derivations, exact finite calculations, externally reported results, and empirical evidence. Native qualification identifies exact tested commits, named roots, independent consumers and axiom reports. No claim is promoted through a similarity or a graph edge. Corrections, independent replays and narrowly stated proof improvements are welcome; identify the source, assumptions, reproducible method and what was independently checked.
 
 ## Repository provenance
 
-This repository descends from the community fork of OpenAI’s mathematics collection. The [manuscript catalogue](CONTENTS.md), [inherited Lean library guide](lean/README.md), and [earlier README and manuscript contribution guidance](https://github.com/etblink/math/blob/7a1d2b8bf116672584c520db461c023a8f850e2b/README.md) document that lineage. [License](LICENSE)
-
-**Project Lead navigation:** [Research knowledge network — owner-aligned direction](research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md).
+Canonical branch: `main`. This independent repository descends from the community fork of OpenAI's mathematics collection. The [manuscript catalogue](CONTENTS.md), [inherited Lean guide](lean/README.md), [historical contribution guidance](https://github.com/etblink/math/blob/7a1d2b8bf116672584c520db461c023a8f850e2b/README.md) and [license](LICENSE) document that lineage. Historical branches are preserved for provenance, not competing active research libraries.

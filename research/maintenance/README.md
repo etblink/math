@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 5 final maintenance review and scoped release
+
+[Current release decision](MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md) closes this bounded housekeeping interval for analytical and local computational work. RSKA v4 adds exotic Hopf, standard Sp(2) rigidity and unit-Euler nonsplitting records; 301 records and 2770 keys, 38 isolated retrieval/mutation controls, all 62 snapshot identities matched. Real checkout validation remains outstanding. Exotic research is merged into main with ancestry and exact original memo preserved; no Lean/workflow changes. The next native candidate requires separate review and manual dispatch.
+
 ## December 5 active-route reconciliation
 
 [RSKA v3 active-route review](rska-pilot/NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_05.md) recovers exact individual charge-norm donor, separates literal mixed graph predicate from Hardy conclusion, indexes fixed52 arithmetic/source binding, and adds current alternative route and classified frontier. 296 scoped records; no new mathematical gate; bounded release review next.
