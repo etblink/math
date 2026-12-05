@@ -1,0 +1,126 @@
+name: BFSS G18HBD62 D1 scalar remainder diagnostic strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scalar-remainder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Frozen diagnostic preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/g18hbd62-d1"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$(git rev-parse HEAD^)" = 71135429ebdee9bb8cbe34c4e40466d96ff9aa48
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-g18hbd62-scalar-remainder-diagnostic-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            git diff --exit-code HEAD^ HEAD -- lean ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean' ':(exclude)lean/diagnostics/P3AuxHardyG18HBD62ScalarRemainderDiagnosticAudit.lean'
+            git rev-parse HEAD > "$E/tested-sha.txt"
+            git ls-tree HEAD -- 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean' 'lean/diagnostics/P3AuxHardyG18HBD62ScalarRemainderDiagnosticAudit.lean' > "$E/tested-blobs.txt"
+            python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          pins = {
+            'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean': ('985eec0cf2d48354e48a7261c3b9407b8a657adc', ['Mathlib.Analysis.SpecialFunctions.Exponential','Mathlib.Analysis.Complex.Basic'], ['complex_exp_deriv_zero','complex_exp_real_remainder']),
+            'lean/diagnostics/P3AuxHardyG18HBD62ScalarRemainderDiagnosticAudit.lean': ('71b1214cb6cf9214afe03e39e0e50a5d2420267b', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD62ScalarRemainderDiagnostic'], ['complex_scalar_remainder_control']),
+          }
+          for path,(pin,imports,roots) in pins.items():
+              assert subprocess.check_output(['git','hash-object','--no-filters',path],text=True).strip()==pin
+              s=Path(path).read_text()
+              assert re.findall(r'(?m)^import (\S+)$',s)==imports
+              assert re.findall(r'(?m)^#print axioms (\S+)$',s)==roots
+              assert 'set_option autoImplicit false' in s and 'set_option warningAsError true' in s
+              assert not re.search(r'\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b',s)
+          assert Path('lean/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.34.1'
+          assert next(x['rev'] for x in json.loads(Path('lean/lake-manifest.json').read_text())['packages'] if x['name']=='mathlib')=='d13f23b723b8a846827a245b89c10fc7d3f11612'
+          PY
+            echo G18HBD62_D1_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+      - name: Restore pinned Lean and Mathlib cache only
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/g18hbd62-d1"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+      - name: Compile isolated native diagnostic
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/g18hbd62-d1"
+          source "$HOME/.elan/env"
+          cd lean
+          src="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD62ScalarRemainderDiagnostic.lean"
+          out=".lake/build/lib/lean/${src%.lean}.olean"
+          test ! -e "$out"
+          mkdir -p "$(dirname "$out")"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$out" "$src" 2>&1 | tee "$E/native.log" || status=$?
+          echo "native_exit=$status" | tee "$E/status.txt"
+          test "$status" = 0
+          test -s "$out"
+          sha256sum "$out" > "$E/olean.sha256"
+      - name: Independent consumer and strict diagnostic qualification
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/g18hbd62-d1"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/olean.sha256"
+          timeout 150s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true "diagnostics/P3AuxHardyG18HBD62ScalarRemainderDiagnosticAudit.lean" 2>&1 | tee "$E/consumer.log"
+          python3 - <<'PY' | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ['RUNNER_TEMP'])/'g18hbd62-d1'
+          expected={'native.log':['FCP.BFSSP3AuxHardyG18HBD62D1.complex_exp_deriv_zero','FCP.BFSSP3AuxHardyG18HBD62D1.complex_exp_real_remainder'],'consumer.log':['FCP.BFSSP3AuxHardyG18HBD62D1Independent.complex_scalar_remainder_control']}
+          for fn,names in expected.items():
+              s=(e/fn).read_text()
+              for bad in ['error:','error(lean.','sorryAx','unsolved goals','unknown identifier']:
+                  assert bad not in s,(fn,bad)
+              for name in names:
+                  reports=re.findall(re.escape("'"+name+"'")+r' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)',s)
+                  assert len(reports)==1,(name,reports)
+                  assert {x.strip() for x in reports[0].split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'}
+          print('BFSS_G18HBD62_D1_SCALAR_REMAINDER_DIAGNOSTIC_STRICT_GREEN')
+          PY
+      - name: Preserve original diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g18hbd62-d1-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/g18hbd62-d1/
+          if-no-files-found: warn
+          retention-days: 30

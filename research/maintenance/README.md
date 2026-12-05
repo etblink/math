@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 5 knowledge-network direction
+
+Owner approved the [research knowledge network intention](knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md). Extend the existing RSKA and atlas as a searchable typed knowledge network; preserve evidence and negative knowledge. Bounded consolidation planned at the G18HBD62 checkpoint; implementation not yet performed.
+
 ## December 2 housekeeping
 
 The research index and atlas guide now lead through [G18HBD45 R3](../computational/python-first-20261124/bfss-physical-implication/G18HBD45_R3_GREEN_QUALIFIED_2026_12_02.md). The [refreshed workflow and G18HBD log inventory](WORKFLOW_AND_G18HBD_LOG_INVENTORY_G18HBD45_R3_2026_12_02.json) records 63 manual-dispatch workflows and 107 distinct job-log blobs at the tested R3 commit. It also records the decoded qualification log added with the receipt.

@@ -9,6 +9,8 @@
 
 > **Read this before creating another BFSS module.** The project's difficulty is no longer lack of mathematical source files. A significant portion of the original SU(2) Fock bilinear, Hamiltonian, Clifford algebra and conditional compactness work was previously qualified and preserved, but older dated notes say “OPEN” even after later receipts close a particular obligation. Follow exact source types, latest qualified receipt and evidence ceiling, not the first matching filename.
 
+**Current handoff addendum (December 5, 2026):** Read the owner-aligned [research knowledge network guidance](../../research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md) and the adopted [RSKA pilot](../../research/maintenance/RSKA_ADOPTION_2026_11_28.md). Canonical branch is now `main`; the November 10 branch metadata above remains historical. Search relations, donors and negative evidence before creating new mathematical infrastructure.
+
 ## 0. Ten-minute recovery procedure for the next Project Lead
 
 1. Read [this ledger](BFSS_PROJECT_LEAD_EVERGREEN_QUALIFIED_REUSE_LEDGER_2026_11_10.md), the [current C48–VLY–BIL Proof-DAG](BFSS_C48_VLY_BIL_INTEGRATION_BOUNDARY_PROOF_DAG_2026_11_10.md), and the [branch entrypoint](UNIFIED_RESEARCH_ENTRYPOINT_2026_11_08.md).

@@ -2,6 +2,8 @@
 
 Canonical branch `main`. Start with the [current roadmap](../../../BFSS_ACTIVE_ROADMAP.md) for the research question and open evidence. The [scoped release](../MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md) governs current work. The checkpoints below retain their dated scope and dispositions.
 
+**Project Lead direction (December 5):** [Research knowledge network — owner-aligned guidance](RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md) extends the adopted RSKA pilot; use it before adding new mathematical infrastructure.
+
 ## Current lookup
 
 - [Atlas V7](ATLAS_INDEX_V7.json) is the historical unified record and reverse-declaration index. [Relational navigation](../RSKA_ADOPTION_2026_11_28.md) provides a read-only overlay on that baseline.

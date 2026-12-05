@@ -31,3 +31,5 @@ Corrections, independent replays, and narrowly stated proof improvements are wel
 ## Repository provenance
 
 This repository descends from the community fork of OpenAI’s mathematics collection. The [manuscript catalogue](CONTENTS.md), [inherited Lean library guide](lean/README.md), and [earlier README and manuscript contribution guidance](https://github.com/etblink/math/blob/7a1d2b8bf116672584c520db461c023a8f850e2b/README.md) document that lineage. [License](LICENSE)
+
+**Project Lead navigation:** [Research knowledge network — owner-aligned direction](research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md).
