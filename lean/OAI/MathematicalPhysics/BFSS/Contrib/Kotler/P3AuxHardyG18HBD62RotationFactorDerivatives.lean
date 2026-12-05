@@ -69,21 +69,31 @@ private theorem euclideanOp_complete (n : ℕ) :
 
 attribute [local irreducible] planeK
 
+/-- Export only a scalar-valued remainder limit, before specializing to the original
+Fock operator space (where the real scalar actions have different instances). -/
+set_option backward.isDefEq.respectTransparency false in
+private theorem complexExp_realRemainder_tendsto {A : Type*} [NormedRing A]
+    [NormedAlgebra ℂ A] [CompleteSpace A] (K : A) :
+    Filter.Tendsto (fun t : ℝ => ‖t‖⁻¹ *
+      ‖NormedSpace.exp ((t : ℂ) • K) -
+        NormedSpace.exp ((0 : ℂ) • K) - (t : ℂ) • K‖)
+      (nhds (0 : ℝ)) (nhds (0 : ℝ)) := by
+  letI : NormedAlgebra ℝ A := NormedAlgebra.restrictScalars ℝ ℂ A
+  have h := hasDerivAt_iff_tendsto.mp (expCurve_hasDerivAt_zero K)
+  simpa only [sub_zero] using h
+
 /-- The actual bounded Fock unitary has the source generator as its real-angle derivative. -/
+set_option backward.isDefEq.respectTransparency false in
 theorem planeUnitary_hasDerivAt_zero (M : AlgebraData 2) (i : SpaceIndex) :
     HasDerivAt (fun t : ℝ => (planeUnitary M i t : Op)) (planeK M i) 0 := by
   let : CompleteSpace Op := euclideanOp_complete (2 ^ (8 * colorDim 2))
   change HasDerivAt (fun t : ℝ => NormedSpace.exp ((t : ℂ) • planeK M i))
     (planeK M i) 0
-  have hc : HasDerivAt (fun z : ℂ => NormedSpace.exp (z • planeK M i))
-      (planeK M i) (0 : ℂ) := by
-    simpa only [zero_smul, NormedSpace.exp_zero, one_mul] using
-      (hasDerivAt_exp_smul_const (planeK M i) (0 : ℂ))
-  have hr : HasDerivAt (fun t : ℝ => (t : ℂ)) (1 : ℂ) (0 : ℝ) := by
-    simpa only [Complex.ofRealCLM_apply, Complex.ofReal_one] using
-      (Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ)))
-  simpa only [Function.comp_apply, one_smul] using
-    (hc.scomp_of_eq (0 : ℝ) hr (by simp))
+  rw [hasDerivAt_iff_tendsto]
+  simp only [sub_zero,
+    FCP.BFSSS1V52L9E5B0.originalFockOperator_real_smul_eq_complex_smul,
+    Complex.ofReal_zero]
+  exact complexExp_realRemainder_tendsto (planeK M i)
 
 #print axioms planeUnitary_hasDerivAt_zero
 end
