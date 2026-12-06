@@ -1,0 +1,210 @@
+name: BFSS FIXED52-C Gaussian profile R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-c-gaussian-profile-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52c:
+    runs-on: ubuntu-latest
+    env:
+      FIXED52_C_GAUSSIAN_PROFILE_CONSUMER: lean/diagnostics/BFSSFixed52GaussianProfileAudit.lean
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-c-gaussian-profile"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$(git rev-parse HEAD^)" = 91765f67d6d2ccaf60160c2774d74846fb484659
+            git diff --exit-code HEAD^ HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean' \
+              ':(exclude)lean/diagnostics/BFSSFixed52GaussianProfileAudit.lean'
+            git diff --exit-code HEAD^ HEAD -- .github/workflows \
+              ':(exclude).github/workflows/bfss-fixed52-c-gaussian-profile-strict.yml'
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-c-gaussian-profile-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean'
+          audit = os.environ["FIXED52_C_GAUSSIAN_PROFILE_CONSUMER"]
+          expected = {
+              native: ('aeeabef7f50128c70aa6c5267de01e3eed099c29', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PolynomialCores', 'Mathlib.MeasureTheory.Constructions.HaarToSphere', 'Mathlib.MeasureTheory.Measure.ProbabilityMeasure'], ['profileQuadratic_bounds', 'gaussianProfile_zero', 'gaussianProfile_le', 'gaussianProfile_hasDerivAt_zero']),
+              audit: ('36eb94af4f6fdec3da6390f362e2b1fdaa6d30b5', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52GaussianProfile', 'diagnostics.BFSSFixed52PolynomialCoresAudit'], ['original_gaussian_trial_hasDerivAt_zero']),
+          }
+          for path, (pin, imports, roots) in expected.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+              text = Path(path).read_text()
+              assert re.findall(r"(?m)^import (\S+)$", text) == imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$", text) == roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b", text)
+          pins = {
+              'lean/OAI/MathematicalPhysics/BFSS/Core.lean': '9882359ced78b0a3bd7e2f057974bd0a031b3e60',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52LiteralFirstJet.lean': '1fb46099600dae2423c837e13acb8faed322f947',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PolynomialCores.lean': '13807f90e711af6b2d9d807bc3abab3d2ece7f3b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean': '152204ef15a6569534e0503824a697cb9ae8e4ce',
+              'lean/diagnostics/BFSSFixed52PolynomialCoresAudit.lean': 'd4a2394d5c7c3fdd8fba748dfc0b9fb610e7d111',
+          }
+          for path, pin in pins.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+          assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean "$FIXED52_C_GAUSSIAN_PROFILE_CONSUMER" > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 2
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_FIXED52_C_GAUSSIAN_PROFILE_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-c-gaussian-profile"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-c-gaussian-profile"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PolynomialCores \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSG1APairedThetaProbe \
+            2>&1 | tee "$E/dependencies.log"
+
+      - name: Rebuild the qualified polynomial derivative consumer
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-c-gaussian-profile"
+          source "$HOME/.elan/env"
+          cd lean
+          donor_source="diagnostics/BFSSFixed52PolynomialCoresAudit.lean"
+          donor_olean=".lake/build/lib/lean/${donor_source%.lean}.olean"
+          mkdir -p "$(dirname "$donor_olean")"
+          timeout 240s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false \
+            -DwarningAsError=true -o "$donor_olean" "$donor_source" 2>&1 | tee "$E/BFSSFixed52PolynomialCoresAudit.log"
+          test -s "$donor_olean"
+          printf '%s\n' BFSS_FIXED52_C_GAUSSIAN_PROFILE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking FIXED52-C Gaussian profile R1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-fixed52-c-gaussian-profile-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-fixed52-c-gaussian-profile/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native FIXED52-C Gaussian profile R1 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-c-gaussian-profile"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_FIXED52_C_GAUSSIAN_PROFILE_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Check the independent consumer and qualify
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-c-gaussian-profile"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 150s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true "${FIXED52_C_GAUSSIAN_PROFILE_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-c-gaussian-profile"
+          expected = {
+              'native-source.log': ['FCP.BFSSFixed52.profileQuadratic_bounds', 'FCP.BFSSFixed52.gaussianProfile_zero', 'FCP.BFSSFixed52.gaussianProfile_le', 'FCP.BFSSFixed52.gaussianProfile_hasDerivAt_zero'],
+              'BFSSFixed52PolynomialCoresAudit.log': ['FCP.BFSSFixed52Independent.original_polynomial_trial_hasDerivAt_zero'],
+              'strict-axioms.log': ['FCP.BFSSFixed52Independent.original_gaussian_trial_hasDerivAt_zero'],
+          }
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_FIXED52_C_GAUSSIAN_PROFILE_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_FIXED52_C_GAUSSIAN_PROFILE_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_FIXED52_C_GAUSSIAN_PROFILE_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-c-gaussian-profile-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-fixed52-c-gaussian-profile/
+          if-no-files-found: warn
+          retention-days: 30

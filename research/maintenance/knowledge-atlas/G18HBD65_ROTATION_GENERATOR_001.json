@@ -791,9 +791,9 @@
     {
       "id": "PE-FIXED52-B",
       "title": "Literal fixed52 invariant factors and ordered polynomial cores",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_A_R1_GREEN_FIXED52_B_POLYNOMIAL_CORES_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_B_R1_GREEN_FIXED52_C_GAUSSIAN_PROFILE_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PolynomialCores.lean",
         "lean/diagnostics/BFSSFixed52PolynomialCoresAudit.lean"
@@ -825,7 +825,63 @@
         }
       ],
       "scope": "Homogeneity of the literal invariant factors and all three original-carrier core families, with the paired first derivative conditional on the seed and the two normalized differentiable profiles.",
-      "next_obligation": "Supply the literal Gaussian profile and seed anchor, then prove fixedness, weighted graph membership and the source interpretation of the fixed scalar ratio."
+      "next_obligation": "PE-FIXED52-C supplies the Gaussian profile premises to the paired derivative.",
+      "run_id": 47686671732,
+      "job_id": 146199650984,
+      "tested_commit": "91765f67d6d2ccaf60160c2774d74846fb484659",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47686671732_artifact_16003168602.zip",
+          "sha256": "fad756854f61af558c7cf6d8d92f64b0d454b29eefc92a9e4ff2ee51e9fb58b7",
+          "git_blob": "b8c46e0832417ad650d09f6da8e6185ec757f1ac"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47686671732_artifact_16003013766.zip",
+          "sha256": "7918368c4a5415b183249d5cf0256a2433e112d9c848303f359172306a42c3a7",
+          "git_blob": "83c02329744e91eaf22bc5b22d1036a0662243da"
+        }
+      ],
+      "source_blobs": [
+        "13807f90e711af6b2d9d807bc3abab3d2ece7f3b",
+        "d4a2394d5c7c3fdd8fba748dfc0b9fb610e7d111"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-C",
+      "title": "Literal normalized Gaussian profiles and paired trial derivative",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_B_R1_GREEN_FIXED52_C_GAUSSIAN_PROFILE_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean",
+        "lean/diagnostics/BFSSFixed52GaussianProfileAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.profileQuadratic_bounds",
+        "FCP.BFSSFixed52.gaussianProfile_zero",
+        "FCP.BFSSFixed52.gaussianProfile_le",
+        "FCP.BFSSFixed52.gaussianProfile_hasDerivAt_zero",
+        "FCP.BFSSFixed52Independent.original_gaussian_trial_hasDerivAt_zero"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-A",
+          "role": "Frozen widths and first derivative of the row assembly",
+          "record": "PE-FIXED52-A"
+        },
+        {
+          "gate": "FIXED52-B",
+          "role": "Literal polynomial core grading and paired derivative interface",
+          "record": "PE-FIXED52-B"
+        },
+        {
+          "gate": "Fixed52 source",
+          "role": "Normalized sphere average and lower bound for its quadratic form",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/LITERAL_FIXED52_WEIGHTED_ADMISSIBILITY_2026_11_28.md"
+        }
+      ],
+      "scope": "At both frozen width pairs the literal normalized Gaussian profile has value one at zero, a zero ray derivative and the Gaussian tail bound. The assembled derivative uses an explicit Fock seed.",
+      "next_obligation": "Bind the packed seed and ordered H3 anchor, then establish fixedness, weighted graph membership and the original-form scalar ratio."
     }
   ]
 }
