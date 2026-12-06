@@ -59,7 +59,97 @@
         }
       ],
       "scope": "Original paired SU(2) star planes (i,8), for a smooth intertwining column. The independent consumer checks the actual (0,8) color-quadratic operator.",
-      "next_obligation": "G18HBD66 non-star-plane generator transport. The receipt records the analytical route and independent consumer target."
+      "next_obligation": "PE-G18HBD66A records qualified Fock transport. PE-G18HBD66B records the pending orbital transport candidate. Their smooth-column join remains open."
+    },
+    {
+      "id": "PE-G18HBD66A",
+      "title": "Original non-star-plane Fock generator transport",
+      "status": "GREEN_QUALIFIED",
+      "candidate_revision": "R1",
+      "run_id": 47584779587,
+      "job_id": 145877159673,
+      "tested_commit": "dc57fdad328d20eb82719173eff4f8a2ddcd33ad",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66A_R1_GREEN_G18HBD66B_ORBITAL_TRANSPORT_CONTRACT_2026_12_05.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD66AOriginalFockTransport.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD66AOriginalFockTransportAudit.lean"
+      ],
+      "source_blobs": [
+        "a4f843bb68a1e4c43f680f6972558618a36b77f6",
+        "6d65848e5a704b64a2cbc932f8a990658f74095e"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD66A.pairedColorQuadratic_conjugation",
+        "FCP.BFSSP3AuxHardyG18HBD66A.quarterTurn_generator_coefficient",
+        "FCP.BFSSP3AuxHardyG18HBD66A.pairedNonStarFockGenerator",
+        "FCP.BFSSP3AuxHardyG18HBD66AIndependent.original_zero_one_color_quadratic"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD4",
+          "role": "Original paired theta conjugation",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean"
+        },
+        {
+          "gate": "G18HBD7",
+          "role": "Real spin rotation orthogonality",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD7RealPlaneRotations.lean"
+        },
+        {
+          "gate": "G18HBD24",
+          "role": "Original planeK equals the literal color quadratic",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD24PairedFermionGeneratorGaugeCommutation.lean"
+        },
+        {
+          "gate": "G18HBD44",
+          "role": "Positive spin quarter-turn formula",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD44SpinFiniteTurns.lean"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47584779587_artifact_15960398206.zip",
+          "sha256": "9ce88c971bd63a4ce2c770a4173602ea5472df62047d9d1d211417cedcbb4ee5",
+          "git_blob": "da034583b64c08a6923897caa6be7231c77f8a55"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47584779587_artifact_15960338248.zip",
+          "sha256": "7a1a91e1df6e994bb5a3b68c898f3a7a31a5001491dd7d5a9f9283c740fbc678",
+          "git_blob": "13b4c2a999cc44fd1e32a1afb580f8da9cb6bd03"
+        }
+      ],
+      "scope": "Original bounded Fock operator for all distinct non-star planes; independent literal (0,1) specialization."
+    },
+    {
+      "id": "PE-G18HBD66B",
+      "title": "Original non-star-plane orbital velocity and curve derivative",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66A_R1_GREEN_G18HBD66B_ORBITAL_TRANSPORT_CONTRACT_2026_12_05.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD66BOriginalOrbitalTransport.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD66BOriginalOrbitalTransportAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD66B.quarterTurn_orbitalVelocity",
+        "FCP.BFSSP3AuxHardyG18HBD66B.conjugatedOrbitalCurve_hasDerivAt_zero",
+        "FCP.BFSSP3AuxHardyG18HBD66B.movingNonStarSmoothColumn_hasDerivAt_zero",
+        "FCP.BFSSP3AuxHardyG18HBD66BIndependent.original_zero_one_orbital_curve"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD45",
+          "role": "Literal orbital quarter turn",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD45OrbitalFiniteTurns.lean"
+        },
+        {
+          "gate": "G18HBD63",
+          "role": "Original moving orbital derivative at zero",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD63_R1_GREEN_G18HBD64_MOVING_FOCK_DERIVATIVE_CONTRACT_2026_12_05.md"
+        }
+      ],
+      "scope": "Original Boson 2 and SmoothCore 2 on the quarter-turn-conjugated orbital curve. Independent test expands the (0,1) signed coordinates.",
+      "next_obligation": "Join the orbital transport with PE-G18HBD65 star-plane covariance and PE-G18HBD66A Fock transport after qualification."
     }
   ]
 }
