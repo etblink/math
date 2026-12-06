@@ -508,9 +508,9 @@
     {
       "id": "PE-G18HBD68C",
       "title": "Original core-energy compression and regulated Hardy on each smooth column",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R2",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68C_R1_RED_R2_ABSTRACT_CHARGE_NORM_REPAIR_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68C_R2_GREEN_G18HBD68D_SECOND_CHARGE_HARDY_TRANSFER_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68CCoreEnergyCompression.lean",
         "lean/diagnostics/P3AuxHardyG18HBD68CCoreEnergyCompressionAudit.lean"
@@ -554,7 +554,7 @@
         }
       ],
       "scope": "On each covariant smooth-core column, the original reciprocal norm at any positive regulator is controlled by the original normalized charge energy with the qualified Hardy constant.",
-      "next_obligation": "Apply to G18HBD58 smooth invariant-core approximants and transfer to the actual second-charge graph limits.",
+      "next_obligation": "PE-G18HBD68D connects the smooth-column estimate to the actual Haar-fixed second-charge graph limits.",
       "source_blobs": [
         "8505fe645728f16105e0abc903e0f90198cdef3c",
         "afb2ffbe891b35b20dc6c66a9eed583136855a68"
@@ -587,7 +587,67 @@
             }
           ]
         }
+      ],
+      "run_id": 47670068326,
+      "job_id": 146146887783,
+      "tested_commit": "b476286ebf162828a7957de0eb9a6697936006f5",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47670068326_artifact_15998067372.zip",
+          "sha256": "49c38310c8194c17a11f80fe5b16237c5e09a7c0ebc24575ccc4363fde8aeeac",
+          "git_blob": "acbc5c13ea40bdeb8b5706d31430eb33d5c0c071"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47670068326_artifact_15997294823.zip",
+          "sha256": "e5a64d122ebe6576464ffb46407fa2b6a9e9bb1c54229d6904306745ff59ea4e",
+          "git_blob": "df30738bb75b0fa8f975dc7a8286ad7b8c537420"
+        }
       ]
+    },
+    {
+      "id": "PE-G18HBD68D",
+      "title": "Original regulated Hardy estimate on Haar-fixed second-charge graph limits",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68C_R2_GREEN_G18HBD68D_SECOND_CHARGE_HARDY_TRANSFER_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68DSecondChargeHardyTransfer.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD68DSecondChargeHardyTransferAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD68D.pairedInvariantColumn_regulatedHardy",
+        "FCP.BFSSP3AuxHardyG18HBD68D.pairedRegulatedHardy_of_covariant_core_near",
+        "FCP.BFSSP3AuxHardyG18HBD68DIndependent.original_fixed_second_charge_regulatedHardy"
+      ],
+      "prerequisites": [
+        {
+          "gate": "CSQE0",
+          "role": "One original charge norm is the normalized invariant-core energy",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0OriginalCoreEnergy.lean"
+        },
+        {
+          "gate": "G18HBD35",
+          "role": "Original regulated Hardy constant",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD35RegulatedGraphLimit.lean"
+        },
+        {
+          "gate": "G18HBD58",
+          "role": "Simultaneous covariant invariant-core approximation of the actual second-charge pairs",
+          "source": "lean/diagnostics/P3AuxHardyG18HBD58OriginalFixedSecondChargeSmoothColumnsAudit.lean"
+        },
+        {
+          "gate": "G18HBD68C",
+          "role": "Regulated Hardy inequality on each original smooth intertwining column",
+          "record": "PE-G18HBD68C"
+        },
+        {
+          "gate": "RD1B",
+          "role": "Native second application and Hamiltonian output",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1BOriginalIndividualHardy.lean"
+        }
+      ],
+      "scope": "At every positive regulator on the Haar-fixed original Hamiltonian domain, bound the reciprocal mass of each original second-charge input by the same constant times its actual closed charge-output energy.",
+      "next_obligation": "Supply the individual estimate to RD1B and connect the aggregate inequality to the weighted range argument and exact trial."
     }
   ]
 }
