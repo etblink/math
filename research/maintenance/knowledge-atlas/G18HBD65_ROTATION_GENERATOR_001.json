@@ -59,7 +59,7 @@
         }
       ],
       "scope": "Original paired SU(2) star planes (i,8), for a smooth intertwining column. The independent consumer checks the actual (0,8) color-quadratic operator.",
-      "next_obligation": "PE-G18HBD66A and PE-G18HBD66B record qualified Fock and orbital transport. PE-G18HBD66C records the pending smooth-column join."
+      "next_obligation": "PE-G18HBD66C qualifies the non-star smooth-column join using PE-G18HBD66A and PE-G18HBD66B. PE-G18HBD67A records the pending highest spinor."
     },
     {
       "id": "PE-G18HBD66A",
@@ -173,9 +173,9 @@
     {
       "id": "PE-G18HBD66C",
       "title": "Original infinitesimal non-star smooth-column covariance",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66B_R1_GREEN_G18HBD66C_NON_STAR_COVARIANCE_CONTRACT_2026_12_05.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66C_R1_GREEN_G18HBD67A_HIGHEST_SPINOR_CONTRACT_2026_12_05.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance.lean",
         "lean/diagnostics/P3AuxHardyG18HBD66CInfinitesimalNonStarCovarianceAudit.lean"
@@ -212,7 +212,63 @@
         }
       ],
       "scope": "Paired SU(2) smooth column with the qualified intertwining premise. Each ordered plane (i,j) with distinct i,j below 8. Independent literal (0,1) specialization.",
-      "next_obligation": "Use the non-star identities for the four-plane highest-weight identity after strict qualification."
+      "next_obligation": "Contract the original non-star identities with the PE-G18HBD67A highest spinor, then bind the sum to the G18HBD37 literal four-plane generator.",
+      "run_id": 47592115666,
+      "job_id": 145900656187,
+      "tested_commit": "10f232504c71eb27a5cfc7bf54fc4cbdf565bb18",
+      "source_blobs": [
+        "51e479a1b438b2bc455bd7a6cb5abe4a9d07e858",
+        "c34b2bc894c5ec21fdcdb2070603aa91ecab372a"
+      ],
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47592115666_artifact_15964152113.zip",
+          "sha256": "0e628841b4f947407500f4b0af46ff4ac8eeca3ee685d8650d4c42826b2f9052",
+          "git_blob": "2a73da8647e7d4c8f6400e4aec0670a0e230ac59"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47592115666_artifact_15964490677.zip",
+          "sha256": "f8bb71c6c0dd41255fd0b4f5c8499dbef4a786203ebacc893bd59860417a2920",
+          "git_blob": "cf68825954c3416c892203d62d0e155d087b47e4"
+        }
+      ]
+    },
+    {
+      "id": "PE-G18HBD67A",
+      "title": "Original paired four-plane highest spinor",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66C_R1_GREEN_G18HBD67A_HIGHEST_SPINOR_CONTRACT_2026_12_05.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD67AFourPlaneHighestSpinor.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD67AFourPlaneHighestSpinorAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD67A.pairedPlaneHighestSpinor_eigen",
+        "FCP.BFSSP3AuxHardyG18HBD67A.pairedFourPlaneHighestSpinor_weight",
+        "FCP.BFSSP3AuxHardyG18HBD67A.fourPlaneHighestSpinor_coord_eight",
+        "FCP.BFSSP3AuxHardyG18HBD67AIndependent.original_highest_spinor_certificate"
+      ],
+      "prerequisites": [
+        {
+          "role": "Literal four oriented planes",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG16FourPlaneIncidenceDiagnostic.lean"
+        },
+        {
+          "role": "Original integral gamma matrices and complex source generator normalization",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean"
+        },
+        {
+          "role": "Exact binding to pairedAlgebraData",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean"
+        },
+        {
+          "role": "Prior exact projector computation and sign control",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/FIXED52_COMPACT_REDUCTION_AND_SECOND_CHARGE_HARDY_2026_11_29.md"
+        }
+      ],
+      "scope": "Concrete nonzero Gaussian-integer spinor with each paired spin plane eigenvalue +i/2 and normalized sum weight 2.",
+      "next_obligation": "Use this spinor with the original smooth-column covariance PE-G18HBD66C and bind to the literal four-plane generator."
     }
   ]
 }
