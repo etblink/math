@@ -671,9 +671,9 @@
     {
       "id": "PE-G18HBD68E",
       "title": "Original weighted range endpoint for a normalized Haar-fixed trial",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68D_R1_GREEN_G18HBD68E_WEIGHTED_RANGE_ENDPOINT_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68E_R1_GREEN_FIXED52_A_LITERAL_FIRST_JET_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68EWeightedRangeEndpoint.lean",
         "lean/diagnostics/P3AuxHardyG18HBD68EWeightedRangeEndpointAudit.lean"
@@ -713,7 +713,61 @@
         }
       ],
       "scope": "Conditional physical kernel-vector estimate for a normalized Haar-fixed trial with a weighted graph witness at a positive regulator.",
-      "next_obligation": "Construct the actual fixed trial and bind its verified weighted-form arithmetic to the original graph witness."
+      "next_obligation": "PE-FIXED52-A stages exact manifest binding and the first derivative of the assembled trial.",
+      "run_id": 47680604891,
+      "job_id": 146180517488,
+      "tested_commit": "8171524518b94458e472e10335deecffc3ace1e0",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47680604891_artifact_16002238790.zip",
+          "sha256": "45344a6a81b14ce20db834f0c9fb18d7c3be74b3c3b3db9d9d3e7d237024a009",
+          "git_blob": "497e9a49d5fe347e84b0e6a3a7a4a9a6d193b8ae"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47680604891_artifact_16001844883.zip",
+          "sha256": "4320d63485db1dcf4ec373b3694ff3ab0551a61cb1ae44fa636a6df02080b330",
+          "git_blob": "d8283007b3151c37f0a145eba56bf82969072902"
+        }
+      ],
+      "source_blobs": [
+        "0a324bcf2a0f36db25735f1cb1c101d5668e4711",
+        "fdf78fb7de68bbb819e3db4668475caa356f13a9"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-A",
+      "title": "Frozen fixed52 assembly and the derivative at the origin",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68E_R1_GREEN_FIXED52_A_LITERAL_FIRST_JET_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52LiteralFirstJet.lean",
+        "lean/diagnostics/BFSSFixed52LiteralFirstJetAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.rows_valid",
+        "FCP.BFSSFixed52.trial_hasDerivAt_zero",
+        "FCP.BFSSFixed52Independent.original_fock_trial_ne_zero_of_core_ray"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD68E",
+          "role": "Original weighted range endpoint conditional on the trial",
+          "record": "PE-G18HBD68E"
+        },
+        {
+          "gate": "Fixed52 manifest",
+          "role": "Exact frozen coefficients, row metadata and widths",
+          "source": "research/computational/python-first-20261124/bfss-physical-implication/LITERAL_FIXED52_TRIAL_001.json"
+        },
+        {
+          "gate": "Fixed52 first derivative",
+          "role": "Analytical ray argument and ordered H3 anchor route",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/LITERAL_FIXED52_NONZERO_AND_SCALAR_MASS_2026_11_28.md"
+        }
+      ],
+      "scope": "The frozen row assembly has first derivative from its two linear rows under component homogeneity and normalized differentiable profiles. A nonzero linear core on a ray gives an original-carrier nonzero assembled function.",
+      "next_obligation": "Construct the literal cores and profiles, supply the homogeneity and first-degree ray premises, and bind the weighted graph and integral to the same trial."
     }
   ]
 }
