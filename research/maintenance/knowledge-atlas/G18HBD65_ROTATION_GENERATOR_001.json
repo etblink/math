@@ -905,9 +905,9 @@
     {
       "id": "PE-FIXED52-D",
       "title": "Frozen packed seed and nonzero diagonal coefficient",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_C_R1_GREEN_FIXED52_D_PACKED_SEED_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_D_R1_GREEN_FIXED52_E_YUKAWA_ANCHOR_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean",
         "lean/diagnostics/BFSSFixed52PackedSeedAudit.lean",
@@ -936,7 +936,75 @@
         }
       ],
       "scope": "Bind all frozen occupation coefficients, prove the original Fock seed is nonzero, and check the diagonal bilinear integer sum at output mask 41728.",
-      "next_obligation": "Identify the numerical gathers with the packed Majorana bilinear and transport the nonzero coefficient through the literal original Yukawa action."
+      "next_obligation": "PE-FIXED52-E transports the checked coefficient into the literal original Yukawa action.",
+      "run_id": 47690016213,
+      "job_id": 146210099926,
+      "tested_commit": "708ff112da76c5cbf87089f1278c716c98768151",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47690016213_artifact_16005330538.zip",
+          "sha256": "878ebe679a87e7c12b7b85127d20d66d15e6613101c463283dcd833b9d88ef49",
+          "git_blob": "6cf3a8f55fada2113fabec3fdacfadd2b04541d9"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47690016213_artifact_16004632614.zip",
+          "sha256": "3fab6e6dee3d615583c3541e607d6910076e873a223c4586b292bacb3ba5fb2b",
+          "git_blob": "b4a84ad8d306b9f792d734dcd4536d7ca5b65764"
+        }
+      ],
+      "source_blobs": [
+        "7ff9eee039928b0beb5bdbb6fb0c80eb86aff209",
+        "e8482c37e5f25ef42f780f40f09eecb01a182ae4",
+        "ea83d318f36e1a2f169169dffc7b5a6efcebda46"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-E",
+      "title": "Original Yukawa coefficient and Gaussian trial nonvanishing",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_D_R1_GREEN_FIXED52_E_YUKAWA_ANCHOR_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaAnchor.lean",
+        "lean/diagnostics/BFSSFixed52YukawaAnchorAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.fixedSeed_packedAxisEight_readback",
+        "FCP.BFSSFixed52.packedAxisEight_original",
+        "FCP.BFSSFixed52.coreY_anchorRay",
+        "FCP.BFSSFixed52Independent.original_fixed52_yukawa_anchor_ne_zero",
+        "FCP.BFSSFixed52Independent.original_fixed52_gaussian_first_jet_ne_zero",
+        "FCP.BFSSFixed52Independent.original_fixed52_gaussian_trial_ne_zero"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-B",
+          "role": "Literal polynomial and Yukawa cores",
+          "record": "PE-FIXED52-B"
+        },
+        {
+          "gate": "FIXED52-C",
+          "role": "Assembled Gaussian trial derivative",
+          "record": "PE-FIXED52-C"
+        },
+        {
+          "gate": "FIXED52-D",
+          "role": "Frozen seed and checked packed coefficient",
+          "record": "PE-FIXED52-D"
+        },
+        {
+          "gate": "Packed bilinear",
+          "role": "Original Majorana contraction transport",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean"
+        },
+        {
+          "gate": "Python gamma rows",
+          "role": "Original source gamma diagonal",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPythonGammaRows.lean"
+        }
+      ],
+      "scope": "Use the exact −84 packed readback to certify a nonzero original Yukawa action, radial first derivative, and Gaussian trial function.",
+      "next_obligation": "Bind the frozen Gaussian trial to the original weighted graph and Haar projection; establish Hilbert mass and the weighted energy and charge comparison."
     }
   ]
 }
