@@ -59,7 +59,7 @@
         }
       ],
       "scope": "Original paired SU(2) star planes (i,8), for a smooth intertwining column. The independent consumer checks the actual (0,8) color-quadratic operator.",
-      "next_obligation": "PE-G18HBD66A records qualified Fock transport. PE-G18HBD66B records the pending orbital transport candidate. Their smooth-column join remains open."
+      "next_obligation": "PE-G18HBD66A and PE-G18HBD66B record qualified Fock and orbital transport. PE-G18HBD66C records the pending smooth-column join."
     },
     {
       "id": "PE-G18HBD66A",
@@ -123,9 +123,9 @@
     {
       "id": "PE-G18HBD66B",
       "title": "Original non-star-plane orbital velocity and curve derivative",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66A_R1_GREEN_G18HBD66B_ORBITAL_TRANSPORT_CONTRACT_2026_12_05.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66B_R1_GREEN_G18HBD66C_NON_STAR_COVARIANCE_CONTRACT_2026_12_05.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD66BOriginalOrbitalTransport.lean",
         "lean/diagnostics/P3AuxHardyG18HBD66BOriginalOrbitalTransportAudit.lean"
@@ -149,7 +149,70 @@
         }
       ],
       "scope": "Original Boson 2 and SmoothCore 2 on the quarter-turn-conjugated orbital curve. Independent test expands the (0,1) signed coordinates.",
-      "next_obligation": "Join the orbital transport with PE-G18HBD65 star-plane covariance and PE-G18HBD66A Fock transport after qualification."
+      "next_obligation": "PE-G18HBD66C joins the orbital transport with PE-G18HBD65 star-plane covariance and PE-G18HBD66A Fock transport.",
+      "run_id": 47587441847,
+      "job_id": 145885687422,
+      "tested_commit": "43c13c25b3970d9166597f9fc4f25651186dfb9a",
+      "source_blobs": [
+        "6482786223f06f8d10abc14dc470a7f94c914ccc",
+        "5a0d98613d6fe56d306342991e0655bb70a1e152"
+      ],
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47587441847_artifact_15961894586.zip",
+          "sha256": "1734851f313b838d553e8f95b868422a35c6422914ab3833a02cee33b34d7f8c",
+          "git_blob": "a2857156fb9511fb181e8a5fc14d435bb3003d2e"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47587441847_artifact_15962877000.zip",
+          "sha256": "c91d72421a46c4b14c264913891224dab0aa5f1e45235102bb4577f35d11113b",
+          "git_blob": "58459321aedcab035c76ca245e356acb786f6193"
+        }
+      ]
+    },
+    {
+      "id": "PE-G18HBD66C",
+      "title": "Original infinitesimal non-star smooth-column covariance",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66B_R1_GREEN_G18HBD66C_NON_STAR_COVARIANCE_CONTRACT_2026_12_05.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD66CInfinitesimalNonStarCovarianceAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD66C.pairedInfinitesimalNonStarColumn",
+        "FCP.BFSSP3AuxHardyG18HBD66CIndependent.original_zero_one_infinitesimal_column"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD61",
+          "role": "Pointwise finite quarter-turn covariance",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD61_R1_GREEN_QUALIFIED_2026_12_05.md"
+        },
+        {
+          "gate": "G18HBD63",
+          "role": "Moving smooth-column derivative along the original star flow",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD63_R1_GREEN_G18HBD64_MOVING_FOCK_DERIVATIVE_CONTRACT_2026_12_05.md"
+        },
+        {
+          "gate": "G18HBD65",
+          "role": "Original infinitesimal star-plane column identity",
+          "record": "PE-G18HBD65"
+        },
+        {
+          "gate": "G18HBD66A",
+          "role": "Fock and spin coefficient transport",
+          "record": "PE-G18HBD66A"
+        },
+        {
+          "gate": "G18HBD66B",
+          "role": "Orbital transport and original moving smooth-column derivative",
+          "record": "PE-G18HBD66B"
+        }
+      ],
+      "scope": "Paired SU(2) smooth column with the qualified intertwining premise. Each ordered plane (i,j) with distinct i,j below 8. Independent literal (0,1) specialization.",
+      "next_obligation": "Use the non-star identities for the four-plane highest-weight identity after strict qualification."
     }
   ]
 }
