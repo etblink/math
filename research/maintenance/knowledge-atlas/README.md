@@ -10,7 +10,7 @@ Canonical branch `main`. Start with the [current roadmap](../../../BFSS_ACTIVE_R
 
 - [Atlas V7](ATLAS_INDEX_V7.json) is the historical unified record and reverse-declaration index. [Relational navigation](../RSKA_ADOPTION_2026_11_28.md) provides a read-only overlay on that baseline.
 - [Current physical-existence supplement](PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) indexes range duality, compact rotation reduction, regulated Hardy prerequisites, and the finite spin and orbital turns through [G18HBD45 R3](../../computational/python-first-20261124/bfss-physical-implication/G18HBD45_R3_GREEN_QUALIFIED_2026_12_02.md). Search the supplemental records' `named_roots` and prerequisites alongside the V7 lookup. Failed attempts remain under their scoped records.
-- [Infinitesimal rotation supplement](G18HBD65_ROTATION_GENERATOR_001.json) indexes the qualified star-plane covariance, non-star transport and non-star covariance roots, their source donors and original CI evidence. It also records the pending G18HBD67A highest-spinor candidate.
+- [Infinitesimal rotation supplement](G18HBD65_ROTATION_GENERATOR_001.json) indexes the qualified star-plane covariance, non-star transport, non-star covariance and highest-spinor roots, with source donors and original CI evidence. It also records the pending G18HBD67B binding to the literal smooth-core generator.
 - Historical reuse entry. The [G18HB stop decision](../../computational/python-first-20261124/bfss-physical-implication/G18HB_R6_RED_ARCHITECTURE_STOP_2026_11_29.md) connects the open literal finite covariance result to existing qualified source and the prospective diagnostic. The recorded donor is for future reuse.
 
 ## Historical seed navigation

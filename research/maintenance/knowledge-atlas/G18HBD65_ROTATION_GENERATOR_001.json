@@ -59,7 +59,7 @@
         }
       ],
       "scope": "Original paired SU(2) star planes (i,8), for a smooth intertwining column. The independent consumer checks the actual (0,8) color-quadratic operator.",
-      "next_obligation": "PE-G18HBD66C qualifies the non-star smooth-column join using PE-G18HBD66A and PE-G18HBD66B. PE-G18HBD67A records the pending highest spinor."
+      "next_obligation": "PE-G18HBD66C qualifies the non-star smooth-column join. PE-G18HBD67A qualifies the exact highest spinor and PE-G18HBD67B records the pending literal smooth-core generator binding."
     },
     {
       "id": "PE-G18HBD66A",
@@ -236,9 +236,9 @@
     {
       "id": "PE-G18HBD67A",
       "title": "Original paired four-plane highest spinor",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD66C_R1_GREEN_G18HBD67A_HIGHEST_SPINOR_CONTRACT_2026_12_05.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD67A_R1_GREEN_G18HBD67B_CORE_GENERATOR_CONTRACT_2026_12_05.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD67AFourPlaneHighestSpinor.lean",
         "lean/diagnostics/P3AuxHardyG18HBD67AFourPlaneHighestSpinorAudit.lean"
@@ -268,7 +268,71 @@
         }
       ],
       "scope": "Concrete nonzero Gaussian-integer spinor with each paired spin plane eigenvalue +i/2 and normalized sum weight 2.",
-      "next_obligation": "Use this spinor with the original smooth-column covariance PE-G18HBD66C and bind to the literal four-plane generator."
+      "next_obligation": "PE-G18HBD67B applies this spinor with the original smooth-column covariance and binds the literal four-plane operator.",
+      "run_id": 47595429995,
+      "job_id": 145911181946,
+      "tested_commit": "6177f02ec6000dba864ef68f98c42bf1df8c26ac",
+      "source_blobs": [
+        "7a8e2aae26f635a633805935882dbfdd2d62ad42",
+        "c69b40a99145caf4f4a7e2d377f710a275ad1dfe"
+      ],
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47595429995_artifact_15964472825.zip",
+          "sha256": "847658fc9ea782da7a6bcd89977502222c42be34e8eb16aded7325f4fa505fbc",
+          "git_blob": "6c9c9bdaa98e75b6ce717f0623e7012edfa2f7c2"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47595429995_artifact_15964158758.zip",
+          "sha256": "7f8c2ced4b81e102c1876e2d6d1caa009712b800c72b3199a9b6cf0c08de2473",
+          "git_blob": "95f20e1f1f912e3dbac16f6a355545712f43ed4e"
+        }
+      ]
+    },
+    {
+      "id": "PE-G18HBD67B",
+      "title": "Original smooth-core four-plane eigenvalue on the highest-spinor column",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD67A_R1_GREEN_G18HBD67B_CORE_GENERATOR_CONTRACT_2026_12_05.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD67BHighestSpinorCoreGenerator.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD67BHighestSpinorCoreGeneratorAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD67B.nonStarOrbitalDerivative_eq_coordinateSum",
+        "FCP.BFSSP3AuxHardyG18HBD67B.pairedHighestSpinorCore_eigen",
+        "FCP.BFSSP3AuxHardyG18HBD67BIndependent.original_highest_spinor_core_premises"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD37",
+          "role": "Literal original four-plane generator",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD37RegulatedAnticommutator.lean"
+        },
+        {
+          "gate": "G18HBD59",
+          "role": "Literal regulated ninth-axis moment of a smooth-column combination",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD59_R1_GREEN_QUALIFIED_2026_12_03.md"
+        },
+        {
+          "gate": "G18HBD66B",
+          "role": "Original signed orbital velocity",
+          "record": "PE-G18HBD66B"
+        },
+        {
+          "gate": "G18HBD66C",
+          "role": "Full original infinitesimal non-star covariance",
+          "record": "PE-G18HBD66C"
+        },
+        {
+          "gate": "G18HBD67A",
+          "role": "Paired source highest spinor",
+          "record": "PE-G18HBD67A"
+        }
+      ],
+      "scope": "Pointwise eigenvalue two and the regulated ninth-axis moment for the same original smooth-core combination under its intertwining premise.",
+      "next_obligation": "Apply the named mixed inequality and establish scalar compression on the actual second-charge approximants before graph-limit closure."
     }
   ]
 }
