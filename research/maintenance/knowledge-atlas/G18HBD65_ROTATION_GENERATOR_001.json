@@ -1028,9 +1028,9 @@
     {
       "id": "PE-FIXED52-F",
       "title": "Original Gaussian trial in the full Hilbert space with positive mass",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_E_R1_GREEN_FIXED52_F_HILBERT_MASS_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_F_R1_GREEN_FIXED52_G_SPATIAL_SCALARS_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52HilbertMass.lean",
         "lean/diagnostics/BFSSFixed52HilbertMassAudit.lean"
@@ -1066,7 +1066,75 @@
         }
       ],
       "scope": "Certify continuity and square integrability, identify the exact Hilbert vector, and prove positive squared norm and unit normalization.",
-      "next_obligation": "Bind the normalized trial to the original physical weighted graph and Haar projection and prove the weighted energy and charge comparison."
+      "next_obligation": "PE-FIXED52-G binds the scalar factors to the original spatial pullback and reduces Haar fixedness to generator core covariance.",
+      "run_id": 47694205380,
+      "job_id": 146223349510,
+      "tested_commit": "c0909db60cec29da0652d1a98e935a7f35433d41",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47694205380_artifact_16006643087.zip",
+          "sha256": "4d4683c7db2d335cf050693d34bd9c5ce188f4ca8aa722be6412aa5c977bdcef",
+          "git_blob": "5f1e0dce7afcf61c9e5ebc46dbe529d6d5335100"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47694205380_artifact_16006673115.zip",
+          "sha256": "e489b42b92799dc7e56b062a46dda6fb223ae126e613d1391117a5fe14801ca3",
+          "git_blob": "e99653edf857f255a00b44a67728ce5c33bc6de2"
+        }
+      ],
+      "source_blobs": [
+        "f4291790c08a78b84145d9b8639b758cf444e3a9",
+        "58d4e4d7334d4e39836a5b0f5cbb9c698fe800c5"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-G",
+      "title": "Original spatial scalar invariance and reduction of Haar fixedness",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_F_R1_GREEN_FIXED52_G_SPATIAL_SCALARS_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SpatialScalars.lean",
+        "lean/diagnostics/BFSSFixed52SpatialScalarsAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.spatial_invariants",
+        "FCP.BFSSFixed52.spatial_profileQuadratic",
+        "FCP.BFSSFixed52.spatial_gaussianProfile",
+        "FCP.BFSSFixed52.originalGaussianTrial_spatial_transport",
+        "FCP.BFSSFixed52Independent.original_fixed52_spatial_scalars",
+        "FCP.BFSSFixed52Independent.original_fixed52_hilbert_rotation_of_core_covariance",
+        "FCP.BFSSFixed52Independent.normalized_fixed52_haar_of_core_covariance"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-B",
+          "role": "Literal polynomial invariants and family cores",
+          "record": "PE-FIXED52-B"
+        },
+        {
+          "gate": "FIXED52-C",
+          "role": "Literal normalized sphere profiles",
+          "record": "PE-FIXED52-C"
+        },
+        {
+          "gate": "FIXED52-F",
+          "role": "Exact Hilbert representative and normalization",
+          "record": "PE-FIXED52-F"
+        },
+        {
+          "gate": "G18HBD32",
+          "role": "Original paired orbital and Hilbert action",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD32PairedRotationL2Action.lean"
+        },
+        {
+          "gate": "G18HBD33",
+          "role": "Original paired compact Haar projection",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD33PairedRotationHaarProjection.lean"
+        }
+      ],
+      "scope": "Prove spatial invariance for the scalar factors and derive the exact Haar fixed identity conditional on the frozen row cores at the generating star planes.",
+      "next_obligation": "Establish the required pointwise Fock-core covariance, including the frozen seed and ordered polynomial cores; bind the trial to the physical weighted graph."
     }
   ]
 }
