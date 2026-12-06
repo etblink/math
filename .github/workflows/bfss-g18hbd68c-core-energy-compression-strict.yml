@@ -1,4 +1,4 @@
-name: BFSS G18HBD68C core energy compression R1 strict
+name: BFSS G18HBD68C core energy compression R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = cb25b1646ff53d0842a1dffcf8ce952ddb875e91
+            test "$(git rev-parse HEAD^)" = dcad2c11fd8969bb7ff3a0fd18d44c969db34b18
             git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68CCoreEnergyCompression.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD68CCoreEnergyCompressionAudit.lean'
@@ -58,8 +58,8 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68CCoreEnergyCompression.lean'
           audit = os.environ["G18HBD68C_CORE_ENERGY_COMPRESSION_CONSUMER"]
           expected = {
-              native: ('aef0e155a35f4c9803142fa7285dec3e654358f2', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD19PairedChargeCovariance', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD20PairedPlaneL2Action', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68AHighestSpinorHardy', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68BReciprocalMassCompression'], ['pairedPlaneCoreAction_coreForm', 'pairedCoreForm_column', 'pairedSmoothColumn_regulatedHardy']),
-              audit: ('3fe404ff45977804883f6a561056052785566078', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68CCoreEnergyCompression'], ['original_invariant_column_regulatedHardy']),
+              native: ('8505fe645728f16105e0abc903e0f90198cdef3c', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD19PairedChargeCovariance', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD20PairedPlaneL2Action', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68AHighestSpinorHardy', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68BReciprocalMassCompression'], ['pairedPlaneCoreAction_coreForm', 'pairedCoreForm_column', 'pairedSmoothColumn_regulatedHardy']),
+              audit: ('afb2ffbe891b35b20dc6c66a9eed583136855a68', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68CCoreEnergyCompression'], ['original_invariant_column_regulatedHardy']),
           }
           for path, (pin, imports, roots) in expected.items():
               assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
@@ -127,7 +127,7 @@ jobs:
             2>&1 | tee "$E/dependencies.log"
           printf '%s\n' BFSS_G18HBD68C_CORE_ENERGY_COMPRESSION_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking G18HBD68C core energy compression R1
+      - name: Save dependency evidence before checking G18HBD68C core energy compression R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -136,7 +136,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native G18HBD68C core energy compression R1 source
+      - name: Compile the exact native G18HBD68C core energy compression R2 source
         shell: bash
         timeout-minutes: 4
         run: |

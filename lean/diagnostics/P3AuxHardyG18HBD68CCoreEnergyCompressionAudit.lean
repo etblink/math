@@ -13,6 +13,11 @@ open FCP.BFSSP3AuxR0B2AOriginalReciprocalFullL2BoundedAction
 open FCP.BFSSP3AuxHardyG18HBD35 FCP.BFSSP3AuxHardyG18HBD46 FCP.BFSSP3AuxHardyG18HBD68C
 open scoped BigOperators
 
+private theorem expose_normalized_charge_sum {N : ℕ} (M : AlgebraData N) (f : SmoothCore N)
+    {mass C : ℝ} (h : mass ≤ C * M.coreForm f) :
+    mass ≤ C * ((1 / 16 : ℝ) * ∑ b : SpinIndex, ‖coreToL2 (M.charge b f)‖ ^ 2) :=
+  h
+
 attribute [local irreducible] pairedAlgebraData pairedGaugeData originalReciprocalFullL2CLM
 
 theorem original_invariant_column_regulatedHardy {ε : ℝ} (hε : 0 < ε)
@@ -21,7 +26,8 @@ theorem original_invariant_column_regulatedHardy {ε : ℝ} (hε : 0 < ε)
     ‖originalReciprocalFullL2CLM hε (coreToL2 (φ a).val)‖ ^ 2 ≤
       regulatedHardyConstant *
         ((1 / 16 : ℝ) * ∑ b : SpinIndex, ‖coreToL2 (pairedAlgebraData.charge b (φ a).val)‖ ^ 2) :=
-  pairedSmoothColumn_regulatedHardy hε (fun b => (φ b).val) hc a
+  expose_normalized_charge_sum pairedAlgebraData (φ a).val
+    (pairedSmoothColumn_regulatedHardy hε (fun b => (φ b).val) hc a)
 
 #print axioms original_invariant_column_regulatedHardy
 end

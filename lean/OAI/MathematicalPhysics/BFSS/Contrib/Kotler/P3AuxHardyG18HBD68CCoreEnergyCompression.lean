@@ -53,39 +53,76 @@ private theorem sum_inner_real_mix {ι E : Type*} [Fintype ι] [DecidableEq ι]
       simp only [← Finset.sum_mul, hcontract, ite_mul, one_mul, zero_mul,
         Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
+/-- A linear embedding that preserves the pairing under a rotation preserves the total
+charge norm when the rotated charge list is mixed by a real orthogonal matrix. -/
+private theorem charge_sq_sum_invariant {ι W E : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup W] [Module ℂ W] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (S : Matrix ι ι ℝ) (hS : S * S.transpose = 1)
+    (T : W → W) (Q : ι → W →ₗ[ℂ] W) (L : W →ₗ[ℂ] E) (f : W)
+    (hinner : ∀ g, inner ℂ (L (T g)) (L (T g)) = inner ℂ (L g) (L g))
+    (hcharge : ∀ a, T (Q a f) = ∑ b, (S b a : ℂ) • Q b (T f)) :
+    (∑ b, ‖L (Q b (T f))‖ ^ 2) = ∑ a, ‖L (Q a f)‖ ^ 2 := by
+  let v (b : ι) := L (Q b (T f))
+  have hm (a : ι) : L (T (Q a f)) = ∑ b, (S b a : ℂ) • v b := by
+    rw [hcharge a, map_sum]
+    simp only [map_smul, v]
+  have h := sum_inner_real_mix S hS v
+  simp only [← hm, hinner] at h
+  have hre := congrArg Complex.re h
+  have hnorm (x : E) : (inner ℂ x x).re = ‖x‖ ^ 2 :=
+    inner_self_eq_norm_sq (𝕜 := ℂ) x
+  simpa only [Complex.re_sum, hnorm, v] using hre.symm
+
+private theorem coreForm_invariant_of_covariance {N : ℕ} (M : AlgebraData N)
+    (S : GammaMatrix) (hS : S * S.transpose = 1)
+    (T : SmoothCore N → SmoothCore N) (f : SmoothCore N)
+    (hinner : ∀ g, inner ℂ (coreToL2 (T g)) (coreToL2 (T g)) =
+      inner ℂ (coreToL2 g) (coreToL2 g))
+    (hcharge : ∀ a, T (M.charge a f) = ∑ b, (S b a : ℂ) • M.charge b (T f)) :
+    M.coreForm (T f) = M.coreForm f := by
+  exact congrArg (fun r : ℝ => (1 / 16 : ℝ) * r)
+    (charge_sq_sum_invariant S hS T M.charge coreToL2 f hinner hcharge)
+
 attribute [local irreducible] pairedAlgebraData
 
 /-- Orthogonal spin mixing and unitary orbital–Fock action preserve the original charge energy. -/
 theorem pairedPlaneCoreAction_coreForm (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
     (f : SmoothCore 2) :
-    pairedAlgebraData.coreForm (pairedPlaneCoreAction i t f) = pairedAlgebraData.coreForm f := by
-  let S := realSpinPlaneRotation pairedAlgebraData i t
-  let T := pairedPlaneCoreAction i t
-  let v (b : SpinIndex) := coreToL2 (pairedAlgebraData.charge b (T f))
-  have hm (a : SpinIndex) :
-      coreToL2 (T (pairedAlgebraData.charge a f)) = ∑ b, (S b a : ℂ) • v b := by
-    change coreToL2 (pairedPlaneCoreAction i t (pairedAlgebraData.charge a f)) = _
-    rw [pairedCharge_covariance i hi t a f, map_sum]
-    simp only [map_smul, S, v, T]
-  have h := sum_inner_real_mix S (realSpinPlaneRotation_orthogonal pairedAlgebraData i t).2 v
-  simp only [← hm, T, pairedPlaneCoreAction_inner] at h
-  have hre := congrArg Complex.re h
-  have hnorm (x : FullL2 2) : (inner ℂ x x).re = ‖x‖ ^ 2 :=
-    inner_self_eq_norm_sq (𝕜 := ℂ) x
-  simp only [Complex.re_sum, hnorm] at hre
-  unfold coreForm
-  congr 1
-  simpa only [v, T] using hre.symm
+    pairedAlgebraData.coreForm (pairedPlaneCoreAction i t f) = pairedAlgebraData.coreForm f :=
+  coreForm_invariant_of_covariance pairedAlgebraData
+    (realSpinPlaneRotation pairedAlgebraData i t)
+    (realSpinPlaneRotation_orthogonal pairedAlgebraData i t).2 (pairedPlaneCoreAction i t) f
+    (fun g => pairedPlaneCoreAction_inner i t g g)
+    (fun a => pairedCharge_covariance i hi t a f)
 
 #print axioms pairedPlaneCoreAction_coreForm
 
-private def energyColumn : SmoothCore 2 →ₗ[ℂ] PiLp 2 (fun _ : SpinIndex => FullL2 2) :=
-  (WithLp.linearEquiv 2 ℂ (SpinIndex → FullL2 2)).symm.toLinearMap.comp pairedAlgebraData.chargeVector
+private def energyColumn {N : ℕ} (M : AlgebraData N) :
+    SmoothCore N →ₗ[ℂ] PiLp 2 (fun _ : SpinIndex => FullL2 N) :=
+  (WithLp.linearEquiv 2 ℂ (SpinIndex → FullL2 N)).symm.toLinearMap.comp M.chargeVector
 
-private theorem coreForm_energyColumn (f : SmoothCore 2) :
-    pairedAlgebraData.coreForm f = (1 / 16 : ℝ) * ‖energyColumn f‖ ^ 2 := by
+private theorem coreForm_energyColumn {N : ℕ} (M : AlgebraData N) (f : SmoothCore N) :
+    M.coreForm f = (1 / 16 : ℝ) * ‖energyColumn M f‖ ^ 2 := by
   rw [PiLp.norm_sq_eq_of_L2]
   rfl
+
+private theorem coreForm_column_of_half_turns {N : ℕ} (M : AlgebraData N) (D : AlgebraData 2)
+    (T : SpaceIndex → SmoothCore N →ₗ[ℂ] SmoothCore N) (η : SpinIndex → SmoothCore N)
+    (hform : ∀ i : SpaceIndex, i ≠ 8 → ∀ f, M.coreForm (T i f) = M.coreForm f)
+    (hcol : ∀ i : SpaceIndex, i ≠ 8 → ∀ a, T i (η a) =
+      ∑ b : SpinIndex, halfSpin D i b a • η b)
+    (w : SpinIndex → ℂ) (a : SpinIndex) :
+    M.coreForm (∑ b : SpinIndex, w b • η b) =
+      (∑ b : SpinIndex, ‖w b‖ ^ 2) * M.coreForm (η a) := by
+  have hn (i : SpaceIndex) (hi : i ≠ 8) (f : SmoothCore N) :
+      ‖energyColumn M (T i f)‖ = ‖energyColumn M f‖ := by
+    have h := hform i hi f
+    simp only [coreForm_energyColumn] at h
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    exact mul_left_cancel₀ (by norm_num : (1 / 16 : ℝ) ≠ 0) h
+  rw [coreForm_energyColumn, coreForm_energyColumn,
+    column_norm_sq_of_half_turns D (energyColumn M) T η hn hcol w a]
+  ring
 
 /-- Every original column has the same energy, with scalar compression for arbitrary coefficients. -/
 theorem pairedCoreForm_column (η : SpinIndex → SmoothCore 2) (hc : PairedSmoothColumnIntertwines η)
@@ -93,13 +130,6 @@ theorem pairedCoreForm_column (η : SpinIndex → SmoothCore 2) (hc : PairedSmoo
     pairedAlgebraData.coreForm (∑ b : SpinIndex, w b • η b) =
       (∑ b : SpinIndex, ‖w b‖ ^ 2) * pairedAlgebraData.coreForm (η a) := by
   let T (i : SpaceIndex) := (pairedPlaneCoreAction i Real.pi).toLinearMap
-  have hn (i : SpaceIndex) (hi : i ≠ 8) (f : SmoothCore 2) :
-      ‖energyColumn (T i f)‖ = ‖energyColumn f‖ := by
-    have h := pairedPlaneCoreAction_coreForm i hi Real.pi f
-    change pairedAlgebraData.coreForm (T i f) = pairedAlgebraData.coreForm f at h
-    simp only [coreForm_energyColumn] at h
-    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-    exact mul_left_cancel₀ (by norm_num : (1 / 16 : ℝ) ≠ 0) h
   have hcol (i : SpaceIndex) (hi : i ≠ 8) (b : SpinIndex) : T i (η b) =
       ∑ c : SpinIndex, halfSpin pairedAlgebraData i c b • η c := by
     apply DFunLike.ext
@@ -108,9 +138,8 @@ theorem pairedCoreForm_column (η : SpinIndex → SmoothCore 2) (hc : PairedSmoo
     rw [pairedPlaneCoreAction_apply, orbitalPlaneIsometry_pi]
     simpa only [halfFiber, momentColumn, _root_.sum_apply, IsSMulApply.smul_apply] using
       pairedSmoothColumn_half_turn η hc i hi b X
-  rw [coreForm_energyColumn, coreForm_energyColumn,
-    column_norm_sq_of_half_turns pairedAlgebraData energyColumn T η hn hcol w a]
-  ring
+  exact coreForm_column_of_half_turns pairedAlgebraData pairedAlgebraData T η
+    (fun i hi f => pairedPlaneCoreAction_coreForm i hi Real.pi f) hcol w a
 
 #print axioms pairedCoreForm_column
 
