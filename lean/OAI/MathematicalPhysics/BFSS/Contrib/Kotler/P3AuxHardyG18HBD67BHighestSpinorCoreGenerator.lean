@@ -16,6 +16,8 @@ open FCP.BFSSP3AuxHardyG18HBD46 FCP.BFSSP3AuxHardyG18HBD66B FCP.BFSSP3AuxHardyG1
 open FCP.BFSSP3AuxHardyG18HBD67A
 open scoped BigOperators Matrix
 
+attribute [local irreducible] pairedAlgebraData pairedTheta coordinateDerivative fourPlaneHighestSpinor
+
 private theorem basis_sum_coordinate (X : Boson 2) (m l k : SpaceIndex) (C : ColorIndex 2) :
     (∑ B : ColorIndex 2, X (m, B) • EuclideanSpace.single (l, B) 1 : Boson 2) (k, C) =
       if k = l then X (m, C) else 0 := by
@@ -55,6 +57,20 @@ private def evalAt (X : Boson 2) : SmoothCore 2 →ₗ[ℂ] Fermion 2 where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+private theorem evalAt_apply (X : Boson 2) (f : SmoothCore 2) : evalAt X f = f X := rfl
+
+attribute [local irreducible] evalAt
+
+private theorem coreCombination_apply (η : SpinIndex → SmoothCore 2) (w : SpinIndex → ℂ)
+    (X : Boson 2) : (∑ a : SpinIndex, w a • η a) X = ∑ a : SpinIndex, w a • η a X := by
+  calc
+    _ = evalAt X (∑ a : SpinIndex, w a • η a) := (evalAt_apply X _).symm
+    _ = _ := by
+      rw [map_sum]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [map_smul, evalAt_apply]
+
 private def planeAt (i j : SpaceIndex) (X : Boson 2) : SmoothCore 2 →ₗ[ℂ] Fermion 2 :=
   (originalColorQuadratic (Matrix.of fun b d =>
     pairedAlgebraData.sourceSpinPlaneGenerator i j b d / 2)).toLinearMap.comp (evalAt X) +
@@ -67,8 +83,9 @@ private theorem planeAt_apply (i j : SpaceIndex) (X : Boson 2) (f : SmoothCore 2
         ∑ B : ColorIndex 2, ((X (i, B) : ℂ) • coordinateDerivative j B f X -
           (X (j, B) : ℂ) • coordinateDerivative i B f X) := by
   simp only [planeAt, LinearMap.add_apply, LinearMap.sum_apply, LinearMap.sub_apply,
-    LinearMap.smul_apply, LinearMap.comp_apply]
-  rfl
+    LinearMap.smul_apply, LinearMap.comp_apply, ContinuousLinearMap.coe_coe, evalAt_apply]
+
+attribute [local irreducible] planeAt
 
 private theorem sourceFock_apply (i j : SpaceIndex) (hij : i ≠ j) (v : Fermion 2) :
     originalColorQuadratic (Matrix.of fun b d =>
@@ -93,6 +110,8 @@ private theorem sourceFock_apply (i j : SpaceIndex) (hij : i ≠ j) (v : Fermion
     _ = ∑ b : SpinIndex, ∑ B : ColorIndex 2, ∑ d : SpinIndex, term b d B := by
       exact Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
     _ = _ := Finset.sum_comm
+
+attribute [local irreducible] originalColorQuadratic
 
 private theorem sum_spinColumns {V : Type*} [AddCommMonoid V] [Module ℂ V]
     (A : Matrix SpinIndex SpinIndex ℂ) (v : SpinIndex → V) (w : SpinIndex → ℂ) :
@@ -136,11 +155,38 @@ private theorem planeAt_highest (η : SpinIndex → SmoothCore 2) (hc : PairedSm
     _ = _ := by
       have he : A *ᵥ fourPlaneHighestSpinor = ((1 / 2 : ℂ) * Complex.I) • fourPlaneHighestSpinor :=
         pairedPlaneHighestSpinor_eigen t
-      rw [he]
+      rw [he, coreCombination_apply]
       change (∑ b : SpinIndex, (((1 / 2 : ℂ) * Complex.I) * fourPlaneHighestSpinor b) • η b X) =
-        ((1 / 2 : ℂ) * Complex.I) • evalAt X (∑ a : SpinIndex, fourPlaneHighestSpinor a • η a)
-      simp only [map_sum, map_smul, Finset.smul_sum, smul_smul]
-      rfl
+        ((1 / 2 : ℂ) * Complex.I) • ∑ a : SpinIndex, fourPlaneHighestSpinor a • η a X
+      simp only [Finset.smul_sum, smul_smul]
+
+private theorem originalFourPlaneGenerator_eq_sum (f : SmoothCore 2) (X : Boson 2) :
+    originalFourPlaneGeneratorValue pairedAlgebraData f X =
+      ∑ t : Fin 4, (-Complex.I) • planeAt (planeLeft t) (planeRight t) X f := by
+  unfold originalFourPlaneGeneratorValue
+  apply Finset.sum_congr rfl
+  intro t _
+  have hne : planeLeft t ≠ planeRight t := by
+    intro h
+    have h' : 2 * t.val = 2 * t.val + 1 := congrArg Fin.val h
+    omega
+  rw [planeAt_apply, sourceFock_apply (planeLeft t) (planeRight t) hne]
+  exact congrArg (fun z : Fermion 2 => (-Complex.I) • z) (add_comm _ _)
+
+attribute [local irreducible] originalFourPlaneGeneratorValue
+
+private theorem sum_highestPlaneValues {V : Type*} [AddCommMonoid V] [Module ℂ V]
+    (p : Fin 4 → V) (z : V) (h : ∀ t, p t = ((1 / 2 : ℂ) * Complex.I) • z) :
+    (∑ t : Fin 4, (-Complex.I) • p t) = (2 : ℂ) • z := by
+  have hscalar : -Complex.I * ((1 / 2 : ℂ) * Complex.I) = (1 / 2 : ℂ) := by
+    linear_combination -(1 / 2 : ℂ) * Complex.I_sq
+  have hsum : (∑ _ : Fin 4, (1 / 2 : ℂ)) = 2 := by norm_num
+  calc
+    _ = ∑ _ : Fin 4, (1 / 2 : ℂ) • z := by
+      apply Finset.sum_congr rfl
+      intro t _
+      rw [h t, smul_smul, hscalar]
+    _ = _ := by rw [← Finset.sum_smul, hsum]
 
 theorem pairedHighestSpinorCore_eigen (η : SpinIndex → SmoothCore 2)
     (hc : PairedSmoothColumnIntertwines η) (X : Boson 2) :
@@ -148,30 +194,9 @@ theorem pairedHighestSpinorCore_eigen (η : SpinIndex → SmoothCore 2)
       (∑ a : SpinIndex, fourPlaneHighestSpinor a • η a) X =
       (2 : ℂ) • (∑ a : SpinIndex, fourPlaneHighestSpinor a • η a) X := by
   let f : SmoothCore 2 := ∑ a : SpinIndex, fourPlaneHighestSpinor a • η a
-  change originalFourPlaneGeneratorValue pairedAlgebraData f X = (2 : ℂ) • f X
-  unfold originalFourPlaneGeneratorValue
-  calc
-    _ = ∑ t : Fin 4, (-Complex.I) • planeAt (planeLeft t) (planeRight t) X f := by
-      apply Finset.sum_congr rfl
-      intro t _
-      have hne : planeLeft t ≠ planeRight t := by
-        intro h
-        have h' : 2 * t.val = 2 * t.val + 1 := congrArg Fin.val h
-        omega
-      rw [planeAt_apply, sourceFock_apply (planeLeft t) (planeRight t) hne, add_comm]
-      rfl
-    _ = ∑ _ : Fin 4, (1 / 2 : ℂ) • f X := by
-      apply Finset.sum_congr rfl
-      intro t _
-      have h : planeAt (planeLeft t) (planeRight t) X f = ((1 / 2 : ℂ) * Complex.I) • f X :=
-        planeAt_highest η hc t X
-      have hscalar : -Complex.I * ((1 / 2 : ℂ) * Complex.I) = (1 / 2 : ℂ) := by
-        linear_combination -(1 / 2 : ℂ) * Complex.I_sq
-      rw [h, smul_smul, hscalar]
-    _ = _ := by
-      rw [← Finset.sum_smul]
-      suffices (∑ _ : Fin 4, (1 / 2 : ℂ)) = 2 by rw [this]
-      norm_num
+  have h := sum_highestPlaneValues (V := Fermion 2)
+    (fun t => planeAt (planeLeft t) (planeRight t) X f) (f X) (fun t => planeAt_highest η hc t X)
+  exact (originalFourPlaneGenerator_eq_sum f X).trans h
 
 #print axioms pairedHighestSpinorCore_eigen
 end

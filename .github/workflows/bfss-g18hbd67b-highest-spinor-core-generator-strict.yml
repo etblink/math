@@ -1,4 +1,4 @@
-name: BFSS G18HBD67B highest spinor core generator R1 strict
+name: BFSS G18HBD67B highest spinor core generator R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 6177f02ec6000dba864ef68f98c42bf1df8c26ac
+            test "$(git rev-parse HEAD^)" = 22927d34868f2612a345f101f69a0ee4fd221c4c
             git diff --exit-code HEAD^ HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD67BHighestSpinorCoreGenerator.lean' \
               ':(exclude)lean/diagnostics/P3AuxHardyG18HBD67BHighestSpinorCoreGeneratorAudit.lean'
@@ -58,7 +58,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD67BHighestSpinorCoreGenerator.lean'
           audit = os.environ["G18HBD67B_HIGHEST_SPINOR_CORE_GENERATOR_CONSUMER"]
           expected = {
-              native: ('9b18c2986b40fc5d565d6ff47af1bab9ed263ae3', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD37RegulatedAnticommutator', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD67AFourPlaneHighestSpinor'], ['nonStarOrbitalDerivative_eq_coordinateSum', 'pairedHighestSpinorCore_eigen']),
+              native: ('3f2a121742ceef1c8d95caef74b50995868996e7', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD37RegulatedAnticommutator', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD67AFourPlaneHighestSpinor'], ['nonStarOrbitalDerivative_eq_coordinateSum', 'pairedHighestSpinorCore_eigen']),
               audit: ('8129a00f4c533a4949f7d298c7e4af2e06529bd9', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD67BHighestSpinorCoreGenerator', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD59SmoothColumnRegulatedMoments'], ['original_highest_spinor_core_premises']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -124,7 +124,7 @@ jobs:
             2>&1 | tee "$E/dependencies.log"
           printf '%s\n' BFSS_G18HBD67B_HIGHEST_SPINOR_CORE_GENERATOR_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking G18HBD67B highest spinor core generator R1
+      - name: Save dependency evidence before checking G18HBD67B highest spinor core generator R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -133,7 +133,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native G18HBD67B highest spinor core generator R1 source
+      - name: Compile the exact native G18HBD67B highest spinor core generator R2 source
         shell: bash
         timeout-minutes: 4
         run: |
