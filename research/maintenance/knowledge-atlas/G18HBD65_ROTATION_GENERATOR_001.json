@@ -737,9 +737,9 @@
     {
       "id": "PE-FIXED52-A",
       "title": "Frozen fixed52 assembly and the derivative at the origin",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68E_R1_GREEN_FIXED52_A_LITERAL_FIRST_JET_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_A_R1_GREEN_FIXED52_B_POLYNOMIAL_CORES_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52LiteralFirstJet.lean",
         "lean/diagnostics/BFSSFixed52LiteralFirstJetAudit.lean"
@@ -767,7 +767,65 @@
         }
       ],
       "scope": "The frozen row assembly has first derivative from its two linear rows under component homogeneity and normalized differentiable profiles. A nonzero linear core on a ray gives an original-carrier nonzero assembled function.",
-      "next_obligation": "Construct the literal cores and profiles, supply the homogeneity and first-degree ray premises, and bind the weighted graph and integral to the same trial."
+      "next_obligation": "PE-FIXED52-B defines the literal polynomial families and supplies the homogeneity premises.",
+      "run_id": 47685305082,
+      "job_id": 146195370481,
+      "tested_commit": "2ce6d7150931a43842fa5f1d8810b029b5757a1f",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47685305082_artifact_16001669743.zip",
+          "sha256": "e7f10ac48f28f2799dea3e8a5f0cc441944842d89a2347a639f1ada0e5134eff",
+          "git_blob": "72231c51b5d13acc49a0d81de64825f3aa7f7fd5"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47685305082_artifact_16003015842.zip",
+          "sha256": "90f475634ac10d858d2e2e0f50663c6a1eda18ead84191e8a9ffaa90af27d4a3",
+          "git_blob": "5cc009cb01f1d225bda3dc06e1037e09a886578c"
+        }
+      ],
+      "source_blobs": [
+        "1fb46099600dae2423c837e13acb8faed322f947",
+        "585246140c127f36b17f3421332bb1c2722f6334"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-B",
+      "title": "Literal fixed52 invariant factors and ordered polynomial cores",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_A_R1_GREEN_FIXED52_B_POLYNOMIAL_CORES_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PolynomialCores.lean",
+        "lean/diagnostics/BFSSFixed52PolynomialCoresAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.invariantS_smul",
+        "FCP.BFSSFixed52.invariantU_smul",
+        "FCP.BFSSFixed52.orderedH3Tensor_smul",
+        "FCP.BFSSFixed52.familyOperator_smul",
+        "FCP.BFSSFixed52.originalTrialCore_smul",
+        "FCP.BFSSFixed52.originalTrialCore_linear",
+        "FCP.BFSSFixed52Independent.original_polynomial_trial_hasDerivAt_zero"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-A",
+          "role": "Frozen rows and the first derivative under component homogeneity",
+          "record": "PE-FIXED52-A"
+        },
+        {
+          "gate": "G1A",
+          "role": "Original paired gamma and theta algebra data",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean"
+        },
+        {
+          "gate": "Fixed52 source",
+          "role": "Literal polynomial definitions and normalization",
+          "receipt": "research/computational/python-first-20261124/bfss-physical-implication/README.md"
+        }
+      ],
+      "scope": "Homogeneity of the literal invariant factors and all three original-carrier core families, with the paired first derivative conditional on the seed and the two normalized differentiable profiles.",
+      "next_obligation": "Supply the literal Gaussian profile and seed anchor, then prove fixedness, weighted graph membership and the source interpretation of the fixed scalar ratio."
     }
   ]
 }
