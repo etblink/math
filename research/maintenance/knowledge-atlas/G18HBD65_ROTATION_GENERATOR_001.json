@@ -420,7 +420,7 @@
         }
       ],
       "scope": "Original reciprocal squared norm bounded by the regulated Hardy constant times original coreForm, at every positive regulator and on the contracted highest-spinor vector.",
-      "next_obligation": "PE-G18HBD68B is the pending reciprocal-mass compression. Core-energy compression and individual graph-limit binding follow.",
+      "next_obligation": "PE-G18HBD68B qualifies reciprocal-mass compression. PE-G18HBD68C stages core-energy compression and the smooth-column estimate.",
       "run_id": 47636106897,
       "job_id": 146039554261,
       "tested_commit": "f5b1d033e0364a28227e6a387d7b05b1d594aa7c",
@@ -444,9 +444,9 @@
     {
       "id": "PE-G18HBD68B",
       "title": "Scalar compression of the original reciprocal mass",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68A_R1_GREEN_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68B_R1_GREEN_G18HBD68C_CORE_ENERGY_COMPRESSION_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68BReciprocalMassCompression.lean",
         "lean/diagnostics/P3AuxHardyG18HBD68BReciprocalMassCompressionAudit.lean"
@@ -484,7 +484,77 @@
         }
       ],
       "scope": "Scalar compression of the original reciprocal norm for every positive regulator and all smooth intertwining column combinations.",
-      "next_obligation": "Apply scalar compression to original core energy and bind it to the individual charge norm before graph-limit closure."
+      "next_obligation": "PE-G18HBD68C applies the same scalar compression to the original core energy and gives the candidate individual smooth-column estimate.",
+      "run_id": 47652342694,
+      "job_id": 146091037751,
+      "tested_commit": "cb25b1646ff53d0842a1dffcf8ce952ddb875e91",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47652342694_artifact_15990023846.zip",
+          "sha256": "8c6a2cc3c71545c58142f5bc17363b2c84c5c68e59da9a6b0c115a4aff5af246",
+          "git_blob": "c6678c09be9c6f1947a4c25f94d3aa9b341c7211"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47652342694_artifact_15989729991.zip",
+          "sha256": "03e0be07d7753d6267ade8fe78b0637fb362fb500dda772ab1ab23ae5d819ec7",
+          "git_blob": "0c06ea7a069e1944c0770cd1f87f44e2faf62162"
+        }
+      ],
+      "source_blobs": [
+        "8d041f6afea382f9b999d84abad4beeb2b8100d4",
+        "92729ec0d206adf127c01bc36fc7d2ee56f45c06"
+      ]
+    },
+    {
+      "id": "PE-G18HBD68C",
+      "title": "Original core-energy compression and regulated Hardy on each smooth column",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68B_R1_GREEN_G18HBD68C_CORE_ENERGY_COMPRESSION_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68CCoreEnergyCompression.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD68CCoreEnergyCompressionAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD68C.pairedPlaneCoreAction_coreForm",
+        "FCP.BFSSP3AuxHardyG18HBD68C.pairedCoreForm_column",
+        "FCP.BFSSP3AuxHardyG18HBD68C.pairedSmoothColumn_regulatedHardy",
+        "FCP.BFSSP3AuxHardyG18HBD68CIndependent.original_invariant_column_regulatedHardy"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD19",
+          "role": "Original charge covariance",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD19PairedChargeCovariance.lean"
+        },
+        {
+          "gate": "G18HBD20",
+          "role": "Preservation of the original embedded pairing",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD20PairedPlaneL2Action.lean"
+        },
+        {
+          "gate": "G18HBD46",
+          "role": "Actual smooth-column half-turn covariance",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD46SmoothColumnTurns.lean"
+        },
+        {
+          "gate": "G18HBD67A",
+          "role": "Exact highest spinor and a nonzero coefficient",
+          "record": "PE-G18HBD67A"
+        },
+        {
+          "gate": "G18HBD68A",
+          "role": "Regulated Hardy estimate on the highest spinor",
+          "record": "PE-G18HBD68A"
+        },
+        {
+          "gate": "G18HBD68B",
+          "role": "Reciprocal mass equality and invariant squared-norm compression",
+          "record": "PE-G18HBD68B"
+        }
+      ],
+      "scope": "On each covariant smooth-core column, the original reciprocal norm at any positive regulator is controlled by the original normalized charge energy with the qualified Hardy constant.",
+      "next_obligation": "Apply to G18HBD58 smooth invariant-core approximants and transfer to the actual second-charge graph limits."
     }
   ]
 }
