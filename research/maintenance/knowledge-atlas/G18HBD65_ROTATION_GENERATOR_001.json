@@ -607,9 +607,9 @@
     {
       "id": "PE-G18HBD68D",
       "title": "Original regulated Hardy estimate on Haar-fixed second-charge graph limits",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68C_R2_GREEN_G18HBD68D_SECOND_CHARGE_HARDY_TRANSFER_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68D_R1_GREEN_G18HBD68E_WEIGHTED_RANGE_ENDPOINT_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68DSecondChargeHardyTransfer.lean",
         "lean/diagnostics/P3AuxHardyG18HBD68DSecondChargeHardyTransferAudit.lean"
@@ -647,7 +647,73 @@
         }
       ],
       "scope": "At every positive regulator on the Haar-fixed original Hamiltonian domain, bound the reciprocal mass of each original second-charge input by the same constant times its actual closed charge-output energy.",
-      "next_obligation": "Supply the individual estimate to RD1B and connect the aggregate inequality to the weighted range argument and exact trial."
+      "next_obligation": "PE-G18HBD68E supplies the aggregate bound and original physical reducing projection to the weighted range theorem.",
+      "run_id": 47675720026,
+      "job_id": 146164938430,
+      "tested_commit": "6c26635773ea28867ea0092f52357f0ed58956ed",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47675720026_artifact_16000770980.zip",
+          "sha256": "155e5f36d9c4caa60793dc4bc44b7ab496307c8f1b4b30109c47c629393f8dee",
+          "git_blob": "670847183936db8e33b1421c75bf49b0238e5f1a"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47675720026_artifact_16000552069.zip",
+          "sha256": "832b2aebda88c18a8452b150145bb58aa1201432c60ab8f4259c6a128e15e1a4",
+          "git_blob": "df86120720936377e74027c7a10d5083c1811549"
+        }
+      ],
+      "source_blobs": [
+        "e435dbecdf324324656919e2f97c798ef2b35188",
+        "784ef4cef9dd90e5df99e74bdc3fdf4eb269c823"
+      ]
+    },
+    {
+      "id": "PE-G18HBD68E",
+      "title": "Original weighted range endpoint for a normalized Haar-fixed trial",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/G18HBD68D_R1_GREEN_G18HBD68E_WEIGHTED_RANGE_ENDPOINT_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68EWeightedRangeEndpoint.lean",
+        "lean/diagnostics/P3AuxHardyG18HBD68EWeightedRangeEndpointAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSP3AuxHardyG18HBD68E.pairedPhysicalHaarProjection_properties",
+        "FCP.BFSSP3AuxHardyG18HBD68E.pairedPhysicalHaarProjection_reducesHamiltonian",
+        "FCP.BFSSP3AuxHardyG18HBD68E.pairedKernel_of_fixed_weighted_trial_of_aggregate",
+        "FCP.BFSSP3AuxHardyG18HBD68EIndependent.original_fixed_aggregate_regulatedHardy",
+        "FCP.BFSSP3AuxHardyG18HBD68EIndependent.original_kernel_of_fixed_weighted_trial"
+      ],
+      "prerequisites": [
+        {
+          "gate": "G18HBD33",
+          "role": "Original Haar projection and Hamiltonian graph reduction",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD33PairedRotationHaarProjection.lean"
+        },
+        {
+          "gate": "G18HBD35",
+          "role": "Original regulated Hardy constant",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD35RegulatedGraphLimit.lean"
+        },
+        {
+          "gate": "G18HBD68D",
+          "role": "Actual individual second-charge estimate on Haar-fixed Hamiltonian-domain vectors",
+          "record": "PE-G18HBD68D"
+        },
+        {
+          "gate": "RD1A",
+          "role": "Original projected weighted range theorem",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1AOriginalWeightedRange.lean"
+        },
+        {
+          "gate": "RD1B",
+          "role": "Original aggregate Hardy adapter",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSRD1BOriginalIndividualHardy.lean"
+        }
+      ],
+      "scope": "Conditional physical kernel-vector estimate for a normalized Haar-fixed trial with a weighted graph witness at a positive regulator.",
+      "next_obligation": "Construct the actual fixed trial and bind its verified weighted-form arithmetic to the original graph witness."
     }
   ]
 }
