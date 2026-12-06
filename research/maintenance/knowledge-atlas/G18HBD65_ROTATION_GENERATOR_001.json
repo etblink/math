@@ -961,9 +961,9 @@
     {
       "id": "PE-FIXED52-E",
       "title": "Original Yukawa coefficient and Gaussian trial nonvanishing",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_D_R1_GREEN_FIXED52_E_YUKAWA_ANCHOR_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_E_R1_GREEN_FIXED52_F_HILBERT_MASS_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaAnchor.lean",
         "lean/diagnostics/BFSSFixed52YukawaAnchorAudit.lean"
@@ -1004,7 +1004,69 @@
         }
       ],
       "scope": "Use the exact −84 packed readback to certify a nonzero original Yukawa action, radial first derivative, and Gaussian trial function.",
-      "next_obligation": "Bind the frozen Gaussian trial to the original weighted graph and Haar projection; establish Hilbert mass and the weighted energy and charge comparison."
+      "next_obligation": "PE-FIXED52-F establishes the continuous and square-integrable representative and positive mass for the exact trial.",
+      "run_id": 47691947434,
+      "job_id": 146216215762,
+      "tested_commit": "2c75b4a7eb9b63273b006088fef0403cefb8c20f",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47691947434_artifact_16005927731.zip",
+          "sha256": "b142178bf973d50945f027ed5772479b50c48a182d85b78dcf5d18144ffc743c",
+          "git_blob": "5eaefe01f4ea84a8ef257a3e5252d6c0fc51e97a"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47691947434_artifact_16006170598.zip",
+          "sha256": "c31b470ac572dd955f41806dd13808df91c7b5fae94dcbaa740988daf8b0b842",
+          "git_blob": "05172fcbc69a9eb7e5b4cd81bd26774ba9792e9e"
+        }
+      ],
+      "source_blobs": [
+        "aa80ba5ead54432da2fde30692b82b9c751c9641",
+        "b170c32750ec0c89a39c9ec6558e2c7273cff9b2"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-F",
+      "title": "Original Gaussian trial in the full Hilbert space with positive mass",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_E_R1_GREEN_FIXED52_F_HILBERT_MASS_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52HilbertMass.lean",
+        "lean/diagnostics/BFSSFixed52HilbertMassAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.gaussianProfile_continuous",
+        "FCP.BFSSFixed52.originalGaussianTrial_continuous",
+        "FCP.BFSSFixed52.originalGaussianTrial_memLp",
+        "FCP.BFSSFixed52Independent.original_fixed52_hilbert_representative",
+        "FCP.BFSSFixed52Independent.original_fixed52_hilbert_mass_pos",
+        "FCP.BFSSFixed52Independent.normalized_fixed52_hilbert_trial_norm"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-B",
+          "role": "Literal homogeneous polynomial cores",
+          "record": "PE-FIXED52-B"
+        },
+        {
+          "gate": "FIXED52-C",
+          "role": "Normalized sphere profiles and Gaussian decay",
+          "record": "PE-FIXED52-C"
+        },
+        {
+          "gate": "FIXED52-D",
+          "role": "Exact frozen seed in the original Fock carrier",
+          "record": "PE-FIXED52-D"
+        },
+        {
+          "gate": "FIXED52-E",
+          "role": "Nonvanishing of the literal Gaussian trial",
+          "record": "PE-FIXED52-E"
+        }
+      ],
+      "scope": "Certify continuity and square integrability, identify the exact Hilbert vector, and prove positive squared norm and unit normalization.",
+      "next_obligation": "Bind the normalized trial to the original physical weighted graph and Haar projection and prove the weighted energy and charge comparison."
     }
   ]
 }
