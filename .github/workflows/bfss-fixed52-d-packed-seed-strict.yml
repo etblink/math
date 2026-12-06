@@ -1,0 +1,233 @@
+name: BFSS FIXED52-D packed seed R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-d-packed-seed-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52d:
+    runs-on: ubuntu-latest
+    env:
+      FIXED52_D_PACKED_SEED_CONSUMER: lean/diagnostics/BFSSFixed52PackedSeedAudit.lean
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-d-packed-seed"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$(git rev-parse HEAD^)" = bae39ecfd3775b45c870b5d6c602fe30e11b1f1b
+            git diff --exit-code HEAD^ HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean' \
+              ':(exclude)lean/diagnostics/BFSSFixed52PackedSeedAudit.lean' \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean'
+            git diff --exit-code HEAD^ HEAD -- .github/workflows \
+              ':(exclude).github/workflows/bfss-fixed52-d-packed-seed-strict.yml'
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-d-packed-seed-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean'
+          audit = os.environ["FIXED52_D_PACKED_SEED_CONSUMER"]
+          data = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean'
+          expected = {
+              native: ('7ff9eee039928b0beb5bdbb6fb0c80eb86aff209', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedData', 'Mathlib.Algebra.BigOperators.Fin'], ['fixedSeed_occupationAnchor', 'fixedSeed_diagonalAnchor']),
+              audit: ('e8482c37e5f25ef42f780f40f09eecb01a182ae4', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedSeed', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedCarrier'], ['original_fixed52_seed_ne_zero']),
+              data: ('ea83d318f36e1a2f169169dffc7b5a6efcebda46', [], []),
+          }
+          for path, (pin, imports, roots) in expected.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+              text = Path(path).read_text()
+              assert re.findall(r"(?m)^import (\S+)$", text) == imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$", text) == roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b", text)
+          pins = {
+              'lean/OAI/MathematicalPhysics/BFSS/Core.lean': '9882359ced78b0a3bd7e2f057974bd0a031b3e60',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean': '2ccb0fbb6db99dd5884911aac3c7352f6fed82b4',
+              'research/computational/python-first-20261124/bfss-physical-implication/LITERAL_FIXED52_TRIAL_001.json': '1737fd8df46d561530ccc7b8cd3d7f3bc223148d',
+              'research/computational/python-first-20261124/bfss-seed-transport/source_seed_integer.npz': '91c57e1f3f1e856a51bbc11dbb5a01ee9099ecc0',
+          }
+          for path, pin in pins.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+          import ast, struct, zipfile
+          seed_path = 'research/computational/python-first-20261124/bfss-seed-transport/source_seed_integer.npz'
+          seed_metadata = json.loads(Path('research/computational/python-first-20261124/bfss-physical-implication/LITERAL_FIXED52_TRIAL_001.json').read_text())["seed"]
+          assert seed_metadata["path"] == seed_path
+          assert seed_metadata["blob"] == pins[seed_path]
+
+          def read_npy(z, name, dtype, code, shape):
+              raw = z.read(name + ".npy")
+              assert raw[:8] == b"\x93NUMPY\x01\x00"
+              size, = struct.unpack_from("<H", raw, 8)
+              header = ast.literal_eval(raw[10:10+size].decode("ascii"))
+              assert header == {"descr":dtype,"fortran_order":False,"shape":shape}
+              count = shape[0] if shape else 1
+              return struct.unpack(f"<{count}{code}",raw[10+size:])
+
+          with zipfile.ZipFile(seed_path) as z:
+              assert z.testzip() is None
+              masks = read_npy(z,"masks","<u4","I",(19136,))
+              real = read_npy(z,"real","<i2","h",(19136,))
+              imag = read_npy(z,"imag","<i2","h",(19136,))
+              norm_sq, = read_npy(z,"raw_norm2","<i8","q",())
+          assert all(c == 0 for c in imag)
+          assert all(a < b for a,b in zip(masks,masks[1:]))
+          assert all(0 <= m < 2**24 and -128 <= c < 128 and c != 0 for m,c in zip(masks,real,strict=True))
+          assert norm_sq == seed_metadata["norm_sq"] == sum(c*c for c in real) == 8072064
+
+          source = Path(data).read_text()
+          table = source.split("def seedBlocks : Array String := #[\n",1)[1].split("\n]",1)[0].splitlines()
+          assert len(table) == 256
+          decoded = []
+          for block,line in enumerate(table):
+              encoded = re.fullmatch(r'\s*"([0-9a-f]*)",?',line)[1]
+              assert len(encoded) % 6 == 0
+              for j in range(0,len(encoded),6):
+                  decoded.append(((block << 16) + int(encoded[j:j+4],16),int(encoded[j+4:j+6],16)-128))
+          assert decoded == list(zip(masks,real,strict=True))
+          print("FIXED52_D_FROZEN_SEED_MATCHES_ALL_19136_OCCUPATIONS")
+          assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean "$FIXED52_D_PACKED_SEED_CONSUMER" lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 3
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_FIXED52_D_PACKED_SEED_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-d-packed-seed"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-d-packed-seed"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedData \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedCarrier \
+            2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' BFSS_FIXED52_D_PACKED_SEED_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking FIXED52-D packed seed R1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-fixed52-d-packed-seed-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-fixed52-d-packed-seed/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native FIXED52-D packed seed R1 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-d-packed-seed"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_FIXED52_D_PACKED_SEED_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Check the independent consumer and qualify
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-d-packed-seed"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 150s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true "${FIXED52_D_PACKED_SEED_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-d-packed-seed"
+          expected = {
+              'native-source.log': ['FCP.BFSSFixed52.fixedSeed_occupationAnchor', 'FCP.BFSSFixed52.fixedSeed_diagonalAnchor'],
+              'strict-axioms.log': ['FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero'],
+          }
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_FIXED52_D_PACKED_SEED_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_FIXED52_D_PACKED_SEED_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_FIXED52_D_PACKED_SEED_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-d-packed-seed-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-fixed52-d-packed-seed/
+          if-no-files-found: warn
+          retention-days: 30

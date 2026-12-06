@@ -849,9 +849,9 @@
     {
       "id": "PE-FIXED52-C",
       "title": "Literal normalized Gaussian profiles and paired trial derivative",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_B_R1_GREEN_FIXED52_C_GAUSSIAN_PROFILE_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_C_R1_GREEN_FIXED52_D_PACKED_SEED_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean",
         "lean/diagnostics/BFSSFixed52GaussianProfileAudit.lean"
@@ -881,7 +881,62 @@
         }
       ],
       "scope": "At both frozen width pairs the literal normalized Gaussian profile has value one at zero, a zero ray derivative and the Gaussian tail bound. The assembled derivative uses an explicit Fock seed.",
-      "next_obligation": "Bind the packed seed and ordered H3 anchor, then establish fixedness, weighted graph membership and the original-form scalar ratio."
+      "next_obligation": "PE-FIXED52-D binds the exact packed seed and certifies a nonzero diagonal coefficient for later source transport.",
+      "run_id": 47688054593,
+      "job_id": 146204007193,
+      "tested_commit": "bae39ecfd3775b45c870b5d6c602fe30e11b1f1b",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47688054593_artifact_16003834859.zip",
+          "sha256": "2e44966fc0a014850097d22c9fb56c98578e5db70d0c58e62135f550ce9f1119",
+          "git_blob": "98ad4e15ea2101ba4201ad863857bb7266fd15cc"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47688054593_artifact_16004690184.zip",
+          "sha256": "e83ff889bf8dcd77199e77d6f682539bc323b443f2056905dd5e4b1c5b240a42",
+          "git_blob": "4a37ee0c2290f5242731b7ee51fc52134e06c1a2"
+        }
+      ],
+      "source_blobs": [
+        "aeeabef7f50128c70aa6c5267de01e3eed099c29",
+        "36eb94af4f6fdec3da6390f362e2b1fdaa6d30b5"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-D",
+      "title": "Frozen packed seed and nonzero diagonal coefficient",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_C_R1_GREEN_FIXED52_D_PACKED_SEED_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean",
+        "lean/diagnostics/BFSSFixed52PackedSeedAudit.lean",
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.fixedSeed_occupationAnchor",
+        "FCP.BFSSFixed52.fixedSeed_diagonalAnchor",
+        "FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-C",
+          "role": "Assembled derivative conditional on the original Fock seed",
+          "record": "PE-FIXED52-C"
+        },
+        {
+          "gate": "Packed carrier",
+          "role": "Original occupation isometry",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean"
+        },
+        {
+          "gate": "Frozen seed",
+          "role": "Exact packed occupation coefficients",
+          "source": "research/computational/python-first-20261124/bfss-seed-transport/source_seed_integer.npz"
+        }
+      ],
+      "scope": "Bind all frozen occupation coefficients, prove the original Fock seed is nonzero, and check the diagonal bilinear integer sum at output mask 41728.",
+      "next_obligation": "Identify the numerical gathers with the packed Majorana bilinear and transport the nonzero coefficient through the literal original Yukawa action."
     }
   ]
 }
