@@ -1,0 +1,204 @@
+name: BFSS G18HBD68B reciprocal mass compression R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-g18hbd68b-reciprocal-mass-compression-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  g18hbd68b:
+    runs-on: ubuntu-latest
+    env:
+      G18HBD68B_RECIPROCAL_MASS_COMPRESSION_CONSUMER: lean/diagnostics/P3AuxHardyG18HBD68BReciprocalMassCompressionAudit.lean
+    timeout-minutes: 100
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd68b-reciprocal-mass-compression"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$(git rev-parse HEAD^)" = f5b1d033e0364a28227e6a387d7b05b1d594aa7c
+            git diff --exit-code HEAD^ HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68BReciprocalMassCompression.lean' \
+              ':(exclude)lean/diagnostics/P3AuxHardyG18HBD68BReciprocalMassCompressionAudit.lean'
+            git diff --exit-code HEAD^ HEAD -- .github/workflows \
+              ':(exclude).github/workflows/bfss-g18hbd68b-reciprocal-mass-compression-strict.yml'
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-g18hbd68b-reciprocal-mass-compression-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68BReciprocalMassCompression.lean'
+          audit = os.environ["G18HBD68B_RECIPROCAL_MASS_COMPRESSION_CONSUMER"]
+          expected = {
+              native: ('8d041f6afea382f9b999d84abad4beeb2b8100d4', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD46SmoothColumnTurns', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD36RegulatedCoreCoefficients'], ['column_norm_sq_of_half_turns', 'pairedReciprocal_column_norm_sq']),
+              audit: ('92729ec0d206adf127c01bc36fc7d2ee56f45c06', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD68BReciprocalMassCompression', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD67AFourPlaneHighestSpinor'], ['original_highest_spinor_reciprocal_mass_sq']),
+          }
+          for path, (pin, imports, roots) in expected.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+              text = Path(path).read_text()
+              assert re.findall(r"(?m)^import (\S+)$", text) == imports
+              assert re.findall(r"(?m)^#print axioms (\S+)$", text) == roots
+              assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b", text)
+          pins = {
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD46SmoothColumnTurns.lean': 'e2dae9d9d022f70971cbc44c4a02db127825df1c',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD36RegulatedCoreCoefficients.lean': 'ef66256593f41969676735053a81de0b1a607283',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18BComplexStarCommutant.lean': '564e64447da4084df54091055db4f6bfc61f505d',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18CWeightedMomentCompression.lean': 'e692ec046deafc65c15b5e6938cccf0f126cd42c',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18DMomentIsometryCovariance.lean': 'e5864177380f053ea7c6c62f5f6d12cec4b6e048',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18FSpinRotation.lean': '25cae49247311d7c08a52c4ea2f96d3ea6b4ec7a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean': '56b0983a51366ca7029a00b237d1ef96b06500d4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean': '70d1ebf828977d687122c2b854188480eb09ced0',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD11PairedSmoothCoreAction.lean': '4f3bc1ebcca06e22078fb0ac5de88b067cb247e5',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD45OrbitalFiniteTurns.lean': '03a26f1cac39c278f741724b2f21f3cc334161fc',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD67AFourPlaneHighestSpinor.lean': '7a8e2aae26f635a633805935882dbfdd2d62ad42',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0B2AOriginalReciprocalFullL2BoundedAction.lean': 'e2a02b551486cfbc2a723f5b5ff0b282177c5e76',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxR0AOriginalRadialScalar.lean': 'a67f8740586588c6d4ee9c9148574c81c14d4937',
+              'lean/OAI/MathematicalPhysics/BFSS/Core.lean': '9882359ced78b0a3bd7e2f057974bd0a031b3e60',
+          }
+          for path, pin in pins.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+          assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68BReciprocalMassCompression.lean "$G18HBD68B_RECIPROCAL_MASS_COMPRESSION_CONSUMER" > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 2
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd68b-reciprocal-mass-compression"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd68b-reciprocal-mass-compression"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD46SmoothColumnTurns \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD36RegulatedCoreCoefficients \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD67AFourPlaneHighestSpinor \
+            2>&1 | tee "$E/dependencies.log"
+          printf '%s\n' BFSS_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking G18HBD68B reciprocal mass compression R1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-g18hbd68b-reciprocal-mass-compression-${{ github.sha }}-${{ github.run_attempt }}-dependencies
+          path: ${{ runner.temp }}/bfss-g18hbd68b-reciprocal-mass-compression/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native G18HBD68B reciprocal mass compression R1 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd68b-reciprocal-mass-compression"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD68BReciprocalMassCompression.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Check the independent consumer and qualify
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-g18hbd68b-reciprocal-mass-compression"
+          source "$HOME/.elan/env"
+          cd lean
+          sha256sum -c "$E/native-olean-sha256.txt"
+          timeout 150s lake env lean -DElab.async=false -DautoImplicit=false -DwarningAsError=true "${G18HBD68B_RECIPROCAL_MASS_COMPRESSION_CONSUMER#lean/}" 2>&1 | tee "$E/strict-axioms.log"
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-g18hbd68b-reciprocal-mass-compression"
+          expected = {
+              'native-source.log': ['FCP.BFSSP3AuxHardyG18HBD68B.column_norm_sq_of_half_turns', 'FCP.BFSSP3AuxHardyG18HBD68B.pairedReciprocal_column_norm_sq'],
+              'strict-axioms.log': ['FCP.BFSSP3AuxHardyG18HBD68BIndependent.original_highest_spinor_reciprocal_mass_sq'],
+          }
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_G18HBD68B_RECIPROCAL_MASS_COMPRESSION_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-g18hbd68b-reciprocal-mass-compression-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-g18hbd68b-reciprocal-mass-compression/
+          if-no-files-found: warn
+          retention-days: 30
