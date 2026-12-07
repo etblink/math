@@ -14,3 +14,7 @@ git rev-parse cab6a648457fbedfbb2451fd4b148323ec5a08ec:archive/ci-workflows/2026
 Compare the resulting blob ID to the catalogue. No force push, history rewrite, CI dispatch or automatic restoration. Neither tree is an active workflow directory on the proposed cleanup branch. The historical registry and receipts retain their original paths and claims. New current proof contracts must reference archived donors by immutable commit/path/blob, not require old workflow files in the checkout. No mathematical qualification changes. See [cleanup review](../../research/maintenance/PROVENANCE_GC_PILOT_2026_11_28.md).
 
 **Current disposition:** see [canonical adoption](../../research/maintenance/PROVENANCE_GC_ADOPTION_2026_11_28.md), which supersedes the historical pilot-only disposition.
+
+## December 7 — FPQ historical launchers
+
+The 23 FPQ proof-launcher definitions are retained byte-for-byte under [2026-12-07-fpq](2026-12-07-fpq/), with their original `.github/workflows/` paths, exact Git blobs, source candidates, run IDs and artifact SHA256s in the [FPQ evidence catalogue](../../research/formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json). The original source snapshot is [5ba3959](https://github.com/etblink/math/tree/5ba395965deedcea2a3c7c554fc03c134fba17ea). They are no longer active launchers in the consolidation candidate. Historical rerun contracts continue to refer to their original immutable candidate checkout; do not dispatch retention branches or mass-reactivate old workflows.

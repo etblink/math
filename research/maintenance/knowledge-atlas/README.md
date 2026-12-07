@@ -61,3 +61,7 @@ Extend declaration-level index from actual acceptance receipt bodies in all trac
 ## Relational navigation — adopted overlay (2026-11-28)
 
 [RSKA adoption](../RSKA_ADOPTION_2026_11_28.md) is the current operating decision; [pilot guide](../rska-pilot/README.md), [overlay](../rska-pilot/overlay.json), and [scoped refinements](../rska-pilot/refinements.json) are optional read-only views over the exact V7 baseline. The 517 inherited keys stay unchanged; five additional qualified historical declaration keys resolve through the refinement lookup. Proposed routes and candidate support are not proof implications; the original spin-plane historical recovery remains a separate indexing obligation. The previous pilot stop/no-merge disposition is historical. Native checkout verification outstanding; no mathematical qualification or freeze release.
+
+## FPQ cross-track supplement (RSKA V5)
+
+The [unified network extension](../rska-pilot/network-extension.json) now indexes 21 FPQ records: six scoped analytical/source/computational records plus 15 standalone strict gates and eight RED attempts, including every one of the 69 named roots. [FPQ-1T qualified boundary](../../formal-papers-qualification/FPQ1T_R1_GREEN_QUALIFICATION_2026_12_06.md) · [FPQ evidence catalogue](../../formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json). These are distinct from the original BFSS native-integrated qualification records; reuse toward Hopf persistence is conditional.

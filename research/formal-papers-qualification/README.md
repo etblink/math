@@ -1,6 +1,6 @@
 # FPQ — Formal Papers Qualification
 
-Date: 2026-12-06 Pacific. Owner-authorized isolated research branch from `main` at `209fbeb4930fd06426a9a1d3fec2af142042e7f0`. Status: **EXTERNAL_SOURCE_INSPECTED / NOT_NATIVE_QUALIFIED**. No new Lean theorem, no dependency adoption, no change to the active BFSS existence gate or physical claims. The truth-first charter and external-lemma rule in [AGENTS](../../AGENTS.md) control promotion.
+Date: 2026-12-06 Pacific. Owner-authorized isolated research branch from `main` at `209fbeb4930fd06426a9a1d3fec2af142042e7f0`. Status: **FPQ-1T GREEN_QUALIFIED — 69 standalone strict roots; consolidation review.** External sources remain inspected, not independently qualified; no external dependency adoption, no native BFSS module promotion or change to physical claims. The original date and branch below are the research inception. The truth-first charter and external-lemma rule in [AGENTS](../../AGENTS.md) control promotion.
 
 ## Source baseline and trust boundary
 
@@ -141,3 +141,7 @@ Next decision: execute FPQ-0A in a separate correctly provisioned external check
 - [FPQ-1S R2 qualification](FPQ1S_R2_GREEN_QUALIFICATION_2026_12_06.md): 63 strict roots; run 47775113549; independently rehashed archive and inspected receipt. Exact Clifford square and unit symmetric matrix involution.
 - [FPQ-1T R1 concrete gap](native-draft/FPQConcreteGap.lean) and [independent consumer](native-draft/FPQConcreteGapConsumer.lean): actual Euclidean realization is self-adjoint for symmetric coordinates and isometric for unit reference directions; input symmetry is inherited by Q via bijectivity of B; one polar frame yields a uniform positive gap across every unit direction and interpolation time. Core blob 92d5404604380bc3be8194dad51a27129c25ca60, consumer 9aa89c50d4bf01afa42563ee5b5b7ec8dce74386. [Runner](qualify_fpq1t_r1.mjs) blob 11856ed879591ac498b0356bd63f92ebc5ddcc0e; 63 donor + 6 new roots; static and validator checks passed, native pending.
 - [Consolidation boundary](FPQ_CONSOLIDATION_BOUNDARY_2026_12_06.md): qualified concrete uniform Gamma9 gap plus bounded release housekeeping; native BFSS import, physical transfer, spectral projection and Hopf bundle obligations separate. Main unchanged.
+
+## FPQ-1T R1 GREEN — mathematical release boundary
+
+[Run 47776638154 qualification](FPQ1T_R1_GREEN_QUALIFICATION_2026_12_06.md) closes the concrete uniform Gamma9 gap under the stated hypotheses. All 23 original evidence ZIPs have been independently rehashed locally, including 15 GREEN and eight RED attempts; all successful axiom reports match their receipts. [Evidence catalogue](FPQ_RELEASE_EVIDENCE_INDEX_20261207.json) records the exact archives and launcher blobs. [Consolidation boundary](FPQ_CONSOLIDATION_BOUNDARY_2026_12_06.md) freezes mathematical expansion. RSKA V5 indexes all roots with scope and RED history. Durable ZIP custody and native network verification are separate archival gate obligations.
