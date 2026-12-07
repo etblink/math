@@ -59,7 +59,51 @@ private theorem normalized_theta_plane_conjugation (i : SpaceIndex) (t : ℝ)
   intro a _
   rw [smul_comm]
 
-set_option maxHeartbeats 1000000 in
+/-- Algebraic transport of the ordered Yukawa family, before specializing any carrier. -/
+private theorem ordered_yukawa_transport {ι κ A : Type*} [Fintype ι] [Fintype κ]
+    [Ring A] [Algebra ℂ A] (C : A ≃ₐ[ℂ] A) (S : Matrix ι ι ℂ)
+    (G : κ → Matrix ι ι ℂ) (P Q : ι → A) (w : κ → ℂ) (j : κ)
+    (hP : ∀ b, C (P b) = ∑ a, S a b • P a)
+    (hQ : ∀ b, C (Q b) = ∑ a, S a b • Q a)
+    (hG : S * G j * S.transpose = ∑ k, w k • G k) :
+    C (Complex.I • orderedBilinear P Q (G j)) =
+      ∑ k, w k • (Complex.I • orderedBilinear P Q (G k)) := by
+  rw [complex_conjugation_smul C, orderedBilinear_conjugation C S (G j) P Q hP hQ,
+    hG, map_sum (orderedBilinear P Q), Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [map_smul (orderedBilinear P Q), smul_comm]
+
+/-- Convert the algebra automorphism and its coefficients in an arbitrary complex algebra. -/
+private theorem sandwich_of_complex_sum {ι A : Type*} [Fintype ι]
+    [Ring A] [StarMul A] [Algebra ℂ A] (U : unitary A) (K : A)
+    (w : ι → ℝ) (F : ι → A)
+    (h : (Unitary.conjStarAlgAut ℂ A U).toAlgEquiv K =
+      ∑ k, (w k : ℂ) • F k) :
+    (U : A) * K * star (U : A) = ∑ k, w k • F k := by
+  calc
+    _ = (Unitary.conjStarAlgAut ℂ A U).toAlgEquiv K := by
+      exact (Unitary.conjStarAlgAut_apply (S := ℂ) U K).symm
+    _ = ∑ k, (w k : ℂ) • F k := h
+    _ = _ := by simp only [Complex.coe_smul]
+
+/-- Source bridge: the cyclic color order and the normalization are literal. -/
+private theorem originalTrialK_ordered (M : AlgebraData 2) (a : TrialColor) (l : SpaceIndex) :
+    originalTrialK M a l =
+      Complex.I • orderedBilinear
+        (fun b : SpinIndex => (Real.sqrt 2 : ℝ) • M.theta b (a + 1 : TrialColor))
+        (fun b : SpinIndex => (Real.sqrt 2 : ℝ) • M.theta b (a + 2 : TrialColor))
+        (complexSourceGamma M l) := by
+  change Complex.I • (∑ b : SpinIndex, ∑ c : SpinIndex, (M.gamma l b c : ℂ) •
+      (((Real.sqrt 2 : ℝ) • M.theta b (a + 1 : TrialColor)) *
+        ((Real.sqrt 2 : ℝ) • M.theta c (a + 2 : TrialColor)))) =
+    Complex.I • (∑ bc : SpinIndex × SpinIndex, (M.gamma l bc.1 bc.2 : ℂ) •
+      (((Real.sqrt 2 : ℝ) • M.theta bc.1 (a + 1 : TrialColor)) *
+        ((Real.sqrt 2 : ℝ) • M.theta bc.2 (a + 2 : TrialColor))))
+  rw [Fintype.sum_prod_type]
+
+attribute [local irreducible] originalTrialK
+
 /-- The original ordered cyclic Yukawa coefficient transforms by the spatial rotation column. -/
 theorem original_yukawa_plane_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
     (a : TrialColor) (j : SpaceIndex) :
@@ -73,24 +117,20 @@ theorem original_yukawa_plane_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : �
   let P (b : SpinIndex) : Op := (Real.sqrt 2 : ℝ) • M.theta b (a + 1 : TrialColor)
   let Q (b : SpinIndex) : Op := (Real.sqrt 2 : ℝ) • M.theta b (a + 2 : TrialColor)
   have hk (l : SpaceIndex) : originalTrialK M a l =
-      Complex.I • orderedBilinear P Q (complexSourceGamma M l) := by
-    change Complex.I • (∑ b : SpinIndex, ∑ c : SpinIndex,
-        (M.gamma l b c : ℂ) • (P b * Q c)) =
-      Complex.I • (∑ bc : SpinIndex × SpinIndex, (M.gamma l bc.1 bc.2 : ℂ) • (P bc.1 * Q bc.2))
-    rw [Fintype.sum_prod_type]
-  have hb := orderedBilinear_conjugation C S (complexSourceGamma M j) P Q
-    (fun b => normalized_theta_plane_conjugation i t b (a + 1 : TrialColor))
-    (fun b => normalized_theta_plane_conjugation i t b (a + 2 : TrialColor))
-  change C (originalTrialK M a j) =
-    ∑ k : SpaceIndex, (realSpatialPlaneRotation i t k j : ℂ) • originalTrialK M a k
+      Complex.I • orderedBilinear P Q (complexSourceGamma M l) :=
+    originalTrialK_ordered M a l
   have hg : S * complexSourceGamma M j * S.transpose =
       ∑ k : SpaceIndex, (realSpatialPlaneRotation i t k j : ℂ) • complexSourceGamma M k :=
     gamma_plane_conjugation M i hi t j
-  simp only [hk, complex_conjugation_smul C, hb, hg]
-  rw [map_sum (orderedBilinear P Q), Finset.smul_sum]
-  apply Finset.sum_congr rfl
-  intro k _
-  rw [map_smul (orderedBilinear P Q), smul_comm]
+  have h := ordered_yukawa_transport C S (complexSourceGamma M) P Q
+    (fun k : SpaceIndex => (realSpatialPlaneRotation i t k j : ℂ)) j
+    (fun b => normalized_theta_plane_conjugation i t b (a + 1 : TrialColor))
+    (fun b => normalized_theta_plane_conjugation i t b (a + 2 : TrialColor)) hg
+  have hsource : C (originalTrialK M a j) =
+      ∑ k : SpaceIndex, (realSpatialPlaneRotation i t k j : ℂ) • originalTrialK M a k := by
+    simpa only [← hk] using h
+  exact sandwich_of_complex_sum U (originalTrialK M a j)
+    (fun k : SpaceIndex => realSpatialPlaneRotation i t k j) (originalTrialK M a) hsource
 
 private theorem restrict_conjugation {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     (U : V ≃L[ℂ] V) (K : V →L[ℂ] V) :
