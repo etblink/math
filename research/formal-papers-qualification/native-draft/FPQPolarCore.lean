@@ -8,6 +8,7 @@ import Mathlib.Tactic.NormNum
 /- FPQ-1F DRAFT: source-reviewed, NOT elaborated or qualified.
    Copy into an isolated pinned checkout for the proposed consumer test.
    No BFSS/PaperLib import. -/
+set_option autoImplicit false
 set_option warningAsError true
 open scoped InnerProductSpace InnerProduct
 
@@ -100,9 +101,8 @@ theorem orthogonal_sum_bound (L R : E →L[ℝ] F) {c d : ℝ}
   have hRs : ‖R v‖ ^ 2 ≤ d ^ 2 := (sq_le_sq₀ (norm_nonneg _) hd).2 hRv
   change ‖L v + R v‖ ≤ _
   apply (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).1
-  rw [norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero (horth v),
-    Real.sq_sqrt (add_nonneg (sq_nonneg c) (sq_nonneg d))]
-  exact add_le_add hLs hRs
+  rw [norm_add_sq_real, horth v, Real.sq_sqrt (add_nonneg (sq_nonneg c) (sq_nonneg d))]
+  linarith
 
 theorem polar_gap_constant : 16 * ((1 / 6 : ℝ) ^ 2 + (2 / 13 : ℝ) ^ 2) < 1 := by
   norm_num
