@@ -37,10 +37,8 @@ theorem realization_column (y : F) (i j : Fin 16) :
   rw [EuclideanSpace.basisFun_apply]
   change (Matrix.toLpLin 2 2 (matrixOf y) (EuclideanSpace.single j 1)) i = _
   rw [Matrix.toLpLin_apply]
-  change (matrixOf y *ᵥ fun k => (EuclideanSpace.single j (1 : ℝ)) k) i = _
-  simp only [Matrix.mulVec, dotProduct, PiLp.single_apply, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  rfl
+  change (matrixOf y *ᵥ Pi.single j (1 : ℝ)) i = _
+  exact congrFun (Matrix.mulVec_single_one (matrixOf y) j) i
 
 theorem normalized_column_sum (y : F) :
     ∑ j, ‖realization y (EuclideanSpace.basisFun (Fin 16) ℝ j)‖ ^ 2 = 16 * ‖y‖ ^ 2 := by
