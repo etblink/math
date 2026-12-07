@@ -20,22 +20,22 @@ theorem strict_quarter_at_one_seventh [FiniteDimensional ℝ E]
     (hb : ∀ u : E, ‖u‖ = 1 → m - δ ≤ ⟪u, B u⟫_ℝ)
     (hE : ‖Q.comp B - J.comp A‖ ≤ δ) :
     ‖Q - J‖ < 1 / 4 := by
-  obtain ⟨hbpos, habpos, hperp, htan⟩ := FPQPolarThreshold.threshold_ratios hm hδ he
+  obtain ⟨hbpos, habpos, hperp, htan⟩ := FPQPolarThreshold.threshold_ratios hm he
   have hL := (FPQRectangularNormConsumer.tangential_component_bound
     J Q A B habpos hJ hQ hA hB ha hb hE).trans htan
   have hR := (FPQRectangularNormConsumer.perpendicular_component_bound
     J Q A B hbpos hδ hJ hB hb hE).trans hperp
-  have h := FPQRectangularConsumer.rectangular_component_bound J Q hJ
-    (show (0 : ℝ) ≤ 2 / 13 by norm_num) (show (0 : ℝ) ≤ 1 / 6 by norm_num) hL hR
-  have hs : Real.sqrt ((2 / 13 : ℝ) ^ 2 + (1 / 6 : ℝ) ^ 2) < 1 / 4 := by
-    have hp := FPQPolarCore.polar_gap_constant
-    have hsq := Real.sq_sqrt (add_nonneg (sq_nonneg (2 / 13 : ℝ)) (sq_nonneg (1 / 6 : ℝ)))
-    by_contra! hn
-    have hh := (sq_le_sq₀ (show (0 : ℝ) ≤ 1 / 4 by norm_num)
-      (Real.sqrt_nonneg _)).2 hn
-    rw [hsq] at hh
-    norm_num at hp hh
-  exact h.trans_lt hs
+  have horth (v : E) :
+      ⟪((1 - J.comp J.adjoint).comp Q) v, (J.comp (J.adjoint.comp Q - 1)) v⟫_ℝ = 0 := by
+    rw [real_inner_comm]
+    exact FPQRectangular.components_orthogonal J Q
+      (J.isometry_iff_adjoint_comp_self.mp hJ) v
+  have h := FPQPolarConsumer.strict_quarter_of_components
+    ((1 - J.comp J.adjoint).comp Q) (J.comp (J.adjoint.comp Q - 1)) hR hL horth
+  have hsum : (1 - J.comp J.adjoint).comp Q + J.comp (J.adjoint.comp Q - 1) =
+      Q - J := (add_comm _ _).trans (FPQRectangular.components_sum J Q)
+  rw [hsum] at h
+  exact h
 
 #print axioms FPQPolarThresholdConsumer.strict_quarter_at_one_seventh
 end FPQPolarThresholdConsumer
