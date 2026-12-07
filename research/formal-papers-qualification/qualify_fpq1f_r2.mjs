@@ -1,0 +1,165 @@
+// FPQ-1F R2: isolated pinned Mathlib checkout, without unrelated project packages.
+// Usage: node research/formal-papers-qualification/qualify_fpq1f_r2.mjs --approved-sha <full HEAD> --evidence <absolute directory outside checkout> --mathlib <absolute provisioned checkout>
+// Run with --self-test for pure fixture checks (no Git or Lean).
+import {spawnSync} from 'node:child_process';
+import {mkdirSync,writeFileSync,readFileSync,existsSync,copyFileSync,statSync,mkdtempSync,realpathSync} from 'node:fs';
+import {join,resolve,relative,isAbsolute,dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+function requireOk(x,m){if(!x)throw new Error(m)}
+function validateReports(log,expected){
+  requireOk(!/\b(?:sorryAx|unsolved goals|unknown identifier)\b|(?:^|\n)[^\n]*\b(?:warning|error)(?:\([^)]*\))?:/i.test(log),"forbidden diagnostic");
+  const re=/'([^'\r\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)/g;
+  const found=new Map();
+  for(const m of log.matchAll(re)){
+    requireOk(expected.includes(m[1]),"unexpected root: "+m[1]);
+    requireOk(!found.has(m[1]),"duplicate root: "+m[1]);
+    const ax=(m[2]??"").split(",").map(s=>s.trim()).filter(Boolean);
+    requireOk(ax.every(a=>["propext","Classical.choice","Quot.sound"].includes(a)),"forbidden axiom");
+    found.set(m[1],ax);
+  }
+  requireOk(found.size===expected.length,"missing report");
+  return Object.fromEntries(found);
+}
+function sourceCheck(src,expected,imports){
+  const clean=src.replace(/\/-[\s\S]*?-\//g,"").replace(/--[^\n]*/g,"");
+  requireOk(!/\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide)\b/.test(clean),"forbidden source token");
+  requireOk(JSON.stringify([...clean.matchAll(/^import (\S+)$/gm)].map(m=>m[1]))===JSON.stringify(imports),"import drift");
+  requireOk(JSON.stringify([...clean.matchAll(/^#print axioms (\S+)$/gm)].map(m=>m[1]))===JSON.stringify(expected),"root drift");
+  for(const s of ["set_option autoImplicit false","set_option warningAsError true"])requireOk(clean.includes(s),"missing option "+s);
+}
+function selfTest(){
+  const r=["A.x","A.y"], good="'A.x' depends on axioms: [propext,\n Classical.choice, Quot.sound]\n'A.y' does not depend on any axioms";
+  requireOk(Object.keys(validateReports(good,r)).length===2,"allowed reports");
+  requireOk(Object.keys(validateReports("'A.x' depends on axioms: [propext]\n'A.y' depends on axioms: []",r)).length===2,"subset");
+  let rejected=0;
+  for(const log of [good.replace("Quot.sound","sorryAx"),good.replace("Quot.sound","Custom.ax"),good.split("\n'A.y'")[0],good+"\n'A.x' does not depend on any axioms",good+"\n'A.z' does not depend on any axioms",good+"\nfoo.lean:3:2: warning: unused argument",good+"\nfoo.lean:3:2: error: failed",good.replace("'A.y'","'A.z'")]){
+    try{validateReports(log,r)}catch{rejected++}
+  }
+  requireOk(rejected===8,"negative report controls");
+  const src="import Mathlib.X\n/- axiom in comment -/\nset_option autoImplicit false\nset_option warningAsError true\n#print axioms A.x\n";
+  sourceCheck(src,["A.x"],["Mathlib.X"]);
+  let sr=0;
+  for(const s of [src+"axiom fake : False",src.replace("Mathlib.X","PaperLib.X"),src.replace("A.x","A.y"),src.replace("autoImplicit false","autoImplicit true")]){
+    try{sourceCheck(s,["A.x"],["Mathlib.X"])}catch{sr++}
+  }
+  requireOk(sr===4,"negative source controls");
+  return {positive:3,negative:12};
+}
+const roots={"core":["FPQPolarCore.sylvester_pair_bound","FPQPolarCore.sylvester_lower_bound","FPQPolarCore.orthogonal_sum_bound","FPQPolarCore.polar_gap_constant"],"consumer":["FPQPolarConsumer.sylvester_kernel_trivial","FPQPolarConsumer.strict_quarter_of_components"]};
+const imports=["Mathlib.Analysis.InnerProductSpace.Adjoint","Mathlib.Analysis.Normed.Module.FiniteDimension","Mathlib.Topology.Order.Compact","Mathlib.Tactic.Linarith","Mathlib.Tactic.Ring","Mathlib.Tactic.NormNum"];
+const p='research/formal-papers-qualification/';
+const pins={
+ 'lean/lean-toolchain':'ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5',
+ 'lean/lake-manifest.json':'67d01d2717d0aaff59fb8814bb53581b961f42b4',
+ [p+'native-draft/FPQPolarCore.lean']:'81355961c6a52e9ce26843a5425d17d251f717d3',
+ [p+'native-draft/FPQPolarConsumer.lean']:'a3e354e9b58a3183f60dd290baa659bdeb7ae191',
+ [p+'fpq1e_rectangular_polar_replay.mjs']:'6444afb84f92baec6a811f9409583d94002c73bb',
+ [p+'fpq1f_sylvester_pair_replay.mjs']:'48bbce56120392ab2d1d553129f826e5aed2e7ab'
+};
+const baseline='209fbeb4930fd06426a9a1d3fec2af142042e7f0';
+const reviewed='7f9b96dca024e8a2e263dbeac1b7b61720216a16';
+const argv=process.argv.slice(2);
+if(argv.length===1&&argv[0]==='--self-test'){console.log(JSON.stringify(selfTest()));process.exit(0)}
+requireOk(argv.length===6&&argv[0]==='--approved-sha'&&argv[2]==='--evidence'&&argv[4]==='--mathlib'&&isAbsolute(argv[5])&&/^[0-9a-f]{40}$/.test(argv[1])&&isAbsolute(argv[3]),'exact approved SHA and absolute evidence path required');
+const approved=argv[1];
+function git(args,cwd=process.cwd()){
+ const r=spawnSync('git',args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024});
+ requireOk(r.status===0,'git '+args.join(' ')+': '+r.stderr);
+ return r.stdout.trim();
+}
+const root=realpathSync(git(['rev-parse','--show-toplevel']));
+const evidence=resolve(argv[3]);
+requireOk(relative(root,evidence).startsWith('../'),'evidence must be outside repository');
+requireOk(!existsSync(evidence),'evidence directory must not already exist');
+mkdirSync(evidence,{recursive:true});
+const receipt={approved,baseline,reviewed,status:'RED_OR_INCOMPLETE',steps:[]};
+const save=()=>writeFileSync(join(evidence,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');
+save();
+function stage(name,command,args,cwd,timeout=180000){
+ const started=Date.now();
+ const r=spawnSync(command,args,{cwd,encoding:'utf8',timeout,maxBuffer:32*1024*1024});
+ const log=(r.stdout??'')+(r.stderr??'');
+ writeFileSync(join(evidence,name+'.log'),log);
+ receipt.steps.push({name,command,args,cwd,exit:r.status,signal:r.signal,error:r.error?.message??null,elapsed_ms:Date.now()-started});save();
+ requireOk(r.status===0&&!r.error,'failed '+name+'; inspect evidence');
+ return log;
+}
+function sha256(file){return createHash('sha256').update(readFileSync(file)).digest('hex')}
+try {
+ requireOk(git(['rev-parse','HEAD'],root)===approved,'approved checkout mismatch');
+ requireOk(!git(['status','--porcelain','--untracked-files=no'],root),'tracked changes present');
+ git(['merge-base','--is-ancestor',reviewed,approved],root);
+ const changed=git(['diff','--name-only',baseline,approved],root).split('\n').filter(Boolean);
+ requireOk(changed.length>0&&changed.every(f=>f.startsWith(p)||f==='.github/workflows/fpq-1f-r1-isolated-polar-core-strict.yml'),'scope drift outside FPQ');
+ for(const [file,pin] of Object.entries(pins)){
+   requireOk(git(['hash-object','--no-filters',file],root)===pin,'blob drift: '+file);
+   requireOk(git(['rev-parse',approved+':'+file],root)===pin,'commit blob drift: '+file);
+ }
+ const core=join(root,p,'native-draft/FPQPolarCore.lean'),consumer=join(root,p,'native-draft/FPQPolarConsumer.lean');
+ sourceCheck(readFileSync(core,'utf8'),roots.core,imports);
+ sourceCheck(readFileSync(consumer,'utf8'),roots.consumer,['FPQPolarCore']);
+ receipt.static={pins,changed,fixtures:selfTest()};save();
+ requireOk(readFileSync(join(root,'lean/lean-toolchain'),'utf8').trim()==='leanprover/lean4:v4.34.1','toolchain drift');
+ const packages=JSON.parse(readFileSync(join(root,'lean/lake-manifest.json'),'utf8')).packages;
+ requireOk(packages.find(x=>x.name==='mathlib')?.rev==='d13f23b723b8a846827a245b89c10fc7d3f11612','Mathlib pin drift');
+ const leanDir=realpathSync(argv[5]);
+ requireOk(relative(root,leanDir).startsWith('../'),'Mathlib checkout must be outside research checkout');
+ const mathlibPin='d13f23b723b8a846827a245b89c10fc7d3f11612';
+ requireOk(git(['rev-parse','HEAD'],leanDir)===mathlibPin,'Mathlib checkout revision');
+ requireOk(git(['hash-object','--no-filters','lake-manifest.json'],leanDir)==='de612f43de68d2b64dc65f74fc9b37d1f9d20898','Mathlib manifest drift');
+ requireOk(git(['hash-object','--no-filters','lean-toolchain'],leanDir)===pins['lean/lean-toolchain'],'Mathlib toolchain drift');
+ const mathlibPackages=JSON.parse(readFileSync(join(leanDir,'lake-manifest.json'),'utf8')).packages;
+ requireOk(mathlibPackages.length===8&&new Set(mathlibPackages.map(x=>x.name)).size===8,'Mathlib closure size');
+ for(const pkg of mathlibPackages){
+   const canonical=packages.find(x=>x.name===pkg.name);
+   requireOk(canonical?.rev===pkg.rev&&canonical.type===pkg.type,'closure pin differs from canonical: '+pkg.name);
+ }
+ receipt.mathlib={revision:mathlibPin,manifest:'de612f43de68d2b64dc65f74fc9b37d1f9d20898',closure:mathlibPackages.map(x=>x.name)};save();
+ function verifyPackages(){
+   requireOk(git(['rev-parse','HEAD'],leanDir)===mathlibPin,'Mathlib HEAD drift');
+   requireOk(!git(['status','--porcelain','--untracked-files=no'],leanDir),'tracked Mathlib drift');
+   const out={mathlib:mathlibPin};
+   for(const pkg of mathlibPackages){
+     requireOk(pkg.type==='git'&&/^[0-9a-f]{40}$/.test(pkg.rev),'unrecognized package pin '+pkg.name);
+     const name=pkg.name.replace(/^«|»$/g,'');
+     const dir=join(leanDir,'.lake/packages',name);
+     requireOk(existsSync(dir),'dependency not provisioned: '+name);
+     const rev=git(['rev-parse','HEAD'],dir);
+     requireOk(rev===pkg.rev,'dependency drift: '+name);
+     requireOk(!git(['status','--porcelain','--untracked-files=no'],dir),'tracked dependency drift: '+name);
+     out[name]=rev;
+   }
+   return out;
+ }
+ // Local provisioning is intentionally separate. No network fetch, lock rewrite, or package update in this runner.
+ receipt.dependencies=verifyPackages();save();
+ const version=stage('lean-version','lake',['env','lean','--version'],leanDir,60000);
+ requireOk(/Lean \(version 4\.34\.1(?:,|\))/.test(version),'Lean version mismatch');
+ const e=JSON.parse(stage('rectangular-control','node',[join(root,p,'fpq1e_rectangular_polar_replay.mjs')],root));
+ requireOk(e.positive_checks===10&&e.negative_controls===1&&e.exact===true,'rectangular control failure');
+ const f=JSON.parse(stage('sylvester-control','node',[join(root,p,'fpq1f_sylvester_pair_replay.mjs')],root));
+ requireOk(f.positive_checks===8&&f.negative_controls===2&&f.exact===true,'Sylvester control failure');
+ const temp=mkdtempSync(join(tmpdir(),'fpq1f-'));
+ for(const src of [core,consumer])copyFileSync(src,join(temp,src.split('/').pop()));
+ const olean=join(temp,'FPQPolarCore.olean');
+ const opts=['-R',temp,'-DElab.async=false','-DautoImplicit=false','-DwarningAsError=true'];
+ // Lake constructs its own search path; prepend the isolated module directory inside lake env.
+ const shell='export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"; shift; exec lean "$@"';
+ function compile(name,args){return stage(name,'lake',['env','bash','-c',shell,'fpq',temp,...opts,...args],leanDir,180000)}
+ const coreLog=compile('native',['-o',olean,join(temp,'FPQPolarCore.lean')]);
+ requireOk(existsSync(olean)&&statSync(olean).size>0,'missing native olean');
+ const oleanHash=sha256(olean);
+ receipt.native=validateReports(coreLog,roots.core);receipt.native_olean_sha256=oleanHash;save();
+ const consumerLog=compile('consumer',['-o',join(temp,'FPQPolarConsumer.olean'),join(temp,'FPQPolarConsumer.lean')]);
+ requireOk(existsSync(join(temp,'FPQPolarConsumer.olean'))&&statSync(join(temp,'FPQPolarConsumer.olean')).size>0,'missing consumer olean');
+ requireOk(sha256(olean)===oleanHash,'consumer changed core artifact');
+ receipt.consumer=validateReports(consumerLog,roots.consumer);save();
+ verifyPackages();
+ requireOk(!git(['status','--porcelain','--untracked-files=no'],root),'tracked checkout changed');
+ requireOk(git(['rev-parse','HEAD'],root)===approved,'HEAD changed during replay');
+ receipt.status='NATIVE_STRICT_REPLAY_PASS';save();
+ console.log('FPQ_1F_R2_NATIVE_SOURCE_INDEPENDENT_STRICT_GREEN');
+} catch(e) {
+ receipt.error=String(e);save();console.error(receipt.error);process.exitCode=1;
+}
