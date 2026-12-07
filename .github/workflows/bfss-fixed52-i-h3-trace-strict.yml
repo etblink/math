@@ -1,4 +1,4 @@
-name: BFSS FIXED52-I H3 trace R1 strict
+name: BFSS FIXED52-I H3 trace R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: exact launcher parent and only two new Lean files since H R3.
-            test "$(git rev-parse HEAD^)" = 4b9d9477f00c0b7527baeda4a76e8b1b4b375ad8
+            # R2: exact launcher parent, only native proof repair since I R1.
+            test "$(git rev-parse HEAD^)" = 725bf1fa39cdb5f06897819451c49835df742ba2
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 54a7537864d3b48927eb74566ad332dc5896e7d2 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Trace.lean'
             git diff --exit-code c73f0b74dcf0f27e30a9ba0d04930e4eaa66de63 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Trace.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52H3TraceAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Trace.lean'
           audit = os.environ["FIXED52_I_H3_TRACE_CONSUMER"]
           expected = {
-              native: ('06fb7805c0db4e554d955a3fcc571ffcab6f3235', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SpatialScalars', 'Batteries.Tactic.OpenPrivate'], ['h3ProjectedTrace_spatial_transport', 'orderedH3Tensor_trace_formula']),
+              native: ('e3a65194f5efe255ed54fe02ead5527aeef665f3', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SpatialScalars', 'Batteries.Tactic.OpenPrivate'], ['h3ProjectedTrace_spatial_transport', 'orderedH3Tensor_trace_formula']),
               audit: ('88efa7c87476e2ff61382ae4323f181d65c6a741', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52H3Trace', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD8OrbitalPlaneIsometry'], ['original_h3_trace_plane_covariance', 'original_h3_tensor_trace_expansion']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -130,7 +132,7 @@ jobs:
             2>&1 | tee "$E/dependencies.log"
           printf '%s\n' BFSS_FIXED52_I_H3_TRACE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-I H3 trace R1
+      - name: Save dependency evidence before checking FIXED52-I H3 trace R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -139,7 +141,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-I H3 trace R1 source
+      - name: Compile the exact native FIXED52-I H3 trace R2 source
         shell: bash
         timeout-minutes: 4
         run: |
