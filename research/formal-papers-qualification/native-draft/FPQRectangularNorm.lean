@@ -66,8 +66,7 @@ theorem coercive_right_factor_bound [CompleteSpace E] [CompleteSpace F]
     ‖D.adjoint y‖ * b = b * ‖D.adjoint y‖ := mul_comm _ _
     _ ≤ ‖B (D.adjoint y)‖ := coercive_vector_lower B hb _
     _ = ‖(D.comp B).adjoint y‖ := by
-      rw [ContinuousLinearMap.adjoint_comp, hB]
-      rfl
+      simp only [ContinuousLinearMap.adjoint_comp, hB, ContinuousLinearMap.comp_apply]
     _ ≤ δ := by
       have h := (D.comp B).adjoint.le_of_opNorm_le (hnDB.trans_le hDB) y
       simpa [hy] using h
