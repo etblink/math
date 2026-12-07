@@ -60,3 +60,8 @@ Next decision: execute FPQ-0A in a separate correctly provisioned external check
 
 - [FPQ-1E conditioning and orthogonal polar error](FPQ1E_ORTHOGONAL_POLAR_ERROR_AND_CONDITIONING_AUDIT_2026_12_06.md): reread ART v0.2/v0.3 bounded compression and full-time fixed-state conditioning; separate inherited transfer premises. Improved sufficient relative polar error from m/10 to m/7, entry error m/336. [Exact noncommuting replay](fpq1e_rectangular_polar_replay.mjs): 10 positive checks, one rank-loss negative control. No native promotion.
 - Next decision: review isolated finite-dimensional polar and gap consumer contract; no CI staging or dependency changes without reviewed authorization. FPQ-0A native audit remains blocked.
+
+## FPQ-1F continuation — native polar core draft
+
+- [FPQ-1F candidate contract](FPQ1F_NATIVE_POLAR_CORE_CANDIDATE_CONTRACT_2026_12_06.md): integral-free Sylvester coercivity via a maximizing singular pair; source-reviewed exact pinned Mathlib declarations, four [draft core](native-draft/FPQPolarCore.lean) roots and two [independent draft consumer](native-draft/FPQPolarConsumer.lean) roots. [Exact replay](fpq1f_sylvester_pair_replay.mjs): 8 positive assertions and two negative controls. No Lean/Lake available; no elaboration, qualification or CI.
+- Next: reviewed isolated native execution of this narrow candidate, then the factorization/rectangular estimate adapter and spin gap consumer. FPQ-2 reserved for unbounded-operator donors; external FPQ-0A remains outstanding. Canonical main and active BFSS existence route unchanged.
