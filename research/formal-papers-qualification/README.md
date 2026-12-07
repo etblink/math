@@ -41,3 +41,11 @@ Additional search hits not fully inspected: RepresentationTheory/Spin/PureSpinor
 FPQ-0: pinned separate checkout and exact declaration axiom receipts (pending); use minimal imports, compare Mathlib/TauCeti APIs, no blanket import. FPQ-1: exact coordinate convention and original carrier crosswalk; all four real/complex/quaternionic/octonionic cases retained. FPQ-2: original unbounded operator domain comparison; no claim of kernel existence. FPQ-3: Majorana parity and gauge invariants; not arbitrary state tomography. FPQ-4: isolate unconditional arithmetic deductions from conditional homotopy premise; independent proof/source verification of obstruction before promotion. In every case preserve failed attempts, hypotheses, non-vacuity and negative controls. No CI activation or native candidate staging without separate reviewed contract.
 
 Current status: source review only; no independent Lean build or #print axioms execution. This record is an intake and not a theorem atlas.
+
+## Continuation checkpoints (December 6 Pacific)
+
+- [FPQ-0A audit and compatibility](FPQ0A_AXIOM_AUDIT_AND_COMPATIBILITY_2026_12_06.md): source audit, explicit old TauCeti API gap, native replay environment blocker; [strict receipt runner](fpq0_axiom_audit.mjs), 10/10 parser fixtures, 23 staged declaration roots including two negative controls. No native axiom receipts.
+- [FPQ-1 convention and parity](FPQ1_SOURCE_CONVENTION_AND_PARITY_2026_12_06.md): corrected orthogonal convention; [exact basis replay](fpq1_basis_convention_replay.js); no source-carrier native equivalence.
+- [FPQ-1B all-fiber clutching](FPQ1B_ALL_FIBER_CLUTCHING_2026_12_06.md): two explicit smooth charts for all four normed division-algebra cases; unit absolute Euler obstruction for r>=2, nontrivial real line bundle for r=1, explicit octonionic simultaneous-right-multiplication negative control. Classical analytical derivation, not native qualification. Connects FPQ-H1/H2 to HPC-EXOTIC-02 and ART local frame transitions; do not promote to a physical persistence result.
+
+Next decision: execute FPQ-0A in a separate correctly provisioned external checkout when authorized; prioritize donor-independent original-carrier chart and witness adapters over blanket dependency adoption. No active physical-existence gate displaced.
