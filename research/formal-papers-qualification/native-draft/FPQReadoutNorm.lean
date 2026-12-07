@@ -47,8 +47,7 @@ theorem realization_norm_le_four
   intro y
   apply opNorm_le_of_basis_sum e (R y) (mul_nonneg (by norm_num) (norm_nonneg _))
   rw [hHS]
-  ring_nf
-  rfl
+  nlinarith
 
 /-- Evaluation at a unit vector followed by the realization has norm at most four. -/
 theorem readout_norm_le_four
