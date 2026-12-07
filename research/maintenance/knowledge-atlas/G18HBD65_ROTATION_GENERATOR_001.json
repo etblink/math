@@ -1090,9 +1090,9 @@
     {
       "id": "PE-FIXED52-G",
       "title": "Original spatial scalar invariance and reduction of Haar fixedness",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "GREEN_QUALIFIED",
       "candidate_revision": "R1",
-      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_F_R1_GREEN_FIXED52_G_SPATIAL_SCALARS_CONTRACT_2026_12_06.md",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_G_R1_GREEN_FIXED52_H_YUKAWA_COVARIANCE_CONTRACT_2026_12_06.md",
       "source_paths": [
         "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SpatialScalars.lean",
         "lean/diagnostics/BFSSFixed52SpatialScalarsAudit.lean"
@@ -1134,7 +1134,80 @@
         }
       ],
       "scope": "Prove spatial invariance for the scalar factors and derive the exact Haar fixed identity conditional on the frozen row cores at the generating star planes.",
-      "next_obligation": "Establish the required pointwise Fock-core covariance, including the frozen seed and ordered polynomial cores; bind the trial to the physical weighted graph."
+      "next_obligation": "PE-FIXED52-H connects the original conjugation identities to the Yukawa coefficient and the S and Phi families.",
+      "run_id": 47696858801,
+      "job_id": 146231709749,
+      "tested_commit": "1d55fbb7db78af13dff1c95497c8ce288edd4c72",
+      "artifacts": [
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47696858801_artifact_16008298315.zip",
+          "sha256": "d37ca70333e571a4563df768dc89fad77c97453781920244cb860670b6cfebbc",
+          "git_blob": "162dee8a57ea9b47ac75db099acb549d784e5580"
+        },
+        {
+          "path": "research/maintenance/artifact-audit/originals/run_47696858801_artifact_16007749966.zip",
+          "sha256": "9d90d97fbdd57da551cdb9f173a8ea4d16d359946725d24518c011f45cd9c7a9",
+          "git_blob": "5e9fe5b6793d23e1fb865be82a35f2de6f97496c"
+        }
+      ],
+      "source_blobs": [
+        "f96975ec1630d41ed3d8fc325705f3bd549b7f60",
+        "63f4829d514dc32bcf5024d398da8aa5152adcd4"
+      ]
+    },
+    {
+      "id": "PE-FIXED52-H",
+      "title": "Original spatial Yukawa conjugation and S and Phi core covariance",
+      "status": "CANDIDATE_PENDING_CI",
+      "candidate_revision": "R1",
+      "evidence_record": "research/computational/python-first-20261124/bfss-physical-implication/FIXED52_G_R1_GREEN_FIXED52_H_YUKAWA_COVARIANCE_CONTRACT_2026_12_06.md",
+      "source_paths": [
+        "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaCovariance.lean",
+        "lean/diagnostics/BFSSFixed52YukawaCovarianceAudit.lean"
+      ],
+      "named_roots": [
+        "FCP.BFSSFixed52.orderedBilinear_conjugation",
+        "FCP.BFSSFixed52.colorEntry_spatial_transport",
+        "FCP.BFSSFixed52.coreY_spatial_transport",
+        "FCP.BFSSFixed52.phi_spatial_transport",
+        "FCP.BFSSFixed52.lowFamilies_spatial_transport",
+        "FCP.BFSSFixed52Independent.original_yukawa_plane_covariance",
+        "FCP.BFSSFixed52Independent.original_fixed52_low_cores_plane_covariance"
+      ],
+      "prerequisites": [
+        {
+          "gate": "FIXED52-B",
+          "role": "Literal operator families and ordered cyclic Yukawa coefficient",
+          "record": "PE-FIXED52-B"
+        },
+        {
+          "gate": "FIXED52-D",
+          "role": "Frozen original Fock seed",
+          "record": "PE-FIXED52-D"
+        },
+        {
+          "gate": "FIXED52-G",
+          "role": "Spatial right-multiplication convention and invariant scalars",
+          "record": "PE-FIXED52-G"
+        },
+        {
+          "gate": "G18HBD4",
+          "role": "Original paired Majorana column under conjugation",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean"
+        },
+        {
+          "gate": "G18HBD5",
+          "role": "Original source gamma intertwining",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean"
+        },
+        {
+          "gate": "G18HBD8",
+          "role": "Original spatial argument on each generating plane",
+          "source": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean"
+        }
+      ],
+      "scope": "Prove the finite covariance of the original Yukawa coefficient and transport the S and Phi families conditional on seed fixedness.",
+      "next_obligation": "Transport the ordered H3 core and certify fixedness of the exact frozen seed on the generating planes for the Haar reduction."
     }
   ]
 }
