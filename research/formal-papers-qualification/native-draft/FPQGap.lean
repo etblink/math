@@ -40,7 +40,8 @@ theorem eigenvalue_abs_lower (S : V →L[ℝ] V) {g μ : ℝ}
     (hv : v ≠ 0) (he : S v = μ • v) : g ≤ |μ| := by
   have hh := h v
   rw [he, norm_smul, Real.norm_eq_abs] at hh
-  exact (mul_le_mul_right₀ (norm_pos_iff.mpr hv)).mp hh
+  by_contra! hbad
+  exact (not_lt_of_ge hh) (mul_lt_mul_of_pos_right hbad (norm_pos_iff.mpr hv))
 
 #print axioms FPQGap.vector_lower_of_isometric_reference
 #print axioms FPQGap.interpolation_vector_lower
