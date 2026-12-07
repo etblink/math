@@ -29,8 +29,8 @@ theorem sylvester_residual (J Q : E →L[ℝ] F) (A B : E →L[ℝ] E)
   rw [hAdj]
   apply ContinuousLinearMap.ext
   intro x
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.one_apply, map_sub, hJx, hQx]
+  simp only [add_apply, sub_apply,
+    ContinuousLinearMap.comp_apply, one_apply_eq_self, map_sub, hJx, hQx]
   abel
 
 /-- Normal residual, not requiring self-adjointness of either factor. -/
@@ -43,8 +43,8 @@ theorem perpendicular_residual (J Q : E →L[ℝ] F) (A B : E →L[ℝ] E)
     exact h
   apply ContinuousLinearMap.ext
   intro x
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.one_apply, map_sub, hJx]
+  simp only [sub_apply, ContinuousLinearMap.comp_apply,
+    one_apply_eq_self, map_sub, hJx]
   abel
 
 /-- Orthogonality of the two components of the frame perturbation. -/
@@ -61,8 +61,8 @@ theorem components_sum (J Q : E →L[ℝ] F) :
     J.comp (J.adjoint.comp Q - 1) + (1 - J.comp J.adjoint).comp Q = Q - J := by
   apply ContinuousLinearMap.ext
   intro x
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.one_apply, map_sub]
+  simp only [add_apply, sub_apply,
+    ContinuousLinearMap.comp_apply, one_apply_eq_self, map_sub]
   abel
 
 #print axioms FPQRectangular.sylvester_residual
