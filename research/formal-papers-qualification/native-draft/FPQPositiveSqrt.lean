@@ -22,7 +22,7 @@ theorem diagonal_apply_basis {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ E) (d : ι → ℝ) (i : ι) :
     (∑ j, d j • rankOne ℝ (e j) (e j)) (e i) = d i • e i := by
   classical
-  simp only [_root_.sum_apply, ContinuousLinearMap.smul_apply, rankOne_apply]
+  simp only [_root_.sum_apply, smul_apply, rankOne_apply]
   rw [Finset.sum_eq_single i]
   · rw [real_inner_self_eq_norm_sq, e.norm_eq_one]
     simp
