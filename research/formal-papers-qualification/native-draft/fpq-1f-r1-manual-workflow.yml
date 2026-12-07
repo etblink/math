@@ -1,0 +1,76 @@
+# INACTIVE TEMPLATE ONLY. This file is not under .github/workflows.
+# Registration on main requires explicit reviewed execution decision.
+# Candidate is immutable; this launcher never checks out main for compilation.
+name: FPQ-1F R1 isolated polar core strict
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved FPQ-1F R1 candidate commit
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: fpq-1f-r1-isolated
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: Check exact approval
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test "$APPROVED_SHA" = 16a831242c62c8454765b5016607b30e37b52517
+      - name: Checkout immutable research candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 16a831242c62c8454765b5016607b30e37b52517
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen source before provisioning
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 16a831242c62c8454765b5016607b30e37b52517
+          test "$(git hash-object --no-filters research/formal-papers-qualification/qualify_fpq1f.mjs)" = 37e85714b3c764d255c811399f2569567d4ad282
+          test "$(git hash-object --no-filters lean/lake-manifest.json)" = 67d01d2717d0aaff59fb8814bb53581b961f42b4
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.34.1
+          git diff --exit-code 209fbeb4930fd06426a9a1d3fec2af142042e7f0 HEAD -- lean .github/workflows
+          mkdir -p "$RUNNER_TEMP/fpq-1f-r1-provision"
+          printf 'workflow_ref=%s\nworkflow_sha=%s\ncandidate=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$(git rev-parse HEAD)" > "$RUNNER_TEMP/fpq-1f-r1-provision/identity.txt"
+          node research/formal-papers-qualification/qualify_fpq1f.mjs --self-test | tee "$RUNNER_TEMP/fpq-1f-r1-provision/fixtures.log"
+      - name: Provision the historical pinned toolchain and Mathlib cache
+        timeout-minutes: 40
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/fpq-1f-r1-provision"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none 2>&1 | tee "$E/elan.log"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+      - name: Execute strict isolated core and independent consumer
+        timeout-minutes: 12
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          source "$HOME/.elan/env"
+          node research/formal-papers-qualification/qualify_fpq1f.mjs --approved-sha "$APPROVED_SHA" --evidence "$RUNNER_TEMP/fpq-1f-r1-evidence"
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fpq-1f-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/fpq-1f-r1-provision/
+            ${{ runner.temp }}/fpq-1f-r1-evidence/
+          if-no-files-found: error
+          retention-days: 30
