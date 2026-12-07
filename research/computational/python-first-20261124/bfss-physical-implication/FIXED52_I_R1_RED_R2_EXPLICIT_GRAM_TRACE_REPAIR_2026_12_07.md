@@ -1,0 +1,12 @@
+# FIXED52-I R1 RED; R2 explicit Gram and trace evaluation
+
+[Run 47860333105](https://github.com/etblink/math/actions/runs/47860333105), [job 146772390632](https://github.com/etblink/math/actions/runs/47860333105/job/146772390632), candidate `54a7537864d3b48927eb74566ad332dc5896e7d2`. Frozen preflight and 9,044 dependency jobs passed. Native exit 1; independent consumer skipped. Line 15: private theorem gram_right_rotation not found through spatial_invariants. Line 57 missing identifier and line 56 unsolved transport goal are consequential. Line 79: function sum evaluation remains unsolved; line 82 unused _root_.sum_apply is a strict warning-as-error. The literal orderedH3Tensor_trace_formula reported only the three allowed foundational axioms; this is partial native evidence, not full qualification. Transport report contained an error-recovery sorryAx. No timeout or mathematical counterexample.
+
+Both original provider ZIPs downloaded and independently SHA256 rehashed against metadata, CRC verified, exact tested-sha verified, all ten shared entries byte-identical. Permanent repository ZIP custody pending.
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| [RED 16078758286](https://github.com/etblink/math/actions/runs/47860333105/artifacts/16078758286) | 17578 | 45a65852284bd892a5e79ef9d456e3653929562ec6d327402bd6c43276cc7b92 |
+| [Dependencies 16079656151](https://github.com/etblink/math/actions/runs/47860333105/artifacts/16079656151) | 16384 | 591c6425d082d0cd71b01bfffd8254005d8e56481372666ed84f89184719d05d |
+
+R2 substitutes the exact local proofs of dot-product and Gram transport from the frozen BFSSFixed52SpatialScalars.lean blob f96975ec1630d41ed3d8fc325705f3bd549b7f60, renamed h3_dotProduct_right_rotation and h3_gram_right_rotation. Avoid private theorem discovery; retain private gram source bridge. Replace the unused operator-sum evaluation lemma with Finset.sum_apply for Pi functions, verified at [pinned Mathlib source](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/BigOperators/Pi.lean), blob 05cecf2b42377841c193d36fc91824aa031d7892. All source definitions, theorem targets, imports and independent audit unchanged; native blob e3a65194f5efe255ed54fe02ead5527aeef665f3, audit blob 88efa7c87476e2ff61382ae4323f181d65c6a741. Default 200,000 heartbeats and 150-second native/consumer limits retained. Native CI pending; no local Lean executable available.
