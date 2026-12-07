@@ -2,6 +2,7 @@ import FPQPolarCore
 
 /- Independent draft consumer; deliberately no BFSS or PaperLib import.
    Native execution and axiom reports pending. -/
+set_option autoImplicit false
 set_option warningAsError true
 open scoped InnerProductSpace InnerProduct
 
