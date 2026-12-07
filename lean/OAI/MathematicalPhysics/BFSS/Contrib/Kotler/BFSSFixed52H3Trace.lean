@@ -12,9 +12,23 @@ open OAI.BFSSQuantum
 open scoped BigOperators Matrix
 
 open private gram in invariantU
-open private gram_right_rotation in spatial_invariants
 open private colorSymmetricCube traceInsertion swapTensor in orderedH3Tensor
 open private delta in traceInsertion
+
+private theorem h3_dotProduct_right_rotation (A : Matrix SpaceIndex SpaceIndex ℝ)
+    (hA : A * A.transpose = 1) (u v : SpaceIndex → ℝ) :
+    (u ᵥ* A) ⬝ᵥ (v ᵥ* A) = u ⬝ᵥ v := by
+  rw [← Matrix.dotProduct_mulVec, Matrix.mulVec_vecMul, hA, Matrix.one_mulVec]
+
+private theorem h3_gram_right_rotation {A : Matrix SpaceIndex SpaceIndex ℝ}
+    {x y : TrialCoordinates} (hA : A * A.transpose = 1) (h : SpatialCoordinates A x y)
+    (a b : TrialColor) :
+    gram y a b = gram x a b := by
+  have col (c : TrialColor) : (fun k => y k c) = (fun k => x k c) ᵥ* A := by
+    funext k
+    simpa only [Matrix.vecMul, dotProduct, mul_comm] using h k c
+  change (fun k => y k a) ⬝ᵥ (fun k => y k b) = (fun k => x k a) ⬝ᵥ (fun k => x k b)
+  rw [col a, col b, h3_dotProduct_right_rotation A hA]
 
 private def spatialMix (O : Matrix SpaceIndex SpaceIndex ℝ) :
     (SpaceIndex → ℝ) →ₗ[ℝ] (SpaceIndex → ℝ) where
@@ -54,7 +68,7 @@ private theorem cubeTrace_transport {O : Matrix SpaceIndex SpaceIndex ℝ}
     {x y : TrialCoordinates} (hO : O * O.transpose = 1) (hxy : SpatialCoordinates O x y)
     (a b c : TrialColor) :
     cubeTrace y a b c = spatialMix O (cubeTrace x a b c) := by
-  have hg := gram_right_rotation hO hxy
+  have hg := h3_gram_right_rotation hO hxy
   have hc (d : TrialColor) : (fun k => y k d) = spatialMix O (fun k => x k d) := by
     funext k
     exact hxy k d
@@ -79,7 +93,7 @@ private theorem h3ProjectedTrace_eq (x : TrialCoordinates) (a b c : TrialColor) 
         delta b c • (∑ d : TrialColor, cubeTrace x d d a)) := by
   funext k
   simp only [h3ProjectedTrace, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    _root_.sum_apply, smul_eq_mul]
+    Finset.sum_apply, smul_eq_mul]
   simp only [traceInsertion, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, doubleTrace_sum, cubeTrace]
 
