@@ -33,7 +33,7 @@ theorem perturbed_factor_vector_lower
   linarith
 
 /-- Exact dimensionless constants at the error threshold. -/
-theorem threshold_ratios {m δ : ℝ} (hm : 0 < m) (hδ : 0 ≤ δ)
+theorem threshold_ratios {m δ : ℝ} (hm : 0 < m)
     (he : δ ≤ m / 7) :
     0 < m - δ ∧ 0 < m + (m - δ) ∧
       δ / (m - δ) ≤ 1 / 6 ∧
