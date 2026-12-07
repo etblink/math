@@ -20,7 +20,7 @@ theorem square_root_unique [CompleteSpace E] [FiniteDimensional ℝ E]
     have h := congrArg (fun T : E →L[ℝ] E => T x) hsq
     change A (A x) = B (B x) at h
     simp only [add_apply, sub_apply, ContinuousLinearMap.comp_apply, map_sub,
-      ContinuousLinearMap.zero_apply, h]
+      zero_apply, h]
     abel
   have h := FPQPolarConsumer.sylvester_kernel_trivial A B (A - B)
     (a := m) (b := 0) (by simpa using hm) ha (fun v _ => hb v) hzero
@@ -32,7 +32,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 theorem polar_isometry_unique [FiniteDimensional ℝ E]
     (Q R : E →L[ℝ] F) (B : E →L[ℝ] E)
     (hB : Function.Injective B) (hEq : Q.comp B = R.comp B) : Q = R := by
-  have hs : Function.Surjective B := LinearMap.injective_iff_surjective.mp hB
+  have hs : Function.Surjective B := (LinearMap.injective_iff_surjective (f := B.toLinearMap)).mp hB
   apply ContinuousLinearMap.ext
   intro x
   obtain ⟨y, rfl⟩ := hs x
