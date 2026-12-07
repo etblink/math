@@ -70,3 +70,8 @@ Next decision: execute FPQ-0A in a separate correctly provisioned external check
 
 - [Execution preflight](FPQ1FR1_EXECUTION_PREFLIGHT_2026_12_06.md): corrected pinned Pythagorean lemma invocation, explicit binders, exact execution candidate `16a831242c62c8454765b5016607b30e37b52517`; [manual runner](qualify_fpq1f.mjs), 3 positive and 12 rejecting pure validator controls, both R1 source scans pass. Native execution not attempted (missing local Lean/Lake/Elan and DNS).
 - [Inactive workflow template](native-draft/fpq-1f-r1-manual-workflow.yml) requires reviewed default-branch launcher registration or use local/Codespaces command. No CI run, no main edits, no native promotion. Next: execute exact candidate and inspect all six reports before adapter.
+
+## FPQ-1F R4 GREEN and FPQ-1G R1 candidate
+
+- [FPQ-1F R4 qualification](FPQ1F_R4_GREEN_QUALIFICATION_2026_12_06.md): run 47759311437, native 4/4 and independent consumer 2/2, six allowed axiom reports, exact isolated Mathlib closure. Supersedes previous pending status; all RED history retained.
+- [FPQ-1G R1 candidate](native-draft/FPQRectangular.lean) and [independent consumer](native-draft/FPQRectangularConsumer.lean): four residual/decomposition roots and two consumer roots using the qualified FPQ-1F core. Exact blobs ec00a473882c09a96d19d156d5d9bd664193d18b and 377426e00943616346a8040d2fe1596a36915c0e. [Runner](qualify_fpq1g_r1.mjs) blob 04a84cec4d229cb9a2b4074dcc288a79e71c94f4; replays six donor roots, six new roots, all exact controls and pins. Static source scans and parser fixtures pass. Native R1 pending. No full rectangular error estimate or physical theorem claimed. Main untouched; branch-only push gate.
