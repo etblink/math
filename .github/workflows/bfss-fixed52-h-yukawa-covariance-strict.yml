@@ -1,4 +1,4 @@
-name: BFSS FIXED52-H Yukawa covariance R1 strict
+name: BFSS FIXED52-H Yukawa covariance R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,10 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # Post-FPQ consolidation: launcher-only change; retain original H proof delta.
-            test "$(git rev-parse HEAD^)" = 46aa1b8bc12cad85476883c5ae40d45d1f5e61fb
+            # R2: exact launcher parent; only the declaration-local audit budget differs from R1.
+            test "$(git rev-parse HEAD^)" = 533ac5a01dab64ce5f429db55a4cd6b053b85c50
             git diff --exit-code HEAD^ HEAD -- lean
-            git diff --exit-code 209fbeb4930fd06426a9a1d3fec2af142042e7f0 HEAD -- lean
+            git diff --exit-code 5b189279bc470fe492ad130c69c3f55a447b6b2d HEAD -- lean \
+              ':(exclude)lean/diagnostics/BFSSFixed52YukawaCovarianceAudit.lean'
             git diff --exit-code 1d55fbb7db78af13dff1c95497c8ce288edd4c72 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaCovariance.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52YukawaCovarianceAudit.lean'
@@ -62,7 +63,7 @@ jobs:
           audit = os.environ["FIXED52_H_YUKAWA_COVARIANCE_CONSUMER"]
           expected = {
               native: ('59de61948350f7e9c6a66a618bfdb5e6274610e5', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SpatialScalars', 'Batteries.Tactic.OpenPrivate'], ['orderedBilinear_conjugation', 'colorEntry_spatial_transport', 'coreY_spatial_transport', 'phi_spatial_transport', 'lowFamilies_spatial_transport']),
-              audit: ('e7587c0d85bed25be016cf4faffe67a21c4c6f34', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52YukawaCovariance', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD4PairedThetaConjugation', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD8OrbitalPlaneIsometry', 'diagnostics.BFSSFixed52PackedSeedAudit'], ['original_yukawa_plane_covariance', 'original_fixed52_low_cores_plane_covariance']),
+              audit: ('0943510bb3e6292c9c711ef091c0b49e34341400', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52YukawaCovariance', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD4PairedThetaConjugation', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD8OrbitalPlaneIsometry', 'diagnostics.BFSSFixed52PackedSeedAudit'], ['original_yukawa_plane_covariance', 'original_fixed52_low_cores_plane_covariance']),
           }
           for path, (pin, imports, roots) in expected.items():
               assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
@@ -149,7 +150,7 @@ jobs:
           test -s "$donor_olean"
           printf '%s\n' BFSS_FIXED52_H_YUKAWA_COVARIANCE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-H Yukawa covariance R1
+      - name: Save dependency evidence before checking FIXED52-H Yukawa covariance R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -158,7 +159,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-H Yukawa covariance R1 source
+      - name: Compile the exact native FIXED52-H Yukawa covariance R2 source
         shell: bash
         timeout-minutes: 4
         run: |
