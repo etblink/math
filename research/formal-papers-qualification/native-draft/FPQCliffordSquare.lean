@@ -213,7 +213,14 @@ theorem frame_square (u : E) :
   have hexpand : S * S = ∑ a : Fin 9, ∑ b : Fin 9,
       (u a * u b) • (gammaMatrix a * gammaMatrix b) := by
     dsimp [S]
-    simp only [Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    simp only [Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul]
+    simp only [Finset.smul_sum, smul_smul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    rw [mul_comm (u b) (u a)]
   have hflip : S * S = ∑ a : Fin 9, ∑ b : Fin 9,
       (u a * u b) • (gammaMatrix b * gammaMatrix a) := by
     rw [hexpand, Finset.sum_comm]
@@ -228,7 +235,7 @@ theorem frame_square (u : E) :
       (2 * (u a)^2) • (1 : Matrix (Fin 16) (Fin 16) ℝ) := by
     simp_rw [gamma_anticomm]
     rw [Finset.sum_eq_single a]
-    · simp only [if_pos rfl, smul_smul]
+    · simp only [ite_true, smul_smul]
       rw [show u a * u a * 2 = 2 * (u a)^2 by ring]
     · intro b _ hab
       simp [Ne.symm hab]
