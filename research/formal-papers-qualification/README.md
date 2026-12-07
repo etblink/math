@@ -65,3 +65,8 @@ Next decision: execute FPQ-0A in a separate correctly provisioned external check
 
 - [FPQ-1F candidate contract](FPQ1F_NATIVE_POLAR_CORE_CANDIDATE_CONTRACT_2026_12_06.md): integral-free Sylvester coercivity via a maximizing singular pair; source-reviewed exact pinned Mathlib declarations, four [draft core](native-draft/FPQPolarCore.lean) roots and two [independent draft consumer](native-draft/FPQPolarConsumer.lean) roots. [Exact replay](fpq1f_sylvester_pair_replay.mjs): 8 positive assertions and two negative controls. No Lean/Lake available; no elaboration, qualification or CI.
 - Next: reviewed isolated native execution of this narrow candidate, then the factorization/rectangular estimate adapter and spin gap consumer. FPQ-2 reserved for unbounded-operator donors; external FPQ-0A remains outstanding. Canonical main and active BFSS existence route unchanged.
+
+## FPQ-1F R1 — execution packet
+
+- [Execution preflight](FPQ1FR1_EXECUTION_PREFLIGHT_2026_12_06.md): corrected pinned Pythagorean lemma invocation, explicit binders, exact execution candidate `16a831242c62c8454765b5016607b30e37b52517`; [manual runner](qualify_fpq1f.mjs), 3 positive and 12 rejecting pure validator controls, both R1 source scans pass. Native execution not attempted (missing local Lean/Lake/Elan and DNS).
+- [Inactive workflow template](native-draft/fpq-1f-r1-manual-workflow.yml) requires reviewed default-branch launcher registration or use local/Codespaces command. No CI run, no main edits, no native promotion. Next: execute exact candidate and inspect all six reports before adapter.
