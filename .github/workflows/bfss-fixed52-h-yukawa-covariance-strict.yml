@@ -43,8 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 1d55fbb7db78af13dff1c95497c8ce288edd4c72
-            git diff --exit-code HEAD^ HEAD -- lean \
+            # Post-FPQ consolidation: launcher-only change; retain original H proof delta.
+            test "$(git rev-parse HEAD^)" = 46aa1b8bc12cad85476883c5ae40d45d1f5e61fb
+            git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 209fbeb4930fd06426a9a1d3fec2af142042e7f0 HEAD -- lean
+            git diff --exit-code 1d55fbb7db78af13dff1c95497c8ce288edd4c72 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaCovariance.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52YukawaCovarianceAudit.lean'
             git diff --exit-code HEAD^ HEAD -- .github/workflows \
