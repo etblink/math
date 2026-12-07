@@ -78,12 +78,8 @@ private theorem h3ProjectedTrace_eq (x : TrialCoordinates) (a b c : TrialColor) 
         delta a c • (∑ d : TrialColor, cubeTrace x d d b) +
         delta b c • (∑ d : TrialColor, cubeTrace x d d a)) := by
   funext k
-  change (∑ i : SpaceIndex, ((5 : ℝ) * colorSymmetricCube x a b c (i, i, k) -
-      traceInsertion (colorSymmetricCube x) a b c (i, i, k))) =
-    5 * cubeTrace x a b c k -
-      (delta a b * (∑ d : TrialColor, cubeTrace x d d c k) +
-        delta a c * (∑ d : TrialColor, cubeTrace x d d b k) +
-        delta b c * (∑ d : TrialColor, cubeTrace x d d a k))
+  simp only [h3ProjectedTrace, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
+    _root_.sum_apply, smul_eq_mul]
   simp only [traceInsertion, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, doubleTrace_sum, cubeTrace]
 
