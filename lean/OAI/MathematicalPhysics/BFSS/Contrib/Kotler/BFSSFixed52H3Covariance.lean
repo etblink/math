@@ -137,7 +137,7 @@ private theorem mixed_pair_middle {O : Matrix SpaceIndex SpaceIndex ℝ}
       apply Finset.sum_congr rfl
       intro k _
       simp only [← Finset.sum_smul, orth]
-      simpa only [mul_one] using
+      simpa only [mul_one, one_smul] using
         (delta_weight_sum k 1 (fun l => P k * B * Q l))
 
 private theorem mixed_pair {O : Matrix SpaceIndex SpaceIndex ℝ}
