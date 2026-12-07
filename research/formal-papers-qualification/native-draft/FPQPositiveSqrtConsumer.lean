@@ -19,19 +19,16 @@ theorem gram_square_root [FiniteDimensional ℝ E] (N : E →L[ℝ] F) :
   have hB : B.adjoint = B := hpos.isSelfAdjoint
   refine ⟨B, hB, hpos.inner_nonneg_right, hsq, ?_⟩
   intro x
-  apply le_antisymm
-  · apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1
-    have h : ‖B x‖ ^ 2 = ‖N x‖ ^ 2 := by
-      rw [← real_inner_self_eq_norm_sq, ← B.adjoint_inner_right, hB]
-      have hh := congrArg (fun T : E →L[ℝ] E => T x) hsq
-      change B (B x) = N.adjoint (N x) at hh
-      rw [hh, N.adjoint_inner_right, real_inner_self_eq_norm_sq]
-    exact h.le
-  · apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1
-    have hh := congrArg (fun T : E →L[ℝ] E => T x) hsq
-    change B (B x) = N.adjoint (N x) at hh
-    rw [← real_inner_self_eq_norm_sq, ← N.adjoint_inner_right, ← hh, ← hB,
-      B.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  have hh := congrArg (fun T : E →L[ℝ] E => T x) hsq
+  change B (B x) = N.adjoint (N x) at hh
+  have h : ‖B x‖ ^ 2 = ‖N x‖ ^ 2 := calc
+    ‖B x‖ ^ 2 = ⟪B x, B x⟫_ℝ := (real_inner_self_eq_norm_sq _).symm
+    _ = ⟪x, B (B x)⟫_ℝ := by rw [← B.adjoint_inner_right, hB]
+    _ = ⟪x, N.adjoint (N x)⟫_ℝ := by rw [hh]
+    _ = ‖N x‖ ^ 2 := by rw [N.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  exact le_antisymm
+    ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h.le)
+    ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h.ge)
 
 #print axioms FPQPositiveSqrtConsumer.gram_square_root
 end FPQPositiveSqrtConsumer
