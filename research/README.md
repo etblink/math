@@ -47,3 +47,9 @@ Counts include evidence and code; they are not theorem counts. These are histori
 ## Supplementary research intake
 
 - [Research video collection](video-intake/README.md): four source-bound intakes, six historical editions, transcripts, finite replays, negative controls and cross-track donor candidates. Not a theorem qualification index.
+
+## FPQ — finite-dimensional Gamma9 stability
+
+- [Research entrypoint](formal-papers-qualification/README.md) and [FPQ-1T qualification](formal-papers-qualification/FPQ1T_R1_GREEN_QUALIFICATION_2026_12_06.md): 69 standalone strict theorem roots, exact source crosswalk, one uniform concrete gap under the stated coercivity and symmetry assumptions.
+- [Release evidence catalogue](formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json): 15 GREEN and eight RED attempts, exact candidates, receipts, archived launchers and SHA256 pins. The network V5 overlay indexes every root and RED run.
+- [Consolidation boundary](formal-papers-qualification/FPQ_CONSOLIDATION_BOUNDARY_2026_12_06.md): native BFSS import, physical transfer, spectral projection continuity and Hopf bundle homotopy remain separate.

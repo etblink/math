@@ -1,0 +1,85 @@
+# Authorized branch-only push gate; never runs on main.
+# Candidate remains immutable and separate from the workflow launcher commit.
+name: FPQ-1G R1 rectangular residual strict
+'on':
+  push:
+    branches:
+      - 'research/formal-papers-qualification-20261206'
+    paths:
+      - '.github/workflows/fpq-1g-r1-rectangular-residual-strict.yml'
+permissions:
+  contents: read
+concurrency:
+  group: fpq-1g-r1-isolated
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: Check branch-scoped launch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/research/formal-papers-qualification-20261206
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/fpq-1g-r1-rectangular-residual-strict.yml@refs/heads/research/formal-papers-qualification-20261206"
+      - name: Checkout immutable research candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2ce58894d9bbb5db992ff5ab8bbb4bc495e78f39
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen source before provisioning
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2ce58894d9bbb5db992ff5ab8bbb4bc495e78f39
+          test "$(git rev-parse "$GITHUB_SHA^")" = 2ce58894d9bbb5db992ff5ab8bbb4bc495e78f39
+          test "$(git diff --name-only "$GITHUB_SHA^" "$GITHUB_SHA")" = .github/workflows/fpq-1g-r1-rectangular-residual-strict.yml
+          git merge-base --is-ancestor 2ce58894d9bbb5db992ff5ab8bbb4bc495e78f39 "$GITHUB_SHA"
+          test "$(git hash-object --no-filters research/formal-papers-qualification/qualify_fpq1g_r1.mjs)" = 04a84cec4d229cb9a2b4074dcc288a79e71c94f4
+          test "$(git hash-object --no-filters lean/lake-manifest.json)" = 67d01d2717d0aaff59fb8814bb53581b961f42b4
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.34.1
+          git diff --exit-code 209fbeb4930fd06426a9a1d3fec2af142042e7f0 HEAD -- lean .github/workflows ':(exclude).github/workflows/fpq-1f-r1-isolated-polar-core-strict.yml' ':(exclude).github/workflows/fpq-1f-r2-isolated-polar-core-strict.yml' ':(exclude).github/workflows/fpq-1f-r3-isolated-polar-core-strict.yml' ':(exclude).github/workflows/fpq-1f-r4-isolated-polar-core-strict.yml'
+          mkdir -p "$RUNNER_TEMP/fpq-1g-r1-provision"
+          printf 'workflow_ref=%s\nworkflow_sha=%s\ncandidate=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$(git rev-parse HEAD)" > "$RUNNER_TEMP/fpq-1g-r1-provision/identity.txt"
+          node research/formal-papers-qualification/qualify_fpq1g_r1.mjs --self-test | tee "$RUNNER_TEMP/fpq-1g-r1-provision/fixtures.log"
+      - name: Provision exact standalone Mathlib and its pinned closure
+        timeout-minutes: 40
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/fpq-1g-r1-provision"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none 2>&1 | tee "$E/elan.log"
+          source "$HOME/.elan/env"
+          M="$RUNNER_TEMP/fpq-mathlib"
+          git init -q "$M"
+          git -C "$M" remote add origin https://github.com/leanprover-community/mathlib4.git
+          git -C "$M" fetch --depth 1 origin d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C "$M" checkout --detach FETCH_HEAD
+          test "$(git -C "$M" rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          test "$(git -C "$M" hash-object --no-filters lake-manifest.json)" = de612f43de68d2b64dc65f74fc9b37d1f9d20898
+          test "$(git -C "$M" hash-object --no-filters lean-toolchain)" = ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5
+          cd "$M"
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+      - name: Execute strict isolated core and independent consumer
+        timeout-minutes: 18
+        shell: bash
+        env:
+          APPROVED_SHA: '2ce58894d9bbb5db992ff5ab8bbb4bc495e78f39'
+        run: |
+          set -euo pipefail
+          source "$HOME/.elan/env"
+          node research/formal-papers-qualification/qualify_fpq1g_r1.mjs --approved-sha "$APPROVED_SHA" --evidence "$RUNNER_TEMP/fpq-1g-r1-evidence" --mathlib "$RUNNER_TEMP/fpq-mathlib"
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fpq-1g-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/fpq-1g-r1-provision/
+            ${{ runner.temp }}/fpq-1g-r1-evidence/
+          if-no-files-found: error
+          retention-days: 30

@@ -44,3 +44,16 @@ December 5, 2026. [Active-route review](NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_0
 ## V4 — canonical exotic Hopf integration and maintenance exit
 
 Five scoped records connect [HPC-EXOTIC-01](../../hopf-persistence/HPC_EXOTIC_QUATERNIONIC_FIBRATION_CONDITIONAL_2026_12_05.md) and [HPC-EXOTIC-02](../../hopf-persistence/HPC_EXOTIC_SYMMETRY_AND_OCTONION_OBSTRUCTION_2026_12_05.md). Search `lookup "exotic Hopf"`, `lookup "Spin(5) rigidity"`, `lookup "octonionic splitting obstruction"`, or `negative HOPF-ART-V03`. External existence premise is not independently qualified; conditional deduction and classical obstructions separately indexed. All four cases searchable. 301 records, 2770 keys, 541 editorial dependencies, 38 typed relations; 28 retrieval and 10 mutation controls pass in isolated JS. All 62 snapshot identities matched, previous associations retained, current existence closure unchanged. Native checkout replay remains open. [Scoped release](../MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md).
+
+## V5 — FPQ standalone Gamma9 stability extension
+
+The [extension data](network-extension.json) now covers 322 records, 555 editorial prerequisite edges, 43 typed relations and 3,018 lookup keys. All 301 prior records and lookup associations, all 28 inherited retrieval checks, ten negative controls, and the physical-existence frontier are preserved. The V5-specific pure replay checks recover all 69 qualified FPQ roots and eight RED runs; the relation from FPQ-1T to HOPF-ART-V03 is explicitly `applicable_to`, not a physical proof implication. `STANDALONE_STRICT` is distinct from `INTEGRATED_STRICT`. Native checkout execution is a separate release check.
+
+```sh
+node research/maintenance/rska-pilot/network.mjs lookup FPQConcreteGapConsumer.exists_uniform_gamma_gap
+node research/maintenance/rska-pilot/network.mjs negative FPQ-1S
+node research/maintenance/rska-pilot/network.mjs route FPQ-1T
+node research/maintenance/rska-pilot/network.mjs reuse FPQ-1T
+```
+
+[FPQ evidence index](../../formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json) and [consolidation boundary](../../formal-papers-qualification/FPQ_CONSOLIDATION_BOUNDARY_2026_12_06.md).

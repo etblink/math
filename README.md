@@ -55,3 +55,7 @@ We distinguish strict Lean qualification, internal analytical derivations, exact
 ## Repository provenance
 
 Canonical branch: `main`. This independent repository descends from the community fork of OpenAI's mathematics collection. The [manuscript catalogue](CONTENTS.md), [inherited Lean guide](lean/README.md), [historical contribution guidance](https://github.com/etblink/math/blob/7a1d2b8bf116672584c520db461c023a8f850e2b/README.md) and [license](LICENSE) document that lineage. Historical branches are preserved for provenance, not competing active research libraries.
+
+## Formal Papers Qualification — scoped Gamma9 stability
+
+[FPQ research](research/formal-papers-qualification/README.md) reaches the FPQ-1T R1 consolidation boundary: 69 standalone strict roots in pinned Lean/Mathlib, covering quantitative rectangular polar reconstruction, exact-source Gamma9 coordinates and a uniformly gapped self-adjoint interpolation for symmetric coercive data. See the [qualification](research/formal-papers-qualification/FPQ1T_R1_GREEN_QUALIFICATION_2026_12_06.md), [evidence index](research/formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json) and the [knowledge network](research/maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md). This is a conditional finite-dimensional result, not a new native BFSS existence theorem, physical transfer, spectral projection continuity or Hopf bundle isomorphism. The original BFSS priority above remains unchanged.

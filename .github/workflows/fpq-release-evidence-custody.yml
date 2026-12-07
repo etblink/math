@@ -1,0 +1,55 @@
+name: FPQ release evidence custody
+on:
+  push:
+    branches: [consolidation/fpq-1t-20261207]
+    paths: [.github/workflows/fpq-release-evidence-custody.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    if: github.repository == 'etblink/math' && github.ref == 'refs/heads/consolidation/fpq-1t-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify exact launch and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'b3d0113c7e15a308b5ae7cdc3837be85095cd94d'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/fpq-release-evidence-custody.yml'
+          test "$(git hash-object --no-filters research/formal-papers-qualification/evidence/archive_frozen_evidence.py)" = 'fac0ef62b1e260e1741f5c950f22fb406ccbdc5a'
+          git fetch --depth=1 origin 5ba395965deedcea2a3c7c554fc03c134fba17ea
+          test "$(git rev-parse HEAD:lean)" = '923f89dab6e0da9c114ea5ffd5aad67993bb555b'
+          test -z "$(git status --porcelain)"
+      - name: Native knowledge network checkout verification
+        run: node research/maintenance/rska-pilot/network.mjs check
+      - name: Download and independently verify all 23 historical archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/formal-papers-qualification/evidence/archive_frozen_evidence.py
+      - name: Commit only verified evidence to the consolidation branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -f -- research/formal-papers-qualification/evidence/archives/ research/formal-papers-qualification/evidence/ARCHIVAL_RECEIPT_20261207.json
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          root = Path('research/formal-papers-qualification')
+          m = json.loads((root / 'FPQ_RELEASE_EVIDENCE_INDEX_20261207.json').read_text())
+          expected = sorted([e['archive_path'] for e in m['runs']] + [str(root / 'evidence/ARCHIVAL_RECEIPT_20261207.json')])
+          actual = sorted(subprocess.check_output(['git','diff','--cached','--name-only'], text=True).splitlines())
+          assert actual == expected, (actual,expected)
+          assert len(actual) == 24
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'FPQ release: preserve 23 verified raw evidence ZIPs and archival receipt'
+          git push origin HEAD:refs/heads/consolidation/fpq-1t-20261207
+          echo FPQ_RELEASE_EVIDENCE_CUSTODY_COMPLETE
