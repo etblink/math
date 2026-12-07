@@ -12,6 +12,9 @@ Start at [research/README.md](research/README.md), [BFSS_ACTIVE_ROADMAP.md](BFSS
 
 Before any subsequent proof, identify exact mathematical differences from existing qualified results, reuse donors, preserve negative evidence, and update the concise roadmap and dependency-indexed knowledge catalogue. No destructive history rewrite, bulk file renaming or evidence deletion. No changes to original community manuscript rules below. No implied physical validity from mathematical qualification.
 
+
+**External Lean lemmas, including Google DeepMind’s Formal Papers and PaperLib.** Before relying on a lemma in a qualification candidate, record the upstream repository, exact revision and declaration. Compare its Lean statement and hypotheses with the result we need. Run `#print axioms` on the exact declaration in the pinned build and attach the output to the qualification evidence. If the statement differs, the audit is pending, or the result depends on an axiom outside the gate’s allowed set (including a PaperLib `megatheorem`), retain it as a research lead until the issue is resolved.
+
 This file is for AI coding agents (Claude Code, Codex and others) that help someone contribute to `mathcommunity/oai-math-revised`. Humans may find it useful too; the main guide is [README.md](README.md). Maintainers review every pull request; following these rules means your PR needs fewer changes.
 
 ## What this repository is
