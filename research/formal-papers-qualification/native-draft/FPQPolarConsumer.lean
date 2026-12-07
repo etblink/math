@@ -8,11 +8,10 @@ open scoped InnerProductSpace InnerProduct
 
 namespace FPQPolarConsumer
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 /-- Uniqueness for a homogeneous Sylvester equation, without commuting factors. -/
-theorem sylvester_kernel_trivial (A B X : E →L[ℝ] E) {a b : ℝ}
+theorem sylvester_kernel_trivial [FiniteDimensional ℝ E] [CompleteSpace E] (A B X : E →L[ℝ] E) {a b : ℝ}
     (hab : 0 < a + b)
     (hA : ∀ u : E, ‖u‖ = 1 → a ≤ ⟪u, A u⟫_ℝ)
     (hB : ∀ v : E, ‖v‖ = 1 → b ≤ ⟪v, B v⟫_ℝ)
