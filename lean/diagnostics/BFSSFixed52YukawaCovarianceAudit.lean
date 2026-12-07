@@ -59,6 +59,7 @@ private theorem normalized_theta_plane_conjugation (i : SpaceIndex) (t : ℝ)
   intro a _
   rw [smul_comm]
 
+set_option maxHeartbeats 1000000 in
 /-- The original ordered cyclic Yukawa coefficient transforms by the spatial rotation column. -/
 theorem original_yukawa_plane_covariance (i : SpaceIndex) (hi : i ≠ 8) (t : ℝ)
     (a : TrialColor) (j : SpaceIndex) :
