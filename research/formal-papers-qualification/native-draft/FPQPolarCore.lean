@@ -46,7 +46,7 @@ theorem sylvester_lower_bound [FiniteDimensional ℝ E] [CompleteSpace E]
     (hB : ∀ v : E, ‖v‖ = 1 → b ≤ ⟪v, B v⟫_ℝ) :
     (a + b) * ‖X‖ ≤ ‖A.comp X + X.comp B‖ := by
   by_cases hs : ‖X‖ = 0
-  · simpa [hs] using (norm_nonneg (A.comp X + X.comp B))
+  · simp [hs]
   have hspos : 0 < ‖X‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hs)
   obtain ⟨v, hv, hmax⟩ :=
     (isCompact_closedBall (0 : E) 1).exists_isMaxOn
