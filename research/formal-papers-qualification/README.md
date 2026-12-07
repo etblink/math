@@ -1,0 +1,43 @@
+# FPQ — Formal Papers Qualification
+
+Date: 2026-12-06 Pacific. Owner-authorized isolated research branch from `main` at `209fbeb4930fd06426a9a1d3fec2af142042e7f0`. Status: **EXTERNAL_SOURCE_INSPECTED / NOT_NATIVE_QUALIFIED**. No new Lean theorem, no dependency adoption, no change to the active BFSS existence gate or physical claims. The truth-first charter and external-lemma rule in [AGENTS](../../AGENTS.md) control promotion.
+
+## Source baseline and trust boundary
+
+External repository: [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886), commit `91adefe6461210c45db016e24d90cbff62062886`. The inspected external toolchain is Lean v4.36.0; our baseline is v4.34.1. External manifest blob `e479ef2b019d18bfda3b7efaea7d97f769c189a6`: Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, TauCeti `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`, cslib `22b39634cb3dc80d829683ad1f65c5680b722309`, cslib-frontier `3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c`. Our manifest pins Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` and TauCeti `3bed7e37f3c504a99e8c07e9f309540812a7aa90`. Do not assume compatibility, and do not upgrade the main toolchain.
+
+[Meta/Megatheorem.lean](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Meta/Megatheorem.lean), blob `0179b9b74565586b42d9727f3ed6ba455369400a`, elaborates a private axiom with the precise signature and a public theorem invoking it. A tracked external axiom is still an axiom. An ordinary theorem declaration and absence of direct sorry/axiom text do not establish its transitive closure. The external auditor permits registered megatheorems; our gate allows only propext, Classical.choice, Quot.sound, unless explicitly stated otherwise. Never substitute a source scan for pinned #print axioms and independent consumer evidence.
+
+## Declaration-level donor register
+
+Paths below are relative to PaperLib at the exact pinned commit. Each ordinary declaration is a candidate, not a qualified donor. Links to internal research are typed prospective reuse, not proof dependencies.
+
+| ID | Module / blob | Candidate declarations | Status / target |
+|---|---|---|---|
+| FPQ-H1 | AlgebraicTopology/Sphere/DivisionHopf.lean / 106b7893dedf4c8babe4a04afd1b968a794fe8bd | PaperLib.AlgebraicTopology.Sphere.euclideanOctonionicHopfMap, octonionicHopfMap_def, surjective_euclideanOctonionicHopfMap, range_euclideanOctonionicHopfFiber | SOURCE_INSPECTED; Gamma9 comparison, only specified fiber directly identified |
+| FPQ-H2 | Algebra/Octonion/FanoBasis.lean / e5ba276b78b96d255c8ebdd85d94a157cc778564 | OctonionModule.fanoBasis, tupleLinearEquiv, fanoBasis_mul_anticomm, seven fanoBasis_triple lemmas | SOURCE_INSPECTED; division model over real specialization, compare 64 products |
+| FPQ-H3 | Topology/ComplexProjectiveSpace/HopfMap.lean / 88ccb963056b4e334ca742dadd37d980e10aebe3 | TauCeti.ComplexProjectiveSpace.cpOneHomeomorphSphere, hopfSphereMap_eq_iff; HopfMap.norm_hopfVec | SOURCE_INSPECTED; Riemann sphere and complex control |
+| FPQ-H4 | Analysis/Octonion/Exponential.lean / 4d0b9bb99991da71bd73dcaa8d385a488cc9ea4c | TauCeti.DivisionOctonionReal.sliceLinearIsometry, exp_sliceEmbed, norm_exp | SOURCE_INSPECTED; complex slices, no global octonion associativity assumption |
+| FPQ-S1 | LinearAlgebra/CliffordAlgebra/InnerProduct.lean / b8e6e951c61a943296412ef9b0a9ebdbfeb818d4 | QuadraticForm.ofRealInner; CliffordAlgebra.bivector_orthonormalBasis_mul_ι_add_symm, sandwich_orthonormalBasis_eq | SOURCE_INSPECTED; positive Euclidean Clifford sign, compare literal Spin generators |
+| FPQ-A1 | Analysis/UnboundedOperator/Deficiency.lean / a2b3a7d61b0923ee8be7c55ed1e4651a8d81d22e | LinearPMap.adjoint_domain_eq_sup_deficiency, existsUnique_decomp_adjoint_domain, isSelfAdjoint_iff_deficiencyIndex_eq_zero | SOURCE_INSPECTED; dense closed symmetric partial linear operator on complete complex Hilbert space; compare original closed charges |
+| FPQ-A2 | Analysis/UnboundedOperator/SelfAdjointExtensions.lean / f9fd19bab77854aae085f10396e588a0ce537d28 | LinearPMap.isSelfAdjoint_ofCayley_of_mem_unitary, ofCayley_cayley, infinite_selfAdjointExtensions_of_deficiencyPlus_ne_bot | SOURCE_INSPECTED; domain and extension audit |
+| FPQ-Q1 | LinearAlgebra/QuantumInformation/MajoranaMonomials.lean / 5896bf5a3483870a1b8b600375939aeaa9ecfe1e | QuantumInformation.majoranaBasis, eq_sum_majoranaMonomial, fermionParityOp_conj_majoranaMonomial, isEvenFockOp_iff_trace_odd_zero | SOURCE_INSPECTED; witness completeness/parity, source carrier crosswalk open |
+| FPQ-R1 | AlgebraicTopology/Sphere/HopfDegreeObstruction.lean / e40dcb0d2454dc82a9a6e8714a2ba6f6f0ef5e5d | PaperLib.AlgebraicTopology.Sphere.euclideanHopfConstruction_homotopic_comp_degree_obstruction; octonionicHopf_homotopic_comp_degree_obstruction | MEGATHEOREM_DEPENDENT; do not promote |
+| FPQ-R2 | NumberTheory/LSeries/RiemannHypothesis.lean / c60b4bb899f5263c7b44dc3fa54db0e6c4714b56 | PaperLib.RiemannZeta.re_eq_half_of_eq_zero; riemannHypothesis_iff_completedRiemannZeta | first is MEGATHEOREM; equivalence is separate candidate; external proof not imported |
+| FPQ-G1 | Geometry/SpecialHolonomy/GibbonsHawking.lean / 5308169ba7527b24fbee1f0af6cf547f1f090764 | SpecialHolonomy.hopfMomentMap, hopfConnForm, extDeriv_ghForm_eq_zero_iff_monopole | SOURCE_INSPECTED; complex Hopf in R4 punctured, not S7 principal group action |
+
+Additional search hits not fully inspected: RepresentationTheory/Spin/PureSpinor.lean (fetch disconnected), PinRepresentation.lean, Analysis/Matrix/MajoranaClifford.lean, LinearAlgebra/QuantumInformation/MajoranaSuperoperators.lean. BFSS keyword search yielded unrelated BFS identifiers; no direct BFSS donor identified, not proof of absence.
+
+## Internal knowledge network
+
+- FPQ-H1/H2 -> [ART Gamma9 exact crosswalk](../hopf-persistence/hpcart_transfer_octonion_crosswalk.js), [HPC all-time transfer](../hopf-persistence/HPCART_V0_3_ALL_TIME_TRANSFER_AND_PERSISTENCE_2026_12_04.md), [exotic symmetry boundary](../hopf-persistence/HPC_EXOTIC_SYMMETRY_AND_OCTONION_OBSTRUCTION_2026_12_05.md).
+- FPQ-R1/R2/H3 -> [arithmetic Hopf record](../hopf-persistence/arithmetic-hopf/2026-12-04/README.md), [AH5B stop](../hopf-persistence/arithmetic-hopf/2026-12-04/AH5B_LATTICE_SELECTION_OBSTRUCTIONS_AND_DIRECTIONAL_LIMITS_2026_12_04.md). The topological degree question is not the same as lattice shell classification; AH5B not reopened.
+- FPQ-Q1 -> [QIT witness completeness](../quantum-information/BFSS_QIT_SCC_SOURCE_EXACT_WITNESS_COMPLETENESS_AUDIT_2026_11_16.md). Preserve original trace central-defect control and historical native Jacobi recursion REDs.
+- FPQ-A1/A2/S1 -> [active roadmap](../../BFSS_ACTIVE_ROADMAP.md); no displacement of regulated Hardy and original source gate.
+- Network adoption: declaration-level pins and typed links; do not edit the canonical network graph until reviewed for merge.
+
+## Route and promotion contract
+
+FPQ-0: pinned separate checkout and exact declaration axiom receipts (pending); use minimal imports, compare Mathlib/TauCeti APIs, no blanket import. FPQ-1: exact coordinate convention and original carrier crosswalk; all four real/complex/quaternionic/octonionic cases retained. FPQ-2: original unbounded operator domain comparison; no claim of kernel existence. FPQ-3: Majorana parity and gauge invariants; not arbitrary state tomography. FPQ-4: isolate unconditional arithmetic deductions from conditional homotopy premise; independent proof/source verification of obstruction before promotion. In every case preserve failed attempts, hypotheses, non-vacuity and negative controls. No CI activation or native candidate staging without separate reviewed contract.
+
+Current status: source review only; no independent Lean build or #print axioms execution. This record is an intake and not a theorem atlas.
