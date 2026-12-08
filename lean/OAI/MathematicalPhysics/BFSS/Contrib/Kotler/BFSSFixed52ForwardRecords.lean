@@ -89,7 +89,7 @@ private theorem forwardRecordRow_weight (rs : List OccupationRecord)
     by_cases h : r.1 = rowPredecessor i p m
     · rw [ite_eq_left h, ite_eq_left h, h]
       ring
-    · rw [ite_eq_right h, ite_eq_right h, zero_add, zero_add]
+    · simp only [h, if_false, zero_add]
 
 theorem residualIntegerTerm_eq_forwardRecordRow (rs : List OccupationRecord)
     (i : SpaceIndex) (p : Source48Label) (m : Occupation) :
@@ -148,7 +148,7 @@ private theorem occupationRecordSeed_globalize (b : Fin 256) (rs : List (ℕ × 
     rw [ih ht, globalizeRecord_eq_iff b r m hr]
     by_cases hb : b.val = m.val / 65536
     · simp only [hb, true_and, if_true]
-      rw [eq_comm (r.1)]
+      rw [eq_comm r.1 (m.val % 65536)]
     · simp [hb]
 
 /-- All 256 blocks as a sparse coefficient function, with no decoder lookup per row. -/
@@ -173,9 +173,8 @@ theorem globalRecordSeed_eq_recordSeed (m : Occupation)
   · rw [he b, if_true (show b.val = m.val / 65536 from rfl)]
     rfl
   · intro c _ hc
-    rw [he c, ite_eq_right]
-    intro h
-    exact hc (Fin.ext h)
+    have hn : c.val ≠ m.val / 65536 := fun h => hc (Fin.ext h)
+    rw [he c, ite_eq_right hn]
   · intro h
     exact (h (Finset.mem_univ b)).elim
 
@@ -194,5 +193,30 @@ theorem residualIntegerTerm_global_forward (i : SpaceIndex) (p : Source48Label)
   exact (forwardRecordRow_weight (globalBlockRecords b) i p m).symm
 
 #print axioms residualIntegerTerm_global_forward
+
+/-- Real and imaginary coefficient sums in forward block-major order. -/
+def forwardReal (i : SpaceIndex) (m : Occupation) : ℤ :=
+  ∑ b : Fin 256, ∑ p : Source48Label,
+    forwardRecordRow (globalBlockRecords b) i p m * phaseReal (residualPhase i p)
+
+def forwardImag (i : SpaceIndex) (m : Occupation) : ℤ :=
+  ∑ b : Fin 256, ∑ p : Source48Label,
+    forwardRecordRow (globalBlockRecords b) i p m * phaseImag (residualPhase i p)
+
+theorem residualReal_eq_forwardReal (i : SpaceIndex) (m : Occupation) :
+    residualReal globalRecordSeed i m = forwardReal i m := by
+  unfold residualReal forwardReal
+  simp only [residualIntegerTerm_global_forward, Finset.sum_mul]
+  rw [Finset.sum_comm]
+
+#print axioms residualReal_eq_forwardReal
+
+theorem residualImag_eq_forwardImag (i : SpaceIndex) (m : Occupation) :
+    residualImag globalRecordSeed i m = forwardImag i m := by
+  unfold residualImag forwardImag
+  simp only [residualIntegerTerm_global_forward, Finset.sum_mul]
+  rw [Finset.sum_comm]
+
+#print axioms residualImag_eq_forwardImag
 
 end FCP.BFSSFixed52
