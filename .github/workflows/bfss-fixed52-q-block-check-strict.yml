@@ -1,4 +1,4 @@
-name: BFSS FIXED52-Q block check R2 strict
+name: BFSS FIXED52-Q block check R3 strict
 
 'on':
   workflow_dispatch:
@@ -43,10 +43,10 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R2: exact launcher parent, only Boolean and aligned chunk repair since Q R1.
-            test "$(git rev-parse HEAD^)" = 5904d331e7a4c7a6bdc2c2df1c044040c9fa12b6
+            # R3: exact launcher parent, only explicit composition repair since Q R2.
+            test "$(git rev-parse HEAD^)" = 8de4e9f1df1b289894da52081b1f4a00ddb28b7d
             git diff --exit-code HEAD^ HEAD -- lean
-            git diff --exit-code 0eecdae4b4efad12069208e9b345232ea972b0fd HEAD -- lean \
+            git diff --exit-code c43b768a145b541566ae5f0f57d71141247db1e2 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52BlockCheck.lean'
             git diff --exit-code e412466906283ac644fabd0fa37a10a42a0da08a HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52BlockCheck.lean' \
@@ -62,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52BlockCheck.lean'
           audit = os.environ["FIXED52_Q_BLOCK_CHECK_CONSUMER"]
           expected = {
-              native: ('6d7f79ca4121879c48751c75d6105521cfe570d9', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords'], ['checkBlockFrom_sound', 'blockCheck_sound', 'checkBlockTo_append', 'fixedSeed_block41_check', 'blockCheck_negative_controls']),
+              native: ('50418c2c9cb11574ca9d1a28283e9ea9b5da3646', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords'], ['checkBlockFrom_sound', 'blockCheck_sound', 'checkBlockTo_append', 'checkBlockTo_string_append', 'fixedSeed_block41_check', 'blockCheck_negative_controls']),
               audit: ('de17f2828f8a8b7290e663fa2b2e70bc7105e62a', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52BlockCheck', 'diagnostics.BFSSFixed52SeedRecordsAudit'], ['original_fixed52_checked_blocks_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -168,7 +168,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_Q_BLOCK_CHECK_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-Q block check R2
+      - name: Save dependency evidence before checking FIXED52-Q block check R3
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -177,7 +177,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-Q block check R2 source
+      - name: Compile the exact native FIXED52-Q block check R3 source
         shell: bash
         timeout-minutes: 4
         run: |
@@ -219,7 +219,7 @@ jobs:
           from pathlib import Path
           e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-q-block-check"
           expected = {
-              'native-source.log': ['FCP.BFSSFixed52.checkBlockFrom_sound', 'FCP.BFSSFixed52.blockCheck_sound', 'FCP.BFSSFixed52.checkBlockTo_append', 'FCP.BFSSFixed52.fixedSeed_block41_check', 'FCP.BFSSFixed52.blockCheck_negative_controls'],
+              'native-source.log': ['FCP.BFSSFixed52.checkBlockFrom_sound', 'FCP.BFSSFixed52.blockCheck_sound', 'FCP.BFSSFixed52.checkBlockTo_append', 'FCP.BFSSFixed52.checkBlockTo_string_append', 'FCP.BFSSFixed52.fixedSeed_block41_check', 'FCP.BFSSFixed52.blockCheck_negative_controls'],
               'strict-axioms.log': ['FCP.BFSSFixed52Independent.original_fixed52_checked_blocks_annihilation'],
               'BFSSFixed52PackedSeedAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero'],
               'BFSSFixed52PackedPlaneAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_plane_annihilation_of_packed'],
