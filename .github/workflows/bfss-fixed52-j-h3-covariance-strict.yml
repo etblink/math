@@ -1,4 +1,4 @@
-name: BFSS FIXED52-J H3 covariance R1 strict
+name: BFSS FIXED52-J H3 covariance R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: exact launcher parent, only two new Lean files since I R2.
-            test "$(git rev-parse HEAD^)" = 6fab8610ed1fa218ac10d399dbf4946483ffc6ad
+            # R2: exact launcher parent, only scalar order proof repair since J R1.
+            test "$(git rev-parse HEAD^)" = ad3686042e370d36487c875782f08fadeeda1914
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code f3d195cf597f0bfdfe87eea4a46368fcd20a75d2 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Covariance.lean'
             git diff --exit-code 9e5d095934b4a79520252cd4da76c660f456c81b HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Covariance.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52H3CovarianceAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Covariance.lean'
           audit = os.environ["FIXED52_J_H3_COVARIANCE_CONSUMER"]
           expected = {
-              native: ('05a2af5615e9e820da51e16f7e0671cd1270f27e', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52H3Trace', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52YukawaCovariance', 'Batteries.Tactic.OpenPrivate'], ['h3Operator_spatial_transport', 'h3Family_spatial_transport']),
+              native: ('2cfb4255b10191010386c8e0119de45e23df528b', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52H3Trace', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52YukawaCovariance', 'Batteries.Tactic.OpenPrivate'], ['h3Operator_spatial_transport', 'h3Family_spatial_transport']),
               audit: ('4675572f7d0e7111af120a215d3825c9ad4e4701', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52H3Covariance', 'diagnostics.BFSSFixed52YukawaCovarianceAudit'], ['original_fixed52_h3_core_plane_covariance']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -155,7 +157,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_J_H3_COVARIANCE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-J H3 covariance R1
+      - name: Save dependency evidence before checking FIXED52-J H3 covariance R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -164,7 +166,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-J H3 covariance R1 source
+      - name: Compile the exact native FIXED52-J H3 covariance R2 source
         shell: bash
         timeout-minutes: 4
         run: |
