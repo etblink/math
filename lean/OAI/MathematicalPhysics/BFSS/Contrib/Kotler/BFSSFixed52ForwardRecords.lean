@@ -85,11 +85,14 @@ private theorem forwardRecordRow_weight (rs : List OccupationRecord)
           rowForwardWeight i p (rowPredecessor i p m)
     rw [ih]
     unfold forwardRecordContribution
-    rw [rowDestination_eq_iff]
     by_cases h : r.1 = rowPredecessor i p m
-    · rw [ite_eq_left h, ite_eq_left h, h]
+    · have hd : rowDestination i p r.1 = m :=
+        (rowDestination_eq_iff i p r.1 m).mpr h
+      rw [ite_eq_left hd, ite_eq_left h, h]
       ring
-    · simp only [h, if_false, zero_add]
+    · have hd : rowDestination i p r.1 ≠ m :=
+        fun he => h ((rowDestination_eq_iff i p r.1 m).mp he)
+      simp only [ite_eq_right hd, ite_eq_right h, zero_add]
 
 theorem residualIntegerTerm_eq_forwardRecordRow (rs : List OccupationRecord)
     (i : SpaceIndex) (p : Source48Label) (m : Occupation) :
@@ -145,10 +148,16 @@ private theorem occupationRecordSeed_globalize (b : Fin 256) (rs : List (ℕ × 
       if b.val = m.val / 65536 then
         (if m.val % 65536 = r.1 then r.2 else 0) +
           recordSum (m.val % 65536) rs else 0
-    rw [ih ht, globalizeRecord_eq_iff b r m hr]
+    rw [ih ht]
+    have he := globalizeRecord_eq_iff b r m hr
     by_cases hb : b.val = m.val / 65536
-    · simp only [hb, true_and, if_true, eq_comm r.1 (m.val % 65536)]
-    · simp [hb]
+    · by_cases hs : m.val % 65536 = r.1
+      · have hd : (globalizeRecord b r).1 = m := he.mpr ⟨hb, hs.symm⟩
+        simp only [ite_eq_left hd, ite_eq_left hb, ite_eq_left hs]
+      · have hd : (globalizeRecord b r).1 ≠ m := fun h => hs (he.mp h).2.symm
+        simp only [ite_eq_right hd, ite_eq_left hb, ite_eq_right hs]
+    · have hd : (globalizeRecord b r).1 ≠ m := fun h => hb (he.mp h).1
+      simp only [ite_eq_right hd, ite_eq_right hb, zero_add]
 
 /-- All 256 blocks as a sparse coefficient function, with no decoder lookup per row. -/
 def globalRecordSeed (m : Occupation) : ℤ :=
