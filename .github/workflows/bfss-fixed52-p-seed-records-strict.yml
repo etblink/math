@@ -1,4 +1,4 @@
-name: BFSS FIXED52-P seed records R1 strict
+name: BFSS FIXED52-P seed records R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: exact launcher parent, only two new Lean files since O R3.
-            test "$(git rev-parse HEAD^)" = 04bf884b27ac09545487bfe16639271433148b75
+            # R2: exact launcher parent, only kernel ordering pilot repair since P R1.
+            test "$(git rev-parse HEAD^)" = 21d3c3f8c6e636a9b314b86c1ac59233dfd89145
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 27be67220a5476669fd32ad107b07661df18fe02 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean'
             git diff --exit-code 193ab35596fac178deeb181cc21e2e5e99ccc481 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52SeedRecordsAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean'
           audit = os.environ["FIXED52_P_SEED_RECORDS_CONSUMER"]
           expected = {
-              native: ('ad416b132bff9006c77d3caf789d374940721998', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparseSupport'], ['lookupBlock_eq_recordSum', 'orderedBlock_pairwise', 'seedCoefficient_eq_recordSeed', 'fixedSeed_block41_order']),
+              native: ('dc6ebf33e0f0ce1871aa30ae26215cd23becb039', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparseSupport'], ['lookupBlock_eq_recordSum', 'orderedBlock_pairwise', 'seedCoefficient_eq_recordSeed', 'fixedSeed_block41_order']),
               audit: ('1c4483912486a7ebbef5fea2f689bb3666b21130', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords', 'diagnostics.BFSSFixed52SparseSupportAudit'], ['original_fixed52_record_sums_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -164,7 +166,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_P_SEED_RECORDS_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-P seed records R1
+      - name: Save dependency evidence before checking FIXED52-P seed records R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -173,7 +175,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-P seed records R1 source
+      - name: Compile the exact native FIXED52-P seed records R2 source
         shell: bash
         timeout-minutes: 4
         run: |
