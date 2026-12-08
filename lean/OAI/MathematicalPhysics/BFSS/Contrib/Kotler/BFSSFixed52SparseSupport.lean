@@ -52,7 +52,9 @@ private theorem lookupBlock_zero_outside (m : ℕ) (xs : List Char)
   | [_, _, _, _] => rfl
   | [_, _, _, _, _] => rfl
 termination_by xs.length
-decreasing_by simp_wf <;> omega
+decreasing_by
+  simp_wf
+  omega
 
 /-- All indices that can carry a nonzero coefficient within the 24-bit width. -/
 def seedSupport : List ℕ :=
