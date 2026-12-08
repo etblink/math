@@ -15,7 +15,7 @@ open scoped BigOperators
 private theorem integerParity_cast (k : ℕ) :
     (((-1 : ℤ) ^ k : ℤ) : ℂ) = paritySign k := by
   induction k with
-  | zero => rfl
+  | zero => simp [paritySign]
   | succ k ih =>
     rw [pow_succ, Int.cast_mul, ih, paritySign_succ]
     simp only [Int.cast_neg, Int.cast_one, mul_neg, mul_one]
@@ -85,7 +85,7 @@ def packedStarResidual (f : Fin (2 ^ 24) → ℤ) (i : SpaceIndex)
     ((starRowSign i p * packedPairInteger f p (starPartner i p) m : ℤ) : ℂ) *
       Complex.I ^ (p.2.val + (starPartner i p).2.val)
 
-private theorem coordinate_weighted_sum {ι κ : Type*} [Fintype ι]
+private theorem coordinate_weighted_sum {ι κ : Type*} [Fintype ι] [Fintype κ]
     (w : ι → ℂ) (v : ι → EuclideanSpace ℂ κ) (m : κ) :
     (∑ p : ι, w p • v p) m = ∑ p : ι, w p * v p m := by
   let D : EuclideanSpace ℂ κ →ₗ[ℂ] ℂ :=
