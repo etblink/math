@@ -44,6 +44,10 @@ Counts include evidence and code; they are not theorem counts. These are histori
 - [ART v0.3 all-time prepared-state transfer](hopf-persistence/HPCART_V0_3_ALL_TIME_TRANSFER_AND_PERSISTENCE_2026_12_04.md): internal analytical result, not arbitrary-state persistence.
 - [HPC-EXOTIC-01](hopf-persistence/HPC_EXOTIC_QUATERNIONIC_FIBRATION_CONDITIONAL_2026_12_05.md) and [HPC-EXOTIC-02](hopf-persistence/HPC_EXOTIC_SYMMETRY_AND_OCTONION_OBSTRUCTION_2026_12_05.md): conditional exotic quaternionic action and classical symmetry/splitting boundaries. Original branch history merged into main; no upstream import or proof promotion.
 
+## High-priority deferred forward research
+
+- [ABC-INTAKE-01 — abc/Vojta announcement and absolute shtuki](hopf-persistence/ABC_INTAKE_01_2026_12_08.md): external announcement, unqualified; revisit at the frozen-seed annihilation and exponential fixedness qualification boundary, or earlier if the actual definition/proofs are released and bounded intake will not disrupt the active gate. Cross-track links to arithmetic geometry, Hopf persistence, IBI and theta correspondence. Not an existence prerequisite.
+
 ## Supplementary research intake
 
 - [Research video collection](video-intake/README.md): four source-bound intakes, six historical editions, transcripts, finite replays, negative controls and cross-track donor candidates. Not a theorem qualification index.
