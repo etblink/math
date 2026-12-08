@@ -1,4 +1,4 @@
-name: BFSS FIXED52-O sparse support R1 strict
+name: BFSS FIXED52-O sparse support R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: exact launcher parent, only two new Lean files since N R1.
-            test "$(git rev-parse HEAD^)" = 1efdfa9f8adb9cedf6865433284c3068bfa42c64
+            # R2: exact launcher parent, only decoder equation repair since O R1.
+            test "$(git rev-parse HEAD^)" = dcd3da885e1c008611e941902ca8e9fdddeb9488
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code e33c34c26568e91a64d85238d8871e7deef91dd9 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean'
             git diff --exit-code d50f21bede3f0868fe534bf9d477a034e333cb9c HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52SparseSupportAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean'
           audit = os.environ["FIXED52_O_SPARSE_SUPPORT_CONSUMER"]
           expected = {
-              native: ('108910b3a4b0794325f26909690c3323f5500839', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52IntegerResidual', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedSeed', 'Batteries.Tactic.OpenPrivate'], ['seed_coefficient_zero_outside', 'xorMask_twice', 'predecessor_mem_output', 'residual_zero_outside_support']),
+              native: ('5b65c2d3bceda3b2751010825df668ce51b73afe', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52IntegerResidual', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedSeed', 'Batteries.Tactic.OpenPrivate'], ['seed_coefficient_zero_outside', 'xorMask_twice', 'predecessor_mem_output', 'residual_zero_outside_support']),
               audit: ('042805b0b705c709fa603a1396b20bff0a6257cd', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparseSupport', 'diagnostics.BFSSFixed52IntegerResidualAudit'], ['original_fixed52_support_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -162,7 +164,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_O_SPARSE_SUPPORT_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-O sparse support R1
+      - name: Save dependency evidence before checking FIXED52-O sparse support R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -171,7 +173,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-O sparse support R1 source
+      - name: Compile the exact native FIXED52-O sparse support R2 source
         shell: bash
         timeout-minutes: 4
         run: |
