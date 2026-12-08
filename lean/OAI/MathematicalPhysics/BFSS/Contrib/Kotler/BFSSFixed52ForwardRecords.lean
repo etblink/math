@@ -147,8 +147,7 @@ private theorem occupationRecordSeed_globalize (b : Fin 256) (rs : List (ℕ × 
           recordSum (m.val % 65536) rs else 0
     rw [ih ht, globalizeRecord_eq_iff b r m hr]
     by_cases hb : b.val = m.val / 65536
-    · simp only [hb, true_and, if_true]
-      rw [eq_comm r.1 (m.val % 65536)]
+    · simp only [hb, true_and, if_true, eq_comm r.1 (m.val % 65536)]
     · simp [hb]
 
 /-- All 256 blocks as a sparse coefficient function, with no decoder lookup per row. -/
@@ -170,8 +169,7 @@ theorem globalRecordSeed_eq_recordSeed (m : Occupation)
     occupationRecordSeed_globalize c _ (hbound c) m
   unfold globalRecordSeed
   rw [Finset.sum_eq_single b]
-  · rw [he b, if_true (show b.val = m.val / 65536 from rfl)]
-    rfl
+  · exact (he b).trans (ite_eq_left (show b.val = m.val / 65536 from rfl))
   · intro c _ hc
     have hn : c.val ≠ m.val / 65536 := fun h => hc (Fin.ext h)
     rw [he c, ite_eq_right hn]
