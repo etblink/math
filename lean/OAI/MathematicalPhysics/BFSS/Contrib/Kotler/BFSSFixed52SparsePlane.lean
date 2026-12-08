@@ -36,8 +36,8 @@ private theorem gamma_product_entry (i : SpaceIndex) (a b : SpinIndex) :
   rw [Finset.sum_eq_single_of_mem (perm i a) (Finset.mem_univ _)]
   · rw [if_pos rfl, axisEight_perm]
     by_cases h : perm i a = b
-    · simp only [starPartnerSpin, starSpinSign, h, ite_true, Int.cast_mul]
-    · simp only [starPartnerSpin, h, ite_false, Int.cast_zero, mul_zero]
+    · simp only [starPartnerSpin, starSpinSign, if_pos h, Int.cast_mul]
+    · simp only [starPartnerSpin, if_neg h, Int.cast_zero, mul_zero]
   · intro k _ hk
     simp only [Ne.symm hk, ite_false, Int.cast_zero, zero_mul]
 
@@ -86,8 +86,12 @@ theorem original_star_plane_row (i : SpaceIndex) (hi : i ≠ 8) (p q : Source48L
     · rintro ⟨hab, hAB⟩
       rw [hab, hAB]
   rw [he]
-  by_cases hab : starPartnerSpin i a = b <;> by_cases hAB : A = B <;>
-    simp only [hab, hAB, ite_true, ite_false, true_and, false_and, and_false]
+  by_cases hAB : A = B
+  · rw [if_pos hAB]
+    by_cases hab : starPartnerSpin i a = b
+    · rw [if_pos hab, if_pos (And.intro hab hAB)]
+    · rw [if_neg hab, if_neg (fun h => hab h.1)]
+  · rw [if_neg hAB, if_neg (fun h => hAB h.2)]
 
 #print axioms original_star_plane_row
 
