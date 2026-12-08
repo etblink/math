@@ -34,10 +34,10 @@ private theorem gamma_product_entry (i : SpaceIndex) (a b : SpinIndex) :
     ((if perm i a = k then sign i a else 0 : ℤ) : ℝ) *
       ((if perm 8 k = b then sign 8 k else 0 : ℤ) : ℝ)) = _
   rw [Finset.sum_eq_single_of_mem (perm i a) (Finset.mem_univ _)]
-  · simp only [ite_true, axisEight_perm, starPartnerSpin, starSpinSign]
+  · rw [if_pos rfl, axisEight_perm]
     by_cases h : perm i a = b
-    · simp only [h, ite_true, Int.cast_mul]
-    · simp only [h, ite_false, Int.cast_zero, mul_zero]
+    · simp only [starPartnerSpin, starSpinSign, h, ite_true, Int.cast_mul]
+    · simp only [starPartnerSpin, h, ite_false, Int.cast_zero, mul_zero]
   · intro k _ hk
     simp only [Ne.symm hk, ite_false, Int.cast_zero, zero_mul]
 
@@ -76,10 +76,18 @@ theorem original_star_plane_row (i : SpaceIndex) (hi : i ≠ 8) (p q : Source48L
   obtain ⟨⟨a, A⟩, rfl⟩ := pairedLabelEquiv.surjective p
   obtain ⟨⟨b, B⟩, rfl⟩ := pairedLabelEquiv.surjective q
   rw [planeMatrix_paired_entry, original_star_spin_entry i hi, starPartner_paired]
-  simp only [starRowSign, Equiv.symm_apply_apply, EmbeddingLike.apply_eq_iff_eq,
-    Prod.mk.injEq]
+  simp only [starRowSign, Equiv.symm_apply_apply]
+  have he : pairedLabelEquiv (b, B) = pairedLabelEquiv (starPartnerSpin i a, A) ↔
+      starPartnerSpin i a = b ∧ A = B := by
+    constructor
+    · intro h
+      have e := pairedLabelEquiv.injective h
+      exact ⟨(congrArg Prod.fst e).symm, (congrArg Prod.snd e).symm⟩
+    · rintro ⟨hab, hAB⟩
+      rw [hab, hAB]
+  rw [he]
   by_cases hab : starPartnerSpin i a = b <;> by_cases hAB : A = B <;>
-    simp [hab, hAB, Ne.symm, eq_comm]
+    simp only [hab, hAB, ite_true, ite_false, true_and, false_and, and_false]
 
 #print axioms original_star_plane_row
 
