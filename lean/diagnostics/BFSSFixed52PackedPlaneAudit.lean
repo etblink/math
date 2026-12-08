@@ -26,8 +26,12 @@ theorem original_fixed52_plane_annihilation_of_packed (i : SpaceIndex)
   have e := packedBivector_intertwine (planeMatrix pairedAlgebraData i) literalPackedSeed
   rw [h, map_zero] at e
   have h0 : planeK pairedAlgebraData i (packedCarrier literalPackedSeed) = 0 := e.symm
-  exact map_real_smul_zero (planeK pairedAlgebraData i) (packedCarrier literalPackedSeed)
+  -- Elaborate the generic scaling argument without the folded seed as expected type.
+  have hn := map_real_smul_zero (V := Fermion 2)
+    (planeK pairedAlgebraData i) (packedCarrier literalPackedSeed)
     (1 / Real.sqrt 8072064) h0
+  rw [originalFixed52Seed]
+  exact hn
 
 #print axioms original_fixed52_plane_annihilation_of_packed
 
