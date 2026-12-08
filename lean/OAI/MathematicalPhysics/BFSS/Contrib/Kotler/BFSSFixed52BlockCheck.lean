@@ -115,6 +115,7 @@ theorem checkBlockTo_append (prev last : ℕ) (xs ys : List Char)
     change ((decide (prev < ix + 1) && decide (ix < 65536)) &&
       checkBlockFrom (ix + 1) (tail ++ ys)) = checkBlockFrom last ys
     rw [hc.1, ht]
+    cases checkBlockFrom last ys <;> rfl
   | [_] => simp [checkBlockTo] at h
   | [_, _] => simp [checkBlockTo] at h
   | [_, _, _] => simp [checkBlockTo] at h
@@ -197,23 +198,262 @@ private theorem block41_text :
       "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++ "" := by
   decide +kernel
 
-/-- The entire maximal block, certified via thirteen aligned record chunks. -/
-theorem fixedSeed_block41_check : blockCheck 41 = true := by
+/-- Compose two checked strings at an abstract boundary, without rewriting concrete lists. -/
+theorem checkBlockTo_string_append (prev last : ℕ) (s t : String)
+    (h : checkBlockTo prev last s.toList = true)
+    (ht : checkBlockFrom last t.toList = true) :
+    checkBlockFrom prev (s ++ t).toList = true := by
+  rw [String.toList_append]
+  exact (checkBlockTo_append prev last s.toList t.toList h).trans ht
+
+#print axioms checkBlockTo_string_append
+
+private theorem blockCheck_of_text (b : ℕ) (s : String)
+    (he : (seedBlocks[b]?.getD "") = s)
+    (hc : checkBlockFrom 0 s.toList = true) : blockCheck b = true := by
   unfold blockCheck
-  simp only [block41_text, String.toList_append]
-  rw [checkBlockTo_append _ _ _ _ block41_chunk0,
-    checkBlockTo_append _ _ _ _ block41_chunk1,
-    checkBlockTo_append _ _ _ _ block41_chunk2,
-    checkBlockTo_append _ _ _ _ block41_chunk3,
-    checkBlockTo_append _ _ _ _ block41_chunk4,
-    checkBlockTo_append _ _ _ _ block41_chunk5,
-    checkBlockTo_append _ _ _ _ block41_chunk6,
-    checkBlockTo_append _ _ _ _ block41_chunk7,
-    checkBlockTo_append _ _ _ _ block41_chunk8,
-    checkBlockTo_append _ _ _ _ block41_chunk9,
-    checkBlockTo_append _ _ _ _ block41_chunk10,
-    checkBlockTo_append _ _ _ _ block41_chunk11,
-    checkBlockTo_append _ _ _ _ block41_chunk12]
+  rw [he]
+  exact hc
+
+private theorem block41_empty : checkBlockFrom 60835 "".toList = true := rfl
+
+private theorem block41_tail12 :
+    checkBlockFrom 60133 ("eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 60133 60835 "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275"
+    ("") block41_chunk12 block41_empty
+
+private theorem block41_tail11 :
+    checkBlockFrom 56738 ("e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 56738 60133 "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a"
+    ("eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk11 block41_tail12
+
+private theorem block41_tail10 :
+    checkBlockFrom 56141 ("db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 56141 56738 "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173"
+    ("e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk10 block41_tail11
+
+private theorem block41_tail9 :
+    checkBlockFrom 48530 ("d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 48530 56141 "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73"
+    ("db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk9 block41_tail10
+
+private theorem block41_tail8 :
+    checkBlockFrom 47954 ("bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 47954 48530 "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d"
+    ("d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk8 block41_tail9
+
+private theorem block41_tail7 :
+    checkBlockFrom 34951 ("b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 34951 47954 "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d"
+    ("bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk7 block41_tail8
+
+private theorem block41_tail6 :
+    checkBlockFrom 31601 ("7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 31601 34951 "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650"
+    ("b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk6 block41_tail7
+
+private theorem block41_tail5 :
+    checkBlockFrom 17682 ("48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 17682 31601 "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059"
+    ("7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk5 block41_tail6
+
+private theorem block41_tail4 :
+    checkBlockFrom 17045 ("42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 17045 17682 "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175"
+    ("48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk4 block41_tail5
+
+private theorem block41_tail3 :
+    checkBlockFrom 9485 ("25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 9485 17045 "25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4"
+    ("42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk3 block41_tail4
+
+private theorem block41_tail2 :
+    checkBlockFrom 6437 ("22929a22a46623146623226624497a24528824647e248a88249188250c7e" ++
+      "25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 6437 9485 "22929a22a46623146623226624497a24528824647e248a88249188250c7e"
+    ("25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk2 block41_tail3
+
+private theorem block41_tail1 :
+    checkBlockFrom 5267 ("14a48415148415228a184c8a18618418945418a284190984191284192478" ++
+      "22929a22a46623146623226624497a24528824647e248a88249188250c7e" ++
+      "25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 5267 6437 "14a48415148415228a184c8a18618418945418a284190984191284192478"
+    ("22929a22a46623146623226624497a24528824647e248a88249188250c7e" ++
+      "25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk1 block41_tail2
+
+private theorem block41_tail0 :
+    checkBlockFrom 0 ("124976125286126484128a8612918c130c84132154145186148986149276" ++
+      "14a48415148415228a184c8a18618418945418a284190984191284192478" ++
+      "22929a22a46623146623226624497a24528824647e248a88249188250c7e" ++
+      "25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "").toList = true :=
+  checkBlockTo_string_append 0 5267 "124976125286126484128a8612918c130c84132154145186148986149276"
+    ("14a48415148415228a184c8a18618418945418a284190984191284192478" ++
+      "22929a22a46623146623226624497a24528824647e248a88249188250c7e" ++
+      "25217e28548d28628d288c8d28a18d290a8d29118d424c6642618d4294b4" ++
+      "42a28d43098d43128d43246644548d44627b448c8d44a175450a7b451175" ++
+      "48497e48527548648d488a75489184490c8d49217e76f08f77988f7b7059" ++
+      "7ba8597cd87a7d686e7db09882837a8305b084437a85067a884586888650" ++
+      "b6ca7bb6d17bb74c8bb7618bb7948db7a28dbacc73bae173bb4a8dbb518d" ++
+      "bb899abb929abba44cbcd475bce275bd4982bd5282bd647cbd8a8dbd918d" ++
+      "d6cc73d6e182d74a7bd75175d78973d79273d7a49adaca75dad184db4c73" ++
+      "db618bdb94b4dba28ddcc982dcd28bdce473dd548ddd627bdd8c9adda173" ++
+      "e6d48de6e27ee7498be75282e76473e78a84e79175eac973ead273eae49a" ++
+      "eb5466eb628deb8c4ceba173ecca75ecd17bed4c73ed6185ed948deda275" ++
+      "") block41_chunk0 block41_tail1
+
+/-- The entire maximal block, certified via thirteen aligned record chunks. -/
+theorem fixedSeed_block41_check : blockCheck 41 = true :=
+  blockCheck_of_text 41 _ block41_text block41_tail0
 
 #print axioms fixedSeed_block41_check
 
