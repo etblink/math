@@ -1,0 +1,14 @@
+# FIXED52-M R1 GREEN_QUALIFIED; FIXED52-N R1 integer residual contract
+
+December 7, 2026 Pacific. [Run 47994078373](https://github.com/etblink/math/actions/runs/47994078373), [job 147233051118](https://github.com/etblink/math/actions/runs/47994078373/job/147233051118), exact candidate 28f70f836d05c604bb7f6dad7ae2cce625eb1cf8. Frozen preflight, 9,051 dependency jobs, four native roots, one independent consumer and three independent donor roots passed. Only propext, Classical.choice, Quot.sound; native/consumer exit 0; BFSS_FIXED52_M_INTEGER_GATHER_SOURCE_INDEPENDENT_STRICT_GREEN. Native d8623a49331571ac04474ccb1dbb43788eef1f15; audit 74b5eff5d838e0aac40a36843fa12580a6b2f222; workflow 8a14eb2d6a98bde66ea5a7e863bed58f6f3d4c5f. The actual seed is annihilated conditional on vanishing of every exact complex residual.
+
+Both M archives independently downloaded, SHA256 rehashed with Python hashlib, CRC checked, tested-sha verified; all 13 shared members byte-identical. Permanent repository custody pending.
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| [GREEN 16138458683](https://github.com/etblink/math/actions/runs/47994078373/artifacts/16138458683) | 24232 | 8435f0d5e6aec8a64e797dc1cc2cbd9e275b252f52272bd0af1971383a19863f |
+| [Dependencies 16139815431](https://github.com/etblink/math/actions/runs/47994078373/artifacts/16139815431) | 22531 | 1bbc863115b157abce49742a02c72e8627328391a2feb5b715adc6ac4633f279 |
+
+## FIXED52-N R1 — arithmetic row labels and integer phase split
+
+For p=(b,e), spin is 2*(b/3)+e and color b%3. The inverse label for spin a,color c is (3*(a/2)+c,a%2). Two bounded finite decide proofs compare these maps with the actual pairedLabelEquiv and its inverse on all 48 labels. Compose the original signed-permutation partner and sign with the numerical labels; prove source correspondence. For n=e_p+e_q in {0,1,2}, split I^n as integer real part [1,0,-1] plus I times integer imaginary part [0,1,0]. Distribute over the exact 48 ordered terms and show packedStarResidual equals residualReal cast to complex plus residualImag cast to complex times I. Independent consumer proves actual original normalized seed annihilation conditional on both integer sums vanishing at every mask. Native roots arithmetic_paired_label, arithmetic_spin_color, arithmetic_partner_sign, packedStarResidual_integer_split; independent original_fixed52_integer_sums_annihilation. Native 9c7aecfced22672ddf2ebdf524ef74b64bb122b8; audit c0a831ee69aadd3246230bce5d8542592da21658. No mathematical definitions changed, no additional assumptions, no changed budgets. No local Lean executable; CI pending. Next: exact sparse seed decode support completeness and finite cancellation certification (prefer shardable support/aggregation proof rather than dense 2^24 enumeration); exponential fixedness and physical existence remain open.
