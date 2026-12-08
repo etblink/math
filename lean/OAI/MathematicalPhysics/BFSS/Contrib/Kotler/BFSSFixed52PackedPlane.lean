@@ -40,8 +40,12 @@ theorem packedMajorana_intertwine (p : Source48Label) (c : PackedCoordinates) :
 theorem packedMajorana_pair_intertwine (p q : Source48Label) (c : PackedCoordinates) :
     packedCarrier (packedMajorana p (packedMajorana q c)) =
       (sourceNormalizedGamma p * sourceNormalizedGamma q) (packedCarrier c) := by
-  rw [packedMajorana_intertwine, packedMajorana_intertwine]
-  rfl
+  calc
+    _ = sourceNormalizedGamma p (packedCarrier (packedMajorana q c)) :=
+      packedMajorana_intertwine p (packedMajorana q c)
+    _ = sourceNormalizedGamma p (sourceNormalizedGamma q (packedCarrier c)) :=
+      congrArg (fun v : Fermion 2 => sourceNormalizedGamma p v) (packedMajorana_intertwine q c)
+    _ = _ := rfl
 
 #print axioms packedMajorana_pair_intertwine
 
@@ -63,8 +67,7 @@ private theorem evaluate_double_sum {V ι : Type*} [NormedAddCommGroup V]
   rw [map_sum D]
   apply Finset.sum_congr rfl
   intro q _
-  rw [← Complex.coe_smul, map_smul D]
-  rfl
+  rw [← Complex.coe_smul (w p q) (T p q), map_smul D]
 
 private theorem transfer_double_sum {V W ι : Type*} [AddCommGroup V] [AddCommGroup W]
     [Module ℂ V] [Module ℂ W] [Fintype ι] (L : V →ₗ[ℂ] W)
