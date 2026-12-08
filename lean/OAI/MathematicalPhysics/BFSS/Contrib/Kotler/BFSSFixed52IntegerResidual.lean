@@ -96,7 +96,7 @@ theorem packedStarResidual_integer_split (f : Fin (2 ^ 24) → ℤ)
     packedStarResidual f i m =
       (residualReal f i m : ℂ) + (residualImag f i m : ℂ) * Complex.I := by
   unfold packedStarResidual residualReal residualImag
-  push_cast
+  simp only [Int.cast_sum]
   rw [Finset.sum_mul, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro p _
