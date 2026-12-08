@@ -1,4 +1,4 @@
-name: BFSS FIXED52-L sparse plane R1 strict
+name: BFSS FIXED52-L sparse plane R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: exact launcher parent, only two new Lean files since K R5.
-            test "$(git rev-parse HEAD^)" = 43f5a3eb32e69690b5b0be568dafa3855fa14075
+            # R2: exact launcher parent, only conditional elimination repairs since L R1.
+            test "$(git rev-parse HEAD^)" = bf91357701e2e991738786e036ec9bc6553cf8ec
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 32196d546e013c2ecbcec546d91c2e778bb20a1e HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparsePlane.lean'
             git diff --exit-code 61481b26d868d785749c14b93675116d7cd5ada6 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparsePlane.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52SparsePlaneAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparsePlane.lean'
           audit = os.environ["FIXED52_L_SPARSE_PLANE_CONSUMER"]
           expected = {
-              native: ('0d4a7ea248b2c8564117201baa704f825aea8b99', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedPlane', 'Batteries.Tactic.OpenPrivate'], ['original_star_spin_entry', 'starPartner_paired', 'original_star_plane_row', 'packed_star_plane_sparse']),
+              native: ('d7ad578d8e78b9c3915b95991f7c17ff65a99766', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedPlane', 'Batteries.Tactic.OpenPrivate'], ['original_star_spin_entry', 'starPartner_paired', 'original_star_plane_row', 'packed_star_plane_sparse']),
               audit: ('66147d264438e964d6401e0916570fff84859cca', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparsePlane', 'diagnostics.BFSSFixed52PackedPlaneAudit'], ['original_fixed52_sparse_plane_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -156,7 +158,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_L_SPARSE_PLANE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-L sparse plane R1
+      - name: Save dependency evidence before checking FIXED52-L sparse plane R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -165,7 +167,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-L sparse plane R1 source
+      - name: Compile the exact native FIXED52-L sparse plane R2 source
         shell: bash
         timeout-minutes: 4
         run: |
