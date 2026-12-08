@@ -1,4 +1,4 @@
-name: BFSS FIXED52-S forward records R1 strict
+name: BFSS FIXED52-S forward records R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only two new Lean files since R R1.
-            test "$(git rev-parse HEAD^)" = 74a3aa2d0ae43a74536611597e8a028499c96f6f
+            # R2: exact launcher parent; only conditional proof repair since S R1.
+            test "$(git rev-parse HEAD^)" = 7779361cec987564f1501c216cfe9e0d74be8753
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code d82a06ef145387798f92b8fac8121963447353e8 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ForwardRecords.lean'
             git diff --exit-code 9dbf238bc9efaaac0ef9683f9dfc71a0f407691a HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ForwardRecords.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52ForwardRecordsAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ForwardRecords.lean'
           audit = os.environ["FIXED52_S_FORWARD_RECORDS_CONSUMER"]
           expected = {
-              native: ('4af22651d28300f8110500a0ac6bc21678cb3840', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords'], ['rowPredecessor_destination', 'rowDestination_predecessor', 'rowDestination_eq_iff', 'residualIntegerTerm_eq_forwardRecordRow', 'globalizeRecord_key', 'globalRecordSeed_eq_recordSeed', 'residualIntegerTerm_global_forward', 'residualReal_eq_forwardReal', 'residualImag_eq_forwardImag']),
+              native: ('e4b8fcbff3c085854b4e78cb24328a74795f148d', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords'], ['rowPredecessor_destination', 'rowDestination_predecessor', 'rowDestination_eq_iff', 'residualIntegerTerm_eq_forwardRecordRow', 'globalizeRecord_key', 'globalRecordSeed_eq_recordSeed', 'residualIntegerTerm_global_forward', 'residualReal_eq_forwardReal', 'residualImag_eq_forwardImag']),
               audit: ('63e760fcba138d016eb0e4cf87ecc0eccf49bc0b', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ForwardRecords', 'diagnostics.BFSSFixed52BlockCheckAudit'], ['original_fixed52_forward_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -168,7 +170,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_S_FORWARD_RECORDS_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-S forward records R1
+      - name: Save dependency evidence before checking FIXED52-S forward records R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -177,7 +179,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-S forward records R1 source
+      - name: Compile the exact native FIXED52-S forward records R2 source
         shell: bash
         timeout-minutes: 4
         run: |
