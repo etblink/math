@@ -34,10 +34,12 @@ private theorem gamma_product_entry (i : SpaceIndex) (a b : SpinIndex) :
     ((if perm i a = k then sign i a else 0 : ℤ) : ℝ) *
       ((if perm 8 k = b then sign 8 k else 0 : ℤ) : ℝ)) = _
   rw [Finset.sum_eq_single_of_mem (perm i a) (Finset.mem_univ _)]
-  · rw [if_pos rfl, axisEight_perm]
+  · rw [ite_eq_left rfl, axisEight_perm]
+    change (sign i a : ℝ) * ((if perm i a = b then sign 8 (perm i a) else 0 : ℤ) : ℝ) =
+      if perm i a = b then (starSpinSign i a : ℝ) else 0
     by_cases h : perm i a = b
-    · simp only [starPartnerSpin, starSpinSign, if_pos h, Int.cast_mul]
-    · simp only [starPartnerSpin, if_neg h, Int.cast_zero, mul_zero]
+    · rw [ite_eq_left h, ite_eq_left h, starSpinSign, Int.cast_mul]
+    · rw [ite_eq_right h, ite_eq_right h, Int.cast_zero, mul_zero]
   · intro k _ hk
     simp only [Ne.symm hk, ite_false, Int.cast_zero, zero_mul]
 
@@ -85,13 +87,17 @@ theorem original_star_plane_row (i : SpaceIndex) (hi : i ≠ 8) (p q : Source48L
       exact ⟨(congrArg Prod.fst e).symm, (congrArg Prod.snd e).symm⟩
     · rintro ⟨hab, hAB⟩
       rw [hab, hAB]
-  rw [he]
   by_cases hAB : A = B
-  · rw [if_pos hAB]
+  · rw [ite_eq_left hAB]
     by_cases hab : starPartnerSpin i a = b
-    · rw [if_pos hab, if_pos (And.intro hab hAB)]
-    · rw [if_neg hab, if_neg (fun h => hab h.1)]
-  · rw [if_neg hAB, if_neg (fun h => hAB h.2)]
+    · have hp := he.mpr ⟨hab, hAB⟩
+      rw [ite_eq_left hab, ite_eq_left hp]
+    · have hp : ¬ pairedLabelEquiv (b, B) = pairedLabelEquiv (starPartnerSpin i a, A) :=
+        fun h => hab (he.mp h).1
+      rw [ite_eq_right hab, ite_eq_right hp]
+  · have hp : ¬ pairedLabelEquiv (b, B) = pairedLabelEquiv (starPartnerSpin i a, A) :=
+      fun h => hAB (he.mp h).2
+    rw [ite_eq_right hAB, ite_eq_right hp]
 
 #print axioms original_star_plane_row
 
@@ -100,7 +106,7 @@ private theorem one_partner_sum {ι V : Type*} [Fintype ι] [DecidableEq ι]
     (∑ q : ι, (((if q = p then z / 2 else 0 : ℝ) / 4 : ℝ) : ℂ) • f q) =
       ((z / 8 : ℝ) : ℂ) • f p := by
   rw [Finset.sum_eq_single_of_mem p (Finset.mem_univ p)]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     have h : z / 2 / 4 = z / 8 := by ring
     rw [h]
   · intro q _ hq
