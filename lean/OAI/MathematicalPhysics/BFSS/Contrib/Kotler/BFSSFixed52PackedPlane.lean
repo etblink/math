@@ -29,10 +29,17 @@ theorem packedMajorana_intertwine (p : Source48Label) (c : PackedCoordinates) :
   rw [normalized_paired_theta, pairedAlgebraData_theta]
   change packedCarrier (packedMajorana (pairedLabelEquiv (spinPairEquiv.symm (j, s), B)) c) =
     majoranaNormalization • pairedTheta (spinPairEquiv.symm (j, s)) B (packedCarrier c)
-  fin_cases s
-  · rw [pairedLabel_even]
+  by_cases hs : s = 0
+  · subst s
+    rw [pairedLabel_even]
     exact packedEvenIntertwine j B c
-  · rw [pairedLabel_odd]
+  · have hs1 : s = 1 := by
+      apply Fin.ext
+      have hne : s.val ≠ 0 := fun h => hs (Fin.ext h)
+      change s.val = 1
+      omega
+    subst s
+    rw [pairedLabel_odd]
     exact packedOddIntertwine j B c
 
 #print axioms packedMajorana_intertwine
@@ -68,6 +75,7 @@ private theorem evaluate_double_sum {V ι : Type*} [NormedAddCommGroup V]
   apply Finset.sum_congr rfl
   intro q _
   rw [← Complex.coe_smul (w p q) (T p q), map_smul D]
+  rfl
 
 private theorem transfer_double_sum {V W ι : Type*} [AddCommGroup V] [AddCommGroup W]
     [Module ℂ V] [Module ℂ W] [Fintype ι] (L : V →ₗ[ℂ] W)
