@@ -1,4 +1,4 @@
-name: BFSS FIXED52-K packed plane R3 strict
+name: BFSS FIXED52-K packed plane R4 strict
 
 'on':
   workflow_dispatch:
@@ -43,10 +43,10 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R3: exact launcher parent; preserve all three native R2 roots byte-for-byte.
-            test "$(git rev-parse HEAD^)" = c95dac162534734265ab75e1b9c99bbf1369e124
+            # R4: exact launcher parent; preserve all three native R2 roots byte-for-byte.
+            test "$(git rev-parse HEAD^)" = 9ae7ee9beee32f243e097b69fe34721f473470c8
             git diff --exit-code HEAD^ HEAD -- lean
-            git diff --exit-code 07371e9675c7fcce69d364f81fde11adac5286a6 HEAD -- lean \
+            git diff --exit-code 803d353e0d5b8dfd02c756307e5e9fb4d9bfc6b7 HEAD -- lean \
               ':(exclude)lean/diagnostics/BFSSFixed52PackedPlaneAudit.lean'
             git diff --exit-code c6ab419d95f5f111b4b8516c5285a65a29f49f63 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean' \
@@ -63,7 +63,7 @@ jobs:
           audit = os.environ["FIXED52_K_PACKED_PLANE_CONSUMER"]
           expected = {
               native: ('c8e22fd984813a4d3990112bd312b72bd72ca043', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedCarrier', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD4PairedThetaConjugation'], ['packedMajorana_intertwine', 'packedMajorana_pair_intertwine', 'packedBivector_intertwine']),
-              audit: ('2f780bb32da952056e05b9cbea74aeb0275c3f96', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedPlane', 'diagnostics.BFSSFixed52PackedSeedAudit'], ['original_fixed52_plane_annihilation_of_packed']),
+              audit: ('388c616bd01f26030984f4d8ee1010b2cdf07cf5', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PackedPlane', 'diagnostics.BFSSFixed52PackedSeedAudit'], ['original_fixed52_plane_annihilation_of_packed']),
           }
           for path, (pin, imports, roots) in expected.items():
               assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
@@ -155,7 +155,7 @@ jobs:
           test -s "$donor_olean"
           printf '%s\n' BFSS_FIXED52_K_PACKED_PLANE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-K packed plane R3
+      - name: Save dependency evidence before checking FIXED52-K packed plane R4
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -164,7 +164,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-K packed plane R3 source
+      - name: Compile the exact native FIXED52-K packed plane R4 source
         shell: bash
         timeout-minutes: 4
         run: |
