@@ -13,12 +13,16 @@ open OAI.BFSSQuantum FCP.BFSSS1V0 FCP.BFSSMSYPackedMask
 open scoped BigOperators
 
 open private lookupBlock in seedCoefficient
-open private hexDigit in lookupBlock
+
+/-- Same digit formula as the frozen decoder. The equation-level change below
+checks definitional equality against the original private implementation. -/
+private def supportHexDigit (c : Char) : Nat :=
+  if c ≤ '9' then c.toNat - '0'.toNat else c.toNat - 'a'.toNat + 10
 
 /-- Every six-character record contributes its index, even if its value is zero. -/
 def blockIndices : List Char → List ℕ
   | a :: b :: c :: d :: _ :: _ :: tail =>
-    (((16 * hexDigit a + hexDigit b) * 16 + hexDigit c) * 16 + hexDigit d) ::
+    (((16 * supportHexDigit a + supportHexDigit b) * 16 + supportHexDigit c) * 16 + supportHexDigit d) ::
       blockIndices tail
   | _ => []
 
@@ -27,10 +31,17 @@ private theorem lookupBlock_zero_outside (m : ℕ) (xs : List Char)
   match xs with
   | a :: b :: c :: d :: e :: f :: tail =>
     rw [blockIndices] at h
-    have hn : m ≠ ((16 * hexDigit a + hexDigit b) * 16 + hexDigit c) * 16 + hexDigit d :=
+    have hn : m ≠ ((16 * supportHexDigit a + supportHexDigit b) * 16 + supportHexDigit c) * 16 + supportHexDigit d :=
       fun hm => h (List.mem_cons.mpr (Or.inl hm))
     have ht : m ∉ blockIndices tail := fun hm => h (List.mem_cons.mpr (Or.inr hm))
-    rw [lookupBlock, ite_eq_right hn]
+    rw [lookupBlock]
+    change (if m = ((16 * supportHexDigit a + supportHexDigit b) * 16 +
+      supportHexDigit c) * 16 + supportHexDigit d then
+        (Int.ofNat (16 * supportHexDigit e + supportHexDigit f) - 128)
+      else if m < ((16 * supportHexDigit a + supportHexDigit b) * 16 +
+        supportHexDigit c) * 16 + supportHexDigit d then 0
+      else lookupBlock m tail) = 0
+    rw [ite_eq_right hn]
     split
     · rfl
     · exact lookupBlock_zero_outside m tail ht
