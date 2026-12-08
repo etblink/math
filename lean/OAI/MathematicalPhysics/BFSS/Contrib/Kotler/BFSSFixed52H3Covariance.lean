@@ -127,6 +127,7 @@ private theorem mixed_pair_middle {O : Matrix SpaceIndex SpaceIndex ℝ}
       apply Finset.sum_congr rfl
       intro l _
       simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
+      rw [mul_comm (O l j) (O k j)]
     _ = ∑ k : SpaceIndex, ∑ l : SpaceIndex, ∑ j : SpaceIndex,
         (O k j * O l j) • (P k * B * Q l) := by
       rw [Finset.sum_comm]
