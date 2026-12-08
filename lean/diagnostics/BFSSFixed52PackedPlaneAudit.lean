@@ -14,8 +14,12 @@ open FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector
 
 attribute [local irreducible] pairedAlgebraData packedBivectorAction literalPackedSeed
 
-private theorem map_real_smul_zero {V : Type*} [NormedAddCommGroup V]
-    [NormedSpace ℂ V] (T : V →L[ℂ] V) (v : V) (r : ℝ) (h : T v = 0) :
+/-- Work at symbolic dimension using the actual EuclideanSpace scalar instances.
+This avoids comparing a generic restricted scalar action with the concrete PiLp action
+after specializing to the original exponentially large carrier. -/
+private theorem euclidean_map_real_smul_zero (n : ℕ)
+    (T : EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))
+    (v : EuclideanSpace ℂ (Fin n)) (r : ℝ) (h : T v = 0) :
     T (r • v) = 0 := by
   rw [← Complex.coe_smul r v, map_smul, h, smul_zero]
 
@@ -26,12 +30,10 @@ theorem original_fixed52_plane_annihilation_of_packed (i : SpaceIndex)
   have e := packedBivector_intertwine (planeMatrix pairedAlgebraData i) literalPackedSeed
   rw [h, map_zero] at e
   have h0 : planeK pairedAlgebraData i (packedCarrier literalPackedSeed) = 0 := e.symm
-  -- Elaborate the generic scaling argument without the folded seed as expected type.
-  have hn := map_real_smul_zero (V := Fermion 2)
+  rw [originalFixed52Seed]
+  exact euclidean_map_real_smul_zero (2 ^ (8 * colorDim 2))
     (planeK pairedAlgebraData i) (packedCarrier literalPackedSeed)
     (1 / Real.sqrt 8072064) h0
-  rw [originalFixed52Seed]
-  exact hn
 
 #print axioms original_fixed52_plane_annihilation_of_packed
 
