@@ -104,7 +104,8 @@ theorem seedCoefficient_eq_recordSeed (m : Fin (2 ^ 24))
 /-- Exercise the adjacent-order certificate on an actual maximal-size block. -/
 theorem fixedSeed_block41_order : orderedBlock 41 := by
   unfold orderedBlock
-  decide
+  -- Let the kernel check the decidable proof directly, without duplicate elaborator reduction.
+  decide +kernel
 
 #print axioms fixedSeed_block41_order
 
