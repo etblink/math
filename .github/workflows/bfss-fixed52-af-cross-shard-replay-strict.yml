@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AF cross shard replay R1 strict
+name: BFSS FIXED52-AF cross shard replay R2 strict
 
 'on':
   workflow_dispatch:
@@ -50,8 +50,8 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: all tracked Lean sources unchanged since AE R1.
-            test "$(git rev-parse HEAD^)" = 59abaa3390110de6fd6504903fe8b37236a15e1b
+            # R2: workflow-only replay-path correction; all tracked Lean sources unchanged since AE R1.
+            test "$(git rev-parse HEAD^)" = 82bb7b64a285008503015c8422865c4bbdbb8934
             git diff --exit-code HEAD^ HEAD -- lean
             git diff --exit-code 72dbaf4d13c2e7531c3d0fcf730ba25b4a82a19e HEAD -- lean
             [[ "$SHARD" = 0 || "$SHARD" = 1 ]]
@@ -198,7 +198,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AF_TRANSFER_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-AF cross shard replay R1
+      - name: Save dependency evidence before checking FIXED52-AF cross shard replay R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -207,7 +207,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-AF cross shard replay R1 source
+      - name: Compile the exact native FIXED52-AF cross shard replay R2 source
         shell: bash
         timeout-minutes: 4
         run: |
@@ -238,8 +238,9 @@ jobs:
           set -euo pipefail
           E="$RUNNER_TEMP/bfss-fixed52-af-cross-shard-replay"
           python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py --repo . --output "$E/generated" --shard "$SHARD" | tee "$E/generation.log"
-          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py --repo . --output "$RUNNER_TEMP/af-replay" --shard "$SHARD" --reverse | tee -a "$E/generation.log"
-          diff -r "$E/generated" "$RUNNER_TEMP/ae-replay"
+          replay_dir="$RUNNER_TEMP/af-replay"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py --repo . --output "$replay_dir" --shard "$SHARD" --reverse | tee -a "$E/generation.log"
+          diff -r "$E/generated" "$replay_dir"
           python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py --repo . --generated "$E/generated" --evidence "$E" --shard "$SHARD" | tee "$E/generated-preflight.log"
           test ! -e "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Generated"
           test ! -e "lean/diagnostics/Fixed52Generated"
@@ -355,8 +356,8 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: all tracked Lean sources unchanged since AE R1.
-            test "$(git rev-parse HEAD^)" = 59abaa3390110de6fd6504903fe8b37236a15e1b
+            # R2: workflow-only replay-path correction; all tracked Lean sources unchanged since AE R1.
+            test "$(git rev-parse HEAD^)" = 82bb7b64a285008503015c8422865c4bbdbb8934
             git diff --exit-code HEAD^ HEAD -- lean
             git diff --exit-code 72dbaf4d13c2e7531c3d0fcf730ba25b4a82a19e HEAD -- lean
             [[ "$SHARD" = receiver ]]
@@ -503,7 +504,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AF_TRANSFER_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Compile the exact native FIXED52-AF cross shard replay R1 source
+      - name: Compile the exact native FIXED52-AF cross shard replay R2 source
         shell: bash
         timeout-minutes: 4
         run: |
