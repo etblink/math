@@ -12,7 +12,8 @@ set_option maxRecDepth 4096
 
 namespace FCP.BFSSFixed52Independent
 noncomputable section
-open OAI.BFSSQuantum FCP.BFSSFixed52 FCP.BFSSP3AuxHardyG18G
+open OAI.BFSSQuantum FCP.BFSSS1V0 FCP.BFSSSU2GaugeG1A FCP.BFSSFixed52
+open FCP.BFSSP3AuxHardyG18G
 
 attribute [local irreducible] pairedAlgebraData blockCheck bucketSortedZero
 
