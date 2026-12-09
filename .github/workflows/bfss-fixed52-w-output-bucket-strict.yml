@@ -1,4 +1,4 @@
-name: BFSS FIXED52-W output bucket R1 strict
+name: BFSS FIXED52-W output bucket R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,12 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only two new Lean files since V R1.
-            test "$(git rev-parse HEAD^)" = e12d58184251617b97b6dfd2b75c5d120ec52cff
+            # R2: only the W source and independent consumer change after W R1.
+            test "$(git rev-parse HEAD^)" = 725f52de5aa2712fadb0d308e68bee5ac0a913e6
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code f5307e1ecd1f0003a4e36b39ff427c6d5bdf58ea HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52OutputBucket.lean' \
+              ':(exclude)lean/diagnostics/BFSSFixed52OutputBucketAudit.lean'
             git diff --exit-code 13a25ae9f007db8bf0fff9fc72e570db7c9f8f0d HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52OutputBucket.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52OutputBucketAudit.lean'
@@ -60,8 +63,8 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52OutputBucket.lean'
           audit = os.environ["FIXED52_W_OUTPUT_BUCKET_CONSUMER"]
           expected = {
-              native: ('0f8e0f3a190d3636a37a3de44066d43153f429ff', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SourcePilot'], ['predecessor_block', 'globalBlockRecord_block', 'forwardRecordRow_other_block', 'bucketPhaseRecords_bounded', 'bucketPhaseRecords_sum', 'bucketPhase_full_sum', 'bucketPhaseZero_sound', 'bucket0_real7_zero', 'bucket0_imag0_zero']),
-              audit: ('a0c4956a038a1cb02fdf9f4e655c8178840289b5', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52OutputBucket', 'diagnostics.BFSSFixed52SourcePilotAudit'], ['original_fixed52_bucket_annihilation', 'source_bucket0_real7', 'source_bucket0_imag0']),
+              native: ('5aebe6d5edcfac682752fb3f7d419b6cf621a773', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SourcePilot'], ['predecessor_block', 'globalBlockRecord_block', 'forwardRecordRow_other_block', 'bucketPhaseRecords_bounded', 'bucketPhaseRecords_sum', 'bucketPhase_full_sum', 'bucketPhaseZero_sound', 'zeroRuns_sound', 'keyedSum_perm', 'sortedZero_sound', 'sortedZero_controls', 'bucketSortedZero_sound', 'sorted_pilot_partial_controls']),
+              audit: ('5ff53d9ff59e1a97e2d8e532932a682df1334f1b', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52OutputBucket', 'diagnostics.BFSSFixed52SourcePilotAudit'], ['original_fixed52_bucket_annihilation', 'original_fixed52_sorted_bucket_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
               assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
@@ -176,7 +179,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_W_OUTPUT_BUCKET_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-W output bucket R1
+      - name: Save dependency evidence before checking FIXED52-W output bucket R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -185,7 +188,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-W output bucket R1 source
+      - name: Compile the exact native FIXED52-W output bucket R2 source
         shell: bash
         timeout-minutes: 4
         run: |
@@ -227,8 +230,8 @@ jobs:
           from pathlib import Path
           e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-w-output-bucket"
           expected = {
-              'native-source.log': ['FCP.BFSSFixed52.predecessor_block', 'FCP.BFSSFixed52.globalBlockRecord_block', 'FCP.BFSSFixed52.forwardRecordRow_other_block', 'FCP.BFSSFixed52.bucketPhaseRecords_bounded', 'FCP.BFSSFixed52.bucketPhaseRecords_sum', 'FCP.BFSSFixed52.bucketPhase_full_sum', 'FCP.BFSSFixed52.bucketPhaseZero_sound', 'FCP.BFSSFixed52.bucket0_real7_zero', 'FCP.BFSSFixed52.bucket0_imag0_zero'],
-              'strict-axioms.log': ['FCP.BFSSFixed52Independent.original_fixed52_bucket_annihilation', 'FCP.BFSSFixed52Independent.source_bucket0_real7', 'FCP.BFSSFixed52Independent.source_bucket0_imag0'],
+              'native-source.log': ['FCP.BFSSFixed52.predecessor_block', 'FCP.BFSSFixed52.globalBlockRecord_block', 'FCP.BFSSFixed52.forwardRecordRow_other_block', 'FCP.BFSSFixed52.bucketPhaseRecords_bounded', 'FCP.BFSSFixed52.bucketPhaseRecords_sum', 'FCP.BFSSFixed52.bucketPhase_full_sum', 'FCP.BFSSFixed52.bucketPhaseZero_sound', 'FCP.BFSSFixed52.SparseAccumulator.zeroRuns_sound', 'FCP.BFSSFixed52.SparseAccumulator.keyedSum_perm', 'FCP.BFSSFixed52.SparseAccumulator.sortedZero_sound', 'FCP.BFSSFixed52.SparseAccumulator.sortedZero_controls', 'FCP.BFSSFixed52.bucketSortedZero_sound', 'FCP.BFSSFixed52.sorted_pilot_partial_controls'],
+              'strict-axioms.log': ['FCP.BFSSFixed52Independent.original_fixed52_bucket_annihilation', 'FCP.BFSSFixed52Independent.original_fixed52_sorted_bucket_annihilation'],
               'BFSSFixed52PackedSeedAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero'],
               'BFSSFixed52PackedPlaneAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_plane_annihilation_of_packed'],
               'BFSSFixed52SparsePlaneAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_sparse_plane_annihilation'],
