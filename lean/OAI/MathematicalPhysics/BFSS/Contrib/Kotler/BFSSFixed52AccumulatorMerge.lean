@@ -35,13 +35,15 @@ theorem get_merge (d : ℕ) (t u : SparseAccumulator) (m : ℕ) :
   | zero => rfl
   | succ d ih =>
     by_cases ht : isEmpty t = true
-    · have he := eq_empty_of_isEmpty t ht
+    · rw [merge, ite_eq_left ht]
+      have he := eq_empty_of_isEmpty t ht
       subst t
-      simp only [merge, isEmpty, if_true, get_empty, zero_add]
+      rw [get_empty, zero_add]
     · by_cases hu : isEmpty u = true
-      · have he := eq_empty_of_isEmpty u hu
+      · rw [merge, ite_eq_right ht, ite_eq_left hu]
+        have he := eq_empty_of_isEmpty u hu
         subst u
-        simp only [merge, ite_eq_right ht, isEmpty, if_true, get_empty, add_zero]
+        rw [get_empty, add_zero]
       · simp only [merge, ite_eq_right ht, ite_eq_right hu]
         by_cases hm : m < 2 ^ d
         · simp only [get, ite_eq_left hm, low]
