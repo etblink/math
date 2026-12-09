@@ -46,8 +46,11 @@ theorem byteLookup_eq (m : ℕ) :
     byteLookup m = byteLookup b.val := hb
     _ = (-1 : ℤ) ^ recursivePopcount 8 b.val := byteLookup_fin b
     _ = (-1 : ℤ) ^ recursivePopcount 8 m := by
-      change (-1 : ℤ) ^ recursivePopcount 8 (m % 2 ^ 8) = _
-      rw [recursivePopcount_mod 8 8 m (by decide)]
+      have hval : b.val = m % 2 ^ 8 := rfl
+      have hcount : recursivePopcount 8 b.val = recursivePopcount 8 m :=
+        (congrArg (recursivePopcount 8) hval).trans
+          (recursivePopcount_mod 8 8 m (by decide))
+      exact congrArg (fun k : ℕ => (-1 : ℤ) ^ k) hcount
 
 #print axioms byteLookup_eq
 
