@@ -27,7 +27,7 @@ theorem recursivePopcount_eq (d m : ℕ) :
   | zero => simp [recursivePopcount]
   | succ d ih =>
     rw [recursivePopcount, Fin.sum_univ_castSucc]
-    simpa only [Fin.val_castSucc, Fin.val_last, ih]
+    simp only [Fin.val_castSucc, Fin.val_last, ih]
 
 #print axioms recursivePopcount_eq
 
