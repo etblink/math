@@ -1,0 +1,936 @@
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52Bucket0Real7
+
+/-! Exact phase selection and the second full source-bound bucket pilot.
+Reuse the already checked nine source block equalities from X. -/
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 4096
+
+namespace FCP.BFSSFixed52
+open OAI.BFSSQuantum FCP.BFSSS1V0 FCP.BFSSSU2GaugeG1A
+open scoped BigOperators
+
+/-- The four planes whose original ordered row phases are imaginary. -/
+def imagPlane (i : SpaceIndex) : Bool :=
+  decide (i = 0 ∨ i = 1 ∨ i = 5 ∨ i = 6)
+
+def activePhase (i : SpaceIndex) : ℕ → ℤ :=
+  if imagPlane i then phaseImag else phaseReal
+
+def inactivePhase (i : SpaceIndex) : ℕ → ℤ :=
+  if imagPlane i then phaseReal else phaseImag
+
+theorem inactivePhase_zero (i : SpaceIndex) (p : Source48Label) :
+    inactivePhase i (residualPhase i p) = 0 := by
+  fin_cases i <;> revert p <;> decide +kernel
+
+#print axioms inactivePhase_zero
+
+theorem inactivePhase_forward_zero (i : SpaceIndex) (m : Occupation) :
+    (∑ b : Fin 256, ∑ p : Source48Label,
+      forwardRecordRow (globalBlockRecords b) i p m * inactivePhase i (residualPhase i p)) = 0 := by
+  simp only [inactivePhase_zero, mul_zero, Finset.sum_const_zero]
+
+#print axioms inactivePhase_forward_zero
+
+namespace Bucket0Imag0
+
+def row00 : List (ℕ × ℤ) := [
+  (4097, 84), (33921, -42), (35073, -42), (45697, -21), (46145, -21),
+  (54017, -21), (55361, -21)
+]
+
+theorem row00_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (0,0) 0)) 0 (0,0)
+      (phaseImag (residualPhase 0 (0,0))) = row00 := by
+  have hs : sourceBucket 0 (0,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row00_eq
+
+def row01 : List (ℕ × ℤ) := [
+  (4097, -84), (33921, -42), (35073, -42), (45697, 21), (46145, 21),
+  (54017, 21), (55361, 21)
+]
+
+theorem row01_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (0,1) 0)) 0 (0,1)
+      (phaseImag (residualPhase 0 (0,1))) = row01 := by
+  have hs : sourceBucket 0 (0,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row01_eq
+
+def row02 : List (ℕ × ℤ) := [
+  (8194, 84), (46210, -42), (47362, -42), (33410, 21), (33858, 21),
+  (58114, -21), (59458, -21)
+]
+
+theorem row02_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (1,0) 0)) 0 (1,0)
+      (phaseImag (residualPhase 0 (1,0))) = row02 := by
+  have hs : sourceBucket 0 (1,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row02_eq
+
+def row03 : List (ℕ × ℤ) := [
+  (8194, -84), (46210, 42), (47362, 42), (33410, 21), (33858, 21),
+  (58114, 21), (59458, 21)
+]
+
+theorem row03_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (1,1) 0)) 0 (1,1)
+      (phaseImag (residualPhase 0 (1,1))) = row03 := by
+  have hs : sourceBucket 0 (1,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row03_eq
+
+def row04 : List (ℕ × ℤ) := [
+  (16388, 84), (54404, -42), (55556, -42), (57988, 21), (58436, 21),
+  (33540, 21), (34884, 21)
+]
+
+theorem row04_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (2,0) 0)) 0 (2,0)
+      (phaseImag (residualPhase 0 (2,0))) = row04 := by
+  have hs : sourceBucket 0 (2,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row04_eq
+
+def row05 : List (ℕ × ℤ) := [
+  (16388, -84), (54404, 42), (55556, 42), (57988, -21), (58436, -21),
+  (33540, 21), (34884, 21)
+]
+
+theorem row05_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (2,1) 0)) 0 (2,1)
+      (phaseImag (residualPhase 0 (2,1))) = row05 := by
+  have hs : sourceBucket 0 (2,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row05_eq
+
+def row06 : List (ℕ × ℤ) := [
+  (32776, 84), (5256, 42), (6408, 42), (8840, -21), (9288, -21),
+  (17160, -21), (18504, -21)
+]
+
+theorem row06_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (3,0) 0)) 0 (3,0)
+      (phaseImag (residualPhase 0 (3,0))) = row06 := by
+  have hs : sourceBucket 0 (3,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row06_eq
+
+def row07 : List (ℕ × ℤ) := [
+  (32776, -84), (5256, 42), (6408, 42), (8840, -21), (9288, -21),
+  (17160, -21), (18504, -21)
+]
+
+theorem row07_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (3,1) 0)) 0 (3,1)
+      (phaseImag (residualPhase 0 (3,1))) = row07 := by
+  have hs : sourceBucket 0 (3,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row07_eq
+
+def row08 : List (ℕ × ℤ) := [
+  (4752, -21), (5200, -21), (8784, 42), (10512, 42), (17680, -21),
+  (18576, -21), (47952, 42), (48528, 42), (55120, -21), (56016, -21),
+  (59280, -21), (60624, -21)
+]
+
+theorem row08_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (4,0) 0)) 0 (4,0)
+      (phaseImag (residualPhase 0 (4,0))) = row08 := by
+  have hs : sourceBucket 0 (4,0) 0 = 1 := by decide +kernel
+  rw [hs, Bucket0Real7.source1_eq]
+  decide +kernel
+
+#print axioms row08_eq
+
+def row09 : List (ℕ × ℤ) := [
+  (4752, -21), (5200, -21), (8784, 42), (10512, 42), (17680, -21),
+  (18576, -21), (47952, 42), (48528, 42), (55120, -21), (56016, -21),
+  (59280, -21), (60624, -21)
+]
+
+theorem row09_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (4,1) 0)) 0 (4,1)
+      (phaseImag (residualPhase 0 (4,1))) = row09 := by
+  have hs : sourceBucket 0 (4,1) 0 = 1 := by decide +kernel
+  rw [hs, Bucket0Real7.source1_eq]
+  decide +kernel
+
+#print axioms row09_eq
+
+def row10 : List (ℕ × ℤ) := [
+  (4896, -21), (6240, -21), (9504, -21), (10400, -21), (16992, 42),
+  (17568, 42), (46944, -21), (47840, -21), (55008, 42), (56736, 42),
+  (60320, -21), (60768, -21)
+]
+
+theorem row10_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (5,0) 0)) 0 (5,0)
+      (phaseImag (residualPhase 0 (5,0))) = row10 := by
+  have hs : sourceBucket 0 (5,0) 0 = 2 := by decide +kernel
+  rw [hs, Bucket0Real7.source2_eq]
+  decide +kernel
+
+#print axioms row10_eq
+
+def row11 : List (ℕ × ℤ) := [
+  (4896, -21), (6240, -21), (9504, -21), (10400, -21), (16992, 42),
+  (17568, 42), (46944, -21), (47840, -21), (55008, 42), (56736, 42),
+  (60320, -21), (60768, -21)
+]
+
+theorem row11_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (5,1) 0)) 0 (5,1)
+      (phaseImag (residualPhase 0 (5,1))) = row11 := by
+  have hs : sourceBucket 0 (5,1) 0 = 2 := by decide +kernel
+  rw [hs, Bucket0Real7.source2_eq]
+  decide +kernel
+
+#print axioms row11_eq
+
+def row12 : List (ℕ × ℤ) := [
+  (5200, 42), (6240, 42), (8784, -21), (9288, -21), (16992, -21),
+  (18504, -21), (33858, -42), (34884, -42), (46600, -18), (46800, -6),
+  (46944, 24), (47840, -15), (47952, -15), (48160, -39), (48456, -39),
+  (55008, -15), (55120, -15), (55816, -18), (56016, 24), (56160, -6),
+  (56336, 39), (56520, 39), (58912, 24), (59208, 24), (59920, -24),
+  (60104, -24), (60424, -48), (60624, 24), (60768, 24)
+]
+
+theorem row12_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (6,0) 0)) 0 (6,0)
+      (phaseImag (residualPhase 0 (6,0))) = row12 := by
+  have hs : sourceBucket 0 (6,0) 0 = 4 := by decide +kernel
+  rw [hs, Bucket0Real7.source4_eq]
+  decide +kernel
+
+#print axioms row12_eq
+
+def row13 : List (ℕ × ℤ) := [
+  (5200, 42), (6240, 42), (8784, -21), (9288, -21), (16992, -21),
+  (18504, -21), (33858, -42), (34884, -42), (46600, 18), (46800, -6),
+  (46944, 24), (47840, -15), (47952, -15), (48160, 39), (48456, -39),
+  (55008, -15), (55120, -15), (55816, 18), (56016, 24), (56160, -6),
+  (56336, -39), (56520, 39), (58912, -24), (59208, 24), (59920, 24),
+  (60104, -24), (60424, 48), (60624, 24), (60768, 24)
+]
+
+theorem row13_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (6,1) 0)) 0 (6,1)
+      (phaseImag (residualPhase 0 (6,1))) = row13 := by
+  have hs : sourceBucket 0 (6,1) 0 = 4 := by decide +kernel
+  rw [hs, Bucket0Real7.source4_eq]
+  decide +kernel
+
+#print axioms row13_eq
+
+def row14 : List (ℕ × ℤ) := [
+  (4752, -21), (5256, -21), (8840, 42), (10400, 42), (17568, -21),
+  (18576, -21), (33410, 21), (33921, 21), (46800, 6), (46600, -6),
+  (47840, -6), (48008, 48), (48160, -48), (48528, -6), (55008, -6),
+  (55176, -15), (56016, 18), (55816, -39), (56520, 24), (56336, 39),
+  (56736, -15), (58912, 15), (59280, -6), (60104, -39), (59920, -24),
+  (60320, -15), (60624, 18), (60424, -39)
+]
+
+theorem row14_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (7,0) 0)) 0 (7,0)
+      (phaseImag (residualPhase 0 (7,0))) = row14 := by
+  have hs : sourceBucket 0 (7,0) 0 = 8 := by decide +kernel
+  rw [hs, Bucket0Real7.source8_eq]
+  decide +kernel
+
+#print axioms row14_eq
+
+def row15 : List (ℕ × ℤ) := [
+  (4752, -21), (5256, -21), (8840, 42), (10400, 42), (17568, -21),
+  (18576, -21), (33410, 21), (33921, 21), (46800, 6), (46600, 6),
+  (47840, -6), (48008, 48), (48160, 48), (48528, -6), (55008, -6),
+  (55176, -15), (56016, 18), (55816, 39), (56520, 24), (56336, -39),
+  (56736, -15), (58912, -15), (59280, -6), (60104, -39), (59920, 24),
+  (60320, -15), (60624, 18), (60424, 39)
+]
+
+theorem row15_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (7,1) 0)) 0 (7,1)
+      (phaseImag (residualPhase 0 (7,1))) = row15 := by
+  have hs : sourceBucket 0 (7,1) 0 = 8 := by decide +kernel
+  rw [hs, Bucket0Real7.source8_eq]
+  decide +kernel
+
+#print axioms row15_eq
+
+def row16 : List (ℕ × ℤ) := [
+  (4896, -21), (6408, -21), (9504, -21), (10512, -21), (17160, 42),
+  (17680, 42), (33540, 21), (35073, 21), (46944, 18), (46600, -39),
+  (47952, -6), (48008, 15), (48456, -24), (48528, -15), (48160, -39),
+  (55120, -6), (55176, -48), (56160, 6), (55816, -6), (56736, -6),
+  (56336, 48), (59208, 39), (59280, -15), (58912, 24), (60320, -6),
+  (59920, -15), (60768, 18), (60424, -39)
+]
+
+theorem row16_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (8,0) 0)) 0 (8,0)
+      (phaseImag (residualPhase 0 (8,0))) = row16 := by
+  have hs : sourceBucket 0 (8,0) 0 = 16 := by decide +kernel
+  rw [hs, Bucket0Real7.source16_eq]
+  decide +kernel
+
+#print axioms row16_eq
+
+def row17 : List (ℕ × ℤ) := [
+  (4896, -21), (6408, -21), (9504, -21), (10512, -21), (17160, 42),
+  (17680, 42), (33540, 21), (35073, 21), (46944, 18), (46600, 39),
+  (47952, -6), (48008, 15), (48456, -24), (48528, -15), (48160, 39),
+  (55120, -6), (55176, -48), (56160, 6), (55816, 6), (56736, -6),
+  (56336, -48), (59208, 39), (59280, -15), (58912, -24), (60320, -6),
+  (59920, 15), (60768, 18), (60424, 39)
+]
+
+theorem row17_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (8,1) 0)) 0 (8,1)
+      (phaseImag (residualPhase 0 (8,1))) = row17 := by
+  have hs : sourceBucket 0 (8,1) 0 = 16 := by decide +kernel
+  rw [hs, Bucket0Real7.source16_eq]
+  decide +kernel
+
+#print axioms row17_eq
+
+def row18 : List (ℕ × ℤ) := [
+  (4752, 42), (4896, 42), (8784, -21), (8840, -21), (16992, -21),
+  (17160, -21), (33410, -42), (33540, -42), (45256, -18), (45472, -39),
+  (46800, -6), (46944, -15), (47840, 24), (47952, -15), (48008, -39),
+  (53576, -18), (53648, 39), (55008, -15), (55120, 24), (55176, 39),
+  (56016, -15), (56160, -6), (57568, 24), (57680, -24), (57736, -48),
+  (59208, -24), (59280, 24), (60104, 24), (60320, 24)
+]
+
+theorem row18_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (9,0) 0)) 0 (9,0)
+      (phaseImag (residualPhase 0 (9,0))) = row18 := by
+  have hs : sourceBucket 0 (9,0) 0 = 32 := by decide +kernel
+  rw [hs, Bucket0Real7.source32_eq]
+  decide +kernel
+
+#print axioms row18_eq
+
+def row19 : List (ℕ × ℤ) := [
+  (4752, 42), (4896, 42), (8784, -21), (8840, -21), (16992, -21),
+  (17160, -21), (33410, -42), (33540, -42), (45256, 18), (45472, 39),
+  (46800, -6), (46944, -15), (47840, 24), (47952, -15), (48008, -39),
+  (53576, 18), (53648, -39), (55008, -15), (55120, 24), (55176, 39),
+  (56016, -15), (56160, -6), (57568, -24), (57680, 24), (57736, 48),
+  (59208, -24), (59280, 24), (60104, 24), (60320, 24)
+]
+
+theorem row19_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (9,1) 0)) 0 (9,1)
+      (phaseImag (residualPhase 0 (9,1))) = row19 := by
+  have hs : sourceBucket 0 (9,1) 0 = 32 := by decide +kernel
+  rw [hs, Bucket0Real7.source32_eq]
+  decide +kernel
+
+#print axioms row19_eq
+
+def row20 : List (ℕ × ℤ) := [
+  (5200, -21), (5256, -21), (9288, 42), (9504, 42), (17568, -21),
+  (17680, -21), (33858, 21), (33921, 21), (46800, 6), (46944, -6),
+  (45256, -6), (45472, -48), (48456, 48), (48528, -6), (55008, -6),
+  (55120, 18), (55176, 24), (53576, -39), (53648, 39), (56520, -15),
+  (56736, -15), (59208, -39), (59280, 18), (57568, 15), (57680, -24),
+  (57736, -39), (60624, -6), (60768, -15)
+]
+
+theorem row20_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (10,0) 0)) 0 (10,0)
+      (phaseImag (residualPhase 0 (10,0))) = row20 := by
+  have hs : sourceBucket 0 (10,0) 0 = 64 := by decide +kernel
+  rw [hs, Bucket0Real7.source64_eq]
+  decide +kernel
+
+#print axioms row20_eq
+
+def row21 : List (ℕ × ℤ) := [
+  (5200, -21), (5256, -21), (9288, 42), (9504, 42), (17568, -21),
+  (17680, -21), (33858, 21), (33921, 21), (46800, 6), (46944, -6),
+  (45256, 6), (45472, 48), (48456, 48), (48528, -6), (55008, -6),
+  (55120, 18), (55176, 24), (53576, 39), (53648, -39), (56520, -15),
+  (56736, -15), (59208, -39), (59280, 18), (57568, -15), (57680, 24),
+  (57736, 39), (60624, -6), (60768, -15)
+]
+
+theorem row21_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (10,1) 0)) 0 (10,1)
+      (phaseImag (residualPhase 0 (10,1))) = row21 := by
+  have hs : sourceBucket 0 (10,1) 0 = 64 := by decide +kernel
+  rw [hs, Bucket0Real7.source64_eq]
+  decide +kernel
+
+#print axioms row21_eq
+
+def row22 : List (ℕ × ℤ) := [
+  (6240, -21), (6408, -21), (10400, -21), (10512, -21), (18504, 42),
+  (18576, 42), (34884, 21), (35073, 21), (47840, 18), (47952, -6),
+  (48008, -24), (48456, 15), (48528, -15), (45256, -39), (45472, -39),
+  (56016, -6), (56160, 6), (56520, -48), (56736, -6), (53576, -6),
+  (53648, 48), (60104, 39), (60320, 18), (60624, -15), (60768, -6),
+  (57568, 24), (57680, -15), (57736, -39)
+]
+
+theorem row22_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (11,0) 0)) 0 (11,0)
+      (phaseImag (residualPhase 0 (11,0))) = row22 := by
+  have hs : sourceBucket 0 (11,0) 0 = 128 := by decide +kernel
+  rw [hs, Bucket0Real7.source128_eq]
+  decide +kernel
+
+#print axioms row22_eq
+
+def row23 : List (ℕ × ℤ) := [
+  (6240, -21), (6408, -21), (10400, -21), (10512, -21), (18504, 42),
+  (18576, 42), (34884, 21), (35073, 21), (47840, 18), (47952, -6),
+  (48008, -24), (48456, 15), (48528, -15), (45256, 39), (45472, 39),
+  (56016, -6), (56160, 6), (56520, -48), (56736, -6), (53576, 6),
+  (53648, -48), (60104, 39), (60320, 18), (60624, -15), (60768, -6),
+  (57568, -24), (57680, 15), (57736, 39)
+]
+
+theorem row23_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (11,1) 0)) 0 (11,1)
+      (phaseImag (residualPhase 0 (11,1))) = row23 := by
+  have hs : sourceBucket 0 (11,1) 0 = 128 := by decide +kernel
+  rw [hs, Bucket0Real7.source128_eq]
+  decide +kernel
+
+#print axioms row23_eq
+
+def row24 : List (ℕ × ℤ) := [
+  (4097, -84), (33921, -42), (35073, -42), (45697, 21), (46145, 21),
+  (54017, 21), (55361, 21)
+]
+
+theorem row24_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (12,0) 0)) 0 (12,0)
+      (phaseImag (residualPhase 0 (12,0))) = row24 := by
+  have hs : sourceBucket 0 (12,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row24_eq
+
+def row25 : List (ℕ × ℤ) := [
+  (4097, 84), (33921, -42), (35073, -42), (45697, -21), (46145, -21),
+  (54017, -21), (55361, -21)
+]
+
+theorem row25_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (12,1) 0)) 0 (12,1)
+      (phaseImag (residualPhase 0 (12,1))) = row25 := by
+  have hs : sourceBucket 0 (12,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row25_eq
+
+def row26 : List (ℕ × ℤ) := [
+  (8194, -84), (46210, 42), (47362, 42), (33410, 21), (33858, 21),
+  (58114, 21), (59458, 21)
+]
+
+theorem row26_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (13,0) 0)) 0 (13,0)
+      (phaseImag (residualPhase 0 (13,0))) = row26 := by
+  have hs : sourceBucket 0 (13,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row26_eq
+
+def row27 : List (ℕ × ℤ) := [
+  (8194, 84), (46210, -42), (47362, -42), (33410, 21), (33858, 21),
+  (58114, -21), (59458, -21)
+]
+
+theorem row27_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (13,1) 0)) 0 (13,1)
+      (phaseImag (residualPhase 0 (13,1))) = row27 := by
+  have hs : sourceBucket 0 (13,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row27_eq
+
+def row28 : List (ℕ × ℤ) := [
+  (16388, -84), (54404, 42), (55556, 42), (57988, -21), (58436, -21),
+  (33540, 21), (34884, 21)
+]
+
+theorem row28_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (14,0) 0)) 0 (14,0)
+      (phaseImag (residualPhase 0 (14,0))) = row28 := by
+  have hs : sourceBucket 0 (14,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row28_eq
+
+def row29 : List (ℕ × ℤ) := [
+  (16388, 84), (54404, -42), (55556, -42), (57988, 21), (58436, 21),
+  (33540, 21), (34884, 21)
+]
+
+theorem row29_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (14,1) 0)) 0 (14,1)
+      (phaseImag (residualPhase 0 (14,1))) = row29 := by
+  have hs : sourceBucket 0 (14,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row29_eq
+
+def row30 : List (ℕ × ℤ) := [
+  (32776, -84), (5256, 42), (6408, 42), (8840, -21), (9288, -21),
+  (17160, -21), (18504, -21)
+]
+
+theorem row30_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (15,0) 0)) 0 (15,0)
+      (phaseImag (residualPhase 0 (15,0))) = row30 := by
+  have hs : sourceBucket 0 (15,0) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row30_eq
+
+def row31 : List (ℕ × ℤ) := [
+  (32776, 84), (5256, 42), (6408, 42), (8840, -21), (9288, -21),
+  (17160, -21), (18504, -21)
+]
+
+theorem row31_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (15,1) 0)) 0 (15,1)
+      (phaseImag (residualPhase 0 (15,1))) = row31 := by
+  have hs : sourceBucket 0 (15,1) 0 = 0 := by decide +kernel
+  rw [hs, Bucket0Real7.source0_eq]
+  decide +kernel
+
+#print axioms row31_eq
+
+def row32 : List (ℕ × ℤ) := [
+  (4752, -21), (5200, -21), (8784, 42), (10512, 42), (17680, -21),
+  (18576, -21), (47952, 42), (48528, 42), (55120, -21), (56016, -21),
+  (59280, -21), (60624, -21)
+]
+
+theorem row32_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (16,0) 0)) 0 (16,0)
+      (phaseImag (residualPhase 0 (16,0))) = row32 := by
+  have hs : sourceBucket 0 (16,0) 0 = 1 := by decide +kernel
+  rw [hs, Bucket0Real7.source1_eq]
+  decide +kernel
+
+#print axioms row32_eq
+
+def row33 : List (ℕ × ℤ) := [
+  (4752, -21), (5200, -21), (8784, 42), (10512, 42), (17680, -21),
+  (18576, -21), (47952, 42), (48528, 42), (55120, -21), (56016, -21),
+  (59280, -21), (60624, -21)
+]
+
+theorem row33_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (16,1) 0)) 0 (16,1)
+      (phaseImag (residualPhase 0 (16,1))) = row33 := by
+  have hs : sourceBucket 0 (16,1) 0 = 1 := by decide +kernel
+  rw [hs, Bucket0Real7.source1_eq]
+  decide +kernel
+
+#print axioms row33_eq
+
+def row34 : List (ℕ × ℤ) := [
+  (4896, -21), (6240, -21), (9504, -21), (10400, -21), (16992, 42),
+  (17568, 42), (46944, -21), (47840, -21), (55008, 42), (56736, 42),
+  (60320, -21), (60768, -21)
+]
+
+theorem row34_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (17,0) 0)) 0 (17,0)
+      (phaseImag (residualPhase 0 (17,0))) = row34 := by
+  have hs : sourceBucket 0 (17,0) 0 = 2 := by decide +kernel
+  rw [hs, Bucket0Real7.source2_eq]
+  decide +kernel
+
+#print axioms row34_eq
+
+def row35 : List (ℕ × ℤ) := [
+  (4896, -21), (6240, -21), (9504, -21), (10400, -21), (16992, 42),
+  (17568, 42), (46944, -21), (47840, -21), (55008, 42), (56736, 42),
+  (60320, -21), (60768, -21)
+]
+
+theorem row35_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (17,1) 0)) 0 (17,1)
+      (phaseImag (residualPhase 0 (17,1))) = row35 := by
+  have hs : sourceBucket 0 (17,1) 0 = 2 := by decide +kernel
+  rw [hs, Bucket0Real7.source2_eq]
+  decide +kernel
+
+#print axioms row35_eq
+
+def row36 : List (ℕ × ℤ) := [
+  (5200, 42), (6240, 42), (8784, -21), (9288, -21), (16992, -21),
+  (18504, -21), (33858, -42), (34884, -42), (46600, 18), (46800, -6),
+  (46944, 24), (47840, -15), (47952, -15), (48160, 39), (48456, -39),
+  (55008, -15), (55120, -15), (55816, 18), (56016, 24), (56160, -6),
+  (56336, -39), (56520, 39), (58912, -24), (59208, 24), (59920, 24),
+  (60104, -24), (60424, 48), (60624, 24), (60768, 24)
+]
+
+theorem row36_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (18,0) 0)) 0 (18,0)
+      (phaseImag (residualPhase 0 (18,0))) = row36 := by
+  have hs : sourceBucket 0 (18,0) 0 = 4 := by decide +kernel
+  rw [hs, Bucket0Real7.source4_eq]
+  decide +kernel
+
+#print axioms row36_eq
+
+def row37 : List (ℕ × ℤ) := [
+  (5200, 42), (6240, 42), (8784, -21), (9288, -21), (16992, -21),
+  (18504, -21), (33858, -42), (34884, -42), (46600, -18), (46800, -6),
+  (46944, 24), (47840, -15), (47952, -15), (48160, -39), (48456, -39),
+  (55008, -15), (55120, -15), (55816, -18), (56016, 24), (56160, -6),
+  (56336, 39), (56520, 39), (58912, 24), (59208, 24), (59920, -24),
+  (60104, -24), (60424, -48), (60624, 24), (60768, 24)
+]
+
+theorem row37_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (18,1) 0)) 0 (18,1)
+      (phaseImag (residualPhase 0 (18,1))) = row37 := by
+  have hs : sourceBucket 0 (18,1) 0 = 4 := by decide +kernel
+  rw [hs, Bucket0Real7.source4_eq]
+  decide +kernel
+
+#print axioms row37_eq
+
+def row38 : List (ℕ × ℤ) := [
+  (4752, -21), (5256, -21), (8840, 42), (10400, 42), (17568, -21),
+  (18576, -21), (33410, 21), (33921, 21), (46800, 6), (46600, 6),
+  (47840, -6), (48008, 48), (48160, 48), (48528, -6), (55008, -6),
+  (55176, -15), (56016, 18), (55816, 39), (56520, 24), (56336, -39),
+  (56736, -15), (58912, -15), (59280, -6), (60104, -39), (59920, 24),
+  (60320, -15), (60624, 18), (60424, 39)
+]
+
+theorem row38_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (19,0) 0)) 0 (19,0)
+      (phaseImag (residualPhase 0 (19,0))) = row38 := by
+  have hs : sourceBucket 0 (19,0) 0 = 8 := by decide +kernel
+  rw [hs, Bucket0Real7.source8_eq]
+  decide +kernel
+
+#print axioms row38_eq
+
+def row39 : List (ℕ × ℤ) := [
+  (4752, -21), (5256, -21), (8840, 42), (10400, 42), (17568, -21),
+  (18576, -21), (33410, 21), (33921, 21), (46800, 6), (46600, -6),
+  (47840, -6), (48008, 48), (48160, -48), (48528, -6), (55008, -6),
+  (55176, -15), (56016, 18), (55816, -39), (56520, 24), (56336, 39),
+  (56736, -15), (58912, 15), (59280, -6), (60104, -39), (59920, -24),
+  (60320, -15), (60624, 18), (60424, -39)
+]
+
+theorem row39_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (19,1) 0)) 0 (19,1)
+      (phaseImag (residualPhase 0 (19,1))) = row39 := by
+  have hs : sourceBucket 0 (19,1) 0 = 8 := by decide +kernel
+  rw [hs, Bucket0Real7.source8_eq]
+  decide +kernel
+
+#print axioms row39_eq
+
+def row40 : List (ℕ × ℤ) := [
+  (4896, -21), (6408, -21), (9504, -21), (10512, -21), (17160, 42),
+  (17680, 42), (33540, 21), (35073, 21), (46944, 18), (46600, 39),
+  (47952, -6), (48008, 15), (48456, -24), (48528, -15), (48160, 39),
+  (55120, -6), (55176, -48), (56160, 6), (55816, 6), (56736, -6),
+  (56336, -48), (59208, 39), (59280, -15), (58912, -24), (60320, -6),
+  (59920, 15), (60768, 18), (60424, 39)
+]
+
+theorem row40_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (20,0) 0)) 0 (20,0)
+      (phaseImag (residualPhase 0 (20,0))) = row40 := by
+  have hs : sourceBucket 0 (20,0) 0 = 16 := by decide +kernel
+  rw [hs, Bucket0Real7.source16_eq]
+  decide +kernel
+
+#print axioms row40_eq
+
+def row41 : List (ℕ × ℤ) := [
+  (4896, -21), (6408, -21), (9504, -21), (10512, -21), (17160, 42),
+  (17680, 42), (33540, 21), (35073, 21), (46944, 18), (46600, -39),
+  (47952, -6), (48008, 15), (48456, -24), (48528, -15), (48160, -39),
+  (55120, -6), (55176, -48), (56160, 6), (55816, -6), (56736, -6),
+  (56336, 48), (59208, 39), (59280, -15), (58912, 24), (60320, -6),
+  (59920, -15), (60768, 18), (60424, -39)
+]
+
+theorem row41_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (20,1) 0)) 0 (20,1)
+      (phaseImag (residualPhase 0 (20,1))) = row41 := by
+  have hs : sourceBucket 0 (20,1) 0 = 16 := by decide +kernel
+  rw [hs, Bucket0Real7.source16_eq]
+  decide +kernel
+
+#print axioms row41_eq
+
+def row42 : List (ℕ × ℤ) := [
+  (4752, 42), (4896, 42), (8784, -21), (8840, -21), (16992, -21),
+  (17160, -21), (33410, -42), (33540, -42), (45256, 18), (45472, 39),
+  (46800, -6), (46944, -15), (47840, 24), (47952, -15), (48008, -39),
+  (53576, 18), (53648, -39), (55008, -15), (55120, 24), (55176, 39),
+  (56016, -15), (56160, -6), (57568, -24), (57680, 24), (57736, 48),
+  (59208, -24), (59280, 24), (60104, 24), (60320, 24)
+]
+
+theorem row42_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (21,0) 0)) 0 (21,0)
+      (phaseImag (residualPhase 0 (21,0))) = row42 := by
+  have hs : sourceBucket 0 (21,0) 0 = 32 := by decide +kernel
+  rw [hs, Bucket0Real7.source32_eq]
+  decide +kernel
+
+#print axioms row42_eq
+
+def row43 : List (ℕ × ℤ) := [
+  (4752, 42), (4896, 42), (8784, -21), (8840, -21), (16992, -21),
+  (17160, -21), (33410, -42), (33540, -42), (45256, -18), (45472, -39),
+  (46800, -6), (46944, -15), (47840, 24), (47952, -15), (48008, -39),
+  (53576, -18), (53648, 39), (55008, -15), (55120, 24), (55176, 39),
+  (56016, -15), (56160, -6), (57568, 24), (57680, -24), (57736, -48),
+  (59208, -24), (59280, 24), (60104, 24), (60320, 24)
+]
+
+theorem row43_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (21,1) 0)) 0 (21,1)
+      (phaseImag (residualPhase 0 (21,1))) = row43 := by
+  have hs : sourceBucket 0 (21,1) 0 = 32 := by decide +kernel
+  rw [hs, Bucket0Real7.source32_eq]
+  decide +kernel
+
+#print axioms row43_eq
+
+def row44 : List (ℕ × ℤ) := [
+  (5200, -21), (5256, -21), (9288, 42), (9504, 42), (17568, -21),
+  (17680, -21), (33858, 21), (33921, 21), (46800, 6), (46944, -6),
+  (45256, 6), (45472, 48), (48456, 48), (48528, -6), (55008, -6),
+  (55120, 18), (55176, 24), (53576, 39), (53648, -39), (56520, -15),
+  (56736, -15), (59208, -39), (59280, 18), (57568, -15), (57680, 24),
+  (57736, 39), (60624, -6), (60768, -15)
+]
+
+theorem row44_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (22,0) 0)) 0 (22,0)
+      (phaseImag (residualPhase 0 (22,0))) = row44 := by
+  have hs : sourceBucket 0 (22,0) 0 = 64 := by decide +kernel
+  rw [hs, Bucket0Real7.source64_eq]
+  decide +kernel
+
+#print axioms row44_eq
+
+def row45 : List (ℕ × ℤ) := [
+  (5200, -21), (5256, -21), (9288, 42), (9504, 42), (17568, -21),
+  (17680, -21), (33858, 21), (33921, 21), (46800, 6), (46944, -6),
+  (45256, -6), (45472, -48), (48456, 48), (48528, -6), (55008, -6),
+  (55120, 18), (55176, 24), (53576, -39), (53648, 39), (56520, -15),
+  (56736, -15), (59208, -39), (59280, 18), (57568, 15), (57680, -24),
+  (57736, -39), (60624, -6), (60768, -15)
+]
+
+theorem row45_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (22,1) 0)) 0 (22,1)
+      (phaseImag (residualPhase 0 (22,1))) = row45 := by
+  have hs : sourceBucket 0 (22,1) 0 = 64 := by decide +kernel
+  rw [hs, Bucket0Real7.source64_eq]
+  decide +kernel
+
+#print axioms row45_eq
+
+def row46 : List (ℕ × ℤ) := [
+  (6240, -21), (6408, -21), (10400, -21), (10512, -21), (18504, 42),
+  (18576, 42), (34884, 21), (35073, 21), (47840, 18), (47952, -6),
+  (48008, -24), (48456, 15), (48528, -15), (45256, 39), (45472, 39),
+  (56016, -6), (56160, 6), (56520, -48), (56736, -6), (53576, 6),
+  (53648, -48), (60104, 39), (60320, 18), (60624, -15), (60768, -6),
+  (57568, -24), (57680, 15), (57736, 39)
+]
+
+theorem row46_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (23,0) 0)) 0 (23,0)
+      (phaseImag (residualPhase 0 (23,0))) = row46 := by
+  have hs : sourceBucket 0 (23,0) 0 = 128 := by decide +kernel
+  rw [hs, Bucket0Real7.source128_eq]
+  decide +kernel
+
+#print axioms row46_eq
+
+def row47 : List (ℕ × ℤ) := [
+  (6240, -21), (6408, -21), (10400, -21), (10512, -21), (18504, 42),
+  (18576, 42), (34884, 21), (35073, 21), (47840, 18), (47952, -6),
+  (48008, -24), (48456, 15), (48528, -15), (45256, -39), (45472, -39),
+  (56016, -6), (56160, 6), (56520, -48), (56736, -6), (53576, -6),
+  (53648, 48), (60104, 39), (60320, 18), (60624, -15), (60768, -6),
+  (57568, 24), (57680, -15), (57736, -39)
+]
+
+theorem row47_eq :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (23,1) 0)) 0 (23,1)
+      (phaseImag (residualPhase 0 (23,1))) = row47 := by
+  have hs : sourceBucket 0 (23,1) 0 = 128 := by decide +kernel
+  rw [hs, Bucket0Real7.source128_eq]
+  decide +kernel
+
+#print axioms row47_eq
+
+def rowTable : Fin 24 → Fin 2 → List (ℕ × ℤ) :=
+  ![
+    ![row00, row01],
+    ![row02, row03],
+    ![row04, row05],
+    ![row06, row07],
+    ![row08, row09],
+    ![row10, row11],
+    ![row12, row13],
+    ![row14, row15],
+    ![row16, row17],
+    ![row18, row19],
+    ![row20, row21],
+    ![row22, row23],
+    ![row24, row25],
+    ![row26, row27],
+    ![row28, row29],
+    ![row30, row31],
+    ![row32, row33],
+    ![row34, row35],
+    ![row36, row37],
+    ![row38, row39],
+    ![row40, row41],
+    ![row42, row43],
+    ![row44, row45],
+    ![row46, row47]
+  ]
+
+theorem rowTable_source (j : Fin 24) (e : Fin 2) :
+    rowPhaseRecords (globalBlockRecords (sourceBucket 0 (j,e) 0)) 0 (j,e)
+      (phaseImag (residualPhase 0 (j,e))) = rowTable j e := by
+  fin_cases j <;> fin_cases e
+  · exact row00_eq
+  · exact row01_eq
+  · exact row02_eq
+  · exact row03_eq
+  · exact row04_eq
+  · exact row05_eq
+  · exact row06_eq
+  · exact row07_eq
+  · exact row08_eq
+  · exact row09_eq
+  · exact row10_eq
+  · exact row11_eq
+  · exact row12_eq
+  · exact row13_eq
+  · exact row14_eq
+  · exact row15_eq
+  · exact row16_eq
+  · exact row17_eq
+  · exact row18_eq
+  · exact row19_eq
+  · exact row20_eq
+  · exact row21_eq
+  · exact row22_eq
+  · exact row23_eq
+  · exact row24_eq
+  · exact row25_eq
+  · exact row26_eq
+  · exact row27_eq
+  · exact row28_eq
+  · exact row29_eq
+  · exact row30_eq
+  · exact row31_eq
+  · exact row32_eq
+  · exact row33_eq
+  · exact row34_eq
+  · exact row35_eq
+  · exact row36_eq
+  · exact row37_eq
+  · exact row38_eq
+  · exact row39_eq
+  · exact row40_eq
+  · exact row41_eq
+  · exact row42_eq
+  · exact row43_eq
+  · exact row44_eq
+  · exact row45_eq
+  · exact row46_eq
+  · exact row47_eq
+
+#print axioms rowTable_source
+
+def rowGroup0 : List (ℕ × ℤ) :=
+  (((row00 ++ row01) ++ (row02 ++ row03)) ++ ((row04 ++ row05) ++ (row06 ++ row07)))
+
+def rowGroup1 : List (ℕ × ℤ) :=
+  (((row08 ++ row09) ++ (row10 ++ row11)) ++ ((row12 ++ row13) ++ (row14 ++ row15)))
+
+def rowGroup2 : List (ℕ × ℤ) :=
+  (((row16 ++ row17) ++ (row18 ++ row19)) ++ ((row20 ++ row21) ++ (row22 ++ row23)))
+
+def rowGroup3 : List (ℕ × ℤ) :=
+  (((row24 ++ row25) ++ (row26 ++ row27)) ++ ((row28 ++ row29) ++ (row30 ++ row31)))
+
+def rowGroup4 : List (ℕ × ℤ) :=
+  (((row32 ++ row33) ++ (row34 ++ row35)) ++ ((row36 ++ row37) ++ (row38 ++ row39)))
+
+def rowGroup5 : List (ℕ × ℤ) :=
+  (((row40 ++ row41) ++ (row42 ++ row43)) ++ ((row44 ++ row45) ++ (row46 ++ row47)))
+
+def literalRows : List (ℕ × ℤ) :=
+  ((rowGroup0 ++ (rowGroup1 ++ rowGroup2)) ++ (rowGroup3 ++ (rowGroup4 ++ rowGroup5)))
+
+theorem rowTable_literal :
+    ((List.finRange 24).flatMap fun j =>
+      (List.finRange 2).flatMap fun e => rowTable j e) = literalRows := by
+  decide +kernel
+
+#print axioms rowTable_literal
+
+theorem bucket0Imag0_source : bucketPhaseRecords 0 0 phaseImag = literalRows := by
+  calc
+    _ = ((List.finRange 24).flatMap fun j =>
+        (List.finRange 2).flatMap fun e => rowTable j e) := by
+      unfold bucketPhaseRecords
+      simp only [rowTable_source]
+    _ = _ := rowTable_literal
+
+#print axioms bucket0Imag0_source
+
+end Bucket0Imag0
+end FCP.BFSSFixed52
