@@ -1,0 +1,14 @@
+# FIXED52-X R1 RED; R2 total row table and compositional literal assembly
+
+[Run 48234086409](https://github.com/etblink/math/actions/runs/48234086409), job 148064764018, exact candidate 496d7eff64db6879e5de8d267d0977c5188cb5d7. Frozen preflight, 9,061 dependency jobs and thirteen independent donor rebuilds passed. All nine actual source-block equalities and all 48 ordered row equalities reported only permitted axioms. Hence all 888 emitted contributions are individually source-bound in the RED diagnostic. These 57 reports do not promote the failed gate to GREEN. The 48 row reports span 7.8 seconds after the final source-block report. Two primary failures: line 907 finite pattern-match exhaustiveness (missing Fin.mk case), line 1097 deterministic elaboration heartbeat exhaustion for the duplicated 888-pair literal. Cascading unknown literalRows errors; independent consumer skipped. Native exit 1, not a 150-second wall timeout. No false arithmetic proposition was reported.
+
+Both raw ZIPs downloaded and independently verified with Python hashlib and zipfile: SHA256, CRC, tested-sha exact, all 23 common entries byte-identical. Native exit 1 confirmed. Permanent repository custody pending.
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| [RED 16251169661](https://github.com/etblink/math/actions/runs/48234086409/artifacts/16251169661) | 29229 | 1aa563f4c298dd8ea2f1bf3fb0cd591ec5a7f55e5830b6437c96a725bd9d370f |
+| [Dependencies 16253040800](https://github.com/etblink/math/actions/runs/48234086409/artifacts/16253040800) | 27966 | 93b7ccd983163a5d463167845dc97b16f8bd6c57351307ed649d495cf0c4bfbb |
+
+## R2
+
+Replace the nonexhaustive finite pattern table with a total nested Fin vector (24 by 2), keeping all 48 source-bound row lists and proofs exactly unchanged. Avoid re-elaborating the duplicated giant literal: assemble six eight-row groups by balanced append, then combine the groups by balanced append in original enumeration order. Retain the rowTable_source, rowTable_literal and bucket0Real7_source statements and proofs, and all 60 native roots. Native blob 0d367461fc19e3bf0045b9ee48b5bd33871a5b68; independent audit 65364afbbaf6271ddae293a8fa9eb035d80a8d9a unchanged. The independent consumer still checks the entire literal bucket with the qualified radix evaluator, proves the original Boolean certificate, and transports it to all residual coordinates in the bucket under the all-block premise. No changes to qualified sources, budgets, theorem obligations or arithmetic data. No local Lean execution; strict CI pending. If the complete cancellation evaluation exceeds budget, isolate and compose smaller exact checks without increasing limits. The imaginary bucket and full eight-plane cancellation remain open, as do exponential fixedness, physical existence and permanent evidence custody. ABC-INTAKE-01 remains deferred.
