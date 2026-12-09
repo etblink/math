@@ -1,0 +1,315 @@
+name: BFSS FIXED52-AE byte shards R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-ae-byte-shards-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52ae:
+    name: fixed52ae-shard-${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SHARD: ${{ matrix.shard }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            # R1: all qualified Lean sources unchanged since AD R2.
+            test "$(git rev-parse HEAD^)" = 6c6816667684562d94ffd38e6ae8de21ee631c07
+            git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code a49753ddc74185ef0b58109b3dd9fbb89da15251 HEAD -- lean
+            [[ "$SHARD" = 0 || "$SHARD" = 10 ]]
+            printf '%s\n' "$SHARD" > "$E/shard-id.txt"
+            git diff --exit-code HEAD^ HEAD -- .github/workflows \
+              ':(exclude).github/workflows/bfss-fixed52-ae-byte-shards-strict.yml'
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-ae-byte-shards-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          for path,pin in {
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py': '043ec5507eddd1f457ce50b93dc7eadc62bf43b5',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py': '76d2b9dc6fe4b2faee549dddce995d776e4fd588',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py': '247c3564e2363609862bb27fc0634abb759256b1',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py': '8aae715a9c22408877a2166e25ba0ed630b5e5da',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean': 'bfac78c655d99144aba9d2762e055adc87466e76',
+          }.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",path],text=True).strip()==pin
+          pins = {
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactRows.lean': '3e4ded7640cafc122ffd7d7a3186c33cd9f697c0',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ActiveRange.lean': '34023058f0ec103e586df0f1ace4ae1d9138869b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ChunkDecoder.lean': '9051d1f90629053849354361bfcea4b96cb466da',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source9.lean': 'da2675380b1c6bb3feb40510e8c5ffa27cb4122b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source33.lean': '85a9409c7ccb5b29296aa40b3ab6db24ff51caa1',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source40.lean': '848f28d73ebf07549bfe1cebb79bffed54a9b48f',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source41.lean': 'a1693c4aadf93c6c897d6fc21341855d79b4aeb9',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source43.lean': 'dab0cdc37865d9f2d826654601ed30a08641c96c',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source45.lean': 'd922b28917f3f63a248b08c82fff52323ffdbc65',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source57.lean': '83b84d2b32c336a67d01541de731825c1ecc99ae',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source105.lean': '70acff1815169d4821b6c50b99b4981f48509e29',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source169.lean': '59ed5298fda944ff7c55a8ab1197b17a5c49fcab',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Imag0.lean': '25e88adaec2deae21af41f48502e9d3dc44556c8',
+              'lean/diagnostics/BFSSFixed52Bucket0Imag0Audit.lean': 'a95d0852a6f1102340137dc158ada1c8ef2ae542',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Real7.lean': '0d367461fc19e3bf0045b9ee48b5bd33871a5b68',
+              'lean/diagnostics/BFSSFixed52Bucket0Real7Audit.lean': '65364afbbaf6271ddae293a8fa9eb035d80a8d9a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52OutputBucket.lean': '5a5d510601f2ff99cd6fc79db37cb9712e4dc6f2',
+              'lean/diagnostics/BFSSFixed52OutputBucketAudit.lean': '5ff53d9ff59e1a97e2d8e532932a682df1334f1b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SourcePilot.lean': '4ef8ce00db9145db8fd3ae1973c129649d257d49',
+              'lean/diagnostics/BFSSFixed52SourcePilotAudit.lean': 'dab8a738004fce27e226ac19050e224e2e5c7dac',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52AccumulatorMerge.lean': '895e942147be7c45a2c2250f284b5317db2150dc',
+              'lean/diagnostics/BFSSFixed52AccumulatorMergeAudit.lean': 'b70ab79410dbc2215e23302443ebe169d0a1fdc1',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseAccumulator.lean': 'c1a5d465c6435df4df671e1671a375523283388a',
+              'lean/diagnostics/BFSSFixed52SparseAccumulatorAudit.lean': '858cbdfa81e09054a33ee604bd9f7eda881ed30a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ForwardRecords.lean': 'e4b8fcbff3c085854b4e78cb24328a74795f148d',
+              'lean/diagnostics/BFSSFixed52ForwardRecordsAudit.lean': '63e760fcba138d016eb0e4cf87ecc0eccf49bc0b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52BlockCheck.lean': '50418c2c9cb11574ca9d1a28283e9ea9b5da3646',
+              'lean/diagnostics/BFSSFixed52BlockCheckAudit.lean': 'de17f2828f8a8b7290e663fa2b2e70bc7105e62a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean': 'dc6ebf33e0f0ce1871aa30ae26215cd23becb039',
+              'lean/diagnostics/BFSSFixed52SeedRecordsAudit.lean': '1c4483912486a7ebbef5fea2f689bb3666b21130',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean': 'e24ca7f338ea8eded14ed5a02e0a3814c3dc336d',
+              'lean/diagnostics/BFSSFixed52SparseSupportAudit.lean': '042805b0b705c709fa603a1396b20bff0a6257cd',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean': '9c7aecfced22672ddf2ebdf524ef74b64bb122b8',
+              'lean/diagnostics/BFSSFixed52IntegerResidualAudit.lean': 'c0a831ee69aadd3246230bce5d8542592da21658',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean': 'd8623a49331571ac04474ccb1dbb43788eef1f15',
+              'lean/diagnostics/BFSSFixed52IntegerGatherAudit.lean': '74b5eff5d838e0aac40a36843fa12580a6b2f222',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparsePlane.lean': 'd7ad578d8e78b9c3915b95991f7c17ff65a99766',
+              'lean/diagnostics/BFSSFixed52SparsePlaneAudit.lean': '66147d264438e964d6401e0916570fff84859cca',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean': 'c8e22fd984813a4d3990112bd312b72bd72ca043',
+              'lean/diagnostics/BFSSFixed52PackedPlaneAudit.lean': 'ad65abafacd85ab5cbb693132a039c72221c8547',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean': 'b9b8192055c70f0d001d7982669b9823c55562ed',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean': '7abc03723b3111e4a03389b722054e50d6a9bf30',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean': 'd7d460fc8d2806234816e8bd2088f9cebb6addd4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Trace.lean': 'e3a65194f5efe255ed54fe02ead5527aeef665f3',
+              'lean/diagnostics/BFSSFixed52H3TraceAudit.lean': '88efa7c87476e2ff61382ae4323f181d65c6a741',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaCovariance.lean': '59de61948350f7e9c6a66a618bfdb5e6274610e5',
+              'lean/diagnostics/BFSSFixed52YukawaCovarianceAudit.lean': 'f0e54e7ef7df8d4744d38bd90b5d6aafdec4704c',
+              'lean/OAI/MathematicalPhysics/BFSS/Core.lean': '9882359ced78b0a3bd7e2f057974bd0a031b3e60',
+              'lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean': 'c262821f5532953048c9b2f3ecfbc04fa3b73f43',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean': '152204ef15a6569534e0503824a697cb9ae8e4ce',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52LiteralFirstJet.lean': '1fb46099600dae2423c837e13acb8faed322f947',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PolynomialCores.lean': '13807f90e711af6b2d9d807bc3abab3d2ece7f3b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean': 'aeeabef7f50128c70aa6c5267de01e3eed099c29',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean': '7ff9eee039928b0beb5bdbb6fb0c80eb86aff209',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean': 'ea83d318f36e1a2f169169dffc7b5a6efcebda46',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SpatialScalars.lean': 'f96975ec1630d41ed3d8fc325705f3bd549b7f60',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean': '2ccb0fbb6db99dd5884911aac3c7352f6fed82b4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean': '56b0983a51366ca7029a00b237d1ef96b06500d4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean': 'cb8ca8dfa91878befb779b13c92985f1b8fdf77d',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean': '3f037a7ecb327512d76484bc3d8490c7e77c5fcd',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean': '95b83a9f3b8f021e0b624482ce58b6ddf169d5b6',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD7RealPlaneRotations.lean': '711828286070d2991c5b3decdbb4598b32788c73',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean': '70d1ebf828977d687122c2b854188480eb09ced0',
+              'lean/diagnostics/BFSSFixed52PackedSeedAudit.lean': 'e8482c37e5f25ef42f780f40f09eecb01a182ae4',
+          }
+          for path, pin in pins.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+          assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree -r HEAD -- research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 5
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_FIXED52_AE_BYTE_SHARDS_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactRows \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52BlockCheck \
+            2>&1 | tee "$E/dependencies.log"
+
+      - name: Rebuild exact qualified seed through imaginary bucket audit donors
+        shell: bash
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in BFSSFixed52PackedSeedAudit BFSSFixed52PackedPlaneAudit BFSSFixed52SparsePlaneAudit BFSSFixed52IntegerGatherAudit BFSSFixed52IntegerResidualAudit BFSSFixed52SparseSupportAudit BFSSFixed52SeedRecordsAudit BFSSFixed52BlockCheckAudit BFSSFixed52ForwardRecordsAudit BFSSFixed52SparseAccumulatorAudit BFSSFixed52AccumulatorMergeAudit BFSSFixed52SourcePilotAudit BFSSFixed52OutputBucketAudit BFSSFixed52Bucket0Real7Audit BFSSFixed52Bucket0Imag0Audit; do
+            donor_source="diagnostics/$module.lean"
+            donor_olean=".lake/build/lib/lean/${donor_source%.lean}.olean"
+            mkdir -p "$(dirname "$donor_olean")"
+            timeout 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false \
+              -DwarningAsError=true -o "$donor_olean" "$donor_source" 2>&1 | tee "$E/$module.log"
+            test -s "$donor_olean"
+          done
+          printf '%s\n' BFSS_FIXED52_AE_BYTE_SHARDS_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Save dependency evidence before checking FIXED52-AE byte shards R1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: bfss-fixed52-ae-byte-shards-${{ github.sha }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}-dependencies
+          path: ${{ runner.temp }}/bfss-fixed52-ae-byte-shards/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile the exact native FIXED52-AE byte shards R1 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_FIXED52_AE_BYTE_SHARDS_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Generate exact disjoint shard twice and audit manifest
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py --repo . --output "$E/generated" --shard "$SHARD" | tee "$E/generation.log"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py --repo . --output "$RUNNER_TEMP/ae-replay" --shard "$SHARD" --reverse | tee -a "$E/generation.log"
+          diff -r "$E/generated" "$RUNNER_TEMP/ae-replay"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py --repo . --generated "$E/generated" --evidence "$E" --shard "$SHARD" | tee "$E/generated-preflight.log"
+          test ! -e "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Generated"
+          test ! -e "lean/diagnostics/Fixed52Generated"
+          cp -r "$E/generated/OAI" "$E/generated/diagnostics" lean/
+
+      - name: Compile all 100 source-bound modules in two-worker waves
+        shell: bash
+        timeout-minutes: 135
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          source "$HOME/.elan/env"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py --lean lean --evidence "$E" 2>&1 | tee "$E/parallel-compile.log"
+
+      - name: Verify exact active bucket coverage and qualify shard
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ae-byte-shards"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py --repo . --generated "$E/generated" --evidence "$E" --shard "$SHARD" --check-logs | tee "$E/generated-qualification.log"
+          (cd lean && sha256sum -c "$E/native-olean-sha256.txt" && sha256sum -c "$E/generated-olean-sha256.txt")
+          git diff --exit-code HEAD -- lean
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import os,re,json
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-ae-byte-shards"
+          expected = {
+              'native-source.log': ['FCP.BFSSFixed52.byteLookup_fin', 'FCP.BFSSFixed52.recursivePopcount_mod', 'FCP.BFSSFixed52.byteLookup_eq', 'FCP.BFSSFixed52.recursivePopcount_split', 'FCP.BFSSFixed52.byteSign24_eq', 'FCP.BFSSFixed52.byteSign_eq', 'FCP.BFSSFixed52.byteRow_eq', 'FCP.BFSSFixed52.rowPhaseRecords_eq_byteRow', 'FCP.BFSSFixed52.byte_pilot_controls'],
+              'BFSSFixed52PackedSeedAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero'],
+              'BFSSFixed52PackedPlaneAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_plane_annihilation_of_packed'],
+              'BFSSFixed52SparsePlaneAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_sparse_plane_annihilation'],
+              'BFSSFixed52IntegerGatherAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_integer_residual_annihilation'],
+              'BFSSFixed52IntegerResidualAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_integer_sums_annihilation'],
+              'BFSSFixed52SparseSupportAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_support_annihilation'],
+              'BFSSFixed52SeedRecordsAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_record_sums_annihilation'],
+              'BFSSFixed52BlockCheckAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_checked_blocks_annihilation'],
+              'BFSSFixed52ForwardRecordsAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_forward_annihilation'],
+              'BFSSFixed52SparseAccumulatorAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_sparse_accumulator_annihilation'],
+              'BFSSFixed52AccumulatorMergeAudit.log': ['FCP.BFSSFixed52Independent.original_fixed52_merged_accumulator_annihilation'],
+              'BFSSFixed52SourcePilotAudit.log': ['FCP.BFSSFixed52Independent.source_pair_original_rows', 'FCP.BFSSFixed52Independent.source_real_partial_control', 'FCP.BFSSFixed52Independent.source_imag_partial_control'],
+          }
+          expected['BFSSFixed52OutputBucketAudit.log'] = ['FCP.BFSSFixed52Independent.original_fixed52_bucket_annihilation', 'FCP.BFSSFixed52Independent.original_fixed52_sorted_bucket_annihilation']
+          expected['BFSSFixed52Bucket0Real7Audit.log'] = ['FCP.BFSSFixed52Independent.literal_bucket0_real7_zero', 'FCP.BFSSFixed52Independent.source_bucket0_real7_zero', 'FCP.BFSSFixed52Independent.source_bucket0_real7']
+          expected['BFSSFixed52Bucket0Imag0Audit.log'] = ['FCP.BFSSFixed52Independent.literal_bucket0_imag0_zero', 'FCP.BFSSFixed52Independent.source_bucket0_imag0_zero', 'FCP.BFSSFixed52Independent.source_bucket0_imag0', 'FCP.BFSSFixed52Independent.original_fixed52_active_bucket_annihilation']
+          assert (e/"generated-qualification.log").read_text().strip()=="BFSS_FIXED52_AE_SHARD_EXACT_ROOTS_AND_COVERAGE_PASS"
+          assert (e/"shard-id.txt").read_text().strip()==os.environ["SHARD"]
+          manifest=json.loads((e/"generated/manifest.json").read_text())
+          assert len(manifest["coverage"])==32
+          assert sum(len(m["roots"]) for m in manifest["modules"])=={0:1964,10:2264}[int(os.environ["SHARD"])]
+          assert (e/"dependency-status.txt").read_text().strip()=="BFSS_FIXED52_AE_BYTE_SHARDS_DEPENDENCIES_READY"
+          assert "Build completed successfully" in (e/"dependencies.log").read_text()
+          assert (e/"native-status.txt").read_text().splitlines()==[
+              "BFSS_FIXED52_AE_BYTE_SHARDS_NATIVE_COMPILE_STARTED", "native_exit=0"
+          ]
+          for fn,names in expected.items():
+              log=(e/fn).read_text()
+              for bad in ["error:","error(lean.","sorryAx","unsolved goals","unknown identifier"]:
+                  assert bad not in log,(fn,bad,log[-6000:])
+              for name in names:
+                  pattern=re.escape("'"+name+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+                  reports=re.findall(pattern,log)
+                  assert len(reports)==1,(fn,name,reports)
+                  assert {x.strip() for x in reports[0].split(",") if x.strip()}<={"propext","Classical.choice","Quot.sound"}
+          print("BFSS_FIXED52_AE_BYTE_SHARDS_SOURCE_INDEPENDENT_STRICT_GREEN")
+          PY
+
+      - name: Preserve original evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-ae-byte-shards-${{ github.sha }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/bfss-fixed52-ae-byte-shards/
+          if-no-files-found: warn
+          retention-days: 30
