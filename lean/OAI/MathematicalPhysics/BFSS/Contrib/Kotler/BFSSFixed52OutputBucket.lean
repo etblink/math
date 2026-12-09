@@ -202,8 +202,32 @@ theorem zeroRuns_sound (k : ℕ) (z : ℤ) (rs : List (ℕ × ℤ))
 
 #print axioms zeroRuns_sound
 
+/-- Descending radix partition on the remaining key bits. Recursion is structural
+on the bit depth; empty branches do not expand. -/
+def radixRecords : ℕ → List (ℕ × ℤ) → List (ℕ × ℤ)
+  | 0, rs => rs
+  | _ + 1, [] => []
+  | d + 1, r :: rs =>
+    radixRecords d ((r :: rs).filter (fun s => s.1.testBit d)) ++
+      radixRecords d ((r :: rs).filter (fun s => !(s.1.testBit d)))
+
+theorem radixRecords_perm (d : ℕ) (rs : List (ℕ × ℤ)) :
+    (radixRecords d rs).Perm rs := by
+  induction d generalizing rs with
+  | zero => exact List.Perm.refl rs
+  | succ d ih =>
+    cases rs with
+    | nil => exact List.Perm.nil
+    | cons r rs =>
+      change (radixRecords d ((r :: rs).filter (fun s => s.1.testBit d)) ++
+        radixRecords d ((r :: rs).filter (fun s => !(s.1.testBit d)))).Perm (r :: rs)
+      exact ((ih _).append (ih _)).trans
+        (List.filter_append_perm (fun s : ℕ × ℤ => s.1.testBit d) (r :: rs))
+
+#print axioms radixRecords_perm
+
 def sortedZero (rs : List (ℕ × ℤ)) : Bool :=
-  zeroRuns 0 0 (rs.mergeSort (fun a b => decide (a.1 ≤ b.1)))
+  zeroRuns 0 0 (radixRecords 24 rs)
 
 theorem keyedSum_perm (xs ys : List (ℕ × ℤ)) (h : xs.Perm ys) (m : ℕ) :
     keyedSum xs m = keyedSum ys m := by
@@ -214,7 +238,7 @@ theorem keyedSum_perm (xs ys : List (ℕ × ℤ)) (h : xs.Perm ys) (m : ℕ) :
 
 theorem sortedZero_sound (rs : List (ℕ × ℤ)) (h : sortedZero rs = true)
     (m : ℕ) : keyedSum rs m = 0 := by
-  have hp := List.mergeSort_perm rs (fun a b => decide (a.1 ≤ b.1))
+  have hp := radixRecords_perm 24 rs
   have hz := zeroRuns_sound 0 0 _ h m
   rw [ite_self, zero_add] at hz
   exact (keyedSum_perm _ _ hp m).symm.trans hz
