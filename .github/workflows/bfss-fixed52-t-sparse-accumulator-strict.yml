@@ -1,4 +1,4 @@
-name: BFSS FIXED52-T sparse accumulator R1 strict
+name: BFSS FIXED52-T sparse accumulator R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only two new Lean files since S R2.
-            test "$(git rev-parse HEAD^)" = 93313958c141dc1f4f3d92c802de829892ca3838
+            # R2: exact launcher parent; only upper branch induction proof repair since T R1.
+            test "$(git rev-parse HEAD^)" = 942b85616621b749e8a6e493a79b72e147f78c60
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 518250f00b5ad4d9b89172131462a0085a61eb1a HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseAccumulator.lean'
             git diff --exit-code e16b14faecb85a2abca98c24803d3c5c781e63f7 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseAccumulator.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52SparseAccumulatorAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseAccumulator.lean'
           audit = os.environ["FIXED52_T_SPARSE_ACCUMULATOR_CONSUMER"]
           expected = {
-              native: ('5a004a326fde77326960ecefd993275d97b3039f', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ForwardRecords', 'Mathlib.Algebra.BigOperators.Fin'], ['get_empty', 'get_add', 'get_insertMany', 'allZero_sound', 'zero_certificate', 'sparseAccumulator_controls', 'keyedSum_append', 'keyedSum_flatMap', 'rowPhaseRecords_bounded', 'rowPhaseRecords_sum', 'rowPhaseRecords_zero_transfer', 'planePhaseRecords_bounded', 'planePhaseRecords_sum', 'planePhaseZero_sound']),
+              native: ('c1a5d465c6435df4df671e1671a375523283388a', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ForwardRecords', 'Mathlib.Algebra.BigOperators.Fin'], ['get_empty', 'get_add', 'get_insertMany', 'allZero_sound', 'zero_certificate', 'sparseAccumulator_controls', 'keyedSum_append', 'keyedSum_flatMap', 'rowPhaseRecords_bounded', 'rowPhaseRecords_sum', 'rowPhaseRecords_zero_transfer', 'planePhaseRecords_bounded', 'planePhaseRecords_sum', 'planePhaseZero_sound']),
               audit: ('858cbdfa81e09054a33ee604bd9f7eda881ed30a', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparseAccumulator', 'diagnostics.BFSSFixed52ForwardRecordsAudit'], ['original_fixed52_sparse_accumulator_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -170,7 +172,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_T_SPARSE_ACCUMULATOR_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-T sparse accumulator R1
+      - name: Save dependency evidence before checking FIXED52-T sparse accumulator R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -179,7 +181,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-T sparse accumulator R1 source
+      - name: Compile the exact native FIXED52-T sparse accumulator R2 source
         shell: bash
         timeout-minutes: 4
         run: |
