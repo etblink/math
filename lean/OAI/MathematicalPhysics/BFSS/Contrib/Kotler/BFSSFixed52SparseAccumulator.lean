@@ -1,4 +1,5 @@
 import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ForwardRecords
+import Mathlib.Algebra.BigOperators.Fin
 
 /-! Exact sparse integer accumulation at bounded occupation keys.
 No hash collisions, sorting premise, or external evaluator is used in the proof. -/
@@ -8,6 +9,7 @@ set_option maxRecDepth 4096
 
 namespace FCP.BFSSFixed52
 open OAI.BFSSQuantum FCP.BFSSS1V0 FCP.BFSSSU2GaugeG1A
+open scoped BigOperators
 
 inductive SparseAccumulator where
   | empty
@@ -159,6 +161,24 @@ theorem sparseAccumulator_controls :
 
 #print axioms sparseAccumulator_controls
 
+theorem keyedSum_append (xs ys : List (ℕ × ℤ)) (m : ℕ) :
+    keyedSum (xs ++ ys) m = keyedSum xs m + keyedSum ys m := by
+  simp only [keyedSum, List.map_append, List.sum_append]
+
+#print axioms keyedSum_append
+
+theorem keyedSum_flatMap {α : Type} (xs : List α)
+    (f : α → List (ℕ × ℤ)) (m : ℕ) :
+    keyedSum (xs.flatMap f) m = (xs.map fun x => keyedSum (f x) m).sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    change keyedSum (f x ++ xs.flatMap f) m =
+      keyedSum (f x) m + (xs.map fun x => keyedSum (f x) m).sum
+    rw [keyedSum_append, ih]
+
+#print axioms keyedSum_flatMap
+
 end SparseAccumulator
 
 /-- Emit one keyed phase-weighted contribution for every original record. -/
@@ -207,5 +227,61 @@ theorem rowPhaseRecords_zero_transfer (rs : List OccupationRecord) (i : SpaceInd
   exact SparseAccumulator.zero_certificate 24 _ (rowPhaseRecords_bounded rs i p w) h m.val m.isLt
 
 #print axioms rowPhaseRecords_zero_transfer
+
+/-- Enumerate the actual 48 row labels without a noncomputable ordering. -/
+def blockPhaseRecords (b : Fin 256) (i : SpaceIndex) (phase : ℕ → ℤ) :
+    List (ℕ × ℤ) :=
+  (List.finRange 24).flatMap fun j =>
+    (List.finRange 2).flatMap fun e =>
+      rowPhaseRecords (globalBlockRecords b) i (j,e) (phase (residualPhase i (j,e)))
+
+def planePhaseRecords (i : SpaceIndex) (phase : ℕ → ℤ) : List (ℕ × ℤ) :=
+  (List.finRange 256).flatMap fun b => blockPhaseRecords b i phase
+
+theorem planePhaseRecords_bounded (i : SpaceIndex) (phase : ℕ → ℤ) :
+    ∀ r ∈ planePhaseRecords i phase, r.1 < 2 ^ 24 := by
+  intro r hr
+  unfold planePhaseRecords blockPhaseRecords at hr
+  obtain ⟨b, _, hb⟩ := List.mem_flatMap.mp hr
+  obtain ⟨j, _, hj⟩ := List.mem_flatMap.mp hb
+  obtain ⟨e, _, he⟩ := List.mem_flatMap.mp hj
+  exact rowPhaseRecords_bounded (globalBlockRecords b) i (j,e)
+    (phase (residualPhase i (j,e))) r he
+
+#print axioms planePhaseRecords_bounded
+
+theorem planePhaseRecords_sum (i : SpaceIndex) (phase : ℕ → ℤ) (m : Occupation) :
+    SparseAccumulator.keyedSum (planePhaseRecords i phase) m.val =
+      ∑ b : Fin 256, ∑ p : Source48Label,
+        forwardRecordRow (globalBlockRecords b) i p m * phase (residualPhase i p) := by
+  unfold planePhaseRecords
+  rw [SparseAccumulator.keyedSum_flatMap, ← Fin.sum_univ_def]
+  apply Finset.sum_congr rfl
+  intro b _
+  unfold blockPhaseRecords
+  rw [SparseAccumulator.keyedSum_flatMap, ← Fin.sum_univ_def, Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [SparseAccumulator.keyedSum_flatMap, ← Fin.sum_univ_def]
+  apply Finset.sum_congr rfl
+  intro e _
+  exact rowPhaseRecords_sum (globalBlockRecords b) i (j,e)
+    (phase (residualPhase i (j,e))) m
+
+#print axioms planePhaseRecords_sum
+
+def planePhaseZero (i : SpaceIndex) (phase : ℕ → ℤ) : Bool :=
+  SparseAccumulator.allZero
+    (SparseAccumulator.insertMany 24 .empty (planePhaseRecords i phase))
+
+theorem planePhaseZero_sound (i : SpaceIndex) (phase : ℕ → ℤ)
+    (h : planePhaseZero i phase = true) (m : Occupation) :
+    (∑ b : Fin 256, ∑ p : Source48Label,
+      forwardRecordRow (globalBlockRecords b) i p m * phase (residualPhase i p)) = 0 := by
+  rw [← planePhaseRecords_sum]
+  exact SparseAccumulator.zero_certificate 24 _ (planePhaseRecords_bounded i phase)
+    h m.val m.isLt
+
+#print axioms planePhaseZero_sound
 
 end FCP.BFSSFixed52
