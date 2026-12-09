@@ -1,0 +1,14 @@
+# FIXED52-S R2 GREEN_QUALIFIED; FIXED52-T R1 sparse accumulator contract
+
+[Run 48173548229](https://github.com/etblink/math/actions/runs/48173548229), job 147857485187, exact candidate e16b14faecb85a2abca98c24803d3c5c781e63f7. Frozen preflight, 9,056 dependency jobs, eight independent donor rebuilds, nine native roots and one independent consumer passed. Only permitted axioms; native and consumer exits 0; sentinel BFSS_FIXED52_S_FORWARD_RECORDS_SOURCE_INDEPENDENT_STRICT_GREEN. Native e4b8fcbff3c085854b4e78cb24328a74795f148d, audit 63e760fcba138d016eb0e4cf87ecc0eccf49bc0b, launcher eeebba8d298ca140f0aaf13c2b25c79818567694. The original real and imaginary residuals agree with exact block-major forward contributions under the certified bound premise.
+
+Both raw ZIPs downloaded, independently rehashed using Python hashlib, CRC tested, tested-sha checked, all 18 shared members byte-identical, strict sentinel confirmed. Permanent repository custody pending.
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| [GREEN 16224527288](https://github.com/etblink/math/actions/runs/48173548229/artifacts/16224527288) | 26575 | 68aedf776e081598968fbb729a8d46d6a17d02994cf84c9814f813ecd77c5465 |
+| [Dependencies 16224332596](https://github.com/etblink/math/actions/runs/48173548229/artifacts/16224332596) | 24808 | c13cf16649393808b140622373a80366364cecda019ea77532c598d58084bc8a |
+
+## T R1 — bounded sparse binary accumulator
+
+A binary tree consumes one high bit per level. Prove lookup after insertion equals old lookup plus the exact signed contribution at the identical key, for arbitrary tree and bounded keys. Prove list accumulation preserves all multiplicities and structural zero test implies every lookup is zero. No hash collisions, sorting assumption, external arithmetic or native evaluator trust. Controls: equal/opposite at same key, off-by-one coefficient, and cancellation across different keys. Connect each original forward record to its destination key and phase-weighted coefficient; use append/flatMap and finite-index enumeration to transport the accumulator sum to the exact block-major plane sum. Fourteen native roots and one independent consumer, native 5a004a326fde77326960ecefd993275d97b3039f, audit 858cbdfa81e09054a33ee604bd9f7eda881ed30a. Consumer requires the R all-block check and the two Boolean plane zero tests; the exact full-plane computations are intentionally not attempted in this algebraic qualification gate. Later qualify compositional tree merging, efficient bit/sign evaluation and bounded shards before the full eight-plane cancellation. Full-plane naive insertion may be too expensive; no performance claim yet. No local Lean executable, strict CI pending; all previously qualified sources and budgets unchanged. Exponential fixedness and physical existence remain open. ABC-INTAKE-01 stays deferred.
