@@ -80,12 +80,18 @@ theorem get_add (d : ℕ) (t : SparseAccumulator) (k m : ℕ) (z : ℤ)
       · have hk' : k - 2 ^ d < 2 ^ d := by omega
         have hm' : m - 2 ^ d < 2 ^ d := by omega
         simp only [add, get, ite_eq_right hkl, ite_eq_right hml, high]
-        rw [ih t.high (k - 2 ^ d) (m - 2 ^ d) hk' hm']
-        by_cases he : k = m
-        · subst m
-          simp only [ite_eq_left rfl]
-        · have hn : k - 2 ^ d ≠ m - 2 ^ d := by omega
-          simp only [ite_eq_right hn, ite_eq_right he]
+        change get d (add d t.high (k - 2 ^ d) z) (m - 2 ^ d) =
+          get d t.high (m - 2 ^ d) + (if k = m then z else 0)
+        calc
+          _ = get d t.high (m - 2 ^ d) +
+              (if k - 2 ^ d = m - 2 ^ d then z else 0) :=
+            ih t.high (k - 2 ^ d) (m - 2 ^ d) hk' hm'
+          _ = _ := by
+            by_cases he : k = m
+            · have he' : k - 2 ^ d = m - 2 ^ d := by omega
+              simp only [ite_eq_left he, ite_eq_left he']
+            · have hn : k - 2 ^ d ≠ m - 2 ^ d := by omega
+              simp only [ite_eq_right hn, ite_eq_right he]
 
 #print axioms get_add
 
