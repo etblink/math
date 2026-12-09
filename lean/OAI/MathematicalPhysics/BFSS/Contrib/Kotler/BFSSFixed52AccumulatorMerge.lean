@@ -57,8 +57,8 @@ theorem get_merge_insertMany (d : ℕ) (xs ys : List (ℕ × ℤ))
     (hx : ∀ r ∈ xs, r.1 < 2 ^ d) (hy : ∀ r ∈ ys, r.1 < 2 ^ d) :
     get d (merge d (insertMany d .empty xs) (insertMany d .empty ys)) m =
       keyedSum (xs ++ ys) m := by
-  rw [get_merge, get_insertMany d .empty xs m hm hx,
-    get_insertMany d .empty ys m hm hy, get_empty, zero_add, zero_add, keyedSum_append]
+  simp only [get_merge, get_insertMany d .empty xs m hm hx,
+    get_insertMany d .empty ys m hm hy, get_empty, zero_add, keyedSum_append]
 
 #print axioms get_merge_insertMany
 
@@ -143,9 +143,8 @@ theorem blockForest_append_sum (i : SpaceIndex) (phase : ℕ → ℤ)
     SparseAccumulator.get 24
       (SparseAccumulator.merge 24 (blockForest i phase xs) (blockForest i phase ys)) m.val =
       SparseAccumulator.get 24 (blockForest i phase (xs ++ ys)) m.val := by
-  rw [SparseAccumulator.get_merge, blockForest_sum i phase xs m,
-    blockForest_sum i phase ys m, blockForest_sum i phase (xs ++ ys) m]
-  rw [List.flatMap_append, SparseAccumulator.keyedSum_append]
+  simp only [SparseAccumulator.get_merge, blockForest_sum,
+    List.flatMap_append, SparseAccumulator.keyedSum_append]
 
 #print axioms blockForest_append_sum
 
