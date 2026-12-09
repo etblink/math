@@ -1,4 +1,4 @@
-name: BFSS FIXED52-X bucket0 real7 R1 strict
+name: BFSS FIXED52-X bucket0 real7 R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only two new Lean files since W R3.
-            test "$(git rev-parse HEAD^)" = 87e45ad67c026b66edb352694adfaadd353f3311
+            # R2: only row table and literal assembly repair since X R1.
+            test "$(git rev-parse HEAD^)" = e5c3ced0bda066f2cde88d23d6fe2912ae1cab0a
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 496d7eff64db6879e5de8d267d0977c5188cb5d7 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Real7.lean'
             git diff --exit-code 5cc9c4119eb794cbccabade9a64ea3ea2e1991f8 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Real7.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52Bucket0Real7Audit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Real7.lean'
           audit = os.environ["FIXED52_X_BUCKET0_REAL7_CONSUMER"]
           expected = {
-              native: ('438b11d002b03018f31d6b6cb4a7e24d9c330a89', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52OutputBucket'], ['source0_eq', 'source1_eq', 'source2_eq', 'source4_eq', 'source8_eq', 'source16_eq', 'source32_eq', 'source64_eq', 'source128_eq', 'row00_eq', 'row01_eq', 'row02_eq', 'row03_eq', 'row04_eq', 'row05_eq', 'row06_eq', 'row07_eq', 'row08_eq', 'row09_eq', 'row10_eq', 'row11_eq', 'row12_eq', 'row13_eq', 'row14_eq', 'row15_eq', 'row16_eq', 'row17_eq', 'row18_eq', 'row19_eq', 'row20_eq', 'row21_eq', 'row22_eq', 'row23_eq', 'row24_eq', 'row25_eq', 'row26_eq', 'row27_eq', 'row28_eq', 'row29_eq', 'row30_eq', 'row31_eq', 'row32_eq', 'row33_eq', 'row34_eq', 'row35_eq', 'row36_eq', 'row37_eq', 'row38_eq', 'row39_eq', 'row40_eq', 'row41_eq', 'row42_eq', 'row43_eq', 'row44_eq', 'row45_eq', 'row46_eq', 'row47_eq', 'rowTable_source', 'rowTable_literal', 'bucket0Real7_source']),
+              native: ('0d367461fc19e3bf0045b9ee48b5bd33871a5b68', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52OutputBucket'], ['source0_eq', 'source1_eq', 'source2_eq', 'source4_eq', 'source8_eq', 'source16_eq', 'source32_eq', 'source64_eq', 'source128_eq', 'row00_eq', 'row01_eq', 'row02_eq', 'row03_eq', 'row04_eq', 'row05_eq', 'row06_eq', 'row07_eq', 'row08_eq', 'row09_eq', 'row10_eq', 'row11_eq', 'row12_eq', 'row13_eq', 'row14_eq', 'row15_eq', 'row16_eq', 'row17_eq', 'row18_eq', 'row19_eq', 'row20_eq', 'row21_eq', 'row22_eq', 'row23_eq', 'row24_eq', 'row25_eq', 'row26_eq', 'row27_eq', 'row28_eq', 'row29_eq', 'row30_eq', 'row31_eq', 'row32_eq', 'row33_eq', 'row34_eq', 'row35_eq', 'row36_eq', 'row37_eq', 'row38_eq', 'row39_eq', 'row40_eq', 'row41_eq', 'row42_eq', 'row43_eq', 'row44_eq', 'row45_eq', 'row46_eq', 'row47_eq', 'rowTable_source', 'rowTable_literal', 'bucket0Real7_source']),
               audit: ('65364afbbaf6271ddae293a8fa9eb035d80a8d9a', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52Bucket0Real7', 'diagnostics.BFSSFixed52OutputBucketAudit'], ['literal_bucket0_real7_zero', 'source_bucket0_real7_zero', 'source_bucket0_real7']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -178,7 +180,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_X_BUCKET0_REAL7_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-X bucket0 real7 R1
+      - name: Save dependency evidence before checking FIXED52-X bucket0 real7 R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -187,7 +189,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-X bucket0 real7 R1 source
+      - name: Compile the exact native FIXED52-X bucket0 real7 R2 source
         shell: bash
         timeout-minutes: 4
         run: |
