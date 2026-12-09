@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AC compact rows R1 strict
+name: BFSS FIXED52-AC compact rows R2 strict
 
 'on':
   workflow_dispatch:
@@ -41,9 +41,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only five new compact evaluator and pilot files since AB.
-            test "$(git rev-parse HEAD^)" = 5f0989f4a7af65cbd9d4d3a02b80bc7853ac98af
+            # R2: only the strict lint repair since AC R1.
+            test "$(git rev-parse HEAD^)" = 0c1ffcf966d44718eaec1eed21fd0cdf6cfedec4
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 8c16fa868aaa7a7591ed5f0feb4b5c58e8656b26 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactRows.lean'
             git diff --exit-code 6e59820314c163c052c844c25ead4e32218b8a84 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactRows.lean' \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP1B000.lean' \
@@ -59,7 +61,7 @@ jobs:
           from pathlib import Path
           import json, os, re, subprocess
           expected = {
-              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactRows.lean': ('ca8d3bc20942559d1a2ba8778d1e8f534ba05ee2', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ActiveRange'], ['recursivePopcount_eq', 'compactSign_eq', 'compactRow_eq', 'compact_pilot_controls']),
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactRows.lean': ('3e4ded7640cafc122ffd7d7a3186c33cd9f697c0', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ActiveRange'], ['recursivePopcount_eq', 'compactSign_eq', 'compactRow_eq', 'compact_pilot_controls']),
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP1B000.lean': ('0df1663775b75c3161c39f052308174aad8190e0', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactRows'], ['row00_eq', 'row01_eq', 'row02_eq', 'row03_eq', 'row04_eq', 'row05_eq', 'row06_eq', 'row07_eq', 'row08_eq', 'row09_eq', 'row10_eq', 'row11_eq', 'row12_eq', 'row13_eq', 'row14_eq', 'row15_eq', 'row16_eq', 'row17_eq', 'row18_eq', 'row19_eq', 'row20_eq', 'row21_eq', 'row22_eq', 'row23_eq', 'row24_eq', 'row25_eq', 'row26_eq', 'row27_eq', 'row28_eq', 'row29_eq', 'row30_eq', 'row31_eq', 'row32_eq', 'row33_eq', 'row34_eq', 'row35_eq', 'row36_eq', 'row37_eq', 'row38_eq', 'row39_eq', 'row40_eq', 'row41_eq', 'row42_eq', 'row43_eq', 'row44_eq', 'row45_eq', 'row46_eq', 'row47_eq', 'rowTable_source', 'bucket_source']),
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean': ('48dcdea19e1cf9b87ab8ed47cec2f615aa7b83fe', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactRows', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source9', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source33', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source40', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source41', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source43', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source45', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source57', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source105', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source169'], ['row00_eq', 'row01_eq', 'row02_eq', 'row03_eq', 'row04_eq', 'row05_eq', 'row06_eq', 'row07_eq', 'row08_eq', 'row09_eq', 'row10_eq', 'row11_eq', 'row12_eq', 'row13_eq', 'row14_eq', 'row15_eq', 'row16_eq', 'row17_eq', 'row18_eq', 'row19_eq', 'row20_eq', 'row21_eq', 'row22_eq', 'row23_eq', 'row24_eq', 'row25_eq', 'row26_eq', 'row27_eq', 'row28_eq', 'row29_eq', 'row30_eq', 'row31_eq', 'row32_eq', 'row33_eq', 'row34_eq', 'row35_eq', 'row36_eq', 'row37_eq', 'row38_eq', 'row39_eq', 'row40_eq', 'row41_eq', 'row42_eq', 'row43_eq', 'row44_eq', 'row45_eq', 'row46_eq', 'row47_eq', 'rowTable_source', 'bucket_source']),
               'lean/diagnostics/BFSSFixed52CompactP1B000Audit.lean': ('65643abfd068d9af740565f9d8b03fefeffd6759', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactP1B000', 'diagnostics.BFSSFixed52Bucket0Imag0Audit'], ['compact_zero', 'source_zero', 'active_zero']),
@@ -204,7 +206,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AC_COMPACT_ROWS_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-AC compact rows R1
+      - name: Save dependency evidence before checking FIXED52-AC compact rows R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -213,7 +215,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-AC compact rows R1 source
+      - name: Compile the exact native FIXED52-AC compact rows R2 source
         shell: bash
         timeout-minutes: 4
         run: |
