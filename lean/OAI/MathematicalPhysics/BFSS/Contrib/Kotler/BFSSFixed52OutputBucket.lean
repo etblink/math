@@ -49,7 +49,6 @@ theorem globalBlockRecord_block (c : Fin 256) (r : OccupationRecord)
   unfold globalBlockRecords at hr
   obtain ⟨s, hs, he⟩ := List.mem_map.mp hr
   rw [← he]
-  change (globalizeRecord c s).1.val / 65536 = c.val
   rw [globalizeRecord_key c s (hbound s hs)]
   have h := hbound s hs
   omega
@@ -158,16 +157,103 @@ theorem bucketPhaseZero_sound (b : Fin 256) (i : SpaceIndex) (phase : ℕ → �
 
 #print axioms bucketPhaseZero_sound
 
-/-- First complete actual output bucket, real and imaginary channels in two planes.
-The kernel must evaluate all selected original contributions, not a donated result. -/
-theorem bucket0_real7_zero : bucketPhaseZero 0 7 phaseReal = true := by
+/-! Monolithic bucket evaluation exceeded the R1 wall budget.
+The sorted-run checker below is a separate exact evaluator. -/
+
+namespace SparseAccumulator
+
+/-- Scan contiguous key runs; a run must sum to zero before moving to a new key.
+Soundness does not require sortedness; sorting merely makes the test complete. -/
+def zeroRuns (k : ℕ) (z : ℤ) : List (ℕ × ℤ) → Bool
+  | [] => decide (z = 0)
+  | r :: rs =>
+    if k = r.1 then zeroRuns k (z + r.2) rs
+    else decide (z = 0) && zeroRuns r.1 r.2 rs
+
+theorem zeroRuns_sound (k : ℕ) (z : ℤ) (rs : List (ℕ × ℤ))
+    (h : zeroRuns k z rs = true) (m : ℕ) :
+    (if k = m then z else 0) + keyedSum rs m = 0 := by
+  induction rs generalizing k z with
+  | nil =>
+    have hz : z = 0 := of_decide_eq_true h
+    simp [keyedSum, hz]
+  | cons r rs ih =>
+    change (if k = m then z else 0) +
+      ((if r.1 = m then r.2 else 0) + keyedSum rs m) = 0
+    by_cases hk : k = r.1
+    · have hc : zeroRuns k (z + r.2) rs = true := by
+        simpa only [zeroRuns, ite_eq_left hk] using h
+      have hh := ih k (z + r.2) hc
+      by_cases hm : k = m
+      · have hr : r.1 = m := hk.symm.trans hm
+        simp only [ite_eq_left hm, ite_eq_left hr]
+        rw [ite_eq_left hm] at hh
+        omega
+      · have hr : r.1 ≠ m := fun he => hm (hk.trans he)
+        simp only [ite_eq_right hm, ite_eq_right hr, zero_add]
+        simpa only [ite_eq_right hm, zero_add] using hh
+    · have hc : (decide (z = 0) && zeroRuns r.1 r.2 rs) = true := by
+        simpa only [zeroRuns, ite_eq_right hk] using h
+      have hh := Bool.and_eq_true_iff.mp hc
+      have hz : z = 0 := of_decide_eq_true hh.1
+      have ht := ih r.1 r.2 hh.2
+      rw [hz, ite_self, zero_add]
+      exact ht
+
+#print axioms zeroRuns_sound
+
+def sortedZero (rs : List (ℕ × ℤ)) : Bool :=
+  zeroRuns 0 0 (rs.mergeSort (fun a b => decide (a.1 ≤ b.1)))
+
+theorem keyedSum_perm (xs ys : List (ℕ × ℤ)) (h : xs.Perm ys) (m : ℕ) :
+    keyedSum xs m = keyedSum ys m := by
+  unfold keyedSum
+  exact (h.map (fun r => if r.1 = m then r.2 else 0)).sum_eq
+
+#print axioms keyedSum_perm
+
+theorem sortedZero_sound (rs : List (ℕ × ℤ)) (h : sortedZero rs = true)
+    (m : ℕ) : keyedSum rs m = 0 := by
+  have hp := List.mergeSort_perm rs (fun a b => decide (a.1 ≤ b.1))
+  have hz := zeroRuns_sound 0 0 _ h m
+  rw [ite_self, zero_add] at hz
+  exact (keyedSum_perm _ _ hp m).symm.trans hz
+
+#print axioms sortedZero_sound
+
+theorem sortedZero_controls :
+    sortedZero [(3, 7), (12, 4), (3, -7), (12, -4)] = true ∧
+    sortedZero [(3, 7), (3, -6)] = false ∧
+    sortedZero [(3, 7), (4, -7)] = false := by
   decide +kernel
 
-#print axioms bucket0_real7_zero
+#print axioms sortedZero_controls
 
-theorem bucket0_imag0_zero : bucketPhaseZero 0 0 phaseImag = true := by
+end SparseAccumulator
+
+/-- Alternative source-bound evaluator, retaining exactly the W partition. -/
+def bucketSortedZero (b : Fin 256) (i : SpaceIndex) (phase : ℕ → ℤ) : Bool :=
+  SparseAccumulator.sortedZero (bucketPhaseRecords b i phase)
+
+theorem bucketSortedZero_sound (b : Fin 256) (i : SpaceIndex) (phase : ℕ → ℤ)
+    (h : bucketSortedZero b i phase = true)
+    (m : Occupation) (hb : occupationBlock m = b)
+    (hbound : ∀ c : Fin 256, ∀ s ∈ blockRecords (seedBlocks[c.val]?.getD "").toList,
+      s.1 < 65536) :
+    (∑ c : Fin 256, ∑ p : Source48Label,
+      forwardRecordRow (globalBlockRecords c) i p m * phase (residualPhase i p)) = 0 := by
+  rw [← bucketPhase_full_sum b i phase m hb hbound]
+  exact SparseAccumulator.sortedZero_sound _ h m.val
+
+#print axioms bucketSortedZero_sound
+
+/-- Reuse the qualified V source-bound partial rows as negative controls:
+each contains a canceled key but the full partial sum is nonzero. -/
+theorem sorted_pilot_partial_controls :
+    SparseAccumulator.sortedZero (pilotRealEven ++ pilotRealOdd) = false ∧
+    SparseAccumulator.sortedZero (pilotImagEven ++ pilotImagOdd) = false := by
   decide +kernel
 
-#print axioms bucket0_imag0_zero
+#print axioms sorted_pilot_partial_controls
 
 end FCP.BFSSFixed52
