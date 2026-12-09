@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AD byte parity R1 strict
+name: BFSS FIXED52-AD byte parity R2 strict
 
 'on':
   workflow_dispatch:
@@ -41,9 +41,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only five new byte evaluator and pilot files since AC R2.
-            test "$(git rev-parse HEAD^)" = 0e480616323fecb60822296e2a64fcc497f0598d
+            # R2: only the modular congruence proof repair since AD R1.
+            test "$(git rev-parse HEAD^)" = 1254644d07f50c1abba9674ee52ef34fabae6130
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code c508c643f1526e9890975f202b31c4e619dd8339 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean'
             git diff --exit-code 148435ea0f6ac6798a7a81a2bb898b9057db426a HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean' \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP4B000.lean' \
@@ -59,7 +61,7 @@ jobs:
           from pathlib import Path
           import json, os, re, subprocess
           expected = {
-              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean': ('8a7249ab520cb07d2344bdb01882c258492b9abb', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactRows'], ['byteLookup_fin', 'recursivePopcount_mod', 'byteLookup_eq', 'recursivePopcount_split', 'byteSign24_eq', 'byteSign_eq', 'byteRow_eq', 'rowPhaseRecords_eq_byteRow', 'byte_pilot_controls']),
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean': ('bfac78c655d99144aba9d2762e055adc87466e76', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactRows'], ['byteLookup_fin', 'recursivePopcount_mod', 'byteLookup_eq', 'recursivePopcount_split', 'byteSign24_eq', 'byteSign_eq', 'byteRow_eq', 'rowPhaseRecords_eq_byteRow', 'byte_pilot_controls']),
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP4B000.lean': ('6a94315ee5cd11a3309ad7f6508352523fa5af39', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity'], ['row00_eq', 'row01_eq', 'row02_eq', 'row03_eq', 'row04_eq', 'row05_eq', 'row06_eq', 'row07_eq', 'row08_eq', 'row09_eq', 'row10_eq', 'row11_eq', 'row12_eq', 'row13_eq', 'row14_eq', 'row15_eq', 'row16_eq', 'row17_eq', 'row18_eq', 'row19_eq', 'row20_eq', 'row21_eq', 'row22_eq', 'row23_eq', 'row24_eq', 'row25_eq', 'row26_eq', 'row27_eq', 'row28_eq', 'row29_eq', 'row30_eq', 'row31_eq', 'row32_eq', 'row33_eq', 'row34_eq', 'row35_eq', 'row36_eq', 'row37_eq', 'row38_eq', 'row39_eq', 'row40_eq', 'row41_eq', 'row42_eq', 'row43_eq', 'row44_eq', 'row45_eq', 'row46_eq', 'row47_eq', 'rowTable_source', 'bucket_source']),
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean': ('c7192f8274636c553a01c4638ea972bcb85c35a2', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source9', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source33', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source40', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source41', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source43', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source45', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source57', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source105', 'OAI.MathematicalPhysics.BFSS.Contrib.Kotler.Fixed52Bucket41Pilot.Source169'], ['row00_eq', 'row01_eq', 'row02_eq', 'row03_eq', 'row04_eq', 'row05_eq', 'row06_eq', 'row07_eq', 'row08_eq', 'row09_eq', 'row10_eq', 'row11_eq', 'row12_eq', 'row13_eq', 'row14_eq', 'row15_eq', 'row16_eq', 'row17_eq', 'row18_eq', 'row19_eq', 'row20_eq', 'row21_eq', 'row22_eq', 'row23_eq', 'row24_eq', 'row25_eq', 'row26_eq', 'row27_eq', 'row28_eq', 'row29_eq', 'row30_eq', 'row31_eq', 'row32_eq', 'row33_eq', 'row34_eq', 'row35_eq', 'row36_eq', 'row37_eq', 'row38_eq', 'row39_eq', 'row40_eq', 'row41_eq', 'row42_eq', 'row43_eq', 'row44_eq', 'row45_eq', 'row46_eq', 'row47_eq', 'rowTable_source', 'bucket_source']),
               'lean/diagnostics/BFSSFixed52ByteP4B000Audit.lean': ('a48b7f9ec90d67a1f3dc1081fca0d849a815cb28', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteP4B000', 'diagnostics.BFSSFixed52Bucket0Imag0Audit'], ['byte_zero', 'source_zero', 'active_zero']),
@@ -205,7 +207,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AD_BYTE_PARITY_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-AD byte parity R1
+      - name: Save dependency evidence before checking FIXED52-AD byte parity R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -214,7 +216,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-AD byte parity R1 source
+      - name: Compile the exact native FIXED52-AD byte parity R2 source
         shell: bash
         timeout-minutes: 4
         run: |
