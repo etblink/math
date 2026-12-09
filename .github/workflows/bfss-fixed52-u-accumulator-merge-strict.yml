@@ -1,4 +1,4 @@
-name: BFSS FIXED52-U accumulator merge R1 strict
+name: BFSS FIXED52-U accumulator merge R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,9 +43,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # R1: only two new Lean files since T R2.
-            test "$(git rev-parse HEAD^)" = 773ef8997bcfd9572cea4cc4baff02204fd36fe7
+            # R2: exact launcher parent; only empty-branch proof repair since U R1.
+            test "$(git rev-parse HEAD^)" = 1f633833bdf20540267285789ba3904176686f08
             git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 7e1346569f21cfca567489325774c480b95dba47 HEAD -- lean \
+              ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52AccumulatorMerge.lean'
             git diff --exit-code dfdc98cfc568b9320a491e11d0af3706607cd7c2 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52AccumulatorMerge.lean' \
               ':(exclude)lean/diagnostics/BFSSFixed52AccumulatorMergeAudit.lean'
@@ -60,7 +62,7 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52AccumulatorMerge.lean'
           audit = os.environ["FIXED52_U_ACCUMULATOR_MERGE_CONSUMER"]
           expected = {
-              native: ('3ba20b1e7b58ba07667ee28143e91dbfd9b7ba11', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparseAccumulator'], ['get_merge', 'get_merge_insertMany', 'get_merge_of_sums', 'merge_controls', 'blockPhaseRecords_bounded', 'blockPhaseTree_sum', 'blockForest_sum', 'blockForest_append_sum', 'mergedPlaneZero_sound']),
+              native: ('895e942147be7c45a2c2250f284b5317db2150dc', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SparseAccumulator'], ['get_merge', 'get_merge_insertMany', 'get_merge_of_sums', 'merge_controls', 'blockPhaseRecords_bounded', 'blockPhaseTree_sum', 'blockForest_sum', 'blockForest_append_sum', 'mergedPlaneZero_sound']),
               audit: ('b70ab79410dbc2215e23302443ebe169d0a1fdc1', ['OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52AccumulatorMerge', 'diagnostics.BFSSFixed52SparseAccumulatorAudit'], ['original_fixed52_merged_accumulator_annihilation']),
           }
           for path, (pin, imports, roots) in expected.items():
@@ -172,7 +174,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_U_ACCUMULATOR_MERGE_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-U accumulator merge R1
+      - name: Save dependency evidence before checking FIXED52-U accumulator merge R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -181,7 +183,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-U accumulator merge R1 source
+      - name: Compile the exact native FIXED52-U accumulator merge R2 source
         shell: bash
         timeout-minutes: 4
         run: |
