@@ -1,0 +1,14 @@
+# FIXED52-AC R2 GREEN_QUALIFIED; FIXED52-AD R1 byte parity contract
+
+[Run 48360156871](https://github.com/etblink/math/actions/runs/48360156871), job 148504204519, exact candidate 148435ea0f6ac6798a7a81a2bb898b9057db426a. Frozen preflight, 9074 dependency jobs, 15 audit donors, 104 native roots and six independent roots passed. Permitted axioms only; sentinel BFSS_FIXED52_AC_COMPACT_ROWS_SOURCE_INDEPENDENT_STRICT_GREEN. Bridge 3e4ded7640cafc122ffd7d7a3186c33cd9f697c0, launcher 86fb2be9786891d66aff9d91372bcb9aeeed532e. Two new active buckets (1,0), (3,41), eleven qualified cumulatively. Small pilot native 15.57 s, audit 21.60 s; maximal native 15.70 s, audit 112.21 s. Compact evaluator reduces row certificate duplication but shifts cost to kernel evaluation; maximal audit is near the fixed 150 s budget. No general speedup claim.
+
+Both raw ZIPs independently downloaded, Python hashlib SHA256 verified, CRC pass, tested-sha exact, all 25 common entries byte-identical and strict sentinel confirmed. Permanent repository custody pending.
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| [GREEN 16313203382](https://github.com/etblink/math/actions/runs/48360156871/artifacts/16313203382) | 35835 | e8200b02b45be0c36997d427b3a7ba3dcdbe51c19dc6e945cc650c09cf15a7f2 |
+| [Dependencies 16313548515](https://github.com/etblink/math/actions/runs/48360156871/artifacts/16313548515) | 32075 | 3c44ec6542a000af84a8320f879d180d5e123533b80b3d4142eb4853263d0eea |
+
+## AD R1
+
+Replace per-record 24-bit recursive popcount calls with byte parity lookup from a fixed 256-bit integer, exhaustively checked against the qualified recursive count over Fin 256. Prove modular truncation and shifted split for arbitrary widths, byteSign24 equality, then byteSign and byteRow equality to the AC original row bridge. Preserve every ordered row and existing radix zero-checker. Nine native generic roots including source pilot controls. Use one new small bucket (4,0) and exactly repeat AC's maximal (3,41) for directly comparable performance; 50 row/table roots and three independent cancellation roots per pilot. 109 native and six independent roots. Byte bridge 8a7249ab520cb07d2344bdb01882c258492b9abb; new small pilot 6a94315ee5cd11a3309ad7f6508352523fa5af39 and audit a48b7f9ec90d67a1f3dc1081fca0d849a815cb28; maximal c7192f8274636c553a01c4638ea972bcb85c35a2 and audit afcdd9433759a811138415c72641a0598ca6399f. No changed previously qualified source or individual 150-second invocation/heartbeat limit. Performance remains experimental. If no useful measured improvement, retain AC/AB literal and compact methods and pursue structural redundancy reduction before full-scale sharding. No local Lean execution, strict CI pending. Complete eight-plane cancellation, exponential invariance, physical existence and permanent custody remain open. ABC-INTAKE-01 deferred.
