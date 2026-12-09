@@ -1197,9 +1197,12 @@ theorem rowTable_literal :
 #print axioms rowTable_literal
 
 theorem bucket0Real7_source : bucketPhaseRecords 0 7 phaseReal = literalRows := by
-  unfold bucketPhaseRecords
-  simp only [rowTable_source]
-  exact rowTable_literal
+  calc
+    _ = ((List.finRange 24).flatMap fun j =>
+        (List.finRange 2).flatMap fun e => rowTable j e) := by
+      unfold bucketPhaseRecords
+      simp only [rowTable_source]
+    _ = _ := rowTable_literal
 
 #print axioms bucket0Real7_source
 
