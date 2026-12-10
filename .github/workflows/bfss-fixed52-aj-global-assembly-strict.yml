@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AJ global assembly R1 strict
+name: BFSS FIXED52-AJ global assembly R2 strict
 
 'on':
   workflow_dispatch:
@@ -46,9 +46,10 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # AJ R1: exact qualified AI parent ancestry; unchanged mathematical sources.
-            test "$(git rev-parse HEAD^)" = 74c3263436269420a53e3029eee43447f61589f0
-            test "$(git rev-parse HEAD^^)" = 3331929cfc71c2ba42bd95af544e3828ab009c41
+            # AJ R2: preserve RED parent; repair paginated AG artifact retrieval only.
+            test "$(git rev-parse HEAD^)" = 4c33a212192bc1d2b426d3bb3f2f24bba6ff8c8d
+            test "$(git rev-parse HEAD^^)" = 74c3263436269420a53e3029eee43447f61589f0
+            test "$(git rev-parse HEAD^^^)" = 3331929cfc71c2ba42bd95af544e3828ab009c41
             git diff --exit-code a04b36faf9c696f43cb620297b36e53cc9dc68aa HEAD -- lean
             git diff --exit-code HEAD^ HEAD -- lean
             git diff --exit-code 72dbaf4d13c2e7531c3d0fcf730ba25b4a82a19e HEAD -- lean
@@ -153,6 +154,150 @@ jobs:
             printf '%s\n' BFSS_FIXED52_AJ_TRANSFER_EXACT_PREFLIGHT_PASS
           } 2>&1 | tee "$E/preflight.log"
 
+      - name: Download exact AF shard-0
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0'
+          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0
+          run-id: 48399566171
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact AF shard-1
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1'
+          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1
+          run-id: 48399566171
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact AF receiver
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver'
+          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver
+          run-id: 48399566171
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enumerate all AG artifact pages and download exact 62 proof packages
+        shell: bash
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          python3 - <<'PY' 2>&1 | tee "$E/ag-download.log"
+          import hashlib,json,os,re,stat,subprocess,tempfile,zipfile
+          from pathlib import Path,PurePosixPath
+          from concurrent.futures import ThreadPoolExecutor
+          repo=os.environ["GITHUB_REPOSITORY"]
+          run=48417453436
+          sha="8cdf9bbae927ef4ab047ed8619c004bb835dba92"
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-aj-global-assembly-consumer"
+          dest=Path(os.environ["RUNNER_TEMP"])/"fixed52-aj-received"/"ag"
+          dest.mkdir(parents=True,exist_ok=False)
+          api=f"repos/{repo}/actions"
+          def gh_json(endpoint):
+              return json.loads(subprocess.check_output(["gh","api",endpoint],timeout=60))
+          meta=gh_json(f"{api}/runs/{run}")
+          assert (meta["id"],meta["head_sha"],meta["head_branch"],meta["run_attempt"],meta["status"],meta["conclusion"])==(run,sha,"main",1,"completed","success")
+          endpoint=f"{api}/runs/{run}/artifacts?per_page=100"
+          raw=subprocess.check_output(["gh","api","--paginate",endpoint,"--jq",".artifacts[]"],text=True,timeout=120)
+          rows=[json.loads(line) for line in raw.splitlines() if line.strip()]
+          count=gh_json(endpoint)["total_count"]
+          assert len(rows)==count and len({x["id"] for x in rows})==count,(len(rows),count)
+          prefix=f"bfss-fixed52-ag-remaining-shards-{sha}-1-shard-"
+          expected={prefix+str(i) for i in range(2,64)}
+          chosen=[x for x in rows if x["name"] in expected]
+          assert len(chosen)==62 and {x["name"] for x in chosen}==expected
+          assert all(not x["expired"] and x["size_in_bytes"]>0 and re.fullmatch(r"sha256:[0-9a-f]{64}",x.get("digest") or "") for x in chosen)
+          chosen.sort(key=lambda x:int(x["name"].rsplit("-",1)[1]))
+          (e/"ag-artifact-inventory.json").write_text(json.dumps([{"id":x["id"],"name":x["name"],"digest":x["digest"],"size_in_bytes":x["size_in_bytes"]} for x in chosen],indent=2,sort_keys=True)+"\n")
+          print(f"Enumerated {count} artifacts across all pages; selected {len(chosen)} exact proof packages",flush=True)
+          def download(x):
+              target=dest/x["name"]
+              with tempfile.TemporaryDirectory(dir=dest.parent) as td:
+                  archive=Path(td)/"artifact.zip"
+                  for attempt in range(3):
+                      try:
+                          with archive.open("wb") as out:
+                              subprocess.run(["gh","api",f"{api}/artifacts/{x['id']}/zip"],stdout=out,check=True,timeout=180)
+                          assert archive.stat().st_size==x["size_in_bytes"],(x["id"],"size")
+                          with archive.open("rb") as inp:
+                              digest=hashlib.file_digest(inp,"sha256").hexdigest()
+                          assert "sha256:"+digest==x["digest"],(x["id"],"digest")
+                          break
+                      except (subprocess.SubprocessError,AssertionError) as exc:
+                          if attempt==2:
+                              raise
+                          print(f"Retry artifact {x['id']}: {type(exc).__name__}",flush=True)
+                  with zipfile.ZipFile(archive) as z:
+                      seen=set()
+                      for item in z.infolist():
+                          p=PurePosixPath(item.filename)
+                          assert not p.is_absolute() and ".." not in p.parts and "\\" not in item.filename and p.parts
+                          assert p not in seen,(x["id"],item.filename)
+                          seen.add(p)
+                          mode=(item.external_attr>>16)&0xFFFF
+                          assert not stat.S_ISLNK(mode),(x["id"],item.filename)
+                          assert item.is_dir() or stat.S_IFMT(mode) in (0,stat.S_IFREG),(x["id"],item.filename)
+                      target.mkdir()
+                      z.extractall(target)
+                  assert (target/"tested-sha.txt").read_text().strip()==sha
+                  assert (target/"shard-id.txt").read_text().strip()==x["name"].rsplit("-",1)[1]
+                  assert (target/"qualification.log").read_text().strip()=="BFSS_FIXED52_AG_TRANSFER_SOURCE_INDEPENDENT_STRICT_GREEN"
+                  assert (target/"compiled-manifest.json").is_file() and (target/"generated/manifest.json").is_file()
+              print(f"Verified and extracted {x['name']} id={x['id']} {x['digest']}",flush=True)
+              return x["name"]
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              completed=list(pool.map(download,chosen))
+          assert len(completed)==62 and set(completed)==expected
+          assert {p.name for p in dest.iterdir()}==expected
+          print("BFSS_FIXED52_AJ_AG_PAGINATED_ARTIFACT_COVERAGE_PASS",flush=True)
+          PY
+          test "$(tail -n1 "$E/ag-download.log")" = BFSS_FIXED52_AJ_AG_PAGINATED_ARTIFACT_COVERAGE_PASS
+
+      - name: Download all exact AH paired replay evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: 'bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-*'
+          path: ${{ runner.temp }}/fixed52-aj-received/ah
+          run-id: 48496341153
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact AI universal block certificate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-ai-block-check-3331929cfc71c2ba42bd95af544e3828ab009c41-1'
+          path: ${{ runner.temp }}/fixed52-aj-received/ai
+          run-id: 48591292462
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify exact received artifact inventory before dependency reconstruction
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          python3 - <<'PY' | tee "$E/received-inventory.log"
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=t/"fixed52-aj-received"
+          af="bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-"
+          ag="bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-"
+          ah="bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-"
+          expected={"af":{af+"shard-0",af+"shard-1",af+"receiver"},"ag":{ag+str(i) for i in range(2,64)},"ah":{ah+str(i) for i in range(2,64,2)}}
+          for k,names in expected.items():
+              actual={p.name for p in (r/k).iterdir() if p.is_dir()}
+              assert actual==names,(k,sorted(names-actual),sorted(actual-names))
+              print(f"{k}: {len(actual)}/{len(names)} exact artifact directories")
+          assert (r/"ai"/"tested-sha.txt").read_text().strip()=="3331929cfc71c2ba42bd95af544e3828ab009c41"
+          assert (r/"ai"/"compiled-manifest.json").is_file()
+          print("BFSS_FIXED52_AJ_RECEIVED_INVENTORY_PASS")
+          PY
+          test "$(tail -n1 "$E/received-inventory.log")" = BFSS_FIXED52_AJ_RECEIVED_INVENTORY_PASS
+
       - name: Restore pinned Lean and Mathlib
         shell: bash
         timeout-minutes: 40
@@ -199,7 +344,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AJ_TRANSFER_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Compile the exact native FIXED52-AJ global assembly R1 source
+      - name: Compile the exact native FIXED52-AJ global assembly R2 source
         shell: bash
         timeout-minutes: 4
         run: |
@@ -222,62 +367,6 @@ jobs:
           fi
           test -s "$native_olean"
           sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
-
-      - name: Download exact AF shard-0
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0'
-          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0
-          run-id: 48399566171
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Download exact AF shard-1
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1'
-          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1
-          run-id: 48399566171
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Download exact AF receiver
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver'
-          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver
-          run-id: 48399566171
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Download exact AG single-digit producer packages
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: 'bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-[2-9]'
-          path: ${{ runner.temp }}/fixed52-aj-received/ag
-          run-id: 48417453436
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Download exact AG double-digit producer packages
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: 'bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-[1-6][0-9]'
-          path: ${{ runner.temp }}/fixed52-aj-received/ag
-          run-id: 48417453436
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Download all exact AH paired replay evidence
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: 'bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-*'
-          path: ${{ runner.temp }}/fixed52-aj-received/ah
-          run-id: 48496341153
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Download exact AI universal block certificate
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: 'bfss-fixed52-ai-block-check-3331929cfc71c2ba42bd95af544e3828ab009c41-1'
-          path: ${{ runner.temp }}/fixed52-aj-received/ai
-          run-id: 48591292462
-          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Reconcile all 32 pair receipts and exact universal block certificate
         shell: bash
@@ -347,6 +436,9 @@ jobs:
           assert a.txt(e/"tested-sha.txt")==os.environ["GITHUB_SHA"]
           assert a.txt(e/"preflight.log").splitlines()[-1]=="BFSS_FIXED52_AJ_TRANSFER_EXACT_PREFLIGHT_PASS"
           assert a.txt(e/"dependency-status.txt")=="BFSS_FIXED52_AJ_TRANSFER_DEPENDENCIES_READY"
+          assert a.txt(e/"ag-download.log").splitlines()[-1]=="BFSS_FIXED52_AJ_AG_PAGINATED_ARTIFACT_COVERAGE_PASS"
+          assert a.txt(e/"received-inventory.log").splitlines()[-1]=="BFSS_FIXED52_AJ_RECEIVED_INVENTORY_PASS"
+          assert len(a.obj(e/"ag-artifact-inventory.json"))==62
           assert a.txt(e/"native-status.txt").splitlines()==["BFSS_FIXED52_AJ_TRANSFER_NATIVE_COMPILE_STARTED","native_exit=0"]
           assert a.txt(e/"reconciliation.log").splitlines()[-1]=="BFSS_FIXED52_AJ_EXACT_GLOBAL_CLOSURE_READY"
           pairs=a.obj(e/"pair-reconciliation.json")
