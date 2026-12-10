@@ -47,10 +47,8 @@ def block_lines(b,raw):
     lines += [f'private theorem {tag}_text :',
               f'    (seedBlocks[{b}]?.getD "") = {suffix(0)} := by',
               '  decide +kernel','',
-              f'theorem block{b:03d}_checked : blockCheck {b} = true := by',
-              '  unfold blockCheck',
-              f'  rw [{tag}_text]',
-              f'  exact {tag}_tail0',
+              f'theorem block{b:03d}_checked : blockCheck {b} = true :=',
+              f'  checked_of_text {b} _ {tag}_text {tag}_tail0',
               f'#print axioms block{b:03d}_checked','']
     return lines
 
@@ -86,13 +84,17 @@ def generate(repo,out):
         hi=lo+SIZE
         ns=f"{NS}.G{lo:03d}"
         lines=header([MOD+".BFSSFixed52BlockCheck"],ns)
+        lines += ['private theorem checked_of_text (b : ℕ) (s : String)',
+                  '    (he : (seedBlocks[b]?.getD "") = s)',
+                  '    (hc : checkBlockFrom 0 s.toList = true) : blockCheck b = true := by',
+                  '  unfold blockCheck', '  rw [he]', '  exact hc', '']
         for b in range(lo,hi):
             lines+=block_lines(b,strings[b])
         lines += [f"theorem range_checked (b : ℕ) (hlo : {lo} ≤ b) (hhi : b < {hi}) :",
                   "    blockCheck b = true := by"]
         def leaf(k,indent):
             return [f"{indent}have hb : b = {k} := by omega",
-                    f"{indent}rw [hb]",f"{indent}exact block{k:03d}_checked"]
+                    f"{indent}exact (congrArg blockCheck hb).trans block{k:03d}_checked"]
         lines += case_tree(lo,hi,"  ",leaf)
         lines += ["#print axioms range_checked","",f"end {ns}"]
         emit(f"diagnostics/{FOLDER}/G{lo:03d}.lean",ns,lines)
