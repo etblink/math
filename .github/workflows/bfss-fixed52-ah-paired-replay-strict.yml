@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AH paired replay R1 strict
+name: BFSS FIXED52-AH paired replay R2 strict
 
 'on':
   workflow_dispatch:
@@ -116,8 +116,10 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # AH R1: exact AG qualified parent; unchanged mathematical sources.
-            test "$(git rev-parse HEAD^)" = 8cdf9bbae927ef4ab047ed8619c004bb835dba92
+            # AH R2: shard-aware replay helper; unchanged mathematical sources and AG packages.
+            test "$(git rev-parse HEAD^)" = 682040d8b0f65297306cdfda5e12d390b3817c19
+            test "$(git rev-parse HEAD^^)" = 7e4d9a5aaf88392d597a87dc5f7cc0452a3e25b3
+            git diff --exit-code "$PRODUCER_SHA" HEAD -- lean
             git diff --exit-code HEAD^ HEAD -- lean
             git diff --exit-code 72dbaf4d13c2e7531c3d0fcf730ba25b4a82a19e HEAD -- lean
             [[ "$SHARD" = receiver && "$FIRST" =~ ^[0-9]+$ && "$SECOND" =~ ^[0-9]+$ ]]
@@ -139,6 +141,7 @@ jobs:
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py': '8aae715a9c22408877a2166e25ba0ed630b5e5da',
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean': 'bfac78c655d99144aba9d2762e055adc87466e76',
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py': '50dab3f947ae2e19fbea0b0bb67f0ceabbcede8c',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py': 'd47e7f60842436c4b6194b5ddd9d78615836ade5',
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean': 'b65f190f4523bc39497d285895128acb1a8f45a0',
           }.items():
               assert subprocess.check_output(["git","hash-object","--no-filters",path],text=True).strip()==pin
@@ -214,11 +217,58 @@ jobs:
           packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
           assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
           PY
-            git ls-tree -r HEAD -- research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean > "$E/tested-blobs.txt"
-            test "$(wc -l < "$E/tested-blobs.txt")" -eq 7
+            git ls-tree -r HEAD -- research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 8
             sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
             printf '%s\n' BFSS_FIXED52_AH_TRANSFER_EXACT_PREFLIGHT_PASS
           } 2>&1 | tee "$E/preflight.log"
+
+      - name: Cheap exact pair source-resolution and dependency graph regression
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ah-paired-replay-consumer"
+          python3 - <<'PY' 2>&1 | tee "$E/source-resolution-regression.log"
+          import json,os,re,sys,tempfile
+          from pathlib import Path
+          sys.path.insert(0,"research/computational/python-first-20261124/bfss-physical-implication/local-exact")
+          import transfer_fixed52_byte_shards_r2 as transfer
+          import generate_fixed52_byte_shard as generate
+          first,second=int(os.environ["FIRST"]),int(os.environ["SECOND"])
+          transfer.SHARDS=(first,second)
+          with tempfile.TemporaryDirectory() as tmp:
+              e=Path(tmp)
+              merged={}
+              for shard in transfer.SHARDS:
+                  local=e/f"regenerated-{shard}"
+                  generate.generate(Path("."),local,shard,False)
+                  m=json.loads((local/"manifest.json").read_text())
+                  assert m["shard"]==shard and len(m["modules"])==100
+                  for x in m["modules"]:
+                      p=x["path"]
+                      if p in merged:
+                          assert merged[p]==x and transfer.phase(p)==0
+                      merged[p]=x
+              paths=sorted(merged,key=lambda p:(transfer.phase(p),p))
+              assert len(paths)==192
+              assert [sum(transfer.phase(p)==w for p in paths) for w in range(4)]==[48,64,64,16]
+              mods={p[:-5].replace("/","."):p for p in paths}
+              for p in paths:
+                  source=transfer.regenerated_source(e,p)
+                  assert source.parent.is_dir()
+                  for imp in re.findall(r"(?m)^import (\S+)$",source.read_text()):
+                      if ".Fixed52Generated." in imp:
+                          assert imp in mods and transfer.phase(mods[imp])<transfer.phase(p),(p,imp)
+              try:
+                  transfer.regenerated_source(e,"not-a-real-source.lean")
+              except FileNotFoundError:
+                  pass
+              else:
+                  raise AssertionError("missing source accepted")
+          print("BFSS_FIXED52_AH_SOURCE_RESOLUTION_REGRESSION_PASS")
+          PY
+          test "$(tail -n1 "$E/source-resolution-regression.log")" = BFSS_FIXED52_AH_SOURCE_RESOLUTION_REGRESSION_PASS
 
       - name: Restore pinned Lean and Mathlib
         shell: bash
@@ -266,7 +316,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AH_TRANSFER_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Compile the exact native FIXED52-AH paired replay R1 source
+      - name: Compile the exact native FIXED52-AH paired replay R2 source
         shell: bash
         timeout-minutes: 4
         run: |
@@ -318,7 +368,7 @@ jobs:
           import os,sys
           from pathlib import Path
           sys.path.insert(0,"research/computational/python-first-20261124/bfss-physical-implication/local-exact")
-          import transfer_fixed52_byte_shards as transfer
+          import transfer_fixed52_byte_shards_r2 as transfer
           assert transfer.SHARDS==(0,1) and transfer.PREFIX=="BFSS_FIXED52_AF"
           first,second=int(os.environ["FIRST"]),int(os.environ["SECOND"])
           assert 2<=first<second<=63 and first%2==0 and second==first+1
@@ -385,6 +435,7 @@ jobs:
           e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-ah-paired-replay-consumer"
           first,second=int(os.environ["FIRST"]),int(os.environ["SECOND"])
           assert (e/"pair-id.txt").read_text().strip()==f"{first} {second}"
+          assert (e/"source-resolution-regression.log").read_text().splitlines()[-1]=="BFSS_FIXED52_AH_SOURCE_RESOLUTION_REGRESSION_PASS"
           assert (e/"tested-sha.txt").read_text().strip()==os.environ["GITHUB_SHA"]
           assert "Build completed successfully" in (e/"dependencies.log").read_text()
           assert (e/"dependency-status.txt").read_text().strip()=="BFSS_FIXED52_AH_TRANSFER_DEPENDENCIES_READY"
