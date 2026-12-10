@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AK all-angle seed fixedness R1 strict
+name: BFSS FIXED52-AK all-angle seed fixedness R2 strict
 
 'on':
   workflow_dispatch:
@@ -46,11 +46,11 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            # AK R1: qualified AJ ancestry, unchanged frozen mathematical sources.
-            test "$(git rev-parse HEAD^)" = a6d49c921030ce0cbc756943cc1576d2fae68b0a
-            test "$(git rev-parse HEAD^^)" = b4f93fc4aaaa7f67d27ef91fafad991e7bf41c61
-            test "$(git rev-parse HEAD^^^)" = 0744f58db03ba5b02d923770b2e3b6e7acda5f28
-            test "$(git rev-parse HEAD^^^^)" = a4926f57e661db6362b0403ca358dde69f2df0a2
+            # AK R2: preserve RED run 48667770346; separate abstract series transport.
+            test "$(git rev-parse HEAD^)" = 48fcfea0b74212cce6e1f58e595fef66b3f8c977
+            test "$(git rev-parse HEAD^^)" = 72611f5171b3a378fbd28acb23183e92daddf544
+            test "$(git rev-parse HEAD^^^)" = b87146fa39a20ae72e412e7176cc2c761fadec0b
+            test "$(git rev-parse HEAD^^^^^^^)" = a4926f57e661db6362b0403ca358dde69f2df0a2
             git diff --exit-code a4926f57e661db6362b0403ca358dde69f2df0a2 HEAD -- lean
             git diff --exit-code a04b36faf9c696f43cb620297b36e53cc9dc68aa HEAD -- lean
             git diff --exit-code HEAD^ HEAD -- lean
@@ -75,7 +75,8 @@ jobs:
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py': 'd47e7f60842436c4b6194b5ddd9d78615836ade5',
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_block_checks.py': 'fd2cda9b666f2c7f6160dc3e157a0e9b34626290',
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/assemble_fixed52_global.py': '351814a99b3a80ffb65f5497287406c8719cbd5e',
-              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean': '13798d9f131eefedea4f231606fd9ea1d5a93e71',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialSeries.lean': '94c91a72af54183e3f23333ce3726797500fc2db',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean': 'd1ae8ee89bf286c1d01cea731af160df42ed3c3e',
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialAudit.lean': '67544c7d5c09e6102a6135339888e8d5fc8090e3',
               'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean': 'b65f190f4523bc39497d285895128acb1a8f45a0',
           }.items():
@@ -152,8 +153,8 @@ jobs:
           packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
           assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
           PY
-            git ls-tree -r HEAD -- research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_block_checks.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/assemble_fixed52_global.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialAudit.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean > "$E/tested-blobs.txt"
-            test "$(wc -l < "$E/tested-blobs.txt")" -eq 12
+            git ls-tree -r HEAD -- research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_block_checks.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/assemble_fixed52_global.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialSeries.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialAudit.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 13
             sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
             printf '%s\n' BFSS_FIXED52_AJ_TRANSFER_EXACT_PREFLIGHT_PASS
           } 2>&1 | tee "$E/preflight.log"
@@ -316,6 +317,36 @@ jobs:
           test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
           git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Compile and audit abstract exponential series before BFSS dependency build
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          p="diagnostics/BFSSFixed52ExponentialSeries.lean"
+          test ! -e "lean/$p"
+          cp "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialSeries.lean" "lean/$p"
+          cp "lean/$p" "$E/"
+          cd lean
+          out=".lake/build/lib/lean/diagnostics/BFSSFixed52ExponentialSeries.olean"
+          test ! -e "$out"
+          mkdir -p "$(dirname "$out")"
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$out" "$p" 2>&1 | tee "$E/ak-series.log"
+          test -s "$out"
+          sha256sum "$out" > "$E/ak-series-sha256.txt"
+          echo series_exit=0 > "$E/ak-series-status.txt"
+          cd ..
+          python3 - <<'PY'
+          import os,sys
+          from pathlib import Path
+          sys.path.insert(0,"research/computational/python-first-20261124/bfss-physical-implication/local-exact/")
+          import assemble_fixed52_global as a
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-aj-global-assembly-consumer"
+          a.check_roots(e/"ak-series.log",["FCP.BFSSFixed52Exponential.exp_map_of_vanishing_powers"])
+          print("BFSS_FIXED52_AK_ABSTRACT_SERIES_ROOT_PASS")
+          PY
 
       - name: Build the exact native and audit imports
         shell: bash
@@ -501,7 +532,7 @@ jobs:
           sha256sum "$out" > "$E/ak-consumer-sha256.txt"
           echo consumer_exit=0 > "$E/ak-consumer-status.txt"
 
-      - name: Replay both exponential declarations and qualify exact independent roots
+      - name: Replay all three exponential modules and qualify exact independent roots
         shell: bash
         timeout-minutes: 12
         run: |
@@ -510,7 +541,7 @@ jobs:
           source "$HOME/.elan/env"
           (
             cd lean
-            for module in BFSSFixed52ExponentialFixed BFSSFixed52ExponentialAudit; do
+            for module in BFSSFixed52ExponentialSeries BFSSFixed52ExponentialFixed BFSSFixed52ExponentialAudit; do
               timeout --kill-after=20s 300s stdbuf -oL -eL lake env leanchecker -v "diagnostics.$module" 2>&1 | tee "$E/ak-replay-$module.log"
               echo "$module exit=0" >> "$E/ak-replay-status.txt"
               out=".lake/build/lib/lean/diagnostics/$module.olean"
@@ -521,10 +552,11 @@ jobs:
                 fi
               done
             done
+            sha256sum -c "$E/ak-series-sha256.txt"
             sha256sum -c "$E/ak-native-sha256.txt"
             sha256sum -c "$E/ak-consumer-sha256.txt"
           )
-          (cd "$E/ak-compiled" && sha256sum -c "$E/ak-native-sha256.txt" && sha256sum -c "$E/ak-consumer-sha256.txt")
+          (cd "$E/ak-compiled" && sha256sum -c "$E/ak-series-sha256.txt" && sha256sum -c "$E/ak-native-sha256.txt" && sha256sum -c "$E/ak-consumer-sha256.txt")
           git diff --exit-code HEAD -- lean
           python3 - <<'PY' | tee "$E/ak-qualification.log"
           import os,sys
@@ -534,12 +566,14 @@ jobs:
           e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-aj-global-assembly-consumer"
           assert a.txt(e/"tested-sha.txt")==os.environ["GITHUB_SHA"]
           assert a.txt(e/"qualification.log")=="BFSS_FIXED52_AJ_UNCONDITIONAL_GLOBAL_ANNIHILATION_STRICT_GREEN"
+          assert a.txt(e/"ak-series-status.txt")=="series_exit=0"
           assert a.txt(e/"ak-native-status.txt")=="native_exit=0"
           assert a.txt(e/"ak-consumer-status.txt")=="consumer_exit=0"
-          assert a.txt(e/"ak-replay-status.txt").splitlines()==["BFSSFixed52ExponentialFixed exit=0","BFSSFixed52ExponentialAudit exit=0"]
+          assert a.txt(e/"ak-replay-status.txt").splitlines()==["BFSSFixed52ExponentialSeries exit=0","BFSSFixed52ExponentialFixed exit=0","BFSSFixed52ExponentialAudit exit=0"]
+          a.check_roots(e/"ak-series.log",["FCP.BFSSFixed52Exponential.exp_map_of_vanishing_powers"])
           a.check_roots(e/"ak-native.log",["FCP.BFSSFixed52Exponential.exp_apply_of_annihilation","FCP.BFSSFixed52Exponential.planeUnitary_fixed_of_annihilation"])
           a.check_roots(e/"ak-consumer.log",[f"{a.NS}.original_fixed52_planeUnitary_fixed",f"{a.NS}.original_fixed52_nonzero_all_angle_fixed"])
-          for module in ("BFSSFixed52ExponentialFixed","BFSSFixed52ExponentialAudit"):
+          for module in ("BFSSFixed52ExponentialSeries","BFSSFixed52ExponentialFixed","BFSSFixed52ExponentialAudit"):
               assert (e/f"{module}.lean").read_bytes()==Path("research/computational/python-first-20261124/bfss-physical-implication/local-exact/"+module+".lean").read_bytes()
           print("BFSS_FIXED52_AK_ORIGINAL_ALL_ANGLE_FIXEDNESS_STRICT_GREEN")
           PY
