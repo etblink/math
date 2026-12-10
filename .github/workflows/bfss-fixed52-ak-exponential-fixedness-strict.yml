@@ -1,0 +1,557 @@
+name: BFSS FIXED52-AK all-angle seed fixedness R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: bfss-fixed52-ak-exponential-fixedness-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  receiver:
+    name: fixed52ak-all-angle-consumer
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    env:
+      SHARD: receiver
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Candidate contract and frozen preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$E/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            # AK R1: qualified AJ ancestry, unchanged frozen mathematical sources.
+            test "$(git rev-parse HEAD^)" = a6d49c921030ce0cbc756943cc1576d2fae68b0a
+            test "$(git rev-parse HEAD^^)" = b4f93fc4aaaa7f67d27ef91fafad991e7bf41c61
+            test "$(git rev-parse HEAD^^^)" = 0744f58db03ba5b02d923770b2e3b6e7acda5f28
+            test "$(git rev-parse HEAD^^^^)" = a4926f57e661db6362b0403ca358dde69f2df0a2
+            git diff --exit-code a4926f57e661db6362b0403ca358dde69f2df0a2 HEAD -- lean
+            git diff --exit-code a04b36faf9c696f43cb620297b36e53cc9dc68aa HEAD -- lean
+            git diff --exit-code HEAD^ HEAD -- lean
+            git diff --exit-code 72dbaf4d13c2e7531c3d0fcf730ba25b4a82a19e HEAD -- lean
+            [[ "$SHARD" = receiver ]]
+            printf '%s\n' "$SHARD" > "$E/shard-id.txt"
+            git diff --exit-code HEAD^ HEAD -- .github/workflows \
+              ':(exclude).github/workflows/bfss-fixed52-ak-exponential-fixedness-strict.yml'
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-ak-exponential-fixedness-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$E/workflow-identity.txt"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re, subprocess
+          for path,pin in {
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py': '043ec5507eddd1f457ce50b93dc7eadc62bf43b5',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py': '76d2b9dc6fe4b2faee549dddce995d776e4fd588',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py': '247c3564e2363609862bb27fc0634abb759256b1',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py': '8aae715a9c22408877a2166e25ba0ed630b5e5da',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean': 'bfac78c655d99144aba9d2762e055adc87466e76',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py': '50dab3f947ae2e19fbea0b0bb67f0ceabbcede8c',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py': 'd47e7f60842436c4b6194b5ddd9d78615836ade5',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_block_checks.py': 'fd2cda9b666f2c7f6160dc3e157a0e9b34626290',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/assemble_fixed52_global.py': '351814a99b3a80ffb65f5497287406c8719cbd5e',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean': '13798d9f131eefedea4f231606fd9ea1d5a93e71',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialAudit.lean': '67544c7d5c09e6102a6135339888e8d5fc8090e3',
+              'research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean': 'b65f190f4523bc39497d285895128acb1a8f45a0',
+          }.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",path],text=True).strip()==pin
+          pins = {
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactRows.lean': '3e4ded7640cafc122ffd7d7a3186c33cd9f697c0',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ActiveRange.lean': '34023058f0ec103e586df0f1ace4ae1d9138869b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ChunkDecoder.lean': '9051d1f90629053849354361bfcea4b96cb466da',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source9.lean': 'da2675380b1c6bb3feb40510e8c5ffa27cb4122b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source33.lean': '85a9409c7ccb5b29296aa40b3ab6db24ff51caa1',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source40.lean': '848f28d73ebf07549bfe1cebb79bffed54a9b48f',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source41.lean': 'a1693c4aadf93c6c897d6fc21341855d79b4aeb9',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source43.lean': 'dab0cdc37865d9f2d826654601ed30a08641c96c',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source45.lean': 'd922b28917f3f63a248b08c82fff52323ffdbc65',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source57.lean': '83b84d2b32c336a67d01541de731825c1ecc99ae',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source105.lean': '70acff1815169d4821b6c50b99b4981f48509e29',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/Fixed52Bucket41Pilot/Source169.lean': '59ed5298fda944ff7c55a8ab1197b17a5c49fcab',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Imag0.lean': '25e88adaec2deae21af41f48502e9d3dc44556c8',
+              'lean/diagnostics/BFSSFixed52Bucket0Imag0Audit.lean': 'a95d0852a6f1102340137dc158ada1c8ef2ae542',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Real7.lean': '0d367461fc19e3bf0045b9ee48b5bd33871a5b68',
+              'lean/diagnostics/BFSSFixed52Bucket0Real7Audit.lean': '65364afbbaf6271ddae293a8fa9eb035d80a8d9a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52OutputBucket.lean': '5a5d510601f2ff99cd6fc79db37cb9712e4dc6f2',
+              'lean/diagnostics/BFSSFixed52OutputBucketAudit.lean': '5ff53d9ff59e1a97e2d8e532932a682df1334f1b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SourcePilot.lean': '4ef8ce00db9145db8fd3ae1973c129649d257d49',
+              'lean/diagnostics/BFSSFixed52SourcePilotAudit.lean': 'dab8a738004fce27e226ac19050e224e2e5c7dac',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52AccumulatorMerge.lean': '895e942147be7c45a2c2250f284b5317db2150dc',
+              'lean/diagnostics/BFSSFixed52AccumulatorMergeAudit.lean': 'b70ab79410dbc2215e23302443ebe169d0a1fdc1',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseAccumulator.lean': 'c1a5d465c6435df4df671e1671a375523283388a',
+              'lean/diagnostics/BFSSFixed52SparseAccumulatorAudit.lean': '858cbdfa81e09054a33ee604bd9f7eda881ed30a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ForwardRecords.lean': 'e4b8fcbff3c085854b4e78cb24328a74795f148d',
+              'lean/diagnostics/BFSSFixed52ForwardRecordsAudit.lean': '63e760fcba138d016eb0e4cf87ecc0eccf49bc0b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52BlockCheck.lean': '50418c2c9cb11574ca9d1a28283e9ea9b5da3646',
+              'lean/diagnostics/BFSSFixed52BlockCheckAudit.lean': 'de17f2828f8a8b7290e663fa2b2e70bc7105e62a',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean': 'dc6ebf33e0f0ce1871aa30ae26215cd23becb039',
+              'lean/diagnostics/BFSSFixed52SeedRecordsAudit.lean': '1c4483912486a7ebbef5fea2f689bb3666b21130',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean': 'e24ca7f338ea8eded14ed5a02e0a3814c3dc336d',
+              'lean/diagnostics/BFSSFixed52SparseSupportAudit.lean': '042805b0b705c709fa603a1396b20bff0a6257cd',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean': '9c7aecfced22672ddf2ebdf524ef74b64bb122b8',
+              'lean/diagnostics/BFSSFixed52IntegerResidualAudit.lean': 'c0a831ee69aadd3246230bce5d8542592da21658',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean': 'd8623a49331571ac04474ccb1dbb43788eef1f15',
+              'lean/diagnostics/BFSSFixed52IntegerGatherAudit.lean': '74b5eff5d838e0aac40a36843fa12580a6b2f222',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparsePlane.lean': 'd7ad578d8e78b9c3915b95991f7c17ff65a99766',
+              'lean/diagnostics/BFSSFixed52SparsePlaneAudit.lean': '66147d264438e964d6401e0916570fff84859cca',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean': 'c8e22fd984813a4d3990112bd312b72bd72ca043',
+              'lean/diagnostics/BFSSFixed52PackedPlaneAudit.lean': 'ad65abafacd85ab5cbb693132a039c72221c8547',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2RealGammaProbe.lean': 'b9b8192055c70f0d001d7982669b9823c55562ed',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSSource48NormalizedFockGammaProbe.lean': '7abc03723b3111e4a03389b722054e50d6a9bf30',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4LB1SOriginalSource48SkewMatrixFockBivector.lean': 'd7d460fc8d2806234816e8bd2088f9cebb6addd4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52H3Trace.lean': 'e3a65194f5efe255ed54fe02ead5527aeef665f3',
+              'lean/diagnostics/BFSSFixed52H3TraceAudit.lean': '88efa7c87476e2ff61382ae4323f181d65c6a741',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52YukawaCovariance.lean': '59de61948350f7e9c6a66a618bfdb5e6274610e5',
+              'lean/diagnostics/BFSSFixed52YukawaCovarianceAudit.lean': 'f0e54e7ef7df8d4744d38bd90b5d6aafdec4704c',
+              'lean/OAI/MathematicalPhysics/BFSS/Core.lean': '9882359ced78b0a3bd7e2f057974bd0a031b3e60',
+              'lean/OAI/MathematicalPhysics/BFSS/SpinPlaneCovariance.lean': 'c262821f5532953048c9b2f3ecfbc04fa3b73f43',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean': '152204ef15a6569534e0503824a697cb9ae8e4ce',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52LiteralFirstJet.lean': '1fb46099600dae2423c837e13acb8faed322f947',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PolynomialCores.lean': '13807f90e711af6b2d9d807bc3abab3d2ece7f3b',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaussianProfile.lean': 'aeeabef7f50128c70aa6c5267de01e3eed099c29',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean': '7ff9eee039928b0beb5bdbb6fb0c80eb86aff209',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean': 'ea83d318f36e1a2f169169dffc7b5a6efcebda46',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SpatialScalars.lean': 'f96975ec1630d41ed3d8fc325705f3bd549b7f60',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean': '2ccb0fbb6db99dd5884911aac3c7352f6fed82b4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18GFermionRotation.lean': '56b0983a51366ca7029a00b237d1ef96b06500d4',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD3SpinColorExponential.lean': 'cb8ca8dfa91878befb779b13c92985f1b8fdf77d',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD4PairedThetaConjugation.lean': '3f037a7ecb327512d76484bc3d8490c7e77c5fcd',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD5SourceGammaIntertwining.lean': '95b83a9f3b8f021e0b624482ce58b6ddf169d5b6',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD7RealPlaneRotations.lean': '711828286070d2991c5b3decdbb4598b32788c73',
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD8OrbitalPlaneIsometry.lean': '70d1ebf828977d687122c2b854188480eb09ced0',
+              'lean/diagnostics/BFSSFixed52PackedSeedAudit.lean': 'e8482c37e5f25ef42f780f40f09eecb01a182ae4',
+          }
+          for path, pin in pins.items():
+              assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
+          assert Path("lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1"
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree -r HEAD -- research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_active_buckets.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/verify_fixed52_byte_shard.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/compile_fixed52_byte_shard.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/transfer_fixed52_byte_shards_r2.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_block_checks.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/assemble_fixed52_global.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialAudit.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CrossShardAudit.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 12
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            printf '%s\n' BFSS_FIXED52_AJ_TRANSFER_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+
+      - name: Download exact AF shard-0
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0'
+          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0
+          run-id: 48399566171
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact AF shard-1
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1'
+          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1
+          run-id: 48399566171
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact AF receiver
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver'
+          path: ${{ runner.temp }}/fixed52-aj-received/af/bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver
+          run-id: 48399566171
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enumerate all AG artifact pages and download exact 62 proof packages
+        shell: bash
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          python3 - <<'PY' 2>&1 | tee "$E/ag-download.log"
+          import hashlib,json,os,re,stat,subprocess,tempfile,zipfile
+          from pathlib import Path,PurePosixPath
+          from concurrent.futures import ThreadPoolExecutor
+          repo=os.environ["GITHUB_REPOSITORY"]
+          run=48417453436
+          sha="8cdf9bbae927ef4ab047ed8619c004bb835dba92"
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-aj-global-assembly-consumer"
+          dest=Path(os.environ["RUNNER_TEMP"])/"fixed52-aj-received"/"ag"
+          dest.mkdir(parents=True,exist_ok=False)
+          api=f"repos/{repo}/actions"
+          def gh_json(endpoint):
+              return json.loads(subprocess.check_output(["gh","api",endpoint],timeout=60))
+          meta=gh_json(f"{api}/runs/{run}")
+          assert (meta["id"],meta["head_sha"],meta["head_branch"],meta["run_attempt"],meta["status"],meta["conclusion"])==(run,sha,"main",1,"completed","success")
+          endpoint=f"{api}/runs/{run}/artifacts?per_page=100"
+          raw=subprocess.check_output(["gh","api","--paginate",endpoint,"--jq",".artifacts[]"],text=True,timeout=120)
+          rows=[json.loads(line) for line in raw.splitlines() if line.strip()]
+          count=gh_json(endpoint)["total_count"]
+          assert len(rows)==count and len({x["id"] for x in rows})==count,(len(rows),count)
+          prefix=f"bfss-fixed52-ag-remaining-shards-{sha}-1-shard-"
+          expected={prefix+str(i) for i in range(2,64)}
+          chosen=[x for x in rows if x["name"] in expected]
+          assert len(chosen)==62 and {x["name"] for x in chosen}==expected
+          assert all(not x["expired"] and x["size_in_bytes"]>0 and re.fullmatch(r"sha256:[0-9a-f]{64}",x.get("digest") or "") for x in chosen)
+          chosen.sort(key=lambda x:int(x["name"].rsplit("-",1)[1]))
+          (e/"ag-artifact-inventory.json").write_text(json.dumps([{"id":x["id"],"name":x["name"],"digest":x["digest"],"size_in_bytes":x["size_in_bytes"]} for x in chosen],indent=2,sort_keys=True)+"\n")
+          print(f"Enumerated {count} artifacts across all pages; selected {len(chosen)} exact proof packages",flush=True)
+          def download(x):
+              target=dest/x["name"]
+              with tempfile.TemporaryDirectory(dir=dest.parent) as td:
+                  archive=Path(td)/"artifact.zip"
+                  for attempt in range(3):
+                      try:
+                          with archive.open("wb") as out:
+                              subprocess.run(["gh","api",f"{api}/artifacts/{x['id']}/zip"],stdout=out,check=True,timeout=180)
+                          assert archive.stat().st_size==x["size_in_bytes"],(x["id"],"size")
+                          with archive.open("rb") as inp:
+                              digest=hashlib.file_digest(inp,"sha256").hexdigest()
+                          assert "sha256:"+digest==x["digest"],(x["id"],"digest")
+                          break
+                      except (subprocess.SubprocessError,AssertionError) as exc:
+                          if attempt==2:
+                              raise
+                          print(f"Retry artifact {x['id']}: {type(exc).__name__}",flush=True)
+                  with zipfile.ZipFile(archive) as z:
+                      seen=set()
+                      for item in z.infolist():
+                          p=PurePosixPath(item.filename)
+                          assert not p.is_absolute() and ".." not in p.parts and "\\" not in item.filename and p.parts
+                          assert p not in seen,(x["id"],item.filename)
+                          seen.add(p)
+                          mode=(item.external_attr>>16)&0xFFFF
+                          assert not stat.S_ISLNK(mode),(x["id"],item.filename)
+                          assert item.is_dir() or stat.S_IFMT(mode) in (0,stat.S_IFREG),(x["id"],item.filename)
+                      target.mkdir()
+                      z.extractall(target)
+                  assert (target/"tested-sha.txt").read_text().strip()==sha
+                  assert (target/"shard-id.txt").read_text().strip()==x["name"].rsplit("-",1)[1]
+                  assert (target/"qualification.log").read_text().strip()=="BFSS_FIXED52_AG_TRANSFER_SOURCE_INDEPENDENT_STRICT_GREEN"
+                  assert (target/"compiled-manifest.json").is_file() and (target/"generated/manifest.json").is_file()
+              print(f"Verified and extracted {x['name']} id={x['id']} {x['digest']}",flush=True)
+              return x["name"]
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              completed=list(pool.map(download,chosen))
+          assert len(completed)==62 and set(completed)==expected
+          assert {p.name for p in dest.iterdir()}==expected
+          print("BFSS_FIXED52_AJ_AG_PAGINATED_ARTIFACT_COVERAGE_PASS",flush=True)
+          PY
+          test "$(tail -n1 "$E/ag-download.log")" = BFSS_FIXED52_AJ_AG_PAGINATED_ARTIFACT_COVERAGE_PASS
+
+      - name: Download all exact AH paired replay evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: 'bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-*'
+          path: ${{ runner.temp }}/fixed52-aj-received/ah
+          run-id: 48496341153
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact AI universal block certificate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 'bfss-fixed52-ai-block-check-3331929cfc71c2ba42bd95af544e3828ab009c41-1'
+          path: ${{ runner.temp }}/fixed52-aj-received/ai
+          run-id: 48591292462
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify exact received artifact inventory before dependency reconstruction
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          python3 - <<'PY' | tee "$E/received-inventory.log"
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=t/"fixed52-aj-received"
+          af="bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-"
+          ag="bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-"
+          ah="bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-"
+          expected={"af":{af+"shard-0",af+"shard-1",af+"receiver"},"ag":{ag+str(i) for i in range(2,64)},"ah":{ah+str(i) for i in range(2,64,2)}}
+          for k,names in expected.items():
+              actual={p.name for p in (r/k).iterdir() if p.is_dir()}
+              assert actual==names,(k,sorted(names-actual),sorted(actual-names))
+              print(f"{k}: {len(actual)}/{len(names)} exact artifact directories")
+          assert (r/"ai"/"tested-sha.txt").read_text().strip()=="3331929cfc71c2ba42bd95af544e3828ab009c41"
+          assert (r/"ai"/"compiled-manifest.json").is_file()
+          print("BFSS_FIXED52_AJ_RECEIVED_INVENTORY_PASS")
+          PY
+          test "$(tail -n1 "$E/received-inventory.log")" = BFSS_FIXED52_AJ_RECEIVED_INVENTORY_PASS
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+
+      - name: Build the exact native and audit imports
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52CompactRows \
+            OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52BlockCheck \
+            2>&1 | tee "$E/dependencies.log"
+
+      - name: Rebuild exact qualified seed through imaginary bucket audit donors
+        shell: bash
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in BFSSFixed52PackedSeedAudit BFSSFixed52PackedPlaneAudit BFSSFixed52SparsePlaneAudit BFSSFixed52IntegerGatherAudit BFSSFixed52IntegerResidualAudit BFSSFixed52SparseSupportAudit BFSSFixed52SeedRecordsAudit BFSSFixed52BlockCheckAudit BFSSFixed52ForwardRecordsAudit BFSSFixed52SparseAccumulatorAudit BFSSFixed52AccumulatorMergeAudit BFSSFixed52SourcePilotAudit BFSSFixed52OutputBucketAudit BFSSFixed52Bucket0Real7Audit BFSSFixed52Bucket0Imag0Audit; do
+            donor_source="diagnostics/$module.lean"
+            donor_olean=".lake/build/lib/lean/${donor_source%.lean}.olean"
+            mkdir -p "$(dirname "$donor_olean")"
+            timeout 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false \
+              -DwarningAsError=true -o "$donor_olean" "$donor_source" 2>&1 | tee "$E/$module.log"
+            test -s "$donor_olean"
+          done
+          printf '%s\n' BFSS_FIXED52_AJ_TRANSFER_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
+
+      - name: Compile the exact native FIXED52-AJ global assembly R2 source
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          cd lean
+          native_source="OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean"
+          native_olean=".lake/build/lib/lean/${native_source%.lean}.olean"
+          test ! -e "$native_olean"
+          mkdir -p "$(dirname "$native_olean")"
+          printf '%s\n' BFSS_FIXED52_AJ_TRANSFER_NATIVE_COMPILE_STARTED | tee "$E/native-status.txt"
+          status=0
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean \
+            -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+            -o "$native_olean" "$native_source" 2>&1 | tee "$E/native-source.log" || status=$?
+          printf 'native_exit=%s\n' "$status" | tee -a "$E/native-status.txt"
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          test -s "$native_olean"
+          sha256sum "$native_olean" | tee "$E/native-olean-sha256.txt"
+
+      - name: Compile carrier-generic exponential bridge before global reconstruction
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          p="diagnostics/BFSSFixed52ExponentialFixed.lean"
+          test ! -e "lean/$p"
+          cp "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialFixed.lean" "lean/$p"
+          cp "lean/$p" "$E/"
+          cd lean
+          out=".lake/build/lib/lean/diagnostics/BFSSFixed52ExponentialFixed.olean"
+          test ! -e "$out"
+          mkdir -p "$(dirname "$out")"
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$out" "$p" 2>&1 | tee "$E/ak-native.log"
+          test -s "$out"
+          sha256sum "$out" > "$E/ak-native-sha256.txt"
+          echo native_exit=0 > "$E/ak-native-status.txt"
+
+      - name: Reconcile all 32 pair receipts and exact universal block certificate
+        shell: bash
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          df -h | tee "$E/disk-before.log"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/assemble_fixed52_global.py --lean lean --received "$RUNNER_TEMP/fixed52-aj-received" --evidence "$E" 2>&1 | tee "$E/reconciliation.log"
+          test "$(tail -n1 "$E/reconciliation.log")" = BFSS_FIXED52_AJ_EXACT_GLOBAL_CLOSURE_READY
+          (cd lean && sha256sum -c "$E/installed-sha256.txt" > "$E/installed-verification.log")
+          df -h | tee "$E/disk-after.log"
+
+      - name: Assemble all eight complete planes and unconditional original seed theorem
+        shell: bash
+        timeout-minutes: 80
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in BFSSFixed52GlobalPlane{0..7} BFSSFixed52GlobalAudit BFSSFixed52GlobalConsumer; do
+            p="diagnostics/$module.lean"
+            out=".lake/build/lib/lean/diagnostics/$module.olean"
+            test ! -e "$out"
+            cmp "$p" "$E/assembly/$module.lean"
+            timeout --kill-after=20s 600s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$out" "$p" 2>&1 | tee "$E/$module.log"
+            test -s "$out"
+            printf '%s exit=0\n' "$module" | tee -a "$E/assembly-status.txt"
+            for f in "$out" "$out.server" "$out.private"; do
+              if [ -f "$f" ]; then
+                sha256sum "$f" >> "$E/assembly-olean-sha256.txt"
+                mkdir -p "$E/assembly-compiled/$(dirname "$f")"
+                cp "$f" "$E/assembly-compiled/$f"
+              fi
+            done
+          done
+
+      - name: Replay newly assembled proof declarations
+        shell: bash
+        timeout-minutes: 65
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in BFSSFixed52GlobalPlane{0..7} BFSSFixed52GlobalAudit BFSSFixed52GlobalConsumer; do
+            timeout --kill-after=20s 300s stdbuf -oL -eL lake env leanchecker -v "diagnostics.$module" 2>&1 | tee "$E/replay-$module.log"
+            printf '%s exit=0\n' "$module" | tee -a "$E/assembly-replay-status.txt"
+          done
+
+      - name: Strict unconditional global annihilation qualification
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          git diff --exit-code HEAD -- lean
+          (cd lean && sha256sum -c "$E/native-olean-sha256.txt" && sha256sum -c "$E/installed-sha256.txt" > "$E/installed-final-verification.log" && sha256sum -c "$E/assembly-olean-sha256.txt")
+          (cd "$E/assembly-compiled" && sha256sum -c "$E/assembly-olean-sha256.txt")
+          python3 - <<'PY' 2>&1 | tee "$E/qualification.log"
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"research/computational/python-first-20261124/bfss-physical-implication/local-exact/")
+          import assemble_fixed52_global as a
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-aj-global-assembly-consumer"
+          assert a.txt(e/"tested-sha.txt")==os.environ["GITHUB_SHA"]
+          assert a.txt(e/"preflight.log").splitlines()[-1]=="BFSS_FIXED52_AJ_TRANSFER_EXACT_PREFLIGHT_PASS"
+          assert a.txt(e/"dependency-status.txt")=="BFSS_FIXED52_AJ_TRANSFER_DEPENDENCIES_READY"
+          assert a.txt(e/"ag-download.log").splitlines()[-1]=="BFSS_FIXED52_AJ_AG_PAGINATED_ARTIFACT_COVERAGE_PASS"
+          assert a.txt(e/"received-inventory.log").splitlines()[-1]=="BFSS_FIXED52_AJ_RECEIVED_INVENTORY_PASS"
+          assert len(a.obj(e/"ag-artifact-inventory.json"))==62
+          assert a.txt(e/"native-status.txt").splitlines()==["BFSS_FIXED52_AJ_TRANSFER_NATIVE_COMPILE_STARTED","native_exit=0"]
+          assert a.txt(e/"reconciliation.log").splitlines()[-1]=="BFSS_FIXED52_AJ_EXACT_GLOBAL_CLOSURE_READY"
+          pairs=a.obj(e/"pair-reconciliation.json")
+          assert [(x["first"],x["second"],x["replay_count"]) for x in pairs]==[(s,s+1,192) for s in range(0,64,2)]
+          m=a.obj(e/"global-manifest.json")
+          assert len(m)==4897 and len({x["path"] for x in m})==4897
+          assert len([x for x in m if "Fixed52BlockChecks/" in x["path"]])==33
+          names=[f"BFSSFixed52GlobalPlane{i}" for i in range(8)]+["BFSSFixed52GlobalAudit","BFSSFixed52GlobalConsumer"]
+          status=[f"{n} exit=0" for n in names]
+          assert a.txt(e/"assembly-status.txt").splitlines()==status
+          assert a.txt(e/"assembly-replay-status.txt").splitlines()==status
+          for i in range(8):
+              a.check_roots(e/f"BFSSFixed52GlobalPlane{i}.log",[f"{a.NS}.global_plane{i}_range0_256"])
+          a.check_roots(e/"BFSSFixed52GlobalAudit.log",[f"{a.NS}.{n}" for n in ("original_fixed52_global_active_range","original_fixed52_unconditional_annihilation","original_fixed52_nonzero_annihilation")])
+          a.check_roots(e/"BFSSFixed52GlobalConsumer.log",[f"{a.NS}.original_fixed52_global_consumer"])
+          print("BFSS_FIXED52_AJ_UNCONDITIONAL_GLOBAL_ANNIHILATION_STRICT_GREEN")
+          PY
+
+      - name: Consume unconditional AJ theorem in original all-angle fixedness proof
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          test "$(tail -n1 "$E/qualification.log")" = BFSS_FIXED52_AJ_UNCONDITIONAL_GLOBAL_ANNIHILATION_STRICT_GREEN
+          source "$HOME/.elan/env"
+          p="diagnostics/BFSSFixed52ExponentialAudit.lean"
+          test ! -e "lean/$p"
+          cp "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52ExponentialAudit.lean" "lean/$p"
+          cp "lean/$p" "$E/"
+          cd lean
+          out=".lake/build/lib/lean/diagnostics/BFSSFixed52ExponentialAudit.olean"
+          test ! -e "$out"
+          timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o "$out" "$p" 2>&1 | tee "$E/ak-consumer.log"
+          test -s "$out"
+          sha256sum "$out" > "$E/ak-consumer-sha256.txt"
+          echo consumer_exit=0 > "$E/ak-consumer-status.txt"
+
+      - name: Replay both exponential declarations and qualify exact independent roots
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-aj-global-assembly-consumer"
+          source "$HOME/.elan/env"
+          (
+            cd lean
+            for module in BFSSFixed52ExponentialFixed BFSSFixed52ExponentialAudit; do
+              timeout --kill-after=20s 300s stdbuf -oL -eL lake env leanchecker -v "diagnostics.$module" 2>&1 | tee "$E/ak-replay-$module.log"
+              echo "$module exit=0" >> "$E/ak-replay-status.txt"
+              out=".lake/build/lib/lean/diagnostics/$module.olean"
+              for f in "$out" "$out.server" "$out.private"; do
+                if [ -f "$f" ]; then
+                  mkdir -p "$E/ak-compiled/$(dirname "$f")"
+                  cp "$f" "$E/ak-compiled/$f"
+                fi
+              done
+            done
+            sha256sum -c "$E/ak-native-sha256.txt"
+            sha256sum -c "$E/ak-consumer-sha256.txt"
+          )
+          (cd "$E/ak-compiled" && sha256sum -c "$E/ak-native-sha256.txt" && sha256sum -c "$E/ak-consumer-sha256.txt")
+          git diff --exit-code HEAD -- lean
+          python3 - <<'PY' | tee "$E/ak-qualification.log"
+          import os,sys
+          from pathlib import Path
+          sys.path.insert(0,"research/computational/python-first-20261124/bfss-physical-implication/local-exact/")
+          import assemble_fixed52_global as a
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-aj-global-assembly-consumer"
+          assert a.txt(e/"tested-sha.txt")==os.environ["GITHUB_SHA"]
+          assert a.txt(e/"qualification.log")=="BFSS_FIXED52_AJ_UNCONDITIONAL_GLOBAL_ANNIHILATION_STRICT_GREEN"
+          assert a.txt(e/"ak-native-status.txt")=="native_exit=0"
+          assert a.txt(e/"ak-consumer-status.txt")=="consumer_exit=0"
+          assert a.txt(e/"ak-replay-status.txt").splitlines()==["BFSSFixed52ExponentialFixed exit=0","BFSSFixed52ExponentialAudit exit=0"]
+          a.check_roots(e/"ak-native.log",["FCP.BFSSFixed52Exponential.exp_apply_of_annihilation","FCP.BFSSFixed52Exponential.planeUnitary_fixed_of_annihilation"])
+          a.check_roots(e/"ak-consumer.log",[f"{a.NS}.original_fixed52_planeUnitary_fixed",f"{a.NS}.original_fixed52_nonzero_all_angle_fixed"])
+          for module in ("BFSSFixed52ExponentialFixed","BFSSFixed52ExponentialAudit"):
+              assert (e/f"{module}.lean").read_bytes()==Path("research/computational/python-first-20261124/bfss-physical-implication/local-exact/"+module+".lean").read_bytes()
+          print("BFSS_FIXED52_AK_ORIGINAL_ALL_ANGLE_FIXEDNESS_STRICT_GREEN")
+          PY
+
+      - name: Preserve global assembly and all-angle evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-ak-exponential-fixedness-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bfss-fixed52-aj-global-assembly-consumer/
+            !${{ runner.temp }}/bfss-fixed52-aj-global-assembly-consumer/producer-links/**
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 30
