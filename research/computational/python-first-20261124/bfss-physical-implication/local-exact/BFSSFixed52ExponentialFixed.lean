@@ -1,5 +1,5 @@
 import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18GFermionRotation
-import Mathlib.Analysis.Normed.Algebra.Exponential
+import diagnostics.BFSSFixed52ExponentialSeries
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
@@ -20,22 +20,12 @@ theorem exp_apply_of_annihilation {V : Type*} [NormedAddCommGroup V]
     rw [pow_succ]
     change (T ^ n) (T v) = 0
     rw [h, map_zero]
-  have hs : HasSum (fun n : ℕ => (((n.factorial : ℂ)⁻¹) • T ^ n) v)
-      ((NormedSpace.exp T) v) :=
-    (ContinuousLinearMap.apply ℂ V v).hasSum
-      (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) T)
-  calc
-    (NormedSpace.exp T) v = ∑' n : ℕ, (((n.factorial : ℂ)⁻¹) • T ^ n) v :=
-      hs.tsum_eq.symm
-    _ = (((Nat.factorial 0 : ℂ)⁻¹) • T ^ (0 : ℕ)) v := by
-      apply tsum_eq_single 0
-      intro n hn
-      cases n with
-      | zero => exact (hn rfl).elim
-      | succ k =>
-        change ((k.succ.factorial : ℂ)⁻¹) • (T ^ (k + 1)) v = 0
-        rw [hpow, smul_zero]
-    _ = v := by simp
+  let L : (V →L[ℂ] V) →L[ℂ] V := ContinuousLinearMap.apply ℂ V v
+  have hL (n : ℕ) : L (T ^ (n + 1)) = 0 := hpow n
+  have hmap : L (NormedSpace.exp T) = L 1 :=
+    exp_map_of_vanishing_powers L T hL
+  change (NormedSpace.exp T) v = (1 : V →L[ℂ] V) v at hmap
+  exact hmap.trans rfl
 
 #print axioms exp_apply_of_annihilation
 
