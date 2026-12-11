@@ -9,8 +9,8 @@ namespace FCP.BFSSFixed52Independent
 open OAI.BFSSQuantum FCP.BFSSFixed52
 open FCP.BFSSMSYPackedMask
 
-def pilotColorA (p : Fin 3) : ColorIndex 2 := if p = 2 then 1 else 0
-def pilotColorB (p : Fin 3) : ColorIndex 2 := if p = 0 then 1 else 2
+def pilotColorA (p : Fin 3) : Fin 3 := if p = 2 then 1 else 0
+def pilotColorB (p : Fin 3) : Fin 3 := if p = 0 then 1 else 2
 
 def pilotColorMask (p : Fin 3) (m : Fin 4) : Occupation :=
   if p = 0 then
@@ -40,9 +40,16 @@ theorem pilot_seed_template_binding (p : Fin 3) (m : Fin 4) :
 theorem pilot_seed_local_residual (p : Fin 3) (m : Fin 4) :
     templateResidual (k := 2)
       (fun j => pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) m = 0 := by
-  have he : (fun j => pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) =
-      (fun j => (-42 : ℤ) * pilotTemplate j) := funext (pilot_seed_template_binding p)
-  rw [he, templateResidual_scale, pilot_template_zero, mul_zero]
+  have he : (fun j : Fin (2 ^ 2) =>
+      pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) =
+      (fun j : Fin (2 ^ 2) => (-42 : ℤ) * pilotTemplate j) :=
+    funext (pilot_seed_template_binding p)
+  calc
+    _ = templateResidual (k := 2) (fun j => (-42 : ℤ) * pilotTemplate j) m :=
+      congrArg (fun v : Fin (2 ^ 2) → ℤ => templateResidual (k := 2) v m) he
+    _ = (-42 : ℤ) * templateResidual (k := 2) pilotTemplate m :=
+      templateResidual_scale (-42) pilotTemplate m
+    _ = 0 := by rw [pilot_template_zero, mul_zero]
 
 #print axioms pilot_seed_local_residual
 
