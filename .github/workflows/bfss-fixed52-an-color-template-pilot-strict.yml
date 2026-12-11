@@ -1,0 +1,173 @@
+name: BFSS FIXED52-AN color template pilot R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-an-color-template-pilot-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52an:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Frozen exact-source and candidate preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-an-color-template-pilot"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD^)" = c727a719b58ba2b7ef3bc8c5aed7af5451f7dab4
+            git merge-base --is-ancestor a1cd2f2f720a809c125e6bd64c0fa87726f982c2 HEAD
+            git diff --exit-code a1cd2f2f720a809c125e6bd64c0fa87726f982c2 HEAD -- lean ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean' ':(exclude)lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean' ':(exclude)lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean'
+            git diff --exit-code HEAD^ HEAD -- lean
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-an-color-template-pilot-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD > "$E/tested-sha.txt"
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 15
+            python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          pins={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":"9e87546b2bd3db7ef951377a2317dc041a772d6c","lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean":"eb0286602162164d0722c87e4a9a037c86b1e2a6","lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean":"49777450f24a8c2d615fdae55d756caf68ac9711","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean":"bfac78c655d99144aba9d2762e055adc87466e76","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean":"d8623a49331571ac04474ccb1dbb43788eef1f15","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean":"9c7aecfced22672ddf2ebdf524ef74b64bb122b8","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean":"65e3501030c00a83ebcde684d7b0bc20245175a1","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean":"4f4f88ab0456c733c333f4cb7af4ec60467699cf","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean":"2ccb0fbb6db99dd5884911aac3c7352f6fed82b4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean":"ea83d318f36e1a2f169169dffc7b5a6efcebda46","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean":"7ff9eee039928b0beb5bdbb6fb0c80eb86aff209","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean":"c8e22fd984813a4d3990112bd312b72bd72ca043","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean":"edb3e4a044f0f10438de795148117cbe9fa0041f","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean":"a98da6d50330137337c7bcbdfed5787da6f3b2db","research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs":"e330104f0232356ef5a1b1389926217a995ac778"}
+          expected={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor"],"roots":["packedAction_eq_arithmeticMajorana","packedColorPlane_integer_at","colorPairByte_eq","colorByteResidual_eq","templateResidual_scale"]},"lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual"],"roots":["pilot_template_zero","pilot_seed_template_binding","pilot_seed_local_residual","pilot_template_negative_control"]},"lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean":{"imports":["diagnostics.BFSSFixed52ColorTemplatePilotAudit"],"roots":["pilot_direct_byte_zero","pilot_original_packed_color_zero","pilot_direct_matches_template"]}}
+          for p,h in pins.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==h,p
+          for p,v in expected.items():
+              s=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",s)==v["imports"],p
+              assert re.findall(r"(?m)^#print axioms (\S+)$",s)==v["roots"],p
+              assert "set_option autoImplicit false" in s and "set_option warningAsError true" in s
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide|maxHeartbeats)\b",s),p
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            echo BFSS_FIXED52_AN_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+      - name: Reproduce standalone computational audit
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-an-color-template-pilot"
+          node research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs > "$E/color-templates.json"
+          python3 - "$E/color-templates.json" <<'PY'
+          import sys,json
+          d=json.load(open(sys.argv[1]))
+          assert d["seedBlob"]=="ea83d318f36e1a2f169169dffc7b5a6efcebda46"
+          assert d["sharedTemplates"]==171 and d["templateChecks"]==8361 and d["templateResidualFailures"]==0
+          assert all(p["nonzeroResiduals"]==0 and p["negativeControlNorm2"]==4 and p["sectorChecks"]==39856 for p in d["planes"])
+          assert d["templatePerturbationDetected"] is True
+          print("BFSS_FIXED52_AN_COMPUTATIONAL_TEMPLATE_REPLAY_PASS")
+          PY
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-an-color-template-pilot"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+      - name: Build frozen packed color and byte evaluator donors
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-an-color-template-pilot"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor 2>&1 | tee "$E/dependencies.log"
+          grep -F 'Build completed successfully' "$E/dependencies.log"
+      - name: Compile exact source bridge and compare independent pilot costs
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-an-color-template-pilot"
+          source "$HOME/.elan/env"
+          cd lean
+          for pair in native:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean template:diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean direct:diagnostics/BFSSFixed52ColorDirectPilotAudit.lean; do
+            label="${pair%%:*}"
+            p="${pair#*:}"
+            out=".lake/build/lib/lean/${p%.lean}.olean"
+            test ! -e "$out"
+            mkdir -p "$(dirname "$out")"
+            /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M exit=%x' -o "$E/$label-time.txt" \
+              timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . \
+              -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+              -o "$out" "$p" 2>&1 | tee "$E/$label.log"
+            test -s "$out"
+            sha256sum "$out" >> "$E/compiled-sha256.txt"
+            echo "$label exit=0" >> "$E/compile-status.txt"
+          done
+      - name: Kernel replay exact modules and qualify
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-an-color-template-pilot"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual diagnostics.BFSSFixed52ColorTemplatePilotAudit diagnostics.BFSSFixed52ColorDirectPilotAudit; do
+            timeout --kill-after=10s 150s lake env leanchecker -v "$module" 2>&1 | tee "$E/replay-$module.log"
+            echo "$module exit=0" >> "$E/replay-status.txt"
+          done
+          sha256sum -c "$E/compiled-sha256.txt"
+          cd ..
+          git diff --exit-code HEAD -- lean
+          python3 - <<'PY' | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-an-color-template-pilot"
+          expected={"native.log":["FCP.BFSSFixed52.packedAction_eq_arithmeticMajorana","FCP.BFSSFixed52.packedColorPlane_integer_at","FCP.BFSSFixed52.colorPairByte_eq","FCP.BFSSFixed52.colorByteResidual_eq","FCP.BFSSFixed52.templateResidual_scale"],"template.log":["FCP.BFSSFixed52Independent.pilot_template_zero","FCP.BFSSFixed52Independent.pilot_seed_template_binding","FCP.BFSSFixed52Independent.pilot_seed_local_residual","FCP.BFSSFixed52Independent.pilot_template_negative_control"],"direct.log":["FCP.BFSSFixed52Independent.pilot_direct_byte_zero","FCP.BFSSFixed52Independent.pilot_original_packed_color_zero","FCP.BFSSFixed52Independent.pilot_direct_matches_template"]}
+          for fn,names in expected.items():
+              s=(e/fn).read_text()
+              assert not any(b in s for b in ("error:","error(lean.","sorryAx","unsolved goals","unknown identifier")),fn
+              reports=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert [n for n,_ in reports]==names,(fn,reports,names)
+              for n,ax in reports:
+                  assert {a.strip() for a in ax.split(",") if a.strip()}<={"propext","Classical.choice","Quot.sound"},(n,ax)
+          assert (e/"compile-status.txt").read_text().splitlines()==["native exit=0","template exit=0","direct exit=0"]
+          assert (e/"replay-status.txt").read_text().splitlines()==[m+" exit=0" for m in ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual","diagnostics.BFSSFixed52ColorTemplatePilotAudit","diagnostics.BFSSFixed52ColorDirectPilotAudit"]]
+          for p in ("native","template","direct"):
+              assert re.fullmatch(r"wall_seconds=[0-9.]+ max_rss_kib=\d+ exit=0",(e/f"{p}-time.txt").read_text().strip())
+          print("BFSS_FIXED52_AN_COLOR_TEMPLATE_PILOT_STRICT_GREEN")
+          PY
+      - name: Preserve pilot and timing evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-an-color-template-pilot-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-fixed52-an-color-template-pilot/
+          if-no-files-found: warn
+          retention-days: 30
