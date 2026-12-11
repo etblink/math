@@ -8,6 +8,7 @@ set_option maxRecDepth 4096
 
 namespace FCP.BFSSFixed52
 open OAI.BFSSQuantum FCP.BFSSMSYPackedMask
+open FCP.BFSSS1V0 FCP.BFSSSU2GaugeG1A FCP.BFSSMSYPackedColor
 open scoped BigOperators
 
 def colorBitSign (b : Bool) : ℤ := if b then -1 else 1
@@ -151,5 +152,71 @@ theorem color_pair_byte_paired (f : Occupation → ℤ) (m : Occupation)
         simp [ha, hb, colorBitSign, colorPairPredecessor, prev, mid] <;> ring
 
 #print axioms color_pair_byte_paired
+
+
+/-- The eight spin pairs share their arithmetic mode across both Majorana phases. -/
+def colorModeAt (j : Fin 8) (a : Fin 3) : Fin 24 :=
+  ⟨3 * j.val + a.val, by
+    have hj := j.isLt
+    have ha := a.isLt
+    omega⟩
+
+private theorem arithmeticLabel_pair (j : Fin 8) (a : Fin 3) (e : Fin 2) :
+    arithmeticLabel (spinPairEquiv.symm (j, e)) a = (colorModeAt j a, e) := by
+  fin_cases j <;> fin_cases a <;> fin_cases e <;> decide +kernel
+
+private theorem colorPhase_even (j : Fin 8) :
+    colorPhaseSign (spinPairEquiv.symm (j, (0 : Fin 2))) = 1 := by
+  fin_cases j <;> decide +kernel
+
+private theorem colorPhase_odd (j : Fin 8) :
+    colorPhaseSign (spinPairEquiv.symm (j, (1 : Fin 2))) = -1 := by
+  fin_cases j <;> decide +kernel
+
+private theorem sum_spin_pairs (F : SpinIndex → ℤ) :
+    (∑ s : SpinIndex, F s) =
+      ∑ j : Fin 8, (F (spinPairEquiv.symm (j, (0 : Fin 2))) +
+        F (spinPairEquiv.symm (j, (1 : Fin 2)))) := by
+  calc
+    _ = ∑ je : Fin 8 × Fin 2, F (spinPairEquiv.symm je) :=
+      Fintype.sum_equiv spinPairEquiv F (fun je => F (spinPairEquiv.symm je))
+        (fun s => (congrArg F (spinPairEquiv.symm_apply_apply s)).symm)
+    _ = _ := by
+      rw [Fintype.sum_prod_type]
+      simp only [Fin.sum_univ_two]
+
+def colorPairedResidual (f : Occupation → ℤ) (a b : Fin 3) (m : Occupation) : ℤ :=
+  ∑ j : Fin 8,
+    let p := colorModeAt j a
+    let q := colorModeAt j b
+    if m.val.testBit p.val = m.val.testBit q.val then 0
+    else 2 * colorBitSign (m.val.testBit q.val) * colorSpectatorSign m p q *
+      f (colorPairPredecessor m p q)
+
+theorem colorByteResidual_eq_paired (f : Occupation → ℤ) (a b : Fin 3)
+    (m : Occupation) (hab : a.val < b.val) :
+    colorByteResidual f a b m = colorPairedResidual f a b m := by
+  unfold colorByteResidual colorPairedResidual
+  rw [sum_spin_pairs]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [arithmeticLabel_pair, colorPhase_even, colorPhase_odd, one_mul, neg_one_mul,
+    ← sub_eq_add_neg]
+  apply color_pair_byte_paired
+  · change 3 * j.val + a.val < 3 * j.val + b.val
+    omega
+  · have ha := a.isLt
+    have hb := b.isLt
+    change 3 * j.val + b.val ≤ 3 * j.val + a.val + 2
+    omega
+
+#print axioms colorByteResidual_eq_paired
+
+theorem packedColorPlane_paired_at (f : Occupation → ℤ) (a b : Fin 3)
+    (m : Occupation) (hab : a.val < b.val) :
+    packedColorPlane a b (integerPacked f) m = (colorPairedResidual f a b m : ℂ) := by
+  rw [packedColorPlane_integer_at, ← colorByteResidual_eq, colorByteResidual_eq_paired f a b m hab]
+
+#print axioms packedColorPlane_paired_at
 
 end FCP.BFSSFixed52
