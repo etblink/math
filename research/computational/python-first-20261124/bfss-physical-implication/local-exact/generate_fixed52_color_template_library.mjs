@@ -97,7 +97,7 @@ end FCP.BFSSFixed52ColorTemplates
   add("Batch"+pad(b.id),s,roots);
  }
  let s=batches.map(b=>`import diagnostics.Fixed52ColorTemplates.Batch${pad(b.id)}`).join("\n")+"\n\n"+prefix;
- s+=`def catalog : List Entry :=\n  ${batches.map(b=>bn(b)).join(" ++\n  ")}\n\ntheorem catalog_count : catalog.length = 171 := by\n  decide +kernel\n\n#print axioms catalog_count\n\nsection\nattribute [local irreducible] ${batches.map(b=>bn(b)).join(" ")}\n\ntheorem catalog_all_zero (e : Entry) (he : e ∈ catalog) : EntryZero e := by\n  simp only [catalog, List.mem_append] at he\n${batches.slice(0,-1).map((b,i)=>`  refine Or.elim ${i===0?"he":"h"+i} (${bn(b)}_zero e) ?_\n  intro h${i+1}`).join("\n")}\n  exact ${bn(batches.at(-1))}_zero e h${batches.length-1}\n\nend\n\n#print axioms catalog_all_zero\n\nend FCP.BFSSFixed52ColorTemplates\n`;
+ s+=`def catalog : List Entry :=\n  ${batches.map(b=>bn(b)).join(" ++\n  ")}\n\ntheorem catalog_count : catalog.length = 171 := by\n  decide +kernel\n\n#print axioms catalog_count\n\nsection\nattribute [local irreducible] ${batches.map(b=>bn(b)).join(" ")}\n\ntheorem catalog_all_zero (e : Entry) (he : e ∈ catalog) : EntryZero e := by\n  simp only [catalog, List.mem_append] at he\n${batches.slice(1).reverse().map((b,i)=>`  refine Or.elim ${i===0?"he":"h"+(b.id+1)} ?_ (${bn(b)}_zero e)\n  intro h${b.id}`).join("\n")}\n  exact ${bn(batches[0])}_zero e h1\n\nend\n\n#print axioms catalog_all_zero\n\nend FCP.BFSSFixed52ColorTemplates\n`;
  add("Catalog",s,["catalog_count","catalog_all_zero"]);
  return {files,manifest:{templates:171,coordinates:coord,widthCounts:counts,batches:batches.length,entries:ts,modules:manifest}};
 }
