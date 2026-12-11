@@ -19,7 +19,14 @@ theorem pilot_direct_byte_zero (p : Fin 3) (m : Fin 4) :
 theorem pilot_original_packed_color_zero (p : Fin 3) (m : Fin 4) :
     packedColorPlane (pilotColorA p) (pilotColorB p)
       (integerPacked (fun j => seedCoefficient j.val)) (pilotColorMask p m) = 0 := by
-  rw [packedColorPlane_integer_at, ← colorByteResidual_eq, pilot_direct_byte_zero, Int.cast_zero]
+  calc
+    _ = (colorIntegerResidual (fun j => seedCoefficient j.val) (pilotColorA p)
+        (pilotColorB p) (pilotColorMask p m) : ℂ) :=
+      packedColorPlane_integer_at _ _ _ _
+    _ = (colorByteResidual (fun j => seedCoefficient j.val) (pilotColorA p)
+        (pilotColorB p) (pilotColorMask p m) : ℂ) :=
+      congrArg (fun z : ℤ => (z : ℂ)) (colorByteResidual_eq _ _ _ _).symm
+    _ = 0 := by rw [pilot_direct_byte_zero, Int.cast_zero]
 
 #print axioms pilot_original_packed_color_zero
 
@@ -29,7 +36,11 @@ theorem pilot_direct_matches_template (p : Fin 3) (m : Fin 4) :
       2 * pilotExteriorSign p m *
         templateResidual (k := 2)
           (fun j => pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) m := by
-  rw [pilot_direct_byte_zero, pilot_seed_local_residual, mul_zero]
+  calc
+    _ = 0 := pilot_direct_byte_zero p m
+    _ = 2 * pilotExteriorSign p m * 0 := (mul_zero _).symm
+    _ = _ := congrArg (fun z : ℤ => 2 * pilotExteriorSign p m * z)
+      (pilot_seed_local_residual p m).symm
 
 #print axioms pilot_direct_matches_template
 
