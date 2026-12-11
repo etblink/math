@@ -1,0 +1,9 @@
+# FIXED52-AN R1 RED — tactic sequencing only
+
+December 10, 2026 Pacific. [Run 48702108861](https://github.com/etblink/math/actions/runs/48702108861), job 149704015423, attempt 1, exact candidate 5c66e85bbae62c1c6aa394232e56b87cf38f470d. Frozen preflight and standalone computational template replay PASS (171 shared templates, 8361 template checks, three active-color negative controls). Frozen packed color/byte donor build PASS, 9148 jobs.
+
+Native strict compilation exited 1 exclusively on unnecessarySeqFocus linter errors at BFSSFixed52ColorResidual.lean lines 24 and 31: `rw [pairedLabel_even/odd] <;> rfl` should use simple sequencing. All five native root reports contain only propext, Classical.choice, Quot.sound: packedAction_eq_arithmeticMajorana, packedColorPlane_integer_at, colorPairByte_eq, colorByteResidual_eq, templateResidual_scale. No sorryAx reported. Native module not GREEN_QUALIFIED; template and direct modules and kernel replay not reached. No proof-cost comparison yet.
+
+[RED artifact 16482857809](https://github.com/etblink/math/actions/runs/48702108861/artifacts/16482857809), 32499 bytes, service SHA256 0172e6135e742d0d815149620c8f2b1602b3c06b0c4e93fb6d3128d14f7e8634; expires 2027-01-10T03:22:02Z. Log and metadata inspected; independent archive rehash and permanent custody pending.
+
+R2 repair aeb2f430689708d07aaa2265bc5f7585190fb140: replace exactly the two unnecessary focus sequences with `rw [pairedLabel_even/odd]; rfl`, as suggested by the linter. Preserve all declarations, consumers, native limits, pins apart from revised source and candidate ancestry, exact root checks and strict warnings. No linter suppression. All AM and older qualified results remain unchanged. R2 remains untested until strict CI. The source-bound three-sector pilot and computational audit are not global gauge annihilation; complete general sector transport/coverage is still needed.
