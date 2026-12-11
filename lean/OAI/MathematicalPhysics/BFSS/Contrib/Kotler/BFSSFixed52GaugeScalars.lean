@@ -39,7 +39,7 @@ private theorem colorGramMatrix_symm (x : TrialCoordinates) (a b : TrialColor) :
 
 theorem invariantS_eq_rowTrace (x : TrialCoordinates) :
     invariantS x = Matrix.trace (rowGramMatrix x) := by
-  simp only [invariantS, Matrix.trace, rowGramMatrix_apply, pow_two]
+  simp only [invariantS, Matrix.trace, Matrix.diag_apply, rowGramMatrix_apply, pow_two]
 
 private theorem trace_color_eq_row (x : TrialCoordinates) :
     Matrix.trace (colorGramMatrix x) = Matrix.trace (rowGramMatrix x) :=
@@ -67,7 +67,7 @@ private theorem three_color_minor_identity (G : Matrix TrialColor TrialColor ℝ
   have h0 : Finset.Ioi (0 : TrialColor) = {1, 2} := by decide
   have h1 : Finset.Ioi (1 : TrialColor) = {2} := by decide
   have h2 : Finset.Ioi (2 : TrialColor) = ∅ := by decide
-  simp only [Matrix.trace, Matrix.mul_apply, Fin.sum_univ_three, h0, h1, h2,
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_three, h0, h1, h2,
     Finset.sum_insert (by decide : (1 : TrialColor) ∉ ({2} : Finset TrialColor)),
     Finset.sum_singleton, Finset.sum_empty, h 1 0, h 2 0, h 2 1]
   ring
