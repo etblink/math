@@ -1,0 +1,9 @@
+# FIXED52-AN R2 RED — typed template composition
+
+December 10, 2026 Pacific. [Run 48705604815](https://github.com/etblink/math/actions/runs/48705604815), job 149715870832, attempt 1, candidate 778b501e1a4823f0e165fadc3fb9e30a8912577d. Frozen preflight, standalone computational audit, 9148 donor jobs and strict native compilation passed. Five native root reports contain only propext, Classical.choice, Quot.sound. Native module not separately replayed because final gate not reached.
+
+Template consumer: lines 12/13 lack OfNat (ColorIndex 2) instances; line 45 rw fails matching the function argument of templateResidual despite displayed equality. pilot_template_zero, pilot_seed_template_binding and pilot_template_negative_control report only allowed axioms; pilot_seed_local_residual reports consequential sorryAx. Entire consumer RED; direct consumer and kernel replay not reached. No speed comparison or global gauge promotion.
+
+[RED artifact 16483692863](https://github.com/etblink/math/actions/runs/48705604815/artifacts/16483692863), 33740 bytes, service SHA256 7b8a6f94cc6df650a607f2b746e06a2fec8f56f68a1b00bef78168ac442586f3, expires 2027-01-10T03:42:34Z. Log and metadata inspected; independent archive rehash and permanent custody pending.
+
+R3 uses concrete Fin 3 color definitions (definitionally ColorIndex 2, as in qualified packed color donors), explicit Fin (2^2) function types, congrArg on the actual residual functional, and the generic scaling theorem by exact application. The direct consumer uses explicit equality transport rather than relying on dependent rewrite matching for the local residual. No changes to native source, seed masks, coefficient values, negative controls, arithmetic targets, heartbeat or compile budget, strict root count, replay requirements or qualification criteria. R3 not CI-tested. Prior AM remains qualified. AN is a three-sector pilot, not proof of general sector transport or coverage.
