@@ -20,13 +20,12 @@ private theorem rowGram_eq_originalGram (X : Boson 2) (i j : SpaceIndex) :
   apply Finset.sum_congr rfl
   intro a _
   change X (i, a) * X (j, a) = inner ℝ (X (i, a)) (X (j, a))
-  rw [RCLike.inner_apply]
-  simp only [star_trivial, mul_comm]
+  simp only [RCLike.inner_apply, conj_trivial]
+  ring
 
 private theorem actual_boson_eq_g2a (g : GaugeGroup 2) (X : Boson 2) :
     pairedGaugeData.boson g X = FCP.BFSSSU2GaugeG2A.bosonGauge g X := by
-  rw [pairedGaugeData.boson_eq_gaugeAction]
-  rfl
+  rw [pairedGaugeData_boson_exact]
 
 theorem original_fixed52_rowGram_gauge (g : GaugeGroup 2) (X : Boson 2) :
     rowGramMatrix (trialCoordinates (pairedGaugeData.boson g X)) =
@@ -51,10 +50,9 @@ private theorem physical_mem_of_equivariant_rep {N : ℕ} {M : AlgebraData N}
     (hf : ∀ (g : GaugeGroup N) (X : Boson N),
       f (G.boson g X) = G.fermion g (f X)) :
     v ∈ G.physicalSpace := by
-  unfold GaugeData.physicalSpace
   apply (Submodule.mem_iInf _).mpr
   intro g
-  apply LinearMap.mem_ker.mpr
+  change (G.bosonPullback g - G.fiberAction g) v = 0
   rw [LinearMap.sub_apply, sub_eq_zero]
   apply Lp.ext
   have hb := Lp.coeFn_compMeasurePreserving v (G.boson g).measurePreserving
@@ -81,7 +79,8 @@ theorem original_fixed52_physical_of_gauge (h : OriginalFixed52GaugeEquivariant)
 theorem normalized_fixed52_physical_of_gauge (h : OriginalFixed52GaugeEquivariant) :
     normalizedFixed52HilbertTrial ∈ pairedGaugeData.physicalSpace := by
   unfold normalizedFixed52HilbertTrial
-  rw [← Complex.coe_smul]
+  change ((↑(‖originalFixed52HilbertTrial‖⁻¹) : ℂ) • originalFixed52HilbertTrial) ∈
+    pairedGaugeData.physicalSpace
   exact Submodule.smul_mem _ _ (original_fixed52_physical_of_gauge h)
 
 #print axioms normalized_fixed52_physical_of_gauge
