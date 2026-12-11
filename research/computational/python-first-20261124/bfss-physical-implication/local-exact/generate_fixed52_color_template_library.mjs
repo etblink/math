@@ -82,7 +82,7 @@ end FCP.BFSSFixed52ColorTemplates
   for(const t of b.entries){
    const name=tn(t),k=t.k,n=2**k;
    s+=`def ${name} (m : Fin (2 ^ ${k})) : ℤ :=\n  ([${t.v.join(", ")}] : List ℤ)[m.val]?.getD 0\n\n`;
-   if(n<8){s+=`theorem ${name}_zero (m : Fin (2 ^ ${k})) :\n    templateResidual (k := ${k}) ${name} m = 0 := by\n  fin_cases m <;> decide +kernel\n\n`;}
+   if(n<8){s+=`theorem ${name}_zero (m : Fin (2 ^ ${k})) :\n    templateResidual (k := ${k}) ${name} m = 0 := by\n  ${n===1?'fin_cases m; decide +kernel':'fin_cases m <;> decide +kernel'}\n\n`;}
    else {
     for(let c=0;c<n/8;c++)s+=`private theorem ${name}_chunk_${c} (j : Fin 8) :\n    templateResidual (k := ${k}) ${name} (chunkIndex ${k} ${n/8} (by decide) ${c} j) = 0 := by\n  fin_cases j <;> decide +kernel\n\n`;
     s+=`section\nattribute [local irreducible] templateResidual ${name} chunkIndex\n\nprivate theorem ${name}_chunks (b : Fin ${n/8}) (j : Fin 8) :\n    templateResidual (k := ${k}) ${name} (chunkIndex ${k} ${n/8} (by decide) b j) = 0 := by\n  fin_cases b\n${Array.from({length:n/8},(_,c)=>`  · exact ${name}_chunk_${c} j`).join("\n")}\n\ntheorem ${name}_zero (m : Fin (2 ^ ${k})) :\n    templateResidual (k := ${k}) ${name} m = 0 :=\n  template_zero_of_chunks ${k} ${n/8} (by decide) ${name} ${name}_chunks m\n\nend\n\n`;
