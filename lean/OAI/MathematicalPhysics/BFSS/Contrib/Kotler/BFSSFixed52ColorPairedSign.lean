@@ -36,10 +36,14 @@ private theorem byteSign_prefix (m : Occupation) (d : ℕ) (hd : d ≤ 24) :
   unfold compactSign prefixParity
   rw [masked_count, min_eq_right hd]
 
+private theorem bitSign_pow (b : Bool) :
+    (-1 : ℤ) ^ (if b then (1 : ℕ) else 0) = colorBitSign b := by
+  cases b <;> decide
+
 private theorem prefixParity_step (d x : ℕ) :
     prefixParity (d + 1) x = prefixParity d x * colorBitSign (x.testBit d) := by
-  simp only [prefixParity, recursivePopcount, pow_add]
-  cases h : x.testBit d <;> simp [colorBitSign, h]
+  unfold prefixParity
+  rw [recursivePopcount, pow_add, bitSign_pow]
 
 private theorem prefixParity_square (d x : ℕ) :
     prefixParity d x * prefixParity d x = 1 := by
@@ -113,6 +117,13 @@ private theorem even_prefix_product (m : Occupation) (p q : Fin 24)
         (colorBitSign (!(m.val.testBit p.val)) * colorSpectatorSign m p q) := by ring
     _ = _ := by rw [prefixParity_square, one_mul]
 
+private theorem pair_sign_identity (a b : Bool) (x y : ℤ) :
+    x * (colorBitSign (!a) * y) *
+        (1 - colorBitSign (!b) * colorBitSign (!a)) =
+      if a = b then 0 else 2 * colorBitSign b * y * x := by
+  cases a <;> cases b <;> simp [colorBitSign]
+  all_goals ring
+
 /-- The exact paired Majorana gather: empty/doubly occupied modes cancel;
 single occupation leaves the signed local exchange coefficient. -/
 theorem color_pair_byte_paired (f : Occupation → ℤ) (m : Occupation)
@@ -148,8 +159,8 @@ theorem color_pair_byte_paired (f : Occupation → ℤ) (m : Occupation)
       rw [he, hqbit, hpbit]
       change f prev * (colorBitSign (!(m.val.testBit p.val)) * colorSpectatorSign m p q) *
         (1 - colorBitSign (!(m.val.testBit q.val)) * colorBitSign (!(m.val.testBit p.val))) = _
-      cases ha : m.val.testBit p.val <;> cases hb : m.val.testBit q.val <;>
-        simp [ha, hb, colorBitSign, colorPairPredecessor, prev, mid] <;> ring
+      exact pair_sign_identity (m.val.testBit p.val) (m.val.testBit q.val)
+        (f prev) (colorSpectatorSign m p q)
 
 #print axioms color_pair_byte_paired
 
