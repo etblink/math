@@ -37,21 +37,32 @@ theorem pilot_seed_template_binding (p : Fin 3) (m : Fin 4) :
 
 #print axioms pilot_seed_template_binding
 
+-- All concrete computation is above this boundary. Do not unfold the frozen
+-- coefficient decoder or the local templates during abstract composition.
+attribute [local irreducible] seedCoefficient pilotColorMask pilotExteriorSign
+  pilotTemplate templateResidual
+
+private theorem local_residual_of_scaled_template (f v : Fin (2 ^ 2) → ℤ)
+    (c : ℤ) (m : Fin (2 ^ 2)) (h : ∀ j, f j = c * v j)
+    (hz : templateResidual (k := 2) v m = 0) :
+    templateResidual (k := 2) f m = 0 := by
+  calc
+    _ = templateResidual (k := 2) (fun j => c * v j) m :=
+      congrArg (fun w : Fin (2 ^ 2) → ℤ => templateResidual (k := 2) w m) (funext h)
+    _ = c * templateResidual (k := 2) v m :=
+      templateResidual_scale (k := 2) c v m
+    _ = 0 := by rw [hz, mul_zero]
+
 theorem pilot_seed_local_residual (p : Fin 3) (m : Fin 4) :
     templateResidual (k := 2)
-      (fun j => pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) m = 0 := by
-  have he : (fun j : Fin (2 ^ 2) =>
-      pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) =
-      (fun j : Fin (2 ^ 2) => (-42 : ℤ) * pilotTemplate j) :=
-    funext (pilot_seed_template_binding p)
-  calc
-    _ = templateResidual (k := 2) (fun j => (-42 : ℤ) * pilotTemplate j) m :=
-      congrArg (fun v : Fin (2 ^ 2) → ℤ => templateResidual (k := 2) v m) he
-    _ = (-42 : ℤ) * templateResidual (k := 2) pilotTemplate m :=
-      templateResidual_scale (-42) pilotTemplate m
-    _ = 0 := by rw [pilot_template_zero, mul_zero]
+      (fun j => pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val) m = 0 :=
+  local_residual_of_scaled_template
+    (fun j => pilotExteriorSign p j * seedCoefficient (pilotColorMask p j).val)
+    pilotTemplate (-42) m (pilot_seed_template_binding p) (pilot_template_zero m)
 
 #print axioms pilot_seed_local_residual
+
+attribute [local semireducible] templateResidual
 
 theorem pilot_template_negative_control :
     templateResidual (k := 2) (fun m : Fin 4 => if m = 0 then 1 else 0) 1 ≠ 0 := by
