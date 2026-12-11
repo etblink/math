@@ -102,12 +102,12 @@ private theorem even_prefix_product (m : Occupation) (p q : Fin 24)
     have h : q.val = p.val + 1 ∨ q.val = p.val + 2 := by omega
     rcases h with h1 | h2
     · have hn : q.val ≠ p.val + 2 := by omega
-      rw [colorSpectatorSign, if_neg hn, h1, prefixParity_step, hpbit, mul_one]
+      rw [colorSpectatorSign, ite_eq_right hn, h1, prefixParity_step, hpbit, mul_one]
     · have hbetween : prev.val.testBit (p.val + 1) = m.val.testBit (p.val + 1) := by
         change (xorMask (n := 24) mid q).val.testBit (p.val + 1) = _
         rw [xor_bit_other mid q (p.val + 1) (by omega) (by omega)]
         exact xor_bit_other m p (p.val + 1) (by omega) (by omega)
-      rw [colorSpectatorSign, if_pos h2, h2,
+      rw [colorSpectatorSign, ite_eq_left h2, h2,
         show p.val + 2 = (p.val + 1) + 1 by omega,
         prefixParity_step, prefixParity_step, hpbit, hbetween]
   change prefixParity q.val prev.val * prefixParity p.val mid.val = _
@@ -139,10 +139,9 @@ theorem color_pair_byte_paired (f : Occupation → ℤ) (m : Occupation)
   have hpbit : mid.val.testBit p.val = !(m.val.testBit p.val) :=
     xor_bit_self m p
   have hqbit : prev.val.testBit q.val = !(m.val.testBit q.val) := by
-    change (xorMask (n := 24) mid q).val.testBit q.val = _
-    rw [xor_bit_self]
-    change !(xorMask (n := 24) m p).val.testBit q.val = _
-    rw [xor_bit_other m p q.val (by omega) hq]
+    exact (xor_bit_self mid q).trans
+      (congrArg (fun b : Bool => !b)
+        (xor_bit_other m p q.val (by omega) hq))
   change f prev * byteSign prev q.val * byteSign mid p.val -
     f prev * byteSign prev (q.val + 1) * byteSign mid (p.val + 1) = _
   rw [byteSign_prefix prev q.val (by omega), byteSign_prefix mid p.val (by omega),
