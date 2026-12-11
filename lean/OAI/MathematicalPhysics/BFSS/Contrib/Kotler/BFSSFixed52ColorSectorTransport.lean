@@ -43,8 +43,7 @@ private theorem sectorFactor_same {k : ℕ} (spectator : Fin k → Bool)
     sectorFactor spectator (xorMask (n := k) u i) j = sectorFactor spectator u j := by
   have hv : i.val ≠ j.val := fun e => h (Fin.ext e)
   unfold sectorFactor
-  rw [xorMask_bit, decide_eq_false hv]
-  simp
+  simp [xorMask_bit, hv]
 
 private theorem sectorFactor_flip {k : ℕ} (spectator : Fin k → Bool)
     (u : Fin (2 ^ k)) (i : Fin k) :
