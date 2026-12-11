@@ -1,4 +1,4 @@
-name: BFSS FIXED52-AM gauge scalars R1 strict
+name: BFSS FIXED52-AM gauge scalars R2 strict
 
 'on':
   workflow_dispatch:
@@ -43,10 +43,12 @@ jobs:
             test "$APPROVED_SHA" = "$GITHUB_SHA"
             git rev-parse HEAD | tee "$E/tested-sha.txt"
             test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-            test "$(git rev-parse HEAD^)" = 089336ec6fcd9208fea914ac3990de653bacfa1c
-            test "$(git rev-parse HEAD^^)" = 9b0d36e8075cb9fa4f8fa8f6dcfb98dc7b62a66e
-            test "$(git rev-parse HEAD^^^)" = 3908d920a492e9df3076a3ddd4f580161d4b1705
-            test "$(git rev-parse HEAD^^^^)" = e4311692fda5f1fbe340e07d5f245b02a063c023
+            test "$(git rev-parse HEAD^)" = 485e3f34a95a16a3e8af23ff3ef7370107f78912
+            test "$(git rev-parse HEAD^^)" = 7ab8a12b63435f50fddcd7fd570345f0a72cc2ba
+            test "$(git rev-parse HEAD^^^)" = 398230e2099aebb3f564c14c19b0dcd4f8f64762
+            test "$(git rev-parse HEAD^^^^)" = 7256675fb980385c3c5062a221f60e179c450322
+            test "$(git rev-parse HEAD^^^^^)" = 3ccbe81c491714443f6a169dd540d6feedeb7d18
+            test "$(git rev-parse HEAD^^^^^^)" = ac63c38f69665a55fe3ff8a5d6fea66e166eb8f3
             git diff --exit-code e4311692fda5f1fbe340e07d5f245b02a063c023 HEAD -- lean \
               ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean' ':(exclude)lean/diagnostics/BFSSFixed52GaugeScalarsAudit.lean'
             git diff --exit-code HEAD^ HEAD -- lean \
@@ -63,8 +65,8 @@ jobs:
           native = 'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean'
           audit = os.environ["FIXED52_AM_GAUGE_SCALARS_CONSUMER"]
           expected = {
-              native: ('1ddecc447bb7de62154cec6ace39c02155534046', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PolynomialCores","Mathlib.LinearAlgebra.Matrix.Trace","Batteries.Tactic.OpenPrivate"], ["rowGramMatrix_apply","invariantS_eq_rowTrace","twice_invariantU_eq_rowTrace","scalar_invariants_of_rowGram_eq"]),
-              audit: ('972f0df73aaead1382aa4986f355a714485c296c', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52GaugeScalars","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.IBIG0AOriginalBosonGram","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD33PairedRotationHaarProjection","diagnostics.BFSSFixed52HilbertMassAudit"], ["original_fixed52_rowGram_gauge","original_fixed52_gauge_scalar_invariants","original_fixed52_physical_of_gauge","normalized_fixed52_physical_of_gauge"]),
+              native: ('a98da6d50330137337c7bcbdfed5787da6f3b2db', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52PolynomialCores","Mathlib.LinearAlgebra.Matrix.Trace","Batteries.Tactic.OpenPrivate"], ["rowGramMatrix_apply","invariantS_eq_rowTrace","twice_invariantU_eq_rowTrace","scalar_invariants_of_rowGram_eq"]),
+              audit: ('5252e918dc0b96eafe740e00c68bf589df9f5b9c', ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52GaugeScalars","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.IBIG0AOriginalBosonGram","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD33PairedRotationHaarProjection","diagnostics.BFSSFixed52HilbertMassAudit"], ["original_fixed52_rowGram_gauge","original_fixed52_gauge_scalar_invariants","original_fixed52_physical_of_gauge","normalized_fixed52_physical_of_gauge"]),
           }
           for path, (pin, imports, roots) in expected.items():
               assert subprocess.check_output(["git", "hash-object", "--no-filters", path], text=True).strip() == pin
@@ -74,6 +76,7 @@ jobs:
               assert "set_option autoImplicit false" in text and "set_option warningAsError true" in text
               assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b", text)
           pins = {
+              'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG4JExactGaugeDataAssemblyProbe.lean': 'e20c76fb22bc09d16dbcd8657333227cb34ed1ea',
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/IBIG0AOriginalBosonGram.lean': '382315f9e9442f8506bcbe5b42dbc2bad4e7d86d',
               'lean/OAI/MathematicalPhysics/BFSS/GaugeCore.lean': 'e4990dadf1d8bde849e351467282ab3f14989c3b',
               'lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG3AAdjointColorRepresentationProbe.lean': '553869f1287c64893398c3b79c04fe010023bd08',
@@ -164,7 +167,7 @@ jobs:
           done
           printf '%s\n' BFSS_FIXED52_AM_GAUGE_SCALARS_DEPENDENCIES_READY | tee "$E/dependency-status.txt"
 
-      - name: Save dependency evidence before checking FIXED52-AM gauge scalars R1
+      - name: Save dependency evidence before checking FIXED52-AM gauge scalars R2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -173,7 +176,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Compile the exact native FIXED52-AM gauge scalars R1 source
+      - name: Compile the exact native FIXED52-AM gauge scalars R2 source
         shell: bash
         timeout-minutes: 4
         run: |
