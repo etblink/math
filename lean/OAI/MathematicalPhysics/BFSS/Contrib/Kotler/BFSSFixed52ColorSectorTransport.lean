@@ -51,8 +51,7 @@ private theorem sectorFactor_flip {k : ℕ} (spectator : Fin k → Bool)
       colorBitSign (spectator i) * sectorFactor spectator u i := by
   unfold sectorFactor
   rw [xorMask_bit, decide_eq_true rfl]
-  cases hu : u.val.testBit i.val <;> cases hs : spectator i <;>
-    simp [hu, hs, colorBitSign]
+  cases u.val.testBit i.val <;> cases spectator i <;> simp [colorBitSign]
 
 theorem sectorTwist_flip {k : ℕ} (spectator : Fin k → Bool)
     (u : Fin (2 ^ k)) (i : Fin k) :
