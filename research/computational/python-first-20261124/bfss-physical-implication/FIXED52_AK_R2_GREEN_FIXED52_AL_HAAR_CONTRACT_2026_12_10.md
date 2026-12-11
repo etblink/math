@@ -1,0 +1,13 @@
+# FIXED52-AK R2 GREEN_QUALIFIED; FIXED52-AL Haar fixedness contract
+
+December 10, 2026 Pacific. [Run 48674951212](https://github.com/etblink/math/actions/runs/48674951212), [job 149610424560](https://github.com/etblink/math/actions/runs/48674951212/job/149610424560), exact candidate 8872fdebde1ef035fc789af06905bd58e3daa9f9, attempt 1. All steps passed; 9,066 dependency jobs, rebuilt AJ strict global qualification, five exact exponential roots and three new module kernel replays. Strict sentinel BFSS_FIXED52_AK_ORIGINAL_ALL_ANGLE_FIXEDNESS_STRICT_GREEN. Only propext, Classical.choice, Quot.sound.
+
+Native roots FCP.BFSSFixed52Exponential.exp_map_of_vanishing_powers, exp_apply_of_annihilation, planeUnitary_fixed_of_annihilation. Independent roots FCP.BFSSFixed52Independent.original_fixed52_planeUnitary_fixed, original_fixed52_nonzero_all_angle_fixed. The literal nonzero seed is fixed by each original star-plane unitary for all real t, with no annihilation premise. R1 [RED 48667770346](https://github.com/etblink/math/actions/runs/48667770346): whnf timeout at line 25 of native exponential proof, default 200,000 heartbeats; subsequent sorryAx reports consequential. R2 separates abstract Banach-algebra series transport from bounded operator evaluation. No increase in heartbeat or wall-clock limits.
+
+AK [artifact 16471704242](https://github.com/etblink/math/actions/runs/48674951212/artifacts/16471704242), 19,132,261 bytes, service SHA256 8bb5a5528e017720281c99c0cdf144d420ac0b304b03ca7a647ee6920c5732c7, expires 2027-01-10T00:20:41Z. Logs and metadata inspected; permanent archive custody and independent download hash not yet completed. AJ evidence and scope in [previous receipt](FIXED52_AJ_R2_GREEN_FIXED52_AK_EXPONENTIAL_CONTRACT_2026_12_10.md).
+
+## AL target
+
+Consume H (S and Phi) and J (H3) core covariance with AK's seed fixedness and the exact G conditional core-covariance-to-Haar reduction. Use the original HBD32 private orbitalIsometry_plane crosswalk, and the literal third component of HBD31 pairedRotationGenerator. Prove covariance for all Family constructors and powers, hence for all 52 rows, then the original normalized full-L2 trial Haar projection identity and unit norm. No numerical approximations, substitution of different action, or gauge/weighted-domain promotion. Gauge equivariance, weighted graph membership, source-bound energy inequality and range-duality endpoint composition remain separate.
+
+The candidate will compile a conditional donor composition before global reconstruction and independently consume AK afterward. All previous tracked lean sources frozen.
