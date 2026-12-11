@@ -76,7 +76,7 @@ theorem sector_empty_control (f : Occupation → ℤ) (u : Fin (2 ^ 0)) :
 
 private def twoSites : Fin 2 ↪ Fin 8 :=
   ⟨fun i => ⟨i.val, by have hi := i.isLt; omega⟩,
-    fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+    fun _ _ h => Fin.ext (congrArg (fun i : Fin 8 => i.val) h)⟩
 
 def twoSiteFrame : ColorSector 2 0 1 where
   site := twoSites
