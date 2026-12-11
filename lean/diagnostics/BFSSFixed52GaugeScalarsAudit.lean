@@ -79,9 +79,8 @@ theorem original_fixed52_physical_of_gauge (h : OriginalFixed52GaugeEquivariant)
 theorem normalized_fixed52_physical_of_gauge (h : OriginalFixed52GaugeEquivariant) :
     normalizedFixed52HilbertTrial ∈ pairedGaugeData.physicalSpace := by
   unfold normalizedFixed52HilbertTrial
-  change ((↑(‖originalFixed52HilbertTrial‖⁻¹) : ℂ) • originalFixed52HilbertTrial) ∈
-    pairedGaugeData.physicalSpace
-  exact Submodule.smul_mem _ _ (original_fixed52_physical_of_gauge h)
+  exact (pairedGaugeData.physicalSpace.restrictScalars ℝ).smul_mem _
+    (original_fixed52_physical_of_gauge h)
 
 #print axioms normalized_fixed52_physical_of_gauge
 
