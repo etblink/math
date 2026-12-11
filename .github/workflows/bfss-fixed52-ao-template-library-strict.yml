@@ -1,0 +1,165 @@
+name: BFSS FIXED52-AO complete shared template library R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-ao-template-library-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52ao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Frozen exact-source and candidate preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD^)" = 67b904976bfdfef533ccacd84355749fc0ed3097
+            test "$(git rev-parse HEAD^^)" = a937dad066afd5b389a06ba511d619f78814c13d
+            test "$(git rev-parse HEAD^^^)" = c7e15fe4b5cb484e6093f776f224932a988cd261
+            test "$(git rev-parse HEAD^^^^)" = 03eed376796c7f6310caa260ec9a454fc9e98b92
+            test "$(git rev-parse HEAD^^^^^)" = 50f8ec5a882f9504bae3692c4adb58fb592aa5be
+            git merge-base --is-ancestor 50f8ec5a882f9504bae3692c4adb58fb592aa5be HEAD
+            git diff --exit-code 50f8ec5a882f9504bae3692c4adb58fb592aa5be HEAD -- lean
+            git diff --exit-code HEAD^ HEAD -- lean
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-ao-template-library-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD > "$E/tested-sha.txt"
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 17
+            python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          pins={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":"acb3472b8fba1468892b488abfa8e1f6b4c83571","lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean":"0df0bd95002d1ab0461a84ca74c2cbf5a85e1cb6","lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean":"48de4786a7b40f813273fa78b174683e163861b6","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean":"bfac78c655d99144aba9d2762e055adc87466e76","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean":"d8623a49331571ac04474ccb1dbb43788eef1f15","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean":"9c7aecfced22672ddf2ebdf524ef74b64bb122b8","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean":"65e3501030c00a83ebcde684d7b0bc20245175a1","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean":"4f4f88ab0456c733c333f4cb7af4ec60467699cf","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean":"2ccb0fbb6db99dd5884911aac3c7352f6fed82b4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean":"ea83d318f36e1a2f169169dffc7b5a6efcebda46","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean":"7ff9eee039928b0beb5bdbb6fb0c80eb86aff209","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean":"c8e22fd984813a4d3990112bd312b72bd72ca043","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean":"edb3e4a044f0f10438de795148117cbe9fa0041f","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean":"a98da6d50330137337c7bcbdfed5787da6f3b2db","research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs":"e330104f0232356ef5a1b1389926217a995ac778","research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs":"f8305104d9ab62749584798d5e070d1bd9631a5a","research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py":"583d396f42e0c4006917fa18f8915240e9a16f74"}
+          expected={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor"],"roots":["packedAction_eq_arithmeticMajorana","packedColorPlane_integer_at","colorPairByte_eq","colorByteResidual_eq","templateResidual_scale"]},"lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual"],"roots":["pilot_template_zero","pilot_seed_template_binding","pilot_seed_local_residual","pilot_template_negative_control"]},"lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean":{"imports":["diagnostics.BFSSFixed52ColorTemplatePilotAudit"],"roots":["pilot_direct_byte_zero","pilot_original_packed_color_zero","pilot_direct_matches_template"]}}
+          for p,h in pins.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==h,p
+          for p,v in expected.items():
+              s=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",s)==v["imports"],p
+              assert re.findall(r"(?m)^#print axioms (\S+)$",s)==v["roots"],p
+              assert "set_option autoImplicit false" in s and "set_option warningAsError true" in s
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide|maxHeartbeats)\b",s),p
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            echo BFSS_FIXED52_AN_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+      - name: Reproduce standalone computational audit
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          node research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs > "$E/color-templates.json"
+          python3 - "$E/color-templates.json" <<'PY'
+          import sys,json
+          d=json.load(open(sys.argv[1]))
+          assert d["seedBlob"]=="ea83d318f36e1a2f169169dffc7b5a6efcebda46"
+          assert d["sharedTemplates"]==171 and d["templateChecks"]==8361 and d["templateResidualFailures"]==0
+          assert all(p["nonzeroResiduals"]==0 and p["negativeControlNorm2"]==4 and p["sectorChecks"]==39856 for p in d["planes"])
+          assert d["templatePerturbationDetected"] is True
+          print("BFSS_FIXED52_AN_COMPUTATIONAL_TEMPLATE_REPLAY_PASS")
+          PY
+      - name: Generate exact full shared template library twice
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          node research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean "$E/generated"
+          node research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean "$RUNNER_TEMP/ao-regenerated"
+          diff -ru "$E/generated" "$RUNNER_TEMP/ao-regenerated"
+          test ! -e lean/diagnostics/Fixed52ColorTemplates
+          mkdir -p lean/diagnostics/Fixed52ColorTemplates
+          cp "$E/generated/"*.lean lean/diagnostics/Fixed52ColorTemplates/
+          python3 - "$E" <<'PY'
+          import json,sys
+          from pathlib import Path
+          e=Path(sys.argv[1])
+          d=json.loads((e/"generated/manifest.json").read_text())
+          assert (d["templates"],d["coordinates"],d["batches"])==(171,8361,40)
+          assert len(d["modules"])==42 and sum(len(m["roots"]) for m in d["modules"])==215
+          print("BFSS_FIXED52_AO_DETERMINISTIC_CATALOG_GENERATION_PASS")
+          PY
+          (cd "$E/generated" && sha256sum *.lean manifest.json) > "$E/generated-sha256.txt"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+      - name: Build frozen packed color and byte evaluator donors
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor 2>&1 | tee "$E/dependencies.log"
+          grep -F 'Build completed successfully' "$E/dependencies.log"
+      - name: Compile native bridge and all 42 generated catalog modules
+        shell: bash
+        timeout-minutes: 120
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          source "$HOME/.elan/env"
+          python3 -u research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py compile "$E" 2>&1 | tee "$E/compile-summary.log"
+          test "$(tail -n1 "$E/compile-summary.log")" = BFSS_FIXED52_AO_COMPLETE_CATALOG_COMPILE_PASS
+      - name: Replay all modules and qualify the complete shared template library
+        shell: bash
+        timeout-minutes: 120
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ao-template-library"
+          source "$HOME/.elan/env"
+          test "$(tail -n1 "$E/compile-summary.log")" = BFSS_FIXED52_AO_COMPLETE_CATALOG_COMPILE_PASS
+          (cd "$E/generated" && sha256sum -c "$E/generated-sha256.txt")
+          python3 -u research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py replay "$E" 2>&1 | tee "$E/qualification.log"
+          test "$(tail -n1 "$E/qualification.log")" = BFSS_FIXED52_AO_COMPLETE_SHARED_TEMPLATE_LIBRARY_STRICT_GREEN
+      - name: Preserve exact catalog source proof and timing evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-ao-template-library-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-fixed52-ao-template-library/
+          if-no-files-found: warn
+          retention-days: 30
