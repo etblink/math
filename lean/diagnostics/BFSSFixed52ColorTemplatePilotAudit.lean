@@ -37,7 +37,9 @@ theorem pilot_seed_template_binding (p : Fin 3) (m : Fin 4) :
 
 #print axioms pilot_seed_template_binding
 
--- All concrete computation is above this boundary. Do not unfold the frozen
+section
+
+-- All concrete computation for the binding is above this boundary. Do not unfold the frozen
 -- coefficient decoder or the local templates during abstract composition.
 attribute [local irreducible] seedCoefficient pilotColorMask pilotExteriorSign
   pilotTemplate templateResidual
@@ -62,7 +64,7 @@ theorem pilot_seed_local_residual (p : Fin 3) (m : Fin 4) :
 
 #print axioms pilot_seed_local_residual
 
-attribute [local semireducible] templateResidual
+end
 
 theorem pilot_template_negative_control :
     templateResidual (k := 2) (fun m : Fin 4 => if m = 0 then 1 else 0) 1 ≠ 0 := by
