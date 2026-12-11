@@ -21,16 +21,14 @@ theorem packedAction_eq_arithmeticMajorana (s : SpinIndex) (a : ColorIndex 2)
   rw [packedAction, Equiv.apply_symm_apply]
   by_cases h : rho = 0
   · subst rho
-    rw [pairedLabel_even]
-    rfl
+    rw [pairedLabel_even] <;> rfl
   · have hr : rho = 1 := by
       apply Fin.ext
       have hn : rho.val ≠ 0 := fun he => h (Fin.ext he)
       have hb := rho.isLt
       omega
     subst rho
-    rw [pairedLabel_odd]
-    rfl
+    rw [pairedLabel_odd] <;> rfl
 
 #print axioms packedAction_eq_arithmeticMajorana
 
