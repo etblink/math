@@ -1,0 +1,179 @@
+name: BFSS FIXED52-AR canonical sector R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-ar-canonical-sector-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52ar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Frozen exact-source and candidate preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ar-canonical-sector"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD^)" = 9ddb873f83c8921f146ce5108b7d71d021851bf5
+            test "$(git rev-parse HEAD^^)" = 32b65af051005b56a2805318104d4a0f1cae5290
+            test "$(git rev-parse HEAD^^^)" = 20592252aee684eaec06a1b8059dc84dc5e89713
+            test "$(git rev-parse HEAD^^^^)" = 8e3931c25aee5afebc5e949f6bbbe4f63c7912a0
+            test "$(git rev-parse HEAD^^^^^)" = 3130de1db1e8f004efc1b9dda7660ab6661ab9b3
+            test "$(git rev-parse HEAD^^^^^^)" = 0d868e41c7a5740fbd71f87c9457e1540b5209f1
+            git merge-base --is-ancestor 0d868e41c7a5740fbd71f87c9457e1540b5209f1 HEAD
+            git diff --exit-code 0d868e41c7a5740fbd71f87c9457e1540b5209f1 HEAD -- lean ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean' ':(exclude)lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean'
+            git diff --exit-code HEAD^ HEAD -- lean
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-ar-canonical-sector-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD > "$E/tested-sha.txt"
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean lean/diagnostics/BFSSFixed52ColorPairedSignAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean lean/diagnostics/BFSSFixed52ColorSectorTransportAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 23
+            python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          pins={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":"acb3472b8fba1468892b488abfa8e1f6b4c83571","lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean":"0df0bd95002d1ab0461a84ca74c2cbf5a85e1cb6","lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean":"48de4786a7b40f813273fa78b174683e163861b6","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean":"bfac78c655d99144aba9d2762e055adc87466e76","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean":"d8623a49331571ac04474ccb1dbb43788eef1f15","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean":"9c7aecfced22672ddf2ebdf524ef74b64bb122b8","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean":"65e3501030c00a83ebcde684d7b0bc20245175a1","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean":"4f4f88ab0456c733c333f4cb7af4ec60467699cf","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean":"2ccb0fbb6db99dd5884911aac3c7352f6fed82b4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean":"ea83d318f36e1a2f169169dffc7b5a6efcebda46","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean":"7ff9eee039928b0beb5bdbb6fb0c80eb86aff209","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean":"c8e22fd984813a4d3990112bd312b72bd72ca043","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean":"edb3e4a044f0f10438de795148117cbe9fa0041f","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean":"a98da6d50330137337c7bcbdfed5787da6f3b2db","research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs":"e330104f0232356ef5a1b1389926217a995ac778","research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs":"ea9de1498cbb9c7bba706ea967e7873281b73c32","research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py":"583d396f42e0c4006917fa18f8915240e9a16f74","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean":"d4042c328e4a9154da59bdcd5b50f32ac36458c1","lean/diagnostics/BFSSFixed52ColorPairedSignAudit.lean":"d985a0101d96ac666c26adeebf0f9464e7c672e1","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean":"d4c06bc26ab93e6f99eb3c7223349617ee3b2c83","lean/diagnostics/BFSSFixed52ColorSectorTransportAudit.lean":"0c05a28fff0db9589c29f195946fa60b39992195","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean":"5768f6129f0401dd771f508ac34f523f46959d09","lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean":"419e59387a5eb582cc7a0153ece84ec25236e60e"}
+          expected={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor"],"roots":["packedAction_eq_arithmeticMajorana","packedColorPlane_integer_at","colorPairByte_eq","colorByteResidual_eq","templateResidual_scale"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual"],"roots":["color_pair_byte_paired","colorByteResidual_eq_paired","packedColorPlane_paired_at"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorPairedSign"],"roots":["sectorTwist_square","sectorTwist_flip","sectorTwist_pair","colorPairedResidual_sector","packedColorPlane_sector_at","packedColorPlane_sector_zero_of_template"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport","Mathlib.Data.Finset.Sort"],"roots":["encodeColorBits_bit","colorMask_ext","colorMode_decompose","mem_colorActiveSites","canonicalSite_mem","canonicalSite_image","canonicalSite_strictMono","canonicalSite_index","canonicalIndex_site","canonicalSectorMask_bit","canonicalBit_other","canonicalSector_active","canonicalSector_qbit","canonicalSector_predecessor","canonicalSector_spectator","canonicalSector_recover","canonicalSector_injective","colorSector_universal"]},"lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector"],"roots":["canonical_sector_width_bound","canonical_sector_width_controls","canonical_sector_contains_original","canonical_sector_global_criterion"]}}
+          for p,h in pins.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==h,p
+          for p,v in expected.items():
+              s=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",s)==v["imports"],p
+              assert re.findall(r"(?m)^#print axioms (\S+)$",s)==v["roots"],p
+              assert "set_option autoImplicit false" in s and "set_option warningAsError true" in s
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide|maxHeartbeats)\b",s),p
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            echo BFSS_FIXED52_AR_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+      - name: Reproduce standalone computational audit
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ar-canonical-sector"
+          node research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs > "$E/color-templates.json"
+          python3 - "$E/color-templates.json" <<'PY'
+          import sys,json
+          d=json.load(open(sys.argv[1]))
+          assert d["seedBlob"]=="ea83d318f36e1a2f169169dffc7b5a6efcebda46"
+          assert d["sharedTemplates"]==171 and d["templateChecks"]==8361 and d["templateResidualFailures"]==0
+          assert all(p["nonzeroResiduals"]==0 and p["negativeControlNorm2"]==4 and p["sectorChecks"]==39856 for p in d["planes"])
+          assert d["templatePerturbationDetected"] is True
+          print("BFSS_FIXED52_AN_COMPUTATIONAL_TEMPLATE_REPLAY_PASS")
+          PY
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ar-canonical-sector"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+      - name: Build frozen packed color and byte evaluator donors
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ar-canonical-sector"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor 2>&1 | tee "$E/dependencies.log"
+          grep -F 'Build completed successfully' "$E/dependencies.log"
+      - name: Compile exact AN AP AQ donors and canonical sectors
+        shell: bash
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ar-canonical-sector"
+          source "$HOME/.elan/env"
+          cd lean
+          for pair in native:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean paired:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean sector:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean canonical:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean audit:diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean; do
+            label="${pair%%:*}"
+            p="${pair#*:}"
+            out=".lake/build/lib/lean/${p%.lean}.olean"
+            test ! -e "$out"
+            mkdir -p "$(dirname "$out")"
+            /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M exit=%x' -o "$E/$label-time.txt" \
+              timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . \
+              -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+              -o "$out" "$p" 2>&1 | tee "$E/$label.log"
+            test -s "$out"
+            sha256sum "$out" >> "$E/compiled-sha256.txt"
+            echo "$label exit=0" >> "$E/compile-status.txt"
+            cat "$E/$label-time.txt"
+          done
+      - name: Kernel replay and qualify canonical sector construction
+        shell: bash
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-ar-canonical-sector"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorPairedSign OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector diagnostics.BFSSFixed52ColorCanonicalSectorAudit; do
+            timeout --kill-after=10s 150s lake env leanchecker -v "$module" 2>&1 | tee "$E/replay-$module.log"
+            echo "$module exit=0" >> "$E/replay-status.txt"
+          done
+          sha256sum -c "$E/compiled-sha256.txt"
+          cd ..
+          git diff --exit-code HEAD -- lean
+          python3 - <<'PY' | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-ar-canonical-sector"
+          expected={"native.log":["FCP.BFSSFixed52.packedAction_eq_arithmeticMajorana","FCP.BFSSFixed52.packedColorPlane_integer_at","FCP.BFSSFixed52.colorPairByte_eq","FCP.BFSSFixed52.colorByteResidual_eq","FCP.BFSSFixed52.templateResidual_scale"],"paired.log":["FCP.BFSSFixed52.color_pair_byte_paired","FCP.BFSSFixed52.colorByteResidual_eq_paired","FCP.BFSSFixed52.packedColorPlane_paired_at"],"sector.log":["FCP.BFSSFixed52.sectorTwist_square","FCP.BFSSFixed52.sectorTwist_flip","FCP.BFSSFixed52.sectorTwist_pair","FCP.BFSSFixed52.colorPairedResidual_sector","FCP.BFSSFixed52.packedColorPlane_sector_at","FCP.BFSSFixed52.packedColorPlane_sector_zero_of_template"],"canonical.log":["FCP.BFSSFixed52.encodeColorBits_bit","FCP.BFSSFixed52.colorMask_ext","FCP.BFSSFixed52.colorMode_decompose","FCP.BFSSFixed52.mem_colorActiveSites","FCP.BFSSFixed52.canonicalSite_mem","FCP.BFSSFixed52.canonicalSite_image","FCP.BFSSFixed52.canonicalSite_strictMono","FCP.BFSSFixed52.canonicalSite_index","FCP.BFSSFixed52.canonicalIndex_site","FCP.BFSSFixed52.canonicalSectorMask_bit","FCP.BFSSFixed52.canonicalBit_other","FCP.BFSSFixed52.canonicalSector_active","FCP.BFSSFixed52.canonicalSector_qbit","FCP.BFSSFixed52.canonicalSector_predecessor","FCP.BFSSFixed52.canonicalSector_spectator","FCP.BFSSFixed52.canonicalSector_recover","FCP.BFSSFixed52.canonicalSector_injective","FCP.BFSSFixed52.colorSector_universal"],"audit.log":["FCP.BFSSFixed52Independent.canonical_sector_width_bound","FCP.BFSSFixed52Independent.canonical_sector_width_controls","FCP.BFSSFixed52Independent.canonical_sector_contains_original","FCP.BFSSFixed52Independent.canonical_sector_global_criterion"]}
+          for fn,names in expected.items():
+              s=(e/fn).read_text()
+              assert not any(b in s for b in ("error:","error(lean.","sorryAx","unsolved goals","unknown identifier")),fn
+              reports=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert [n for n,_ in reports]==names,(fn,reports,names)
+              for n,ax in reports:
+                  assert {a.strip() for a in ax.split(",") if a.strip()}<={"propext","Classical.choice","Quot.sound"},(n,ax)
+          assert (e/"compile-status.txt").read_text().splitlines()==["native exit=0","paired exit=0","sector exit=0","canonical exit=0","audit exit=0"]
+          assert (e/"replay-status.txt").read_text().splitlines()==[m+" exit=0" for m in ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorPairedSign","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector","diagnostics.BFSSFixed52ColorCanonicalSectorAudit"]]
+          for p in ("native","paired","sector","canonical","audit"):
+              assert re.fullmatch(r"wall_seconds=[0-9.]+ max_rss_kib=\d+ exit=0",(e/f"{p}-time.txt").read_text().strip())
+          print("BFSS_FIXED52_AR_CANONICAL_SECTOR_STRICT_GREEN")
+          PY
+      - name: Preserve exact canonical sector evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-ar-canonical-sector-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-fixed52-ar-canonical-sector/
+          if-no-files-found: warn
+          retention-days: 30
