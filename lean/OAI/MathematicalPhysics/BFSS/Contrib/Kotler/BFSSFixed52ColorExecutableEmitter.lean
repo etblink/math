@@ -60,7 +60,7 @@ theorem plane01Layout_image {k : ℕ} (L : Plane01Layout k) (j : Fin 8) :
   · intro h
     obtain ⟨i, _, hi⟩ := Finset.mem_map.mp h
     change L.site i = j at hi
-    exact ⟨i, hi ▸ L.index_site i⟩
+    exact ⟨i, (congrArg L.index hi).symm.trans (L.index_site i)⟩
   · rintro ⟨i, hi⟩
     exact Finset.mem_map.mpr ⟨i, Finset.mem_univ _, L.site_index j i hi⟩
 
@@ -108,12 +108,19 @@ theorem plane01Mask_active {k : ℕ} (L : Plane01Layout k) (u : Fin (2 ^ k))
   rw [plane01Layout_image, plane01Mask_bit, plane01Mask_bit]
   cases hi : L.index j with
   | none =>
-    simp only [plane01Bit, hi, Option.noConfusion, false_iff, not_not]
-    exact L.inactive_equal j hi
+    have he : plane01Bit L u j 0 = plane01Bit L u j 1 := by
+      simpa only [plane01Bit, hi] using L.inactive_equal j hi
+    constructor
+    · intro hn
+      exact (hn he).elim
+    · rintro ⟨i, h⟩
+      cases h
   | some i =>
-    simp only [plane01Bit, hi, ite_eq_left rfl, show (1 : Fin 3) ≠ 0 by decide,
-      ite_false, Option.some.injEq, exists_eq, iff_true]
-    cases u.val.testBit i.val <;> decide
+    have hn : plane01Bit L u j 0 ≠ plane01Bit L u j 1 := by
+      simp only [plane01Bit, hi, ite_eq_left rfl, show (1 : Fin 3) ≠ 0 by decide,
+        ite_false]
+      cases u.val.testBit i.val <;> decide
+    exact ⟨fun _ => ⟨i, rfl⟩, fun _ => hn⟩
 
 #print axioms plane01Mask_active
 
@@ -144,7 +151,7 @@ private theorem plane01Bit_offsite {k : ℕ} (L : Plane01Layout k) (u : Fin (2 ^
     have hn : i.val ≠ l.val := by
       intro h
       have he : i = l := Fin.ext h
-      exact hj (he ▸ L.site_index j l hi)
+      exact hj ((congrArg L.site he).trans (L.site_index j l hi))
     have hb : (xorMask (n := k) u i).val.testBit l.val = u.val.testBit l.val := by
       simp [xorMask_bit, hn]
     simp only [plane01Bit, hi, hb]
