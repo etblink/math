@@ -1,0 +1,196 @@
+name: BFSS FIXED52-AT executable emitter R1 strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-at-executable-emitter-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed52at:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Frozen exact-source and candidate preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          mkdir -p "$E"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD^)" = ff274f2109d3a52590b608e04832f3db642689b2
+            test "$(git rev-parse HEAD^^)" = cf1906c1b71038350e63ddefc97ae06d56e82b27
+            test "$(git rev-parse HEAD^^^)" = 8aeb1c71908422da35b723b3c10c7b34d789ca63
+            test "$(git rev-parse HEAD^^^^)" = 50aa6c369f025b76bc81ca1099e1fb0e9b533742
+            test "$(git rev-parse HEAD^^^^^)" = e227317e9e5d9f2ef380e2c28d2355ce6a2d2e78
+            git merge-base --is-ancestor e227317e9e5d9f2ef380e2c28d2355ce6a2d2e78 HEAD
+            git diff --exit-code e227317e9e5d9f2ef380e2c28d2355ce6a2d2e78 HEAD -- lean ':(exclude)lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorExecutableEmitter.lean' ':(exclude)lean/diagnostics/BFSSFixed52ColorExecutableEmitterAudit.lean'
+            git diff --exit-code HEAD^ HEAD -- lean
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-at-executable-emitter-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD > "$E/tested-sha.txt"
+            git ls-tree -r HEAD -- lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean lean/diagnostics/BFSSFixed52ColorPairedSignAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean lean/diagnostics/BFSSFixed52ColorSectorTransportAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSparseExtension.lean lean/diagnostics/BFSSFixed52ColorSparseExtensionAudit.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_reuse.py lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorExecutableEmitter.lean lean/diagnostics/BFSSFixed52ColorExecutableEmitterAudit.lean > "$E/tested-blobs.txt"
+            test "$(wc -l < "$E/tested-blobs.txt")" -eq 30
+            python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          pins={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":"acb3472b8fba1468892b488abfa8e1f6b4c83571","lean/diagnostics/BFSSFixed52ColorTemplatePilotAudit.lean":"0df0bd95002d1ab0461a84ca74c2cbf5a85e1cb6","lean/diagnostics/BFSSFixed52ColorDirectPilotAudit.lean":"48de4786a7b40f813273fa78b174683e163861b6","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteParity.lean":"bfac78c655d99144aba9d2762e055adc87466e76","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerGather.lean":"d8623a49331571ac04474ccb1dbb43788eef1f15","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52IntegerResidual.lean":"9c7aecfced22672ddf2ebdf524ef74b64bb122b8","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedColor.lean":"65e3501030c00a83ebcde684d7b0bc20245175a1","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedBilinear.lean":"4f4f88ab0456c733c333f4cb7af4ec60467699cf","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedCarrier.lean":"2ccb0fbb6db99dd5884911aac3c7352f6fed82b4","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean":"ea83d318f36e1a2f169169dffc7b5a6efcebda46","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedSeed.lean":"7ff9eee039928b0beb5bdbb6fb0c80eb86aff209","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52PackedPlane.lean":"c8e22fd984813a4d3990112bd312b72bd72ca043","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYPackedMask.lean":"edb3e4a044f0f10438de795148117cbe9fa0041f","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52GaugeScalars.lean":"a98da6d50330137337c7bcbdfed5787da6f3b2db","research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs":"e330104f0232356ef5a1b1389926217a995ac778","research/computational/python-first-20261124/bfss-physical-implication/local-exact/generate_fixed52_color_template_library.mjs":"ea9de1498cbb9c7bba706ea967e7873281b73c32","research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_color_template_library.py":"583d396f42e0c4006917fa18f8915240e9a16f74","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean":"d4042c328e4a9154da59bdcd5b50f32ac36458c1","lean/diagnostics/BFSSFixed52ColorPairedSignAudit.lean":"d985a0101d96ac666c26adeebf0f9464e7c672e1","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean":"d4c06bc26ab93e6f99eb3c7223349617ee3b2c83","lean/diagnostics/BFSSFixed52ColorSectorTransportAudit.lean":"0c05a28fff0db9589c29f195946fa60b39992195","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean":"3f5ac7f6eb011500cb77bbb25d8b870d99d8f4a2","lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean":"419e59387a5eb582cc7a0153ece84ec25236e60e","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSparseExtension.lean":"4940d725de17d7c847b0652e6d770857fc7fccf1","lean/diagnostics/BFSSFixed52ColorSparseExtensionAudit.lean":"442c42b16852c5170d6ea622d329b6dcf3851588","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedRecords.lean":"dc6ebf33e0f0ce1871aa30ae26215cd23becb039","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SparseSupport.lean":"e24ca7f338ea8eded14ed5a02e0a3814c3dc336d","research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_reuse.py":"56d72ed0d72740ae6a4be6c77314032bcad55d42","lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorExecutableEmitter.lean":"fddadcdd8382cfa913d266a001999fdc2fd3b0da","lean/diagnostics/BFSSFixed52ColorExecutableEmitterAudit.lean":"1989252d5cd02ac9f20525780bfe3c94d27d43f5"}
+          expected={"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor"],"roots":["packedAction_eq_arithmeticMajorana","packedColorPlane_integer_at","colorPairByte_eq","colorByteResidual_eq","templateResidual_scale"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual"],"roots":["color_pair_byte_paired","colorByteResidual_eq_paired","packedColorPlane_paired_at"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorPairedSign"],"roots":["sectorTwist_square","sectorTwist_flip","sectorTwist_pair","colorPairedResidual_sector","packedColorPlane_sector_at","packedColorPlane_sector_zero_of_template"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport","Mathlib.Data.Finset.Sort"],"roots":["encodeColorBits_bit","colorMask_ext","colorMode_decompose","mem_colorActiveSites","canonicalSite_mem","canonicalSite_image","canonicalSite_strictMono","canonicalSite_index","canonicalIndex_site","canonicalSectorMask_bit","canonicalBit_other","canonicalSector_active","canonicalSector_qbit","canonicalSector_predecessor","canonicalSector_spectator","canonicalSector_recover","canonicalSector_injective","colorSector_universal"]},"lean/diagnostics/BFSSFixed52ColorSectorTransportAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport"],"roots":["sector_adjacent_control","sector_nonadjacent_control","sector_empty_control","sector_scaled_template_control"]},"lean/diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector"],"roots":["canonical_sector_width_bound","canonical_sector_width_controls","canonical_sector_contains_original","canonical_sector_global_criterion"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSparseExtension.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords","Mathlib.Algebra.BigOperators.Fin"],"roots":["colorPredecessor_involutive","colorPredecessor_active","sector_predecessor_outside","recordSum_filter_nonzero_color","sectorExtension_sum","sectorExtension_on","sectorExtension_off","sectorExtension_residual_zero","colorPairedResidual_add","colorPairedResidual_zero","recordSum_append_color","recordSum_perm_color","recordAssembly_residual_zero","packedColorPlane_recordAssembly_zero"]},"lean/diagnostics/BFSSFixed52ColorSparseExtensionAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSparseExtension","diagnostics.BFSSFixed52ColorSectorTransportAudit"],"roots":["sparse_toy_exact_records","sparse_toy_zero_controls","sparse_toy_global_residual","sparse_toy_reordered_packed_zero"]},"lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorExecutableEmitter.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSparseExtension","Mathlib.Data.Finset.Sort"],"roots":["encodeColorBitsExec_bit","encodeColorBitsExec_eq","plane01Layout_image","plane01Mask_bit","plane01Mask_active","plane01Mask_qbit","plane01Mask_predecessor","plane01Mask_injective","plane01Twist_one","emitPlane01Records_eq","emitPlane01Records_residual_zero"]},"lean/diagnostics/BFSSFixed52ColorExecutableEmitterAudit.lean":{"imports":["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorExecutableEmitter"],"roots":["emitter_empty_control","emitter_two_control","emitter_maximal_exact_records","emitter_maximal_count","emitter_two_global_zero"]}}
+          for p,h in pins.items():
+              assert subprocess.check_output(["git","hash-object","--no-filters",p],text=True).strip()==h,p
+          for p,v in expected.items():
+              s=Path(p).read_text()
+              assert re.findall(r"(?m)^import (\S+)$",s)==v["imports"],p
+              assert re.findall(r"(?m)^#print axioms (\S+)$",s)==v["roots"],p
+              assert "set_option autoImplicit false" in s and "set_option warningAsError true" in s
+              assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide|maxHeartbeats)\b",s),p
+          assert Path("lean/lean-toolchain").read_text().strip()=="leanprover/lean4:v4.34.1"
+          packages=json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"]=="mathlib")=="d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$E/environment-sha256.txt"
+            echo BFSS_FIXED52_AT_EXACT_PREFLIGHT_PASS
+          } 2>&1 | tee "$E/preflight.log"
+      - name: Reproduce standalone computational audit
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          node research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_templates.mjs > "$E/color-templates.json"
+          python3 - "$E/color-templates.json" <<'PY'
+          import sys,json
+          d=json.load(open(sys.argv[1]))
+          assert d["seedBlob"]=="ea83d318f36e1a2f169169dffc7b5a6efcebda46"
+          assert d["sharedTemplates"]==171 and d["templateChecks"]==8361 and d["templateResidualFailures"]==0
+          assert all(p["nonzeroResiduals"]==0 and p["negativeControlNorm2"]==4 and p["sectorChecks"]==39856 for p in d["planes"])
+          assert d["templatePerturbationDetected"] is True
+          print("BFSS_FIXED52_AN_COMPUTATIONAL_TEMPLATE_REPLAY_PASS")
+          PY
+      - name: Reproduce independent sparse reconstruction and signed exchange audit
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          python3 research/computational/python-first-20261124/bfss-physical-implication/local-exact/audit_fixed52_color_reuse.py > "$E/color-reuse.json"
+          python3 - "$E/color-reuse.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d["status"]=="SURVIVED_FINITE_TESTS"
+          assert d["plane_01"]=={"sectors":2392,"coordinates":39856,"templates":171,"nonzero_records":19136,"zero_slots":20720}
+          assert d["exchange_fixed"]==48 and d["exchange_pairs"]==9544
+          assert d["unsigned_mismatches"]==7600 and d["triplet_tests"]==64
+          assert d["missing_record_detected"] is True
+          assert d["destinations_all_zero"]=={"01":19904,"02":19904,"12":19904}
+          print("BFSS_FIXED52_AS_REUSE_COMPUTATIONAL_AUDIT_PASS")
+          PY
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$E/cache.log"
+          lake env lean --version | tee "$E/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$E/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$E/mathlib-pins.log"
+      - name: Build frozen packed color and byte evaluator donors
+        shell: bash
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 3000s lake build OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ByteParity OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSMSYPackedColor OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52SeedRecords 2>&1 | tee "$E/dependencies.log"
+          grep -F 'Build completed successfully' "$E/dependencies.log"
+      - name: Compile exact AN AP AQ AR AS donors and executable emitter
+        shell: bash
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          source "$HOME/.elan/env"
+          cd lean
+          for pair in native:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorResidual.lean paired:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorPairedSign.lean sector:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSectorTransport.lean canonical:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorCanonicalSector.lean aqAudit:diagnostics/BFSSFixed52ColorSectorTransportAudit.lean arAudit:diagnostics/BFSSFixed52ColorCanonicalSectorAudit.lean extension:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorSparseExtension.lean asAudit:diagnostics/BFSSFixed52ColorSparseExtensionAudit.lean emitter:OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ColorExecutableEmitter.lean audit:diagnostics/BFSSFixed52ColorExecutableEmitterAudit.lean; do
+            label="${pair%%:*}"
+            p="${pair#*:}"
+            out=".lake/build/lib/lean/${p%.lean}.olean"
+            test ! -e "$out"
+            mkdir -p "$(dirname "$out")"
+            /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M exit=%x' -o "$E/$label-time.txt" \
+              timeout --kill-after=10s 150s stdbuf -oL -eL lake env lean -R . \
+              -DElab.async=false -DautoImplicit=false -DwarningAsError=true \
+              -o "$out" "$p" 2>&1 | tee "$E/$label.log"
+            test -s "$out"
+            sha256sum "$out" >> "$E/compiled-sha256.txt"
+            echo "$label exit=0" >> "$E/compile-status.txt"
+            cat "$E/$label-time.txt"
+          done
+      - name: Kernel replay and qualify executable emitter
+        shell: bash
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/bfss-fixed52-at-executable-emitter"
+          source "$HOME/.elan/env"
+          cd lean
+          for module in OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorPairedSign OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector diagnostics.BFSSFixed52ColorSectorTransportAudit diagnostics.BFSSFixed52ColorCanonicalSectorAudit OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSparseExtension diagnostics.BFSSFixed52ColorSparseExtensionAudit OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorExecutableEmitter diagnostics.BFSSFixed52ColorExecutableEmitterAudit; do
+            timeout --kill-after=10s 150s lake env leanchecker -v "$module" 2>&1 | tee "$E/replay-$module.log"
+            echo "$module exit=0" >> "$E/replay-status.txt"
+          done
+          sha256sum -c "$E/compiled-sha256.txt"
+          cd ..
+          git diff --exit-code HEAD -- lean
+          python3 - <<'PY' | tee "$E/qualification.log"
+          import os,re
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"bfss-fixed52-at-executable-emitter"
+          expected={"native.log":["FCP.BFSSFixed52.packedAction_eq_arithmeticMajorana","FCP.BFSSFixed52.packedColorPlane_integer_at","FCP.BFSSFixed52.colorPairByte_eq","FCP.BFSSFixed52.colorByteResidual_eq","FCP.BFSSFixed52.templateResidual_scale"],"paired.log":["FCP.BFSSFixed52.color_pair_byte_paired","FCP.BFSSFixed52.colorByteResidual_eq_paired","FCP.BFSSFixed52.packedColorPlane_paired_at"],"sector.log":["FCP.BFSSFixed52.sectorTwist_square","FCP.BFSSFixed52.sectorTwist_flip","FCP.BFSSFixed52.sectorTwist_pair","FCP.BFSSFixed52.colorPairedResidual_sector","FCP.BFSSFixed52.packedColorPlane_sector_at","FCP.BFSSFixed52.packedColorPlane_sector_zero_of_template"],"canonical.log":["FCP.BFSSFixed52.encodeColorBits_bit","FCP.BFSSFixed52.colorMask_ext","FCP.BFSSFixed52.colorMode_decompose","FCP.BFSSFixed52.mem_colorActiveSites","FCP.BFSSFixed52.canonicalSite_mem","FCP.BFSSFixed52.canonicalSite_image","FCP.BFSSFixed52.canonicalSite_strictMono","FCP.BFSSFixed52.canonicalSite_index","FCP.BFSSFixed52.canonicalIndex_site","FCP.BFSSFixed52.canonicalSectorMask_bit","FCP.BFSSFixed52.canonicalBit_other","FCP.BFSSFixed52.canonicalSector_active","FCP.BFSSFixed52.canonicalSector_qbit","FCP.BFSSFixed52.canonicalSector_predecessor","FCP.BFSSFixed52.canonicalSector_spectator","FCP.BFSSFixed52.canonicalSector_recover","FCP.BFSSFixed52.canonicalSector_injective","FCP.BFSSFixed52.colorSector_universal"],"aqAudit.log":["FCP.BFSSFixed52Independent.sector_adjacent_control","FCP.BFSSFixed52Independent.sector_nonadjacent_control","FCP.BFSSFixed52Independent.sector_empty_control","FCP.BFSSFixed52Independent.sector_scaled_template_control"],"arAudit.log":["FCP.BFSSFixed52Independent.canonical_sector_width_bound","FCP.BFSSFixed52Independent.canonical_sector_width_controls","FCP.BFSSFixed52Independent.canonical_sector_contains_original","FCP.BFSSFixed52Independent.canonical_sector_global_criterion"],"extension.log":["FCP.BFSSFixed52.colorPredecessor_involutive","FCP.BFSSFixed52.colorPredecessor_active","FCP.BFSSFixed52.sector_predecessor_outside","FCP.BFSSFixed52.recordSum_filter_nonzero_color","FCP.BFSSFixed52.sectorExtension_sum","FCP.BFSSFixed52.sectorExtension_on","FCP.BFSSFixed52.sectorExtension_off","FCP.BFSSFixed52.sectorExtension_residual_zero","FCP.BFSSFixed52.colorPairedResidual_add","FCP.BFSSFixed52.colorPairedResidual_zero","FCP.BFSSFixed52.recordSum_append_color","FCP.BFSSFixed52.recordSum_perm_color","FCP.BFSSFixed52.recordAssembly_residual_zero","FCP.BFSSFixed52.packedColorPlane_recordAssembly_zero"],"asAudit.log":["FCP.BFSSFixed52Independent.sparse_toy_exact_records","FCP.BFSSFixed52Independent.sparse_toy_zero_controls","FCP.BFSSFixed52Independent.sparse_toy_global_residual","FCP.BFSSFixed52Independent.sparse_toy_reordered_packed_zero"],"emitter.log":["FCP.BFSSFixed52.encodeColorBitsExec_bit","FCP.BFSSFixed52.encodeColorBitsExec_eq","FCP.BFSSFixed52.plane01Layout_image","FCP.BFSSFixed52.plane01Mask_bit","FCP.BFSSFixed52.plane01Mask_active","FCP.BFSSFixed52.plane01Mask_qbit","FCP.BFSSFixed52.plane01Mask_predecessor","FCP.BFSSFixed52.plane01Mask_injective","FCP.BFSSFixed52.plane01Twist_one","FCP.BFSSFixed52.emitPlane01Records_eq","FCP.BFSSFixed52.emitPlane01Records_residual_zero"],"audit.log":["FCP.BFSSFixed52Independent.emitter_empty_control","FCP.BFSSFixed52Independent.emitter_two_control","FCP.BFSSFixed52Independent.emitter_maximal_exact_records","FCP.BFSSFixed52Independent.emitter_maximal_count","FCP.BFSSFixed52Independent.emitter_two_global_zero"]}
+          for fn,names in expected.items():
+              s=(e/fn).read_text()
+              assert not any(b in s for b in ("error:","error(lean.","sorryAx","unsolved goals","unknown identifier")),fn
+              reports=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert [n for n,_ in reports]==names,(fn,reports,names)
+              for n,ax in reports:
+                  assert {a.strip() for a in ax.split(",") if a.strip()}<={"propext","Classical.choice","Quot.sound"},(n,ax)
+          assert (e/"compile-status.txt").read_text().splitlines()==["native exit=0","paired exit=0","sector exit=0","canonical exit=0","aqAudit exit=0","arAudit exit=0","extension exit=0","asAudit exit=0","emitter exit=0","audit exit=0"]
+          assert (e/"replay-status.txt").read_text().splitlines()==[m+" exit=0" for m in ["OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorResidual","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorPairedSign","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSectorTransport","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorCanonicalSector","diagnostics.BFSSFixed52ColorSectorTransportAudit","diagnostics.BFSSFixed52ColorCanonicalSectorAudit","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorSparseExtension","diagnostics.BFSSFixed52ColorSparseExtensionAudit","OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorExecutableEmitter","diagnostics.BFSSFixed52ColorExecutableEmitterAudit"]]
+          for p in ("native","paired","sector","canonical","aqAudit","arAudit","extension","asAudit","emitter","audit"):
+              assert re.fullmatch(r"wall_seconds=[0-9.]+ max_rss_kib=\d+ exit=0",(e/f"{p}-time.txt").read_text().strip())
+          print("BFSS_FIXED52_AT_EXECUTABLE_EMITTER_STRICT_GREEN")
+          PY
+      - name: Preserve exact executable emitter evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-at-executable-emitter-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bfss-fixed52-at-executable-emitter/
+          if-no-files-found: warn
+          retention-days: 30
