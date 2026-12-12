@@ -297,20 +297,27 @@ theorem canonicalSector_spectator (a b : Fin 3) (m : Occupation)
       have hav : a.val = 0 := congrArg (fun x : Fin 3 => x.val) ha
       change b.val = 2
       omega
-    subst a
-    subst b
-    unfold colorSpectatorSign canonicalSpectator
-    rw [ite_eq_left (by rfl), ite_eq_left (by decide)]
-    change colorBitSign ((canonicalSectorMask 0 2 m u).val.testBit
-      (colorModeAt (canonicalSite 0 2 m i) (1 : Fin 3)).val) = _
-    rw [canonicalBit_other 0 2 m u _ 1 (by decide) (by decide)]
+    have hc : (1 : Fin 3) ≠ a := by rw [ha]; decide
+    have hd : (1 : Fin 3) ≠ b := by rw [hb]; decide
+    have hmode : (colorModeAt (canonicalSite a b m i) b).val =
+        (colorModeAt (canonicalSite a b m i) a).val + 2 := by
+      change 3 * (canonicalSite a b m i).val + b.val =
+        3 * (canonicalSite a b m i).val + a.val + 2
+      omega
+    rw [colorSpectatorSign, ite_eq_left hmode, canonicalSpectator, ite_eq_left h]
+    have he : (colorModeAt (canonicalSite a b m i) a).val + 1 =
+        (colorModeAt (canonicalSite a b m i) (1 : Fin 3)).val := by
+      change 3 * (canonicalSite a b m i).val + a.val + 1 =
+        3 * (canonicalSite a b m i).val + 1
+      have hav : a.val = 0 := congrArg (fun x : Fin 3 => x.val) ha
+      omega
+    rw [he, canonicalBit_other a b m u _ 1 hc hd]
   · have hn : (colorModeAt (canonicalSite a b m i) b).val ≠
         (colorModeAt (canonicalSite a b m i) a).val + 2 := by
       change 3 * (canonicalSite a b m i).val + b.val ≠
         3 * (canonicalSite a b m i).val + a.val + 2
       omega
-    simp only [colorSpectatorSign, ite_eq_right hn, canonicalSpectator, ite_eq_right h,
-      colorBitSign, Bool.false_eq_true, ite_false]
+    rw [colorSpectatorSign, ite_eq_right hn, canonicalSpectator, ite_eq_right h]
 
 #print axioms canonicalSector_spectator
 
