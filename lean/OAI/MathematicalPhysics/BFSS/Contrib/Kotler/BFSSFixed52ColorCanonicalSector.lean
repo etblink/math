@@ -21,9 +21,18 @@ theorem encodeColorBits_bit (n : ℕ) (f : Fin n → Bool) (i : Fin n) :
   have h : decodeMask (encodeColorBits n f) =
       Finset.univ.filter (fun j => f j = true) :=
     (maskEquiv n).apply_symm_apply _
-  apply Bool.eq_iff_iff.mpr
-  rw [← mem_decodeMask, h, Finset.mem_filter]
-  simp
+  cases hb : f i with
+  | false =>
+    cases hm : (encodeColorBits n f).val.testBit i.val with
+    | false => rfl
+    | true =>
+      have hi : i ∈ decodeMask (encodeColorBits n f) := (mem_decodeMask _ _).mpr hm
+      rw [h, Finset.mem_filter] at hi
+      simp [hb] at hi
+  | true =>
+    exact (mem_decodeMask _ _).mp (by
+      rw [h, Finset.mem_filter]
+      exact ⟨Finset.mem_univ i, hb⟩)
 
 #print axioms encodeColorBits_bit
 
@@ -127,8 +136,8 @@ theorem canonicalIndex_site (a b : Fin 3) (m : Occupation)
   change ((colorActiveSites a b m).orderIsoOfFin rfl).symm ⟨canonicalSite a b m i, h⟩ = i
   have he : (⟨canonicalSite a b m i, h⟩ : ↥(colorActiveSites a b m)) =
       ((colorActiveSites a b m).orderIsoOfFin rfl) i := Subtype.ext rfl
-  rw [he]
-  exact ((colorActiveSites a b m).orderIsoOfFin rfl).symm_apply_apply i
+  exact (congrArg ((colorActiveSites a b m).orderIsoOfFin rfl).symm he).trans
+    (((colorActiveSites a b m).orderIsoOfFin rfl).symm_apply_apply i)
 
 #print axioms canonicalIndex_site
 
@@ -216,7 +225,7 @@ private theorem canonicalBit_offsite (a b : Fin 3) (m : Occupation)
     (u : Fin (2 ^ (colorActiveSites a b m).card))
     (i : Fin (colorActiveSites a b m).card) (j : Fin 8) (c : Fin 3)
     (hj : canonicalSite a b m i ≠ j) :
-    (canonicalSectorMask a b m (xorMask u i)).val.testBit (colorModeAt j c).val =
+    (canonicalSectorMask a b m (xorMask (n := (colorActiveSites a b m).card) u i)).val.testBit (colorModeAt j c).val =
       (canonicalSectorMask a b m u).val.testBit (colorModeAt j c).val := by
   rw [canonicalSectorMask_bit, canonicalSectorMask_bit]
   by_cases h : j ∈ colorActiveSites a b m
@@ -225,7 +234,7 @@ private theorem canonicalBit_offsite (a b : Fin 3) (m : Occupation)
       apply hj
       exact (congrArg (canonicalSite a b m) (Fin.ext he)).trans
         (canonicalSite_index a b m j h)
-    have hbit : (xorMask u i).val.testBit (canonicalIndex a b m j h).val =
+    have hbit : (xorMask (n := (colorActiveSites a b m).card) u i).val.testBit (canonicalIndex a b m j h).val =
         u.val.testBit (canonicalIndex a b m j h).val := by
       simp [xorMask_bit, hi]
     simp only [canonicalSectorBit, dite_eq_left h, hbit]
@@ -236,7 +245,7 @@ theorem canonicalSector_predecessor (a b : Fin 3) (m : Occupation) (hne : a ≠ 
     (i : Fin (colorActiveSites a b m).card) :
     colorPairPredecessor (canonicalSectorMask a b m u)
       (colorModeAt (canonicalSite a b m i) a) (colorModeAt (canonicalSite a b m i) b) =
-        canonicalSectorMask a b m (xorMask u i) := by
+        canonicalSectorMask a b m (xorMask (n := (colorActiveSites a b m).card) u i) := by
   apply colorMask_ext
   intro t
   have ht : colorModeAt (colorModeSite t) (colorModeColor t) = t := colorMode_decompose t
@@ -249,16 +258,16 @@ theorem canonicalSector_predecessor (a b : Fin 3) (m : Occupation) (hne : a ≠ 
     have hm := canonicalSite_mem a b m i
     by_cases ha : c = a
     · subst c
-      rw [canonicalBit_a a b m u _ hm, canonicalBit_a a b m (xorMask u i) _ hm,
+      rw [canonicalBit_a a b m u _ hm, canonicalBit_a a b m (xorMask (n := (colorActiveSites a b m).card) u i) _ hm,
         canonicalIndex_site, xorMask_bit]
       simp [Ne.symm hne]
     · by_cases hb : c = b
       · subst c
-        rw [canonicalSector_qbit a b m hne u i, canonicalSector_qbit a b m hne (xorMask u i) i,
+        rw [canonicalSector_qbit a b m hne u i, canonicalSector_qbit a b m hne (xorMask (n := (colorActiveSites a b m).card) u i) i,
           xorMask_bit]
         simp [hne]
       · rw [canonicalBit_other a b m u _ c ha hb,
-          canonicalBit_other a b m (xorMask u i) _ c ha hb]
+          canonicalBit_other a b m (xorMask (n := (colorActiveSites a b m).card) u i) _ c ha hb]
         simp [Ne.symm ha, Ne.symm hb]
   · rw [canonicalBit_offsite a b m u i j c hj]
     simp [hj]
@@ -300,8 +309,8 @@ theorem canonicalSector_spectator (a b : Fin 3) (m : Occupation)
       change 3 * (canonicalSite a b m i).val + b.val ≠
         3 * (canonicalSite a b m i).val + a.val + 2
       omega
-    rw [colorSpectatorSign, ite_eq_right hn, canonicalSpectator, ite_eq_right h]
-    rfl
+    simp only [colorSpectatorSign, ite_eq_right hn, canonicalSpectator, ite_eq_right h,
+      colorBitSign, Bool.false_eq_true, ite_false]
 
 #print axioms canonicalSector_spectator
 
