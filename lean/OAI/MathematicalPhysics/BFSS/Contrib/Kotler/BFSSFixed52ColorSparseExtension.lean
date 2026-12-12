@@ -96,8 +96,16 @@ theorem recordSum_filter_nonzero_color (m : ℕ) (rs : List (ℕ × ℤ)) :
   | nil => rfl
   | cons r rs ih =>
     by_cases h : r.2 = 0
-    · simp [List.filter_cons, h, recordSum_cons_color, ih]
-    · simp [List.filter_cons, h, recordSum_cons_color, ih]
+    · have hf : (r :: rs).filter (fun t => decide (t.2 ≠ 0)) =
+          rs.filter (fun t => decide (t.2 ≠ 0)) :=
+        List.filter_cons_of_neg (p := fun t : ℕ × ℤ => decide (t.2 ≠ 0)) (by simp [h])
+      rw [hf, ih]
+      symm
+      simp only [recordSum_cons_color, h, ite_self, zero_add]
+    · have hf : (r :: rs).filter (fun t => decide (t.2 ≠ 0)) =
+          r :: rs.filter (fun t => decide (t.2 ≠ 0)) :=
+        List.filter_cons_of_pos (p := fun t : ℕ × ℤ => decide (t.2 ≠ 0)) (by simp [h])
+      simp only [hf, recordSum_cons_color, ih]
 
 #print axioms recordSum_filter_nonzero_color
 
@@ -116,7 +124,12 @@ theorem sectorExtension_sum {k : ℕ} {a b : Fin 3}
   apply Finset.sum_congr rfl
   intro u _
   change (if m.val = (S.embedMask u).val then _ else _) = _
-  rw [Fin.val_inj]
+  by_cases h : m = S.embedMask u
+  · have hv : m.val = (S.embedMask u).val :=
+      congrArg (fun t : Occupation => t.val) h
+    rw [ite_eq_left hv, ite_eq_left h]
+  · have hv : m.val ≠ (S.embedMask u).val := fun he => h (Fin.ext he)
+    rw [ite_eq_right hv, ite_eq_right h]
 
 #print axioms sectorExtension_sum
 
