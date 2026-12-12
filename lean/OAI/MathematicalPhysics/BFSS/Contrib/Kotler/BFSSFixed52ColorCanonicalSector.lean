@@ -318,6 +318,7 @@ theorem canonicalSector_spectator (a b : Fin 3) (m : Occupation)
         3 * (canonicalSite a b m i).val + a.val + 2
       omega
     rw [colorSpectatorSign, ite_eq_right hn, canonicalSpectator, ite_eq_right h]
+    rfl
 
 #print axioms canonicalSector_spectator
 
@@ -338,7 +339,7 @@ def canonicalCoordinate (a b : Fin 3) (m : Occupation) :
     Fin (2 ^ (colorActiveSites a b m).card) :=
   encodeColorBits _ (fun i => m.val.testBit (colorModeAt (canonicalSite a b m i) b).val)
 
-private theorem bool_not_eq_of_ne (x y : Bool) (h : x ≠ y) : !y = x := by
+private theorem bool_not_eq_of_ne (x y : Bool) (h : x ≠ y) : Bool.not y = x := by
   cases x <;> cases y <;> simp_all
 
 theorem canonicalSector_recover (a b : Fin 3) (m : Occupation) (hne : a ≠ b) :
