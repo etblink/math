@@ -177,9 +177,10 @@ theorem colorPairedResidual_add (f g : Occupation → ℤ) (a b : Fin 3) (m : Oc
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro j _
-  split
-  · rw [ite_eq_left (by assumption), ite_eq_left (by assumption), add_zero]
-  · rw [ite_eq_right (by assumption), ite_eq_right (by assumption), mul_add]
+  by_cases h : m.val.testBit (colorModeAt j a).val =
+      m.val.testBit (colorModeAt j b).val
+  · simp [h]
+  · simp [h, mul_add]
 
 #print axioms colorPairedResidual_add
 
@@ -215,8 +216,8 @@ theorem recordAssembly_residual_zero (a b : Fin 3) (rs : List (List (ℕ × ℤ)
         (fun t : Occupation => recordSum t.val r + recordSum t.val rs.flatten) := by
       funext t
       exact recordSum_append_color t.val r rs.flatten
-    rw [he, colorPairedResidual_add, h r (List.mem_cons_self) m,
-      ih (fun s hs => h s (List.mem_cons_of_mem _ hs)), zero_add]
+    rw [he, colorPairedResidual_add, h r (List.mem_cons.mpr (Or.inl rfl)) m,
+      ih (fun s hs => h s (List.mem_cons.mpr (Or.inr hs))), zero_add]
 
 #print axioms recordAssembly_residual_zero
 
