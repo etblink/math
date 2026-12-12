@@ -1,4 +1,30 @@
-# Unified research knowledge network — bounded QIT/SCC pilot
+# Unified research knowledge network
+
+## V6 — current research and reuse
+
+December 11, 2026 Pacific. [Reuse review](QUALIFIED_REUSE_REVIEW_2026_12_11.md) · [Current records](network-current.json) · [Roadmap](../../../BFSS_ACTIVE_ROADMAP.md)
+
+Run these commands from the repository root with Node.js. The graph reads Git objects at the two pinned revisions. Both commits and the referenced files must be available to Git. The evidence search reads the current Markdown tree, including records outside the curated graph.
+
+```sh
+node research/maintenance/rska-pilot/network.mjs check
+node research/maintenance/rska-pilot/network.mjs frontier
+node research/maintenance/rska-pilot/network.mjs lookup FIXED52-AR
+node research/maintenance/rska-pilot/network.mjs lookup canonical_sector_global_criterion
+node research/maintenance/rska-pilot/network.mjs reuse HOPF-ART-L0B3B
+node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-AN
+node research/maintenance/rska-pilot/network.mjs route PE-EXIST fixed52-range-duality-dec11
+node research/maintenance/rska-pilot/network.mjs evidence original_source_zyz_exists
+node research/maintenance/rska-pilot/network.mjs census 46835695659
+```
+
+Use `census` for counts, `census RUN_ID` for all documents citing a run, and `census all` for the full join at the [reviewed revision](../ci-run-index/README.md). This snapshot precedes the AR R2 receipt. The command needs the original research and contribution Markdown objects and the six metadata shards at that revision.
+
+Use `report` for current counts, the work queue and the historical tests identified by `validation_baseline`. Use `frontier` for detailed obligations and `history` for the original saved-suite calculation. `lookup` returns all matching keys, including run IDs and aliases. Check the returned receipt and the exact tested revision before reusing a statement. Selected root names include generated declarations. A generated theorem may need its original assembly and replay. `evidence` returns the first literal, case-insensitive hit per Markdown file under research and contributions, with a null line for a filename-only match. It assigns no status.
+
+The V6 supplement binds to the AR receipt commit. The previous graph and its tests retain their own baseline. A checkout with the verified objects passed both sets of checks, including all previous lookup associations. The older work queues and validation limits below describe their respective snapshots. Use the dated route ID for a particular construction. `applicable_to` and `limits` carry no implication of proof.
+
+## V1 — bounded QIT/SCC pilot
 
 December 5, 2026. Read-only extension of the adopted RSKA, using immutable Atlas V7, physical-existence supplement, overlay and refinement, plus the exact D1/D2/R6 history and scoped navigation obligations. No source relocation, status propagation, Lean gates or mathematical claims. Current baseline e3d50baefca771df87814f50bd4f461a37b740ff.
 

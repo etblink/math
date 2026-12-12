@@ -1,5 +1,13 @@
 # CI run metadata and evidence discovery index
 
+## December 11, 2026 update
+
+The [reuse review](../rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md) connects 2,091 run IDs to 2,251 research and contribution documents. The [supplement](REFERENCED_RUNS_2026_12_11.json) records 404 additional provider lookups, including 59 from Foundational-Convergence-Program and the AR R2 run whose receipt postdates the scanned tree. It leaves the six November shards intact.
+
+From a Git checkout containing the [reviewed tree](https://github.com/etblink/math/tree/723d93bca121e34b5445182e6b65ee26e3de9afd), run `node research/maintenance/rska-pilot/network.mjs census` for totals. Append a run number for its provider, tested commit and citing paths, or `all` for the entire join. Use `lookup FIXED52-AR` for the later receipt. Provider metadata alone cannot establish scientific qualification.
+
+## November 28 snapshot
+
 Snapshot: November 28, 2026, pre-consolidation latest run 46123329003. All 24 provider pages, 2,319 unique run IDs, 919 distinct historical workflow IDs. All listed status fields completed; 1,546 successes, 732 failures, 41 cancellations. The earlier status-filter endpoint was inconsistent; this index records unfiltered pagination, not an assertion about unlisted runs. Includes latest metadata per run, not every attempt log.
 
 Six [JSON shards](./) contain the provider metadata. Each row records run ID, workflow ID, name, status, conclusion, tested commit, branch, attempt, event and provider timestamps. Run URLs are https://github.com/etblink/math/actions/runs/<id>. Seven runs have more than one attempt. A provider success does **not** qualify a mathematical theorem; it can be an archive or administrative check.

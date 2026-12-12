@@ -6,7 +6,7 @@
 
 Does an explicitly constructed normalizable trial have positive squared overlap with the zero-energy subspace of the original paired SU(2) Hamiltonian? At positive regulator `epsilon = 1/4` (weight squared `r² + 1/16`), an audited computer-assisted argument yields a conditional lower bound of approximately `0.0044495397` for the normalized trial's squared kernel projection. The integrated native existence theorem and independent executable arithmetic certification remain open. [Analytical audit](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FINAL_ANALYTICAL_AUDIT.md)
 
-The original closed charge square, actual compact reduction, smooth graph approximants and four rotation-factor derivatives (G18HBD62 R6) are strictly qualified within their stated scopes. Next: differentiate the moving smooth columns, transport to the four-plane generator, bind scalar compression and individual Hardy estimates, and join the literal weighted fixed52 trial to the range-duality endpoint. [Active roadmap](BFSS_ACTIVE_ROADMAP.md) · [Current route](research/maintenance/rska-pilot/NETWORK_V3_ACTIVE_ROUTE_REVIEW_2026_12_05.md)
+The original closed charge square, individual regulated Hardy estimates and conditional weighted kernel bound are qualified. The normalized 52-term trial is spatially Haar-fixed. FIXED52-AR R2 covers every color occupation with an ordered sector. The next step is to prove the exact relation between the frozen seed and the zero-residual templates, then finish gauge equivariance, weighted domain membership and the literal energy bound. [Active roadmap](BFSS_ACTIVE_ROADMAP.md) · [Qualified research reuse review](research/maintenance/rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md)
 
 ## Research tracks
 
@@ -23,19 +23,20 @@ The Hopf track includes all four classical fibrations (real, complex, quaternion
 
 ## Search the research as a network
 
-The Relational Scientific Knowledge Architecture (RSKA) unifies the existing atlas, supplements and scoped overlays. V4 contains 301 records, 541 editorial prerequisite connections, 38 additional typed relations and 2,770 lookup keys. These are partial navigation records, not counts of newly proven theorems. Search exact declarations, donors, historical failures, scoped prerequisites and current obligations before creating new infrastructure.
+The Relational Scientific Knowledge Architecture (RSKA) connects results, evidence, failed attempts and outstanding obligations. V6 indexes 401 records with 4,862 lookup keys. Use `reuse` for dependents, `negative` for past failures and `evidence` for literal matches in the wider research and contributions archive.
 
-From a Git checkout with Node.js:
+Run these from a Git checkout with Node.js.
 
 ```sh
 node research/maintenance/rska-pilot/network.mjs frontier
-node research/maintenance/rska-pilot/network.mjs reuse PE-G18B
-node research/maintenance/rska-pilot/network.mjs lookup "exotic Hopf"
-node research/maintenance/rska-pilot/network.mjs route PE-EXIST fixed52-range-duality-dec05
+node research/maintenance/rska-pilot/network.mjs reuse HOPF-ART-L0B3B
+node research/maintenance/rska-pilot/network.mjs lookup canonical_sector_global_criterion
+node research/maintenance/rska-pilot/network.mjs evidence "original_source_zyz_exists"
+node research/maintenance/rska-pilot/network.mjs route PE-EXIST fixed52-range-duality-dec11
 node research/maintenance/rska-pilot/network.mjs check
 ```
 
-Queries use a pinned historical snapshot, report current drift and distinguish prerequisites from non-entailing links. Isolated engine checks pass; real checkout validation remains outstanding. [Network guide](research/maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md) · [Owner-aligned architecture](research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md)
+The graph uses pinned Git snapshots. The evidence search reads current Markdown files. The Node checks passed in a partial Git workspace with the pinned objects present. [Network guide](research/maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md) · [Owner-aligned architecture](research/maintenance/knowledge-atlas/RESEARCH_KNOWLEDGE_NETWORK_INTENT_2026_12_05.md)
 
 ## Start here
 

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
@@ -75,29 +75,221 @@ function suite(v,s,o,f,c){
  const negative_controls=mutations.map(([name,mut])=>{let x=JSON.parse(JSON.stringify(c));mut(x);try{network(v,s,o,f,x)}catch(e){return {name,rejected:true,reason:e.message}}throw Error("accepted mutation "+name)});
  return {schema:"rska-network-pilot-report-v4",baseline:c.baseline,counts:g.stats,tests:tests.map(([name,pass])=>({name,pass})),witness_incidence:incidence,ablation,negative_controls,limits:["Finite curated separation tasks only; not global semantic injectivity or minimality, no quantum computation.","Inherited and v1/v2/v3 rows read without editing; legacy lookup keys retained; full historical source and artifact custody not re-audited.","Pure engine and checks executed against connector-fetched JSON and recorded blob identities. Native Node checkout wrapper not independently executed. No CI or Lean."]};
 }
-const here=dirname(fileURLToPath(import.meta.url)),base=resolve(here,"../../..");
-const read=p=>JSON.parse(readFileSync(resolve(base,p),"utf8"));
-const cfg=read("research/maintenance/rska-pilot/network-extension.json");
-const digest=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
-const snapshot=new Map(),drift=[];
-if(!/^[0-9a-f]{40}$/.test(cfg.baseline))throw Error("invalid baseline");
-for(const [p,pin] of Object.entries(cfg.pins)){
- if(p.startsWith("/")||p.split("/").includes("..")||!(/^[0-9a-f]{40}$/.test(pin)))throw Error("invalid pin "+p);
- const bytes=execFileSync("git",["show",cfg.baseline+":"+p],{cwd:base,maxBuffer:16*1024*1024});
- if(digest(bytes)!==pin)throw Error("snapshot pin drift "+p);
- snapshot.set(p,bytes);
- let current=null;try{current=digest(readFileSync(resolve(base,p)))}catch(e){if(e.code!=="ENOENT")throw e}
- if(current!==pin)drift.push({path:p,expected:pin,current,mutable:(cfg.mutable_paths||[]).includes(p)});
+const here = dirname(fileURLToPath(import.meta.url));
+const base = resolve(here, "../../..");
+const read = name => JSON.parse(readFileSync(resolve(here, name), "utf8"));
+const legacy = read("network-extension.json");
+const current = read("network-current.json");
+const [cmd = "report", arg, alt] = process.argv.slice(2);
+const drift = [];
+
+function digest(bytes) {
+  return createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
 }
-const [cmd,arg,alt]=process.argv.slice(2);
-const meta={baseline:cfg.baseline,view:"pinned historical snapshot",working_tree_drift:drift};
-if(cmd==="drift"){console.log(JSON.stringify(meta,null,2));}
-else{
- if(drift.some(x=>!x.mutable))throw Error("current immutable pin drift; inspect drift and rebind explicitly");
- const data=cfg.inputs.map(p=>JSON.parse(snapshot.get(p).toString("utf8"))),g=network(...data,cfg),r=suite(...data,cfg);
- const saved=read("research/maintenance/rska-pilot/network-results.json");
- if(cmd==="check"){const {practical_queries,preserved_v1,preserved_v2,preserved_v3,route_review,...core}=saved;if(JSON.stringify(core)!==JSON.stringify(r))throw Error("core report drift");console.log(JSON.stringify({...meta,result:"PASS: unified snapshot, pinned files, finite witness tests, negative controls"},null,2));}
- else{let result;
- if(cmd==="lookup")result=g.lookup(arg);else if(cmd==="search")result=g.search(arg);else if(cmd==="reuse")result=g.reuse(arg);else if(cmd==="route")result=g.route(arg,alt);else if(cmd==="negative")result=g.negative(arg);else if(cmd==="show")result=g.show(arg);else if(cmd==="frontier")result=g.frontier();else if(!cmd||cmd==="report")result=r;else throw Error("usage: network.mjs [check|drift|report|frontier|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID]");
- console.log(JSON.stringify({...meta,result},null,2));}
+
+// Read the exact Git objects in a single batch per snapshot. A checked-out
+// edited file can signal drift, but cannot supply historical proof evidence.
+function snapshot(cfg, compareCheckout = true) {
+  if (!/^[0-9a-f]{40}$/.test(cfg.baseline)) throw Error("invalid baseline");
+  const paths = Object.keys(cfg.pins);
+  for (const path of paths) {
+    if (path.startsWith("/") || path.split("/").includes("..") || /[\r\n]/.test(path)
+        || !/^[0-9a-f]{40}$/.test(cfg.pins[path])) throw Error("invalid pin " + path);
+  }
+  const input = paths.map(p => cfg.baseline + ":" + p + "\n").join("");
+  const batch = execFileSync("git", ["cat-file", "--batch"], {cwd: base, input, maxBuffer: 64 * 1024 * 1024});
+  let offset = 0;
+  const files = new Map();
+  for (const path of paths) {
+    const end = batch.indexOf(10, offset);
+    const header = batch.toString("utf8", offset, end).match(/^([0-9a-f]{40}) blob (\d+)$/);
+    const expected = cfg.pins[path];
+    if (!header || header[1] !== expected) throw Error("missing or changed snapshot object " + path);
+    offset = end + 1;
+    const bytes = batch.subarray(offset, offset + Number(header[2]));
+    offset += bytes.length;
+    if (batch[offset++] !== 10 || digest(bytes) !== expected) throw Error("snapshot pin drift " + path);
+    files.set(path, bytes);
+    if (!compareCheckout) continue;
+    let actual = null;
+    try {
+      actual = digest(readFileSync(resolve(base, path)));
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    if (actual !== expected) {
+      drift.push({path, expected, current: actual, mutable: (cfg.mutable_paths || []).includes(path)});
+    }
+  }
+  return files;
 }
+
+// Join original filename and body references to provider metadata. The
+// immutable census is independent of subsequent edits to the working tree.
+function census(query) {
+  const supplement = read("../ci-run-index/REFERENCED_RUNS_2026_12_11.json");
+  const baseline = supplement.baseline;
+  if (!/^[0-9a-f]{40}$/.test(baseline)) throw Error("invalid census baseline");
+  const listing = execFileSync("git",
+    ["ls-tree", "-rz", baseline, "--", "research", "contributions"],
+    {cwd: base, encoding: "utf8", maxBuffer: 8 * 1024 * 1024});
+  const pins = {};
+  for (const entry of listing.split("\0")) {
+    if (!entry) continue;
+    const [header, path] = entry.split("\t");
+    if ((path.endsWith(".md") && path !== "research/README.md")
+        || /^research\/maintenance\/ci-run-index\/runs-0[1-6]\.json$/.test(path)) {
+      pins[path] = header.split(" ")[2];
+    }
+  }
+  const providers = new Map(), refs = new Map();
+  function provider(id, repo, conclusion, tested_commit) {
+    id = String(id);
+    if (providers.has(id) || !/^\d+$/.test(id) || !/^[a-f0-9]{40}$/.test(tested_commit)
+        || !["math", "Foundational-Convergence-Program"].includes(repo)
+        || !["success", "failure", "cancelled", null].includes(conclusion)) {
+      throw Error("invalid or duplicate provider record " + id);
+    }
+    providers.set(id, {repo, conclusion, tested_commit});
+  }
+  let documents = 0;
+  for (const [path, bytes] of snapshot({baseline, pins}, false)) {
+    const body = bytes.toString("utf8");
+    if (path.endsWith(".json")) {
+      for (const r of JSON.parse(body).rows) provider(r.id, "math", r.conclusion, r.head_sha);
+      continue;
+    }
+    documents++;
+    const ids = new Set([
+      ...Array.from(path.matchAll(/(?<!\d)([34]\d{10})(?!\d)/g), m => m[1]),
+      ...Array.from(body.matchAll(/(?:actions\/runs\/|#|\b[Rr]un\s+#?)([34]\d{10})\b/g), m => m[1])
+    ]);
+    for (const id of ids) {
+      if (!refs.has(id)) refs.set(id, []);
+      refs.get(id).push(path);
+    }
+  }
+  for (const row of supplement.rows) provider(...row);
+  const conclusions = {};
+  for (const id of refs.keys()) {
+    if (!providers.has(id)) throw Error("no provider metadata for " + id);
+    const key = providers.get(id).conclusion ?? "unresolved";
+    conclusions[key] = (conclusions[key] ?? 0) + 1;
+  }
+  if (providers.size !== 2723 || documents !== 2251 || refs.size !== 2091
+      || conclusions.success !== 1214 || conclusions.failure !== 858
+      || conclusions.cancelled !== 18 || conclusions.unresolved !== 1) {
+    throw Error("census drift");
+  }
+  function detail(id) {
+    if (!refs.has(id)) throw Error("no citation in the reviewed corpus for " + id);
+    const r = providers.get(id);
+    return {id, ...r, url: "https://github.com/etblink/" + r.repo + "/actions/runs/" + id,
+      paths: refs.get(id)};
+  }
+  const summary = {baseline, view: "provider metadata only", documents, runs: refs.size, conclusions};
+  if (!query) return summary;
+  return {...summary, result: query === "all" ? [...refs.keys()].sort().map(detail) : detail(query)};
+}
+
+// Literal discovery across the working tree, including records outside the
+// editorial graph. Return the first matching line per file without assigning status.
+function evidence(term) {
+  if (!term?.trim()) throw Error("supply a literal search term");
+  const needle = term.toLowerCase();
+  const matches = [];
+  function visit(dir) {
+    for (const entry of readdirSync(resolve(base, dir), {withFileTypes: true})) {
+      const path = dir + "/" + entry.name;
+      if (entry.isDirectory()) visit(path);
+      if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+      const lines = readFileSync(resolve(base, path), "utf8").split("\n");
+      const line = lines.findIndex(s => s.toLowerCase().includes(needle));
+      if (line >= 0 || entry.name.toLowerCase().includes(needle)) {
+        matches.push({path, line: line >= 0 ? line + 1 : null});
+      }
+    }
+  }
+  visit("research");
+  visit("contributions");
+  return matches.sort((a, b) => a.path.localeCompare(b.path));
+}
+
+function verifyReceipts(files) {
+  const runs = new Set();
+  for (const r of current.records) {
+    const attempts = r.status === "INTEGRATED_STRICT" ? [r] : [];
+    for (const item of [...attempts, ...(r.red_history || [])]) {
+      const doc = files.get(item.evidence_record)?.toString("utf8");
+      if (!Number.isSafeInteger(item.run_id) || runs.has(item.run_id)
+          || !/^[a-f0-9]{40}$/.test(item.tested_commit) || !doc?.includes(String(item.run_id))) {
+        throw Error("invalid receipt " + r.id);
+      }
+      runs.add(item.run_id);
+    }
+  }
+}
+
+function run() {
+  if (cmd === "census") return census(arg);
+  if (cmd === "evidence") return {view: "working tree, discovery only", result: evidence(arg)};
+  const history = snapshot(legacy);
+  const added = snapshot(current);
+  const meta = {baseline: current.baseline, historical_baseline: legacy.baseline,
+    view: "pinned snapshots", working_tree_drift: drift};
+  if (cmd === "drift") return meta;
+  if (drift.some(x => !x.mutable)) throw Error("immutable pin drift, inspect drift and rebind explicitly");
+  const data = legacy.inputs.map(p => JSON.parse(history.get(p).toString("utf8")));
+  verifyReceipts(added);
+  for (const path of Object.keys(current.pins)) {
+    if (legacy.pins[path] && current.pins[path] !== legacy.pins[path]) throw Error("conflicting pin " + path);
+  }
+  const combined = {
+    ...current, pins: {...legacy.pins, ...current.pins},
+    records: [...legacy.records, ...current.records],
+    relations: [...legacy.relations, ...current.relations],
+    alternatives: [...legacy.alternatives, ...current.alternatives]
+  };
+  const g = network(...data, combined);
+  const queries = {
+    lookup: () => g.lookup(arg), search: () => g.search(arg), reuse: () => g.reuse(arg),
+    route: () => g.route(arg, alt), negative: () => g.negative(arg), show: () => g.show(arg),
+    frontier: () => g.frontier(),
+    report: () => ({
+      ...suite(...data, legacy), schema: "rska-network-pilot-report-v6",
+      baseline: current.baseline, counts: g.stats, frontier: current.frontier,
+      validation_baseline: legacy.baseline,
+      limits: [
+        "Tests, witness incidence, ablation and negative controls describe the historical validation baseline.",
+        "Use check for current associations, route and scope checks. Curated dependencies are editorial.",
+        "Use history for the original report and its validation limits."
+      ]
+    }),
+    history: () => suite(...data, legacy)
+  };
+  if (cmd === "check") {
+    const previous = network(...data, legacy);
+    const report = suite(...data, legacy);
+    const {practical_queries, preserved_v1, preserved_v2, preserved_v3, route_review, ...core} = read("network-results.json");
+    if (JSON.stringify(core) !== JSON.stringify(report)) throw Error("historical report drift");
+    for (const [key, ids] of previous.keys) {
+      for (const id of ids) if (!g.keys.get(key)?.has(id)) throw Error("lost association " + key);
+    }
+    const route = g.closure("PE-EXIST", current.alternatives.find(a => a.id === "fixed52-range-duality-dec11"));
+    for (const id of ["PE-G18HBD68E", "PE-FIXED52-AL", "PE-FIXED52-AO", "PE-FIXED52-AR", "KN-WEIGHTED52"]) {
+      if (!route.includes(id)) throw Error("missing donor or premise " + id);
+    }
+    if (route.includes("HOPF-ART-L0B3B") || route.includes("KN-INDEPENDENT-ARITH")
+        || g.frontier().find(x => x.role === "next gate")?.id !== "KN-COLOR-BIND"
+        || !g.lookup("canonical_sector_global_criterion").some(x => x.record.id === "PE-FIXED52-AR")
+        || !g.negative("PE-FIXED52-AR").red_history.some(x => x.run_id === 48903874362)
+        || !g.reuse("HOPF-ART-L0B3B").related.some(x => x.kind === "applicable_to" && x.to === "KN-COLOR-CORES")) {
+      throw Error("current route, evidence or scope regression");
+    }
+    return {...meta, result: "PASS", counts: g.stats, previous_keys: previous.keys.size,
+      pins: {historical: history.size, current: added.size}, route_records: route.length};
+  }
+  if (!Object.hasOwn(queries, cmd)) throw Error("usage: network.mjs [check|drift|report|history|frontier|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID|evidence TERM|census [RUN|all]]");
+  return {...meta, result: queries[cmd]()};
+}
+console.log(JSON.stringify(run(), null, 2));

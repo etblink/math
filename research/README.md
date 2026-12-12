@@ -2,7 +2,7 @@
 
 This is the entry point for the independent downstream research program. We are seeking truth, not validating a particular framework. Mathematical theorems, finite calculations, conditional arguments and empirical claims have different evidence standards.
 
-**Current state: December 5 scoped analytical and local computational release.** See the [knowledge-network maintenance exit](maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
+**December 11, 2026.** The [qualified research reuse review](maintenance/rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md) and V6 network track FIXED52 through AR R2, including the remaining literal color and weighted-graph premises. See the [knowledge-network maintenance exit](maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
 
 ## Find existing knowledge before starting research
 
@@ -46,7 +46,7 @@ Counts include evidence and code; they are not theorem counts. These are histori
 
 ## High-priority deferred forward research
 
-- [ABC-INTAKE-01 — abc/Vojta announcement and absolute shtuki](hopf-persistence/ABC_INTAKE_01_2026_12_08.md): external announcement, unqualified; revisit at the frozen-seed annihilation and exponential fixedness qualification boundary, or earlier if the actual definition/proofs are released and bounded intake will not disrupt the active gate. Cross-track links to arithmetic geometry, Hopf persistence, IBI and theta correspondence. Not an existence prerequisite.
+- [ABC-INTAKE-01 — abc/Vojta announcement and absolute shtuki](hopf-persistence/ABC_INTAKE_01_2026_12_08.md): external announcement, unqualified; AJ and AK reached the specified revisit boundary. Primary-source review remains due as a separate task. Cross-track links to arithmetic geometry, Hopf persistence, IBI and theta correspondence. Not an existence prerequisite.
 
 ## Supplementary research intake
 

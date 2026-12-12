@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 11 qualified research review
+
+The [reuse audit](rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md) covers the downstream corpus at FIXED52-AR R2. [RSKA V6](rska-pilot/NETWORK_GUIDE_2026_12_05.md) adds 70 qualification records, eight obligations, an implementation stop and a literal evidence search. The current frontier starts with binding the frozen color coefficients. Node validation passed against hash-verified Git objects in a partial workspace. Historical maintenance decisions and their dated frontiers follow.
+
 ## December 5 final maintenance review and scoped release
 
 [Current release decision](MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md) closes this bounded housekeeping interval for analytical and local computational work. RSKA v4 adds exotic Hopf, standard Sp(2) rigidity and unit-Euler nonsplitting records; 301 records and 2770 keys, 38 isolated retrieval/mutation controls, all 62 snapshot identities matched. Real checkout validation remains outstanding. Exotic research is merged into main with ancestry and exact original memo preserved; no Lean/workflow changes. The next native candidate requires separate review and manual dispatch.
