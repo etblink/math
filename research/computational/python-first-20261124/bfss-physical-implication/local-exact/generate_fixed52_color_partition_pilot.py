@@ -313,10 +313,16 @@ private theorem {tag}_decoded{j}_eq :
   decide +kernel
 
 """)
+        # Explicit right association: the decoder lemma peels the head,
+        # so do not rely on the parser's append associativity.
         def suffix(j):
-            return " ++ ".join([*(f'"{t}"' for t in texts[j:]),'""'])
+            if j == len(texts):
+                return '""'
+            return f'("{texts[j]}" ++ {suffix(j+1)})'
         def decoded_suffix(j):
-            return " ++ ".join([*(f"{tag}_decoded{k}" for k in range(j,len(texts))),"[]"])
+            if j == len(texts):
+                return "[]"
+            return f"({tag}_decoded{j} ++ {decoded_suffix(j+1)})"
         n=len(texts)
         body.append(f"""private theorem {tag}_decode_tail{n} :
     colorTextRecords {b} "" = [] := rfl
@@ -325,15 +331,15 @@ private theorem {tag}_decoded{j}_eq :
         for j in reversed(range(n)):
             body.append(f"""private theorem {tag}_decode_tail{j} :
     colorTextRecords {b} ({suffix(j)}) = {decoded_suffix(j)} := by
-  rw [colorTextRecords_append {b} "{texts[j]}" ({suffix(j+1)}) (by decide +kernel),
-    {tag}_decoded{j}_eq, {tag}_decode_tail{j+1}]
+  exact (colorTextRecords_append {b} "{texts[j]}" ({suffix(j+1)}) (by decide +kernel)).trans
+    (congrArg₂ List.append {tag}_decoded{j}_eq {tag}_decode_tail{j+1})
 
 """)
         body.append(f"""private theorem {tag}_source_eq : colorSourceBlock {b} = {tree}_out := by
   change colorTextRecords {b} (seedBlocks[{b}]?.getD "") = {tree}_out
   calc
     _ = colorTextRecords {b} ({suffix(0)}) :=
-      congrArg (colorTextRecords {b}) {tag}_text
+      congrArg (colorTextRecords {b}) (by decide +kernel)
     _ = {decoded_suffix(0)} := {tag}_decode_tail0
     _ = _ := rfl
 
