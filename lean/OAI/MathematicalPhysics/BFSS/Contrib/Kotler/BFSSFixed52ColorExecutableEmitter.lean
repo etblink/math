@@ -117,8 +117,13 @@ theorem plane01Mask_active {k : ℕ} (L : Plane01Layout k) (u : Fin (2 ^ k))
       cases h
   | some i =>
     have hn : plane01Bit L u j 0 ≠ plane01Bit L u j 1 := by
-      simp only [plane01Bit, hi, ite_eq_left rfl, show (1 : Fin 3) ≠ 0 by decide,
-        ite_false]
+      have h0 : plane01Bit L u j 0 = Bool.not (u.val.testBit i.val) := by
+        unfold plane01Bit
+        rw [hi] <;> rfl
+      have h1 : plane01Bit L u j 1 = u.val.testBit i.val := by
+        unfold plane01Bit
+        rw [hi] <;> rfl
+      rw [h0, h1]
       cases u.val.testBit i.val <;> decide
     exact ⟨fun _ => ⟨i, rfl⟩, fun _ => hn⟩
 
@@ -127,8 +132,8 @@ theorem plane01Mask_active {k : ℕ} (L : Plane01Layout k) (u : Fin (2 ^ k))
 theorem plane01Mask_qbit {k : ℕ} (L : Plane01Layout k) (u : Fin (2 ^ k)) (i : Fin k) :
     (plane01Mask L u).val.testBit (colorModeAt (L.site i) 1).val = u.val.testBit i.val := by
   rw [plane01Mask_bit]
-  simp only [plane01Bit, L.index_site, show (1 : Fin 3) ≠ 0 by decide,
-    ite_false, ite_eq_left rfl]
+  unfold plane01Bit
+  rw [L.index_site] <;> rfl
 
 #print axioms plane01Mask_qbit
 
