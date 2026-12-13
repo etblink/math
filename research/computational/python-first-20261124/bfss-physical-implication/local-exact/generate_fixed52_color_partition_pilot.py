@@ -12,6 +12,7 @@ SEED_BLOB = "ea83d318f36e1a2f169169dffc7b5a6efcebda46"
 PREFIX = "diagnostics.Fixed52ColorPartitionPilot."
 NS = "FCP.BFSSFixed52ColorPartitionPilot."
 NATIVE = "OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ColorGroupBinding"
+DECODER = "OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52ChunkDecoder"
 
 
 def owner(b):
@@ -116,6 +117,60 @@ open FCP.BFSSFixed52 FCP.BFSSFixed52ColorTemplates FCP.BFSSMSYPackedColor OAI.BF
         for n in names[1:]:
             expr=f"({expr} ++ {n})"
         return expr
+    # Produce small explicit Perm proofs, using one removal of the wanted
+    # head at a time. Leaf inputs have at most eight records.
+    def leaf_perm(lhs,rhs):
+        assert len(lhs)==len(rhs)<=8 and sorted(lhs)==rhs
+        if not rhs:
+            return "List.Perm.refl ([] : List (ℕ × ℤ))"
+        a=rhs[0]
+        i=lhs.index(a)
+        l,r=lhs[:i],lhs[i+1:]
+        x=f"({a[0]}, {a[1]})"
+        return (f"(List.perm_middle (a := ({x} : ℕ × ℤ)) "
+                f"(l₁ := {literal(l)}) (l₂ := {literal(r)})).trans "
+                f"(List.Perm.cons {x} ({leaf_perm(l+r,rhs[1:])}))")
+    # Kernel check each partition separately, never evaluate a nested sort.
+    def perm_tree(tag,lhs,rhs):
+        assert sorted(lhs)==rhs and len(set(m for m,_ in rhs))==len(rhs)
+        if len(rhs)<=8:
+            return [f"""private def {tag}_in : List (ℕ × ℤ) := {literal(lhs)}
+private def {tag}_out : List (ℕ × ℤ) := {literal(rhs)}
+
+private theorem {tag}_perm : {tag}_in.Perm {tag}_out := by
+  exact {leaf_perm(lhs,rhs)}
+
+"""]
+        mid=len(rhs)//2
+        pivot=rhs[mid][0]
+        left=[r for r in lhs if r[0]<pivot]
+        right=[r for r in lhs if r[0]>=pivot]
+        a,z=tag+"L",tag+"R"
+        p=f"(fun r : ℕ × ℤ => decide (r.1 < {pivot}))"
+        np=f"(fun r : ℕ × ℤ => !decide (r.1 < {pivot}))"
+        return perm_tree(a,left,rhs[:mid])+perm_tree(z,right,rhs[mid:])+[f"""private def {tag}_in : List (ℕ × ℤ) := {literal(lhs)}
+private def {tag}_out : List (ℕ × ℤ) := {literal(rhs)}
+
+private theorem {tag}_left : {tag}_in.filter {p} = {a}_in := by
+  decide +kernel
+
+private theorem {tag}_right : {tag}_in.filter {np} = {z}_in := by
+  decide +kernel
+
+private theorem {tag}_join : {tag}_out = {a}_out ++ {z}_out := rfl
+
+section
+attribute [local irreducible] {tag}_in {tag}_out {a}_in {a}_out {z}_in {z}_out
+
+private theorem {tag}_perm : {tag}_in.Perm {tag}_out := by
+  have hp := List.filter_append_perm {p} {tag}_in
+  rw [{tag}_left, {tag}_right] at hp
+  rw [{tag}_join]
+  exact hp.symm.trans ({a}_perm.append {z}_perm)
+
+end
+
+"""]
     bl="["+", ".join(map(str,bs))+"]"
     names=[]
     chunk_records=[]
@@ -230,39 +285,70 @@ private theorem {sn}_eq : colorBlockSlice {b} {n}_records = {sn} := by
 
 """)
         source=[(m,v) for m,v in seed.items() if m//65536==b]
+        emitted=[r for rs in chunk_records for r in rs if r[0]//65536==b]
+        assert sorted(emitted)==source
         append=append_expr(slice_names)
-        body.append(f"""private def {tag}_source : List (ℕ × ℤ) := {literal(source)}
+        tree=tag+"_tree"
+        body.extend(perm_tree(tree,emitted,source))
+        # Match the same exact text chunks used by AI block_lines. Reuse
+        # the qualified aligned block decoder; no whole-block decode by decide.
+        texts=[raw[b][i:i+60] for i in range(0,len(raw[b]),60)]
+        assert len(texts)==(len(source)+9)//10
+        body.append("""private def colorTextRecords (b : Fin 256) (s : String) : List (ℕ × ℤ) :=
+  (blockRecords s.toList).map fun r => (65536 * b.val + r.1, r.2)
 
-private theorem {tag}_source_eq : colorSourceBlock {b} = {tag}_source := by
+private theorem colorTextRecords_append (b : Fin 256) (s t : String)
+    (h : s.toList.length % 6 = 0) :
+    colorTextRecords b (s ++ t) = colorTextRecords b s ++ colorTextRecords b t := by
+  unfold colorTextRecords
+  rw [String.toList_append, blockRecords_append_aligned _ _ h, List.map_append]
+
+""")
+        for j,txt in enumerate(texts):
+            body.append(f"""private def {tag}_decoded{j} : List (ℕ × ℤ) :=
+  {literal(source[10*j:10*(j+1)])}
+
+private theorem {tag}_decoded{j}_eq :
+    colorTextRecords {b} "{txt}" = {tag}_decoded{j} := by
   decide +kernel
 
-private theorem {tag}_literal_sorted :
-    SparseAccumulator.radixRecords 24 ({append}) =
-      SparseAccumulator.radixRecords 24 {tag}_source := by
-  decide +kernel
+""")
+        def suffix(j):
+            return " ++ ".join([*(f'"{t}"' for t in texts[j:]),'""'])
+        def decoded_suffix(j):
+            return " ++ ".join([*(f"{tag}_decoded{k}" for k in range(j,len(texts))),"[]"])
+        n=len(texts)
+        body.append(f"""private theorem {tag}_decode_tail{n} :
+    colorTextRecords {b} "" = [] := rfl
+
+""")
+        for j in reversed(range(n)):
+            body.append(f"""private theorem {tag}_decode_tail{j} :
+    colorTextRecords {b} ({suffix(j)}) = {decoded_suffix(j)} := by
+  rw [colorTextRecords_append {b} "{texts[j]}" ({suffix(j+1)}) (by decide +kernel),
+    {tag}_decoded{j}_eq, {tag}_decode_tail{j+1}]
+
+""")
+        body.append(f"""private theorem {tag}_source_eq : colorSourceBlock {b} = {tree}_out := by
+  change colorTextRecords {b} (seedBlocks[{b}]?.getD "") = {tree}_out
+  rw [{tag}_text, {tag}_decode_tail0]
+  all_goals rfl
+
+private theorem {tag}_literal_emitted : {append} = {tree}_in := rfl
 
 section
-attribute [local irreducible] {" ".join(recs)} {" ".join(slice_names)} {tag}_source
+attribute [local irreducible] {" ".join(recs)} {" ".join(slice_names)} {tree}_in {tree}_out
 
 theorem block{b:03d}_perm : (colorBlockSlice {b} groupRecords).Perm (colorSourceBlock {b}) := by
   have h : colorBlockSlice {b} groupRecords = {append} := by
     simp only [groupRecords, colorBlockSlice_append, {", ".join(sn+"_eq" for sn in slice_names)}]
-  have hs : SparseAccumulator.radixRecords 24 (colorBlockSlice {b} groupRecords) =
-      SparseAccumulator.radixRecords 24 (colorSourceBlock {b}) := by
-    calc
-      _ = SparseAccumulator.radixRecords 24 ({append}) :=
-        congrArg (SparseAccumulator.radixRecords 24) h
-      _ = SparseAccumulator.radixRecords 24 {tag}_source := {tag}_literal_sorted
-      _ = _ := congrArg (SparseAccumulator.radixRecords 24) {tag}_source_eq.symm
-  have hl := SparseAccumulator.radixRecords_perm 24 (colorBlockSlice {b} groupRecords)
-  have hr := SparseAccumulator.radixRecords_perm 24 (colorSourceBlock {b})
-  rw [hs] at hl
-  exact hl.symm.trans hr
+  rw [h, {tag}_literal_emitted, {tag}_source_eq]
+  exact {tree}_perm
 
 #print axioms block{b:03d}_perm
 end
 """)
-        add(f"Block{b:03d}",[PREFIX+"GroupData"],"".join(body),[f"block{b:03d}_checked",f"block{b:03d}_perm"])
+        add(f"Block{b:03d}",[PREFIX+"GroupData",DECODER],"".join(body),[f"block{b:03d}_checked",f"block{b:03d}_perm"])
     cases=" | ".join("rfl" for _ in bs)
     checks="\n".join(f"  · exact block{b:03d}_checked" for b in bs)
     perms="\n".join(f"  · exact block{b:03d}_perm" for b in bs)
