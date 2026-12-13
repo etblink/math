@@ -117,6 +117,19 @@ def transformed(e, g, item, groups):
     tag = f"G{g:03d}"
     s = (e/"raw"/tag/item["file"]).read_text()
     s = s.replace(OLD_PREFIX, PREFIX+tag+".").replace(OLD_NS, NS+tag)
+    # R1 RED: the AV pilot always used multiple chunks, but eight AW
+    # groups contain exactly one. Their append/and lemmas are unused.
+    manifest = json.loads((e/"raw"/tag/"manifest.json").read_text())
+    if len(manifest["chunks"]) == 1:
+        if item["file"] == "GroupData.lean":
+            old = ("simp only [groupRecords, groupBlocks, colorRecordsInBlocks_append,\n"
+                   "    chunk_000_bound, Bool.and_self]")
+            assert s.count(old) == 1
+            s = s.replace(old, "simp only [groupRecords, groupBlocks, chunk_000_bound]")
+        elif re.fullmatch(r"Block\d{3}\.lean", item["file"]):
+            old = "simp only [groupRecords, colorBlockSlice_append, "
+            assert s.count(old) == 1
+            s = s.replace(old, "simp only [groupRecords, ")
     if item["file"] == "Assembly.lean":
         # The AV control (mask 1) is inside class 0. Use a real outside block.
         outside = next(b for b in range(256) if b not in groups[g]["blocks"])
