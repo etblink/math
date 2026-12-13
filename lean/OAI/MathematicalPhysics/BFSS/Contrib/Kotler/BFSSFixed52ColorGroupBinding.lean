@@ -128,6 +128,18 @@ theorem colorGroup_source_eq (bs : List (Fin 256)) (rs : List (ℕ × ℤ))
 
 #print axioms colorGroup_source_eq
 
+theorem plane01_records_append_zero {r s : List (ℕ × ℤ)}
+    (hr : ∀ m : Occupation, colorPairedResidual (fun t => recordSum t.val r) 0 1 m = 0)
+    (hs : ∀ m : Occupation, colorPairedResidual (fun t => recordSum t.val s) 0 1 m = 0)
+    (m : Occupation) :
+    colorPairedResidual (fun t => recordSum t.val (r ++ s)) 0 1 m = 0 := by
+  have he : (fun t : Occupation => recordSum t.val (r ++ s)) =
+      (fun t : Occupation => recordSum t.val r + recordSum t.val s) :=
+    funext (fun t => recordSum_append_color t.val r s)
+  rw [he, colorPairedResidual_add, hr m, hs m, add_zero]
+
+#print axioms plane01_records_append_zero
+
 structure Plane01SourceGroup where
   blocks : List (Fin 256)
   records : List (ℕ × ℤ)
