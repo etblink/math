@@ -231,29 +231,33 @@ private theorem {sn}_eq : colorBlockSlice {b} {n}_records = {sn} := by
 """)
         source=[(m,v) for m,v in seed.items() if m//65536==b]
         append=append_expr(slice_names)
-        sorter="fun (x y : ℕ × ℤ) => decide (x.1 ≤ y.1)"
         body.append(f"""private def {tag}_source : List (ℕ × ℤ) := {literal(source)}
 
 private theorem {tag}_source_eq : colorSourceBlock {b} = {tag}_source := by
   decide +kernel
 
 private theorem {tag}_literal_sorted :
-    ({append}).mergeSort ({sorter}) =
-      {tag}_source.mergeSort ({sorter}) := by
+    SparseAccumulator.radixRecords 24 ({append}) =
+      SparseAccumulator.radixRecords 24 {tag}_source := by
   decide +kernel
 
 section
 attribute [local irreducible] {" ".join(recs)} {" ".join(slice_names)} {tag}_source
 
 theorem block{b:03d}_perm : (colorBlockSlice {b} groupRecords).Perm (colorSourceBlock {b}) := by
-  apply colorMergeSort_perm
   have h : colorBlockSlice {b} groupRecords = {append} := by
     simp only [groupRecords, colorBlockSlice_append, {", ".join(sn+"_eq" for sn in slice_names)}]
-  calc
-    _ = ({append}).mergeSort ({sorter}) :=
-      congrArg (fun r : List (ℕ × ℤ) => r.mergeSort ({sorter})) h
-    _ = {tag}_source.mergeSort ({sorter}) := {tag}_literal_sorted
-    _ = _ := congrArg (fun r : List (ℕ × ℤ) => r.mergeSort ({sorter})) {tag}_source_eq.symm
+  have hs : SparseAccumulator.radixRecords 24 (colorBlockSlice {b} groupRecords) =
+      SparseAccumulator.radixRecords 24 (colorSourceBlock {b}) := by
+    calc
+      _ = SparseAccumulator.radixRecords 24 ({append}) :=
+        congrArg (SparseAccumulator.radixRecords 24) h
+      _ = SparseAccumulator.radixRecords 24 {tag}_source := {tag}_literal_sorted
+      _ = _ := congrArg (SparseAccumulator.radixRecords 24) {tag}_source_eq.symm
+  have hl := SparseAccumulator.radixRecords_perm 24 (colorBlockSlice {b} groupRecords)
+  have hr := SparseAccumulator.radixRecords_perm 24 (colorSourceBlock {b})
+  rw [hs] at hl
+  exact hl.symm.trans hr
 
 #print axioms block{b:03d}_perm
 end
