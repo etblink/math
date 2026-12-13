@@ -331,8 +331,11 @@ private theorem {tag}_decoded{j}_eq :
 """)
         body.append(f"""private theorem {tag}_source_eq : colorSourceBlock {b} = {tree}_out := by
   change colorTextRecords {b} (seedBlocks[{b}]?.getD "") = {tree}_out
-  rw [{tag}_text, {tag}_decode_tail0]
-  all_goals rfl
+  calc
+    _ = colorTextRecords {b} ({suffix(0)}) :=
+      congrArg (colorTextRecords {b}) {tag}_text
+    _ = {decoded_suffix(0)} := {tag}_decode_tail0
+    _ = _ := rfl
 
 private theorem {tag}_literal_emitted : {append} = {tree}_in := rfl
 
