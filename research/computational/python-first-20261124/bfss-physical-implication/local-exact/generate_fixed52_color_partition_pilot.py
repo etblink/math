@@ -111,6 +111,11 @@ open FCP.BFSSFixed52 FCP.BFSSFixed52ColorTemplates FCP.BFSSMSYPackedColor OAI.BF
         modules.append(dict(module=PREFIX+name,file=name+".lean",roots=[NS+r for r in roots]))
     def literal(rs):
         return "["+", ".join(f"({m}, {v})" for m,v in rs)+"]"
+    def append_expr(names):
+        expr=names[0]
+        for n in names[1:]:
+            expr=f"({expr} ++ {n})"
+        return expr
     bl="["+", ".join(map(str,bs))+"]"
     names=[]
     chunk_records=[]
@@ -183,7 +188,7 @@ end
         proof=f"(plane01_records_append_zero {proof} {n}_zero)"
     body=f"""def groupBlocks : List (Fin 256) := {bl}
 
-def groupRecords : List (ℕ × ℤ) := {" ++ ".join(recs)}
+def groupRecords : List (ℕ × ℤ) := {append_expr(recs)}
 
 section
 attribute [local irreducible] {" ".join(recs)}
@@ -225,7 +230,7 @@ private theorem {sn}_eq : colorBlockSlice {b} {n}_records = {sn} := by
 
 """)
         source=[(m,v) for m,v in seed.items() if m//65536==b]
-        append=" ++ ".join(slice_names)
+        append=append_expr(slice_names)
         sorter="fun (x y : ℕ × ℤ) => decide (x.1 ≤ y.1)"
         body.append(f"""private def {tag}_source : List (ℕ × ℤ) := {literal(source)}
 
