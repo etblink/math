@@ -10,11 +10,11 @@ open OAI.BFSSQuantum FCP.BFSSFixed52 FCP.BFSSMSYPackedColor
 theorem literal_plane02_of_signed_exchange
     (hs : ∀ m : Occupation, seedCoefficient (exchangeMask m).val =
       exchangeSign m * seedCoefficient m.val)
-    (hz : packedColorPlane 0 1 (integerPacked (fun t => seedCoefficient t.val)) = 0) :
-    packedColorPlane 0 2 (integerPacked (fun t => seedCoefficient t.val)) = 0 := by
+    (hz : packedColorPlane (0 : Fin 3) (1 : Fin 3) (integerPacked (fun t => seedCoefficient t.val)) = 0) :
+    packedColorPlane (0 : Fin 3) (2 : Fin 3) (integerPacked (fun t => seedCoefficient t.val)) = 0 := by
   apply PiLp.ext
   intro m
-  change packedColorPlane 0 2 (integerPacked (fun t => seedCoefficient t.val)) m = 0
+  change packedColorPlane (0 : Fin 3) (2 : Fin 3) (integerPacked (fun t => seedCoefficient t.val)) m = 0
   refine packedPlane02_zero_of_signed_exchange (fun t => seedCoefficient t.val) hs ?_ m
   intro t
   have h := congrArg (fun x : FCP.BFSSMSYPackedCarrier.PackedCoordinates => x t) hz

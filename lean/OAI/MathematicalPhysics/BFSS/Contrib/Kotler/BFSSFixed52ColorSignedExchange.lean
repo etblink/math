@@ -49,17 +49,17 @@ theorem exchangeMask_involution (m : Occupation) :
 private theorem exchange_bit0 (m : Occupation) (j : Fin 8) :
     (exchangeMask m).val.testBit (colorModeAt j 0).val =
       m.val.testBit (colorModeAt j 0).val := by
-  rw [exchangeMask_bit, exchangeMode_at] <;> rfl
+  rw [exchangeMask_bit, exchangeMode_at]; rfl
 
 private theorem exchange_bit1 (m : Occupation) (j : Fin 8) :
     (exchangeMask m).val.testBit (colorModeAt j 1).val =
       m.val.testBit (colorModeAt j 2).val := by
-  rw [exchangeMask_bit, exchangeMode_at] <;> rfl
+  rw [exchangeMask_bit, exchangeMode_at]; rfl
 
 private theorem exchange_bit2 (m : Occupation) (j : Fin 8) :
     (exchangeMask m).val.testBit (colorModeAt j 2).val =
       m.val.testBit (colorModeAt j 1).val := by
-  rw [exchangeMask_bit, exchangeMode_at] <;> rfl
+  rw [exchangeMask_bit, exchangeMode_at]; rfl
 
 theorem exchangeMask_xor (m : Occupation) (p : Fin 24) :
     exchangeMask (xorMask m p) = xorMask (exchangeMask m) (exchangeMode p) := by
@@ -198,13 +198,12 @@ private theorem spectator01 (m : Occupation) (j : Fin 8) :
   have h : (colorModeAt j 1).val ≠ (colorModeAt j 0).val + 2 := by
     change 3 * j.val + 1 ≠ (3 * j.val + 0) + 2
     omega
-  exact if_neg h
+  exact ite_eq_right h
 
 private theorem spectator02 (m : Occupation) (j : Fin 8) :
     colorSpectatorSign m (colorModeAt j 0) (colorModeAt j 2) =
       colorBitSign (m.val.testBit (colorModeAt j 1).val) := by
-  unfold colorSpectatorSign
-  rw [if_pos (show (colorModeAt j 2).val = (colorModeAt j 0).val + 2 by rfl)] <;> rfl
+  exact ite_eq_left (show (colorModeAt j 2).val = (colorModeAt j 0).val + 2 by rfl)
 
 theorem colorPairedResidual_exchange (f g : Occupation → ℤ)
     (h : ∀ m, g (exchangeMask m) = exchangeSign m * f m) (m : Occupation) :
@@ -228,7 +227,7 @@ theorem colorPairedResidual_exchange (f g : Occupation → ℤ)
   by_cases he : m.val.testBit (colorModeAt j 0).val =
       m.val.testBit (colorModeAt j 1).val
   · simp [he]
-  · simp only [if_neg he]
+  · simp only [ite_eq_right he]
     rw [← exchangeMask_pred01, h, exchangeSign_pred01]
     calc
       _ = (colorBitSign (m.val.testBit (colorModeAt j 2).val) *
@@ -241,8 +240,8 @@ theorem colorPairedResidual_exchange (f g : Occupation → ℤ)
 
 theorem packedPlane02_zero_of_signed_exchange (f : Occupation → ℤ)
     (hs : ∀ m, f (exchangeMask m) = exchangeSign m * f m)
-    (hz : ∀ m, packedColorPlane 0 1 (integerPacked f) m = 0)
-    (m : Occupation) : packedColorPlane 0 2 (integerPacked f) m = 0 := by
+    (hz : ∀ m, packedColorPlane (0 : Fin 3) (1 : Fin 3) (integerPacked f) m = 0)
+    (m : Occupation) : packedColorPlane (0 : Fin 3) (2 : Fin 3) (integerPacked f) m = 0 := by
   have hr : colorPairedResidual f 0 1 (exchangeMask m) = 0 := by
     have h := hz (exchangeMask m)
     rw [packedColorPlane_paired_at f 0 1 (exchangeMask m) (by decide)] at h
