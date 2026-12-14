@@ -242,13 +242,19 @@ theorem packedPlane02_zero_of_signed_exchange (f : Occupation → ℤ)
     (hs : ∀ m, f (exchangeMask m) = exchangeSign m * f m)
     (hz : ∀ m, packedColorPlane (0 : Fin 3) (1 : Fin 3) (integerPacked f) m = 0)
     (m : Occupation) : packedColorPlane (0 : Fin 3) (2 : Fin 3) (integerPacked f) m = 0 := by
-  have hr : colorPairedResidual f 0 1 (exchangeMask m) = 0 := by
-    have h := hz (exchangeMask m)
-    rw [packedColorPlane_paired_at f 0 1 (exchangeMask m) (by decide)] at h
-    exact_mod_cast h
   have he := colorPairedResidual_exchange f f hs (exchangeMask m)
-  rw [exchangeMask_involution, hr, mul_zero] at he
-  rw [packedColorPlane_paired_at f 0 2 m (by decide), he, Int.cast_zero]
+  rw [exchangeMask_involution] at he
+  calc
+    packedColorPlane (0 : Fin 3) (2 : Fin 3) (integerPacked f) m =
+        (colorPairedResidual f 0 2 m : ℂ) :=
+      packedColorPlane_paired_at f 0 2 m (by decide)
+    _ = (exchangeSign (exchangeMask m) : ℂ) *
+        (colorPairedResidual f 0 1 (exchangeMask m) : ℂ) := by
+      rw [he, Int.cast_mul]
+    _ = (exchangeSign (exchangeMask m) : ℂ) *
+        packedColorPlane (0 : Fin 3) (1 : Fin 3) (integerPacked f) (exchangeMask m) := by
+      rw [packedColorPlane_paired_at f 0 1 (exchangeMask m) (by decide)]
+    _ = 0 := by rw [hz (exchangeMask m), mul_zero]
 
 #print axioms packedPlane02_zero_of_signed_exchange
 
