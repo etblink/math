@@ -1,0 +1,19 @@
+# FIXED52-BA R1 deterministic assembly RED — R2 exact checkpoint recovery
+
+[Run 49571096965](https://github.com/etblink/math/actions/runs/49571096965), attempt 1, candidate 65af39219c60b4a9385575f51090f013e230da68. At diagnosis run still in progress, four completed shards RED. Shards 0–3 jobs 152636576552/675/940/736 respectively. All 60/64/64/64 new local B/T modules compiled and freshly kernel-replayed: 252 local modules, 630 new roots by manifest count, plus six previously qualified D2 modules where applicable (pilot B041/B050/T041/T050 belong to shard0, B036/T036 to shard4). Each failed only at ShardN.lean:214:9 deterministic whnf heartbeat timeout 200000, recovery sorryAx rejected. No new mathematical counterexample, no complete BA qualification. Shards 4–7 still executing when this contract authored; leave them running for useful local evidence. Do not infer their final result.
+
+R1 source error: one nested expression for all 18 orbit proofs caused heavy elaboration/definitional reduction. R2 retains all individual orbit statements and original append lemma, adds a private named predicate ExchangeInvariant and simple wrapper, separately elaborates each of 18 suffix theorems with the predicate locally irreducible, then uses the opaque assembled theorem to recover the unchanged public shard_exchange statement. No resource relaxation or change to local B/T proof sources. Same root inventory and existing default heartbeat limits. No tracked Lean change.
+
+## Exact artifact reuse
+
+Shard0 [tranche3](https://github.com/etblink/math/actions/runs/49571096965/artifacts/16901439650) independently downloaded; SHA256 verified; 458 entries, 78 binary hashes, 60 local compile/replay receipts and 150 new local root reports, plus 18 base modules. For all first-wave shards pin actual final-stage artifact receipts:
+| Shard | Artifact ID | Bytes | SHA256 |
+|---|---:|---:|---|
+| 0 | 16901439650 | 22106600 | 2dc80f722756834df0c746934b4b5c0ef200332c3235d9270c55af575a68afa5 |
+| 1 | 16904555989 | 23613289 | d86d11273e82edc6f8225d67c02f33f0eee54ff78e6669760269f17d5f251f13 |
+| 2 | 16905045346 | 23669528 | ff7c42b931bdcd186dd42eed11161be516b877783e40fd9a4c4cf158e87d6063 |
+| 3 | 16903740711 | 23587030 | eab230be59d6a61862a2225ad3209a43d6d30cf85bf282eb1ed507a2bd340e5e |
+
+Other three archives verified from provider receipts/logs, not downloaded locally in this turn. Shards 4–7 dynamically select highest successfully published cumulative tranche from fixed R1 run/candidate/attempt and exact job IDs after run completes; verify artifact identity/digest/size and record receipt. If earlier interruption occurred, restore only the contiguous compiled-and-replayed prefix and execute missing modules; do not trust merely compiled proofs or old assembly. R2 requires R1 completed before dispatch. Restore original D2 checkpoint as before. Regenerate exact BA R1 sources twice and check entire archived manifest and source bytes. Validate frozen environment/source pins, all reused module SHA256 binaries, allowed roots, timing and fresh historical replay logs. All R1 B/T sources unchanged; patch assembly only after evidence comparison. Reuse exact binaries, no redundant fresh replay of unchanged local proofs. Fresh strict compile/kernel replay for the repaired assembly and any missing local modules; unchanged final BA inventory and sentinel. Retain old assembly/manifest in evidence and recovery receipt. 57 pinned paths; wrapper d1d9cecd7fbe1b9614a394ddfd742346200d2ce3; stage upload safeguards and 300s per module unchanged. No local Lean execution or workflow dispatch; source reviewed and awaiting native execution. Artifact expiry or missing checkpoint remains a possible blocker.
+
+Next combine eight fully qualified shard theorems with AX and AY for unconditional frozen signed exchange and plane02 cancellation. No claim of BA/M1 completion.
