@@ -1,0 +1,21 @@
+# FIXED52-AZ D1 RED (runner shutdown) — D2 chunked source transport pilot
+
+[49456244380](https://github.com/etblink/math/actions/runs/49456244380), attempt 1, job 152241879933, exact candidate ba85de0886067317689703b473387f48b1519e2f. Five artifacts preserved. Native compile and replay completed for all 11 modules, including seven new AZ roots. 97 clean root reports; native 7/7. At 04:04:08 UTC the finite pilot began; at 04:08:21 UTC runner reported shutdown signal, exit 143. No Lean error or finite-root report; memory/time causality unproved. Pilot/final checkpoint skipped. Do not mark whole AZ GREEN. Native archive [16842088053](https://github.com/etblink/math/actions/runs/49456244380/artifacts/16842088053), 1,617,417 bytes, SHA256 2b611b5f63e6c53c89b0a7fa527272b43a033390e04c4d72cf684664debc96e5 independently downloaded and verified: exact 58 entries, all 11 olean hashes, 97 permitted axiom reports, all 11 compile/replay statuses and module replay markers. Native AZ checkpoint qualified at module scope. No change to AY/AX. No inference that R1 was the same causal failure.
+
+## D2 choice
+
+Do not retry the expensive whole-orbit Boolean reduction. Use the already-qualified exchangeRecord_sum on actual source-block lists. For the three pilot blocks 36,41,50 (85+130+130=345 records), source text is aligned and decoded in groups of at most four original records using the existing blockRecords_append_aligned lemma; every mapped chunk is independently checked with decide +kernel against literal records generated from the pinned seed blob. Reassemble source and mapped lists with explicit append identities. Each block map is bound to the actual partner by the AW-style recursive explicit permutation tree (leaves <=8, partition filters checked separately). No reduction of nested mergeSort on decoded and transformed records. Bounds checked on literal records. Three source modules, three transport modules, and one independent pilot. For blocks 41 and 50, pair sum of the two exact transport identities; for singleton 36 use its own transport. Negative control is an explicit all-coordinate invariance counterexample for original incomplete block [41], source key 2691657 value -10, mapped key 3281481 absent, sign +1. This replaces the old expensive Boolean negative control with a direct mathematical witness. D2 qualifies the same positive all-coordinate statements, **not** the original Boolean equalities, and does not qualify all 144 orbits. To scale use direct local record-sum identities rather than Boolean whole-group evaluation. No new core Lean theorems or modification of any existing Lean file.
+
+Restore exact D1 native archive after pinned dependency build, verifying historical run/job/source/environment, archive and binary SHA256, exact module inventory, root reports, strict status, and replay markers. Reuse those 11 kernel-replayed binaries, rather than recompiling or replaying them. Fresh strict compile/replay of seven new diagnostic modules with staged uploads. 54 pinned paths; all historic 47 paths unchanged. 300s per new module compile/replay, separate 13-minute step limits. Original unqualified pilot module retained but not executed. Full 18-module receipts and root inventory (115 roots: 97 prior + 18 new), no forbidden axioms. No local Lean compile; source review only. Required sentinel BFSS_FIXED52_AZ_D2_CHUNKED_EXCHANGE_PILOT_STRICT_GREEN.
+
+| Module | Source blob | Roots |
+|---|---|---:|
+| diagnostics.Fixed52ExchangeChunks.B036 | 0fdba7b61e2cfef84c815b8620f04747ba70326a | 3 |
+| diagnostics.Fixed52ExchangeChunks.B041 | a686e1ab6a1baac64c168d9c5df8c922728c1109 | 3 |
+| diagnostics.Fixed52ExchangeChunks.B050 | b4e20faa2fb4a0931d7b7f17b7d06d485b12d0bb | 3 |
+| diagnostics.Fixed52ExchangeChunks.T036 | 520b3386185bc9ba6f833ad2b199e7d8eac089ba | 2 |
+| diagnostics.Fixed52ExchangeChunks.T041 | 05f32796c24a122704bd623af6cbba22d3c8f4cd | 2 |
+| diagnostics.Fixed52ExchangeChunks.T050 | e2f32b32a385b177573e20076ddafc500dce30bb | 2 |
+| diagnostics.Fixed52ExchangeChunks.Pilot | 610832742e6e93f7f5f542488b0b5d83a34a0b3a | 3 |
+
+Next after D2: scale exact per-block record transport and combine with AX coverage and AY transfer; no claim of frozen global exchange or M1 closure.
