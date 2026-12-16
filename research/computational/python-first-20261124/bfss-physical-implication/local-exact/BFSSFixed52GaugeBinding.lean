@@ -26,11 +26,14 @@ theorem generator_zero_implies_fiber_flow_fixed
 theorem frozenFiber_two_flows_fixed (t : ℝ) :
     fermionGaugeLinearEquiv (sourcePlusIGaugeCurve (2 : Fin 3) t) frozenFiber = frozenFiber ∧
     fermionGaugeLinearEquiv (sourcePlusIGaugeCurve (1 : Fin 3) t) frozenFiber = frozenFiber := by
-  constructor
-  · rw [← sourceFermionColorFlow_eq_actualGauge_apply]
-    exact generator_zero_implies_fiber_flow_fixed 2 frozenFiber frozenFiber_two_generators_zero.1 t
-  · rw [← sourceFermionColorFlow_eq_actualGauge_apply]
-    exact generator_zero_implies_fiber_flow_fixed 1 frozenFiber frozenFiber_two_generators_zero.2 t
+  have h2 : sourceFermionColorFlow (2 : Fin 3) t frozenFiber = frozenFiber :=
+    generator_zero_implies_fiber_flow_fixed (2 : Fin 3) frozenFiber
+      frozenFiber_two_generators_zero.1 t
+  have h1 : sourceFermionColorFlow (1 : Fin 3) t frozenFiber = frozenFiber :=
+    generator_zero_implies_fiber_flow_fixed (1 : Fin 3) frozenFiber
+      frozenFiber_two_generators_zero.2 t
+  exact ⟨(sourceFermionColorFlow_eq_actualGauge_apply (2 : Fin 3) t frozenFiber).symm.trans h2,
+    (sourceFermionColorFlow_eq_actualGauge_apply (1 : Fin 3) t frozenFiber).symm.trans h1⟩
 
 private theorem gauge_mul_apply (g h : GaugeGroup 2) (v : Fermion 2) :
     fermionGaugeLinearEquiv (g * h) v =
