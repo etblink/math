@@ -14,6 +14,7 @@ open FCP.BFSSFixed52NativeBinding FCP.BFSSFixed52GaugeBinding
 open FCP.BFSSSU2GaugeG1A FCP.BFSSSU2GaugeG4J FCP.BFSSSU2GaugeG4H
 open FCP.BFSSSU2GaugeG4E FCP.BFSSSU2
 open FCP.BFSSHPCARTL0B3AR3 FCP.BFSSHPCARTL0B3BR2
+open FCP.BFSSMSYPackedBilinear FCP.BFSSMSYNormalizedToggle
 open scoped BigOperators
 
 theorem originalSeed_eq_scaled_frozen :
@@ -41,8 +42,8 @@ private theorem theta_reverse (M : AlgebraData 2) (α β : SpinIndex)
     M.theta β c * M.theta α b = -(M.theta α b * M.theta β c) := by
   rw [eq_neg_iff_add_eq_zero]
   have h := M.theta_CAR β α c b
-  rw [ite_eq_right (fun h => hbc h.2.symm), zero_smul] at h
-  exact h
+  rw [ite_eq_right (fun h => hbc h.2.symm)] at h
+  exact h.trans (by simp)
 
 theorem spinPair_reverse (M : AlgebraData 2) (i : SpaceIndex) (b c : Fin 3)
     (hbc : b ≠ c) : spinPair M i c b = -spinPair M i b c := by
@@ -58,9 +59,12 @@ theorem spinPair_reverse (M : AlgebraData 2) (i : SpaceIndex) (b c : Fin 3)
 private theorem normalized_pair (A B : Op) :
     ((Real.sqrt 2 : ℝ) • A) * ((Real.sqrt 2 : ℝ) • B) =
       (2 : ℂ) • (A * B) := by
-  rw [← Complex.coe_smul, ← Complex.coe_smul,
-    Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
-  rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)] <;> norm_num
+  apply ContinuousLinearMap.ext
+  intro v
+  change ((majoranaNormalization • A) * (majoranaNormalization • B)) v =
+    (2 : ℂ) • (A * B) v
+  rw [mul_apply_eq_comp, mul_apply_eq_comp]
+  simp only [_root_.smul_apply, map_smul, smul_smul, normalization_square]
 
 theorem originalTrialK_eq_twice_spinPair (M : AlgebraData 2) (a : Fin 3)
     (i : SpaceIndex) :
@@ -160,24 +164,51 @@ private theorem spinPair_forward_generic
     _ = _ := by
       simp only [mul_comm (q _ _) (R _ _ * R _ _)]
 
+-- Keep source-field reduction out of the large sum transport elaboration.
+private theorem spinPair_forward_of_pairs
+    (M : AlgebraData 2) (U : Fermion 2 ≃ₗᵢ[ℂ] Fermion 2)
+    (R : Fin 3 → Fin 3 → ℂ)
+    (h : ∀ (α β : SpinIndex) (b c : Fin 3) (v : Fermion 2),
+      U ((Complex.I • (M.theta α b * M.theta β c)) v) =
+        ∑ B : Fin 3, ∑ C : Fin 3, (R B b * R C c) •
+          ((Complex.I • (M.theta α B * M.theta β C)) (U v)))
+    (i : SpaceIndex) (b c : Fin 3) (v : Fermion 2) :
+    U (spinPair M i b c v) =
+      ∑ B : Fin 3, ∑ C : Fin 3, (R B b * R C c) •
+        spinPair M i B C (U v) := by
+  unfold spinPair
+  exact spinPair_forward_generic U
+    (fun α β b c => Complex.I • (M.theta α b * M.theta β c))
+    (fun α β => (M.gamma i α β : ℂ)) R h b c v
+
+private theorem originalTrialK_forward_of_pairs
+    (M : AlgebraData 2) (U : Fermion 2 ≃ₗᵢ[ℂ] Fermion 2)
+    (R : Fin 3 → Fin 3 → ℂ)
+    (h : ∀ (α β : SpinIndex) (b c : Fin 3) (v : Fermion 2),
+      U ((Complex.I • (M.theta α b * M.theta β c)) v) =
+        ∑ B : Fin 3, ∑ C : Fin 3, (R B b * R C c) •
+          ((Complex.I • (M.theta α B * M.theta β C)) (U v)))
+    (he : ∀ a B C : Fin 3,
+      (∑ b : Fin 3, ∑ c : Fin 3, epsilonCoeff a b c * (R B b * R C c)) =
+        ∑ A : Fin 3, R A a * epsilonCoeff A B C)
+    (a : Fin 3) (i : SpaceIndex) (v : Fermion 2) :
+    U (originalTrialK M a i v) =
+      ∑ A : Fin 3, R A a • originalTrialK M A i (U v) := by
+  have hp := spinPair_forward_of_pairs M U R h i
+  simp only [originalTrialK_signed, sum_apply, smul_apply]
+  exact orderedWitness_transport_eval U (spinPair M i) epsilonCoeff R hp he a v
+
+attribute [local irreducible] pairedAlgebraData
+
 theorem originalTrialK_actualGauge_forward (g : GaugeGroup 2) (a : Fin 3)
     (i : SpaceIndex) (v : Fermion 2) :
     pairedGaugeData.fermion g (originalTrialK pairedAlgebraData a i v) =
       ∑ A : Fin 3, colorCoeff g A a •
         originalTrialK pairedAlgebraData A i (pairedGaugeData.fermion g v) := by
-  change fermionGaugeUnitaryHom g (originalTrialK pairedAlgebraData a i v) = _
-  have hp (b c : Fin 3) (w : Fermion 2) :
-      fermionGaugeUnitaryHom g (spinPair pairedAlgebraData i b c w) =
-        ∑ B : Fin 3, ∑ C : Fin 3, (colorCoeff g B b * colorCoeff g C c) •
-          spinPair pairedAlgebraData i B C (fermionGaugeUnitaryHom g w) :=
-    spinPair_forward_generic (fermionGaugeUnitaryHom g)
-      (fun α β b c => Complex.I • (pairedAlgebraData.theta α b * pairedAlgebraData.theta β c))
-      (fun α β => (pairedAlgebraData.gamma i α β : ℂ)) (colorCoeff g)
-      (thetaPair_forward g) b c w
-  simp only [originalTrialK_signed, sum_apply, smul_apply]
-  exact orderedWitness_transport_eval (fermionGaugeUnitaryHom g)
-    (spinPair pairedAlgebraData i) epsilonCoeff (colorCoeff g) hp
-    (originalEpsilonPair_complex g) a v
+  rw [pairedGaugeData_fermion_exact]
+  exact originalTrialK_forward_of_pairs pairedAlgebraData
+    (fermionGaugeUnitaryHom g) (colorCoeff g)
+    (thetaPair_forward g) (originalEpsilonPair_complex g) a i v
 
 #print axioms originalSeed_eq_scaled_frozen
 #print axioms originalSeed_actualGauge_fixed
