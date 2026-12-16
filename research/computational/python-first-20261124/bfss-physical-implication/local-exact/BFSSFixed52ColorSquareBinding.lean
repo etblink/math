@@ -18,6 +18,9 @@ abbrev ColorMatrixR := Col → Col → ℝ
 def ColumnOrthogonal (R : ColorMatrixR) : Prop :=
   ∀ a b : Col, (∑ d : Col, R d a * R d b) = if a = b then 1 else 0
 
+def RowOrthogonal (R : ColorMatrixR) : Prop :=
+  ∀ a b : Col, (∑ d : Col, R a d * R b d) = if a = b then 1 else 0
+
 def RotatedCoordinates (R : ColorMatrixR) (x y : TrialCoordinates) : Prop :=
   ∀ i a, y i a = ∑ b : Col, R a b * x i b
 
@@ -37,29 +40,32 @@ private theorem row_recover (R : ColorMatrixR) (hR : ColumnOrthogonal R)
     {x y : TrialCoordinates} (hxy : RotatedCoordinates R x y)
     (i : SpaceIndex) (d : Col) :
     (∑ a : Col, R a d * y i a) = x i d := by
+  change ∀ i a, y i a = ∑ b : Col, R a b * x i b at hxy
+  change ∀ a b : Col, (∑ d : Col, R d a * R d b) = if a = b then 1 else 0 at hR
   simp only [hxy, Finset.mul_sum, ← mul_assoc]
   rw [Finset.sum_comm]
   simp only [← Finset.sum_mul, hR]
   simp
 
-theorem mixed_pair_sum (R : ColorMatrixR) (hR : ColumnOrthogonal R)
+theorem mixed_pair_sum (R : ColorMatrixR) (hrow : RowOrthogonal R)
     (P Q : Col → A) :
     (∑ d : Col, mix R P d * mix R Q d) = ∑ a : Col, P a * Q a := by
+  change ∀ a b : Col, (∑ d : Col, R a d * R b d) = if a = b then 1 else 0 at hrow
   calc
     _ = ∑ d : Col, ∑ a : Col, ∑ b : Col,
         (R a d * R b d) • (P a * Q b) := by
-      simp only [mix, Finset.sum_mul, Finset.mul_sum, Algebra.smul_mul_assoc,
-        Algebra.mul_smul_comm, smul_smul]
+      apply Finset.sum_congr rfl
+      intro d _
+      unfold mix
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro b _
+      simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul] <;>
+        rw [mul_comm (R b d) (R a d)]
     _ = _ := by
-      -- row orthogonality is derived from the square matrix's column identity.
-      have hc : (R : Matrix Col Col ℝ).transpose * (R : Matrix Col Col ℝ) = 1 := by
-        ext a b
-        simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using hR a b
-      have hr : (R : Matrix Col Col ℝ) * (R : Matrix Col Col ℝ).transpose = 1 :=
-        (Matrix.mul_eq_one_comm).mp hc
-      have hrow (a b : Col) : (∑ d : Col, R a d * R b d) = if a = b then 1 else 0 := by
-        have h := congrArg (fun M : Matrix Col Col ℝ => M a b) hr
-        simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using h
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro a _
@@ -70,7 +76,7 @@ theorem mixed_pair_sum (R : ColorMatrixR) (hR : ColumnOrthogonal R)
       · intro b _ hb
         simp [Ne.symm hb]
 
-theorem mixBoth_square_sum (R : ColorMatrixR) (hR : ColumnOrthogonal R)
+theorem mixBoth_square_sum (R : ColorMatrixR) (hR : RowOrthogonal R)
     (E : Col → Col → A) :
     (∑ d : Col, ∑ c : Col, (mixBoth R E d c)^2) =
       ∑ d : Col, ∑ c : Col, (E d c)^2 := by
@@ -126,7 +132,7 @@ theorem strictSquare_half_full (E : Col → Col → A)
     abel
   rw [hfull, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul]
 
-theorem antisym_strictSquare_invariant (R : ColorMatrixR) (hR : ColumnOrthogonal R)
+theorem antisym_strictSquare_invariant (R : ColorMatrixR) (hR : RowOrthogonal R)
     (E : Col → Col → A) :
     strictSquare (antisym (mixBoth R E)) = strictSquare (antisym E) := by
   have diag (F : Col → Col → A) (d : Col) : antisym F d d = 0 := sub_self _
@@ -167,7 +173,7 @@ theorem colorEntry_mixBoth (R : ColorMatrixR) (hR : ColumnOrthogonal R)
   funext b
   exact colorEntry_recover R hR K hxy d b
 
-theorem colorSquare_mixedK (R : ColorMatrixR) (hR : ColumnOrthogonal R)
+theorem colorSquare_mixedK (R : ColorMatrixR) (hR : ColumnOrthogonal R) (hr : RowOrthogonal R)
     (K : TrialColor → SpaceIndex → A) {x y : TrialCoordinates}
     (hxy : RotatedCoordinates R x y) :
     colorSquare (mixedK R K) x = colorSquare K y := by
@@ -176,11 +182,12 @@ theorem colorSquare_mixedK (R : ColorMatrixR) (hR : ColumnOrthogonal R)
   have h : colorEntry (mixedK R K) x = mixBoth R (colorEntry K y) :=
     funext (fun d => funext (colorEntry_mixBoth R hR K hxy d))
   rw [h]
-  exact antisym_strictSquare_invariant R hR _
+  exact antisym_strictSquare_invariant R hr _
 
 theorem coreZ_mixedK (R : ColorMatrixR) (K : TrialColor → SpaceIndex → A)
     {x y : TrialCoordinates} (hxy : RotatedCoordinates R x y) :
     coreZ (mixedK R K) x = coreZ K y := by
+  change ∀ i a, y i a = ∑ b : Col, R a b * x i b at hxy
   simp only [coreZ, mixedK, mix, Finset.smul_sum, smul_smul]
   calc
     _ = ∑ a : Col, ∑ b : Col, ∑ i : SpaceIndex,
@@ -203,13 +210,13 @@ theorem coreZ_mixedK (R : ColorMatrixR) (K : TrialColor → SpaceIndex → A)
     _ = _ := by
       simp only [← Finset.sum_smul, ← hxy]
 
-theorem lowFamilies_mixedK (R : ColorMatrixR) (hR : ColumnOrthogonal R)
+theorem lowFamilies_mixedK (R : ColorMatrixR) (hR : ColumnOrthogonal R) (hr : RowOrthogonal R)
     (K : TrialColor → SpaceIndex → A) {x y : TrialCoordinates}
     (hxy : RotatedCoordinates R x y) (hs : invariantS x = invariantS y) (p : ℕ) :
     familyOperator (mixedK R K) .S p x = familyOperator K .S p y ∧
       familyOperator (mixedK R K) .Phi p x = familyOperator K .Phi p y := by
   have hz := coreZ_mixedK R K hxy
-  have hb := colorSquare_mixedK R hR K hxy
+  have hb := colorSquare_mixedK R hR hr K hxy
   constructor <;> simp only [familyOperator, coreY, phiOperator, phiNumerator, hz, hb, hs]
 
 #print axioms mixed_pair_sum
