@@ -1,0 +1,12 @@
+# FIXED52-BC GREEN_QUALIFIED; FIXED52-BD exact fermionic gauge fixedness candidate
+
+BC run [49668732076](https://github.com/etblink/math/actions/runs/49668732076), candidate ff49db48ddc432ffb7b76629e5ed46f63f4421ca, attempt 1, job 152986823402. Verified actual job steps, logs and provider artifact metadata. 9149 dependency jobs, 1219 restored modules, one fresh module, four roots, fresh kernel replay, only propext, Classical.choice, Quot.sound, strict sentinel BFSS_FIXED52_BC_NATIVE_TWO_GENERATORS_STRICT_GREEN. Nonzero packed seed and native fiber plus exact annihilation by generators 2 and 1. No physical membership claim.
+
+- [BC full closure artifact 16941392999](https://github.com/etblink/math/actions/runs/49668732076/artifacts/16941392999): 253375361 bytes; SHA256 9ef8c30c6cc07c71503109756dba38a2f73e3355c1301c64cc60bdfdc6240ec5; expiry 2027-01-14T23:23:20Z.
+- [BC receipt artifact 16942941706](https://github.com/etblink/math/actions/runs/49668732076/artifacts/16942941706): 193104 bytes; SHA256 3c8c2484ecf7a2fa629c7a66c9a4b619486f0e07f7017f47cb0a0967aeffb73d.
+
+## BD exact original source route
+
+Reuse G6Z sourceFermionColorFlow_initial_bound, G7K sourceFermionColorFlow_eq_actualGauge_apply, H5E8Y original_source_zyz_exists and G4B fermionGaugeLinearHom. The exact G4J pairedGaugeData.fermion field is definitionally the G4E unitary implementation of the same G4B linear equivalence. Zero generator gives zero norm of the flow displacement for all real time. Exact source ZYZ factorization uses precisely colors 2,1,2. Multiplicativity and two one-parameter fixedness results yield fixedness for every original GaugeGroup 2 element. No third-plane arithmetic, no surrogate circle, no assumption about group generation. The target is nonzero frozenFiber and universal fixedness under pairedGaugeData.fermion.
+
+Five new roots in one diagnostic module. Template and qualification runner in local-exact; workflow .github/workflows/bfss-fixed52-bd-gauge-binding-strict.yml. Restore BC's exact archive with SHA256, source/environment pins, root/strict receipts and every compiled hash; regenerate no arithmetic; rebuild existing pinned source dependencies including G7K, H5E8Y and G4J; compile and replay new module. Source reviewed only, not executed here; native qualification pending. Candidate does not establish total gauge fixedness or membership in FullL2 physicalSpace, which require actual bosonic profile, lifting and operator/domain bindings. No independent download of BC archive bytes in this chat; strict BD performs that verification.
