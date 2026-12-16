@@ -181,6 +181,34 @@ private theorem spinPair_forward_of_pairs
     (fun α β b c => Complex.I • (M.theta α b * M.theta β c))
     (fun α β => (M.gamma i α β : ℂ)) R h b c v
 
+-- Adapt the signed ART transport on abstract operators, before inserting
+-- the spin sums or reducing the concrete epsilon coefficients.
+private theorem signedColor_forward
+    (U : Fermion 2 ≃ₗᵢ[ℂ] Fermion 2)
+    (P : Fin 3 → Fin 3 → Op) (e : Fin 3 → Fin 3 → Fin 3 → ℂ)
+    (R : Fin 3 → Fin 3 → ℂ)
+    (hp : ∀ (b c : Fin 3) (w : Fermion 2),
+      U (P b c w) = ∑ B : Fin 3, ∑ C : Fin 3,
+        (R B b * R C c) • P B C (U w))
+    (he : ∀ a B C : Fin 3,
+      (∑ b : Fin 3, ∑ c : Fin 3, e a b c * (R B b * R C c)) =
+        ∑ A : Fin 3, R A a * e A B C)
+    (a : Fin 3) (v : Fermion 2) :
+    U (∑ b : Fin 3, ∑ c : Fin 3, e a b c • P b c v) =
+      ∑ A : Fin 3, R A a •
+        (∑ B : Fin 3, ∑ C : Fin 3, e A B C • P B C (U v)) := by
+  exact orderedWitness_transport_eval U P e R hp he a v
+
+private theorem originalTrialK_signed_eval (M : AlgebraData 2)
+    (a : Fin 3) (i : SpaceIndex) (v : Fermion 2) :
+    originalTrialK M a i v =
+      ∑ b : Fin 3, ∑ c : Fin 3, epsilonCoeff a b c • spinPair M i b c v := by
+  rw [originalTrialK_signed]
+  simp only [sum_apply, smul_apply, epsilonCoeff]
+
+-- The remaining consumer needs these named interfaces, not their bodies.
+attribute [local irreducible] spinPair epsilonCoeff
+
 private theorem originalTrialK_forward_of_pairs
     (M : AlgebraData 2) (U : Fermion 2 ≃ₗᵢ[ℂ] Fermion 2)
     (R : Fin 3 → Fin 3 → ℂ)
@@ -194,9 +222,22 @@ private theorem originalTrialK_forward_of_pairs
     (a : Fin 3) (i : SpaceIndex) (v : Fermion 2) :
     U (originalTrialK M a i v) =
       ∑ A : Fin 3, R A a • originalTrialK M A i (U v) := by
-  have hp := spinPair_forward_of_pairs M U R h i
-  simp only [originalTrialK_signed, sum_apply, smul_apply]
-  exact orderedWitness_transport_eval U (spinPair M i) epsilonCoeff R hp he a v
+  have hp (b c : Fin 3) (w : Fermion 2) :
+      U (spinPair M i b c w) =
+        ∑ B : Fin 3, ∑ C : Fin 3, (R B b * R C c) •
+          spinPair M i B C (U w) :=
+    spinPair_forward_of_pairs M U R h i b c w
+  calc
+    U (originalTrialK M a i v) =
+        U (∑ b : Fin 3, ∑ c : Fin 3, epsilonCoeff a b c • spinPair M i b c v) :=
+      congrArg (fun w : Fermion 2 => U w) (originalTrialK_signed_eval M a i v)
+    _ = ∑ A : Fin 3, R A a •
+          (∑ B : Fin 3, ∑ C : Fin 3, epsilonCoeff A B C • spinPair M i B C (U v)) :=
+      signedColor_forward U (spinPair M i) epsilonCoeff R hp he a v
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro A _
+      rw [← originalTrialK_signed_eval M A i (U v)]
 
 attribute [local irreducible] pairedAlgebraData
 
