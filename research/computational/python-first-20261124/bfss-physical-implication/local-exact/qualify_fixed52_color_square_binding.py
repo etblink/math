@@ -58,7 +58,7 @@ def restore(e):
             BIN+mod.replace(".", "/")+".olean"}
         assert all(re.fullmatch(r"[0-9a-f]{64}", h) for h in final.values())
         receipt = json.loads(z.read("be-restoration.json"))
-        assert receipt["modules"] == 1220 and receipt["run"] == 49746836518
+        assert receipt["modules"] == 1221 and receipt["run"] == 49746836518
         assert receipt["artifact"] == 16977356546 and receipt["sourcePins"] == 3
         assert receipt["sha256"] == "e962d2ed7dd5332a7915568a2d383017e94d6ee1acbb9b2105a0bbd348e43bbd"
         name = "sources/lean/"+mod.replace(".", "/")+".lean"
