@@ -63,8 +63,8 @@ theorem mixed_pair_sum (R : ColorMatrixR) (hrow : RowOrthogonal R)
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro b _
-      simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul] <;>
-        rw [mul_comm (R b d) (R a d)]
+      simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
+      rw [mul_comm (R b d) (R a d)]
     _ = _ := by
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
