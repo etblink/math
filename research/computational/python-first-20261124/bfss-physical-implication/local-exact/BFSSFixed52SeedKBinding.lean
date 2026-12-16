@@ -22,7 +22,7 @@ theorem originalSeed_eq_scaled_frozen :
 theorem originalSeed_actualGauge_fixed (g : GaugeGroup 2) :
     pairedGaugeData.fermion g originalFixed52Seed = originalFixed52Seed := by
   rw [originalSeed_eq_scaled_frozen]
-  rw [← Complex.coe_smul, map_smul, frozenFiber_actualGauge_fixed, Complex.coe_smul]
+  simp only [← Complex.coe_smul, map_smul, frozenFiber_actualGauge_fixed]
 
 private abbrev Op := Fermion 2 →L[ℂ] Fermion 2
 
@@ -60,8 +60,7 @@ private theorem normalized_pair (A B : Op) :
       (2 : ℂ) • (A * B) := by
   rw [← Complex.coe_smul, ← Complex.coe_smul,
     Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
-  rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-  norm_num
+  rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)] <;> norm_num
 
 theorem originalTrialK_eq_twice_spinPair (M : AlgebraData 2) (a : Fin 3)
     (i : SpaceIndex) :
@@ -83,9 +82,15 @@ private theorem epsilon_cyclic_pair {V : Type*} [AddCommGroup V] [Module ℂ V]
   have h01 := h 0 1 (by decide)
   have h12 := h 1 2 (by decide)
   have h20 := h 2 0 (by decide)
-  fin_cases a <;>
-    simp [Fin.sum_univ_three, epsilon3, h01, h12, h20, show (2 : ℂ) = 1 + 1 by norm_num,
-      add_smul, sub_eq_add_neg]
+  have hscale (v : V) : (2 : ℂ) • v = v + v := by
+    rw [show (2 : ℂ) = 1 + 1 by norm_num, add_smul, one_smul]
+  fin_cases a
+  · change (∑ b : Fin 3, ∑ c : Fin 3, (epsilon3 0 b c : ℂ) • T b c) = (2 : ℂ) • T 1 2
+    simp [Fin.sum_univ_three, epsilon3, h12, hscale]
+  · change (∑ b : Fin 3, ∑ c : Fin 3, (epsilon3 1 b c : ℂ) • T b c) = (2 : ℂ) • T 2 0
+    simp [Fin.sum_univ_three, epsilon3, h20, hscale]
+  · change (∑ b : Fin 3, ∑ c : Fin 3, (epsilon3 2 b c : ℂ) • T b c) = (2 : ℂ) • T 0 1
+    simp [Fin.sum_univ_three, epsilon3, h01, hscale]
 
 theorem originalTrialK_signed (M : AlgebraData 2) (a : Fin 3) (i : SpaceIndex) :
     originalTrialK M a i =
