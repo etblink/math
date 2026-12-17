@@ -206,8 +206,12 @@ theorem traceColor_covariant (R : ColorMatrixR) (hc : ColumnOrthogonal R)
     (hr : RowOrthogonal R) (T : Cube) (a b c : Col) :
     traceColor (rotate3 R T) a b c = rotate3 R (traceColor T) a b c := by
   unfold traceColor
-  rw [rotate3_add, rotate3_add, rotate3_swap23, rotate3_cycle]
-  rw [rotate3_insertFirst R hr, rotate3_insertFirst R hr, rotate3_insertFirst R hr]
+  rw [rotate3_add, rotate3_add]
+  rw [rotate3_swap23 R (insertFirst (tr T)) a b c,
+    rotate3_cycle R (insertFirst (tr T)) a b c]
+  rw [rotate3_insertFirst R hr (tr T) a b c,
+    rotate3_insertFirst R hr (tr T) a c b,
+    rotate3_insertFirst R hr (tr T) b c a]
   simp only [insertFirst, trace_rotate3 R hc]
 
 private def projected (T : Cube) : Cube := fun a b c => 5 * T a b c - traceColor T a b c
