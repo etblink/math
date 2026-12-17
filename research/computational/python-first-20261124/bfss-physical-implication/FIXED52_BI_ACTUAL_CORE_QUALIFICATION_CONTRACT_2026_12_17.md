@@ -1,0 +1,11 @@
+# FIXED52-BI — actual gauge polynomial core binding
+
+CANDIDATE / NOT_QUALIFIED. Exact BH green donor: [BH qualification receipt](FIXED52_BH_GREEN_BI_ACTUAL_CORE_CONTRACT_2026_12_17.md).
+
+BI binds the actual SU(2) real adjoint matrix to trialCoordinates, using the original boson action and the original colorConjugate_coefficient identity. Column orthogonality is G3A; row orthogonality follows from the group inverse and column identity. Row Gram invariance follows by the BF ordered pair contraction specialized to real scalars, yielding both scalar invariants by the existing GaugeScalars theorem.
+
+Use the actual real restrictions of the original K and unitary action. For inverse continuous endomorphisms U,V, transportHom T = U T V is a real algebra homomorphism. A separate generic familyOperator_map identity transports all sums, powers and ordered products without expanding the Fock data. BE gives K covariance, BH gives allFamilies_mixedK, and BE normalized seed fixedness eliminates the transported seed. Target originalSeedCore_actualGauge_forward is pointwise equivariance of originalTrialCore on the literal original seed for every family and power. No replacement tensor, operator, action, or seed.
+
+Ten public root reports: familyOperator_map, scalar_invariants_of_color_rotation, actualColor_column, actualColor_row, actualColor_coordinates, actualColor_scalar_invariants, family_forward, originalRealK_forward, originalCore_actualGauge_forward, originalSeedCore_actualGauge_forward. Template local-exact/BFSSFixed52ActualCoreBinding.lean; runner local-exact/qualify_fixed52_actual_core_binding.py; workflow .github/workflows/bfss-fixed52-bi-actual-core-binding-strict.yml. Restore exact 1225-module BH closure and add one freshly compiled and replayed module, expected 1226. Existing strict axiom/lint/resource guard and frozen Lean tree unchanged. Source-reviewed, native qualification pending.
+
+BI does not yet claim full representative equivariance: the literal normalized sphere-averaged Gaussian profile still requires measure-preserving orthogonal transport. After that, assemble rows using scalar invariants and core transport, then consume the original AM physical-space adapter. Domain and energy remain separate.
