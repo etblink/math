@@ -100,6 +100,7 @@ private theorem diagonal_sum (v : Col → Col → ℝ) (a : Col) :
 theorem trace_rotate3 (R : ColorMatrixR) (hc : ColumnOrthogonal R)
     (T : Cube) (c : Col) :
     tr (rotate3 R T) c = rotate1 R (tr T) c := by
+  change ∀ a b : Col, (∑ d : Col, R d a * R d b) = if a = b then 1 else 0 at hc
   unfold tr rotate1
   calc
     _ = ∑ p : Triple, ∑ a : Col, weight R a a c p * T p.1 p.2.1 p.2.2 := by
@@ -109,8 +110,15 @@ theorem trace_rotate3 (R : ColorMatrixR) (hc : ColumnOrthogonal R)
         (R c p.2.2 * T p.1 p.2.1 p.2.2) := by
       apply Finset.sum_congr rfl
       intro p _
-      simp only [weight, mul_assoc, ← Finset.sum_mul]
-      rw [hc]
+      calc
+        _ = ∑ a : Col, (R a p.1 * R a p.2.1) *
+            (R c p.2.2 * T p.1 p.2.1 p.2.2) := by
+          apply Finset.sum_congr rfl
+          intro a _
+          simp only [weight]
+          ring
+        _ = _ := by
+          rw [← Finset.sum_mul, hc]
     _ = _ := by
       simp only [Fintype.sum_prod_type]
       rw [Finset.sum_comm]
@@ -139,6 +147,7 @@ private def insertFirst (v : Col → ℝ) : Cube :=
 theorem rotate3_insertFirst (R : ColorMatrixR) (hr : RowOrthogonal R)
     (v : Col → ℝ) (a b c : Col) :
     rotate3 R (insertFirst v) a b c = delta a b * rotate1 R v c := by
+  change ∀ a b : Col, (∑ d : Col, R a d * R b d) = if a = b then 1 else 0 at hr
   calc
     _ = ∑ d : Col, ∑ e : Col, ∑ f : Col,
         (if d = e then 1 else 0 : ℝ) * ((R a d * R b e) * (R c f * v f)) := by
@@ -197,8 +206,9 @@ theorem traceColor_covariant (R : ColorMatrixR) (hc : ColumnOrthogonal R)
     (hr : RowOrthogonal R) (T : Cube) (a b c : Col) :
     traceColor (rotate3 R T) a b c = rotate3 R (traceColor T) a b c := by
   unfold traceColor
-  simp only [rotate3_add, rotate3_swap23, rotate3_cycle, rotate3_insertFirst R hr,
-    insertFirst, trace_rotate3 R hc]
+  rw [rotate3_add, rotate3_add, rotate3_swap23, rotate3_cycle]
+  rw [rotate3_insertFirst R hr, rotate3_insertFirst R hr, rotate3_insertFirst R hr]
+  simp only [insertFirst, trace_rotate3 R hc]
 
 private def projected (T : Cube) : Cube := fun a b c => 5 * T a b c - traceColor T a b c
 
