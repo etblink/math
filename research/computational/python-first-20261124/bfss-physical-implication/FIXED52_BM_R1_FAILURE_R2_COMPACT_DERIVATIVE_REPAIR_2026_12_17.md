@@ -1,0 +1,14 @@
+# FIXED52-BM R1 RED; R2 compact derivative interface repair
+
+Verified [run 50100481177](https://github.com/etblink/math/actions/runs/50100481177), exact candidate fef71fc5a3cacedfd3a2be9b04f9131698a369ba, attempt 1, job 154470481359. Frozen preflight, pinned toolchain, all 9552 dependency jobs and exact 1234-module BL closure restoration succeeded. Native GaussianDerivative.lean failed at:
+- line 25: deprecated ContinuousLinearMap.sum_apply and ContinuousLinearMap.smul_apply (strict warnings are errors);
+- line 48: pointwise function scalar multiplication/subtraction was not reduced by simpa in quadratic_hasFDerivAt;
+- line 92: norm_smul_of_nonneg rewrite under conv failed to match the continuous-linear-map norm;
+- line 120: constant scalar continuity expression did not match the expected function;
+- line 145: norm rewrite expected Real.exp but target used the named gaussianIntegrand;
+- line 158: deterministic whnf timeout at 200000 heartbeats on concrete averaged differentiation;
+- downstream missing gaussianProfile_hasFDerivAt and invalid derivative rewrite.
+
+Only quadraticD_continuous and quadraticD_smul independently reported the standard axiom allowlist. Eight other roots reported sorryAx (including inherited failures); gaussianProfile_hasFDerivAt was absent. No fresh kernel replay or final strict sentinel. BL remains GREEN_QUALIFIED; BM remains NOT_QUALIFIED. Receipt 17143325523, 182945 bytes, SHA256 5b4b3361c469364be22fdebfea5970a2a698aa3debeb3d150f1c9d3c0445709f. Diagnostic archive 17143665364, 254569300 bytes, SHA256 a48751801513ce410a9537c686eed7838fe2d5542d2838029c61ef6fbd7803b8. Not a qualified BM closure. Native logs and provider metadata inspected; archive not independently downloaded/replayed.
+
+R2 source commits bc89ece131724ae434847f549910d75990826354 and 822fa3e3211b3d22caaca18af3465f974e402dce, final blob 8c787f84de491cf08e391543c19590a40fa11720. Use current sum_apply/smul_apply, explicit pointwise function equality, typed CLM norm scalar lemma and named equality chain rather than conv, explicit constant scalar continuity and integrand nonnegativity. Factor dominated differentiation into private generic compact_average_hasFDerivAt (proper normed real parameter space, compact metric sphere parameter, finite measure), obtaining a uniform local bound by joint derivative continuity on closedBall x 1 times the compact parameter space. Specialize to exact normalized sphere average. Keep global Gaussian decay bound independent of the local compact domination proof. No theorem statement, integrand, width, measure, donor pin, frozen Lean source, heartbeat limit, runner or workflow changed. All eleven public roots and expected 1235-module closure unchanged. R2 source-reviewed; not natively compiled. Dispatch exact current main candidate. No domain, energy or spectral conclusion.
