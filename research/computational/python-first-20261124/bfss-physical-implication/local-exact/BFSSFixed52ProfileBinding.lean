@@ -62,7 +62,8 @@ theorem radialCone_preimage (e : ProfileAxis ≃ₗᵢ[ℝ] ProfileAxis)
     apply e.injective
     rw [map_smul]
     have hv : e m.val = n.val := congrArg Subtype.val hm
-    rw [hv, he]
+    rw [hv]
+    exact he
 
 theorem sphereArea_map (e : ProfileAxis ≃ₗᵢ[ℝ] ProfileAxis) :
     Measure.map (sphereEquiv e) sphereArea = sphereArea := by
