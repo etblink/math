@@ -27,7 +27,9 @@ private theorem decay_nonneg (X : Boson 2) : 0 ≤ decay X := (Real.exp_pos _).l
 
 private theorem radius_pow_le (X : Boson 2) (a b : ℕ) (h : a ≤ b) :
     radius X ^ a ≤ radius X ^ b :=
-  pow_le_pow_right' (radius_one_le X) h
+  by
+    have hR := radius_one_le X
+    gcongr
 
 private theorem norm_pow_le_radius (X : Boson 2) (d : ℕ) :
     ‖X‖ ^ d ≤ radius X ^ d :=
@@ -39,7 +41,10 @@ theorem shifted_power_bound (x : ℝ) (hx : 0 ≤ x) (k : ℕ) :
   by_cases h : x ≤ 1
   · have h1 : (1 + x) ^ k ≤ (2 : ℝ) ^ k :=
       pow_le_pow_left₀ (by positivity) (by linarith) k
-    exact h1.trans (le_mul_of_one_le_right (by positivity) (by positivity))
+    have h2 : (2 : ℝ) ^ k * 1 ≤ 2 ^ k * (1 + x ^ k) :=
+      mul_le_mul_of_nonneg_left (by linarith [pow_nonneg hx k]) (by positivity)
+    rw [mul_one] at h2
+    exact h1.trans h2
   · have h1 : (1 + x) ^ k ≤ (2 * x) ^ k :=
       pow_le_pow_left₀ (by positivity) (by linarith [le_of_not_ge h]) k
     rw [mul_pow] at h1
@@ -53,7 +58,7 @@ theorem memLp_of_gaussian_envelope {V : Type*} [NormedAddCommGroup V]
     MemLp f 2 (volume : Measure (Boson 2)) := by
   let e (X : Boson 2) := Real.exp (-(29 / 20 : ℝ) * ‖X‖ ^ 2)
   have h0 : Integrable e (volume : Measure (Boson 2)) := by
-    simpa [e] using integrable_radialGaussian 0
+    simpa only [e, Nat.mul_zero, pow_zero, one_mul] using integrable_radialGaussian 0
   have h1 : Integrable (fun X : Boson 2 => ‖X‖ ^ (2*d) * e X) volume :=
     integrable_radialGaussian d
   let K := C ^ 2 * (2 : ℝ) ^ (2*d)
@@ -64,11 +69,8 @@ theorem memLp_of_gaussian_envelope {V : Type*} [NormedAddCommGroup V]
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
   have hsq := pow_le_pow_left₀ (norm_nonneg _) (hb X) 2
   have hdec : decay X ^ 2 = e X := by
-    unfold decay e
-    rw [← Real.exp_nat_mul]
-    push_cast
-    congr 1
-    ring
+    have he : (2 : ℝ) * (-(29 / 40 : ℝ) * ‖X‖ ^ 2) = -(29 / 20 : ℝ) * ‖X‖ ^ 2 := by ring
+    simp only [decay, e, ← Real.exp_nat_mul, Nat.cast_ofNat, he]
   calc
     ‖f X‖ ^ 2 ≤ (C * radius X ^ d * decay X) ^ 2 := hsq
     _ = C ^ 2 * radius X ^ (2*d) * e X := by
