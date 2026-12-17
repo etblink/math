@@ -18,22 +18,36 @@ open FCP.BFSSSU2PhysicalDomainL6H5E8AU FCP.BFSSSU2PhysicalDomainL6H5E8AY
 open FCP.BFSSSU2GaugeG1A FCP.BFSSSU2GaugeG4J
 open FCP.BFSSFixed52Independent FCP.BFSSFixed52PhysicalMembership
 
+private def projectedCore (M : AlgebraData 2) (G : M.GaugeData)
+    (f : SmoothCore 2) : G.invariantCore :=
+  ⟨sourceHaarAverageCore M G f, sourceHaarAverageCore_mem_invariantCore M G f⟩
+
+private theorem projectedCore_val (M : AlgebraData 2) (G : M.GaugeData)
+    (f : SmoothCore 2) :
+    (projectedCore M G f).val = sourceHaarAverageCore M G f := rfl
+
+private theorem projectedCore_input (M : AlgebraData 2) (G : M.GaugeData)
+    (f : SmoothCore 2) :
+    sourceFullHaarAverageCLM M G (coreToL2 f) =
+      coreToL2 (projectedCore M G f).val := by
+  rw [projectedCore_val]
+  exact sourceFullHaarAverageCLM_coreToL2_compat M G f
+
+private theorem projectedCore_charge (M : AlgebraData 2) (G : M.GaugeData)
+    (a : SpinIndex) (f : SmoothCore 2) :
+    sourceFullHaarAverageCLM M G (coreToL2 (M.charge a f)) =
+      coreToL2 (M.charge a (projectedCore M G f).val) := by
+  rw [projectedCore_val]
+  exact haar_individual_charge_commutes M G a f
+
 /-- Project the ambient graph point. Only the input needs to be physical. -/
 theorem ambient_graph_physical_input (M : AlgebraData 2) (G : M.GaugeData)
     (a : SpinIndex) (u v : FullL2 2) (hu : u ∈ G.physicalSpace)
     (hp : (u, v) ∈ closure (Set.range (fun f : SmoothCore 2 =>
       (coreToL2 f, coreToL2 (M.charge a f))))) :
     (u, sourceFullHaarAverageCLM M G v) ∈ originalIndividualClosedGraph M G a := by
-  let j : SmoothCore 2 → G.invariantCore := fun f =>
-    ⟨sourceHaarAverageCore M G f, sourceHaarAverageCore_mem_invariantCore M G f⟩
-  have hj (f : SmoothCore 2) :
-      sourceFullHaarAverageCLM M G (coreToL2 f) = coreToL2 (j f).val :=
-    sourceFullHaarAverageCLM_coreToL2_compat M G f
-  have hq (f : SmoothCore 2) :
-      sourceFullHaarAverageCLM M G (coreToL2 (M.charge a f)) =
-        coreToL2 (M.charge a (j f).val) :=
-    haar_individual_charge_commutes M G a f
-  have h := source_projected_graph_mem M G a (sourceFullHaarAverageCLM M G) j hj hq u v hp
+  have h := source_projected_graph_mem M G a (sourceFullHaarAverageCLM M G)
+    (projectedCore M G) (projectedCore_input M G) (projectedCore_charge M G a) u v hp
   rw [sourceFullHaarAverageCLM_fixed_physical M G u hu] at h
   exact h
 
