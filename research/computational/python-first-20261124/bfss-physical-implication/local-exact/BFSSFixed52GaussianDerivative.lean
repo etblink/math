@@ -50,8 +50,7 @@ theorem quadratic_hasFDerivAt (w : ℚ × ℚ) (X : Boson 2) (n : ProfileSphere)
       (fun Y : Boson 2 => profileQuadratic w n (trialCoordinates Y)) := by
     funext Y
     simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, profileQuadratic,
-      invariantS, projectionSq, direction_apply]
-    <;> rfl
+      invariantS, projectionSq, direction_apply] <;> rfl
   rw [he] at h
   exact h
 
