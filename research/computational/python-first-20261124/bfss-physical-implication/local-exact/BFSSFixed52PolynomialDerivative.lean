@@ -81,7 +81,7 @@ theorem homogeneous_fderiv_scaled {E V : Type*}
   have hc := h1.fderiv.symm.trans h2.fderiv
   have hcomp : (fderiv ℝ P (t • X)).comp L = t • fderiv ℝ P (t • X) := by
     ext Y
-    simp [L, map_smul]
+    simp [L]
   exact hcomp.symm.trans hc
 
 /-- Compactness and homogeneous scaling give the degree-minus-one derivative bound. -/
@@ -113,16 +113,19 @@ theorem homogeneous_fderiv_bound {E V : Type*}
   have hn := congrArg (fun L : E →L[ℝ] V => ‖L‖) he
   simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht.le, abs_of_nonneg (pow_nonneg ht.le d)] at hn
   change ‖fderiv ℝ P X‖ ≤ max B 0 * t ^ (d-1)
-  apply (mul_le_mul_left₀ ht).mp
-  calc
-    t * ‖fderiv ℝ P X‖ = t ^ d * ‖fderiv ℝ P Y‖ := hn
-    _ ≤ t ^ d * max B 0 := mul_le_mul_of_nonneg_left hb (pow_nonneg ht.le _)
-    _ = t * (max B 0 * t ^ (d-1)) := by
-      have hd' : d - 1 + 1 = d := by omega
-      have hp : t ^ d = t ^ (d - 1) * t := by
-        rw [← pow_succ, hd']
-      rw [hp]
-      ring
+  have hle : t * ‖fderiv ℝ P X‖ ≤ t * (max B 0 * t ^ (d-1)) := by
+    calc
+      t * ‖fderiv ℝ P X‖ = t ^ d * ‖fderiv ℝ P Y‖ := hn
+      _ ≤ t ^ d * max B 0 := mul_le_mul_of_nonneg_left hb (pow_nonneg ht.le _)
+      _ = t * (max B 0 * t ^ (d-1)) := by
+        have hd' : d - 1 + 1 = d := by omega
+        have hp : t ^ d = t ^ (d - 1) * t := by
+          rw [← pow_succ, hd']
+        rw [hp]
+        ring
+  apply le_of_not_gt
+  intro hbad
+  exact (not_lt_of_ge hle) (mul_lt_mul_of_pos_left hbad ht)
 
 theorem originalRow_fderiv_bound (M : AlgebraData 2) (v : Fermion 2) (r : Row)
     (hr : r ∈ rows) :
