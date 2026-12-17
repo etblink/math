@@ -1,0 +1,11 @@
+# FIXED52-BN — polynomial derivative and trial regularity
+
+CANDIDATE / NOT_QUALIFIED. Consume exact BM R3 donor: [BM qualification](FIXED52_BM_R3_GREEN_BN_POLYNOMIAL_DERIVATIVE_HANDOFF_2026_12_17.md).
+
+Use the exact original polynomial row definitions and originalRow_smul from BFSSFixed52HilbertMass. Reuse the existing continuity proof architecture at C1 regularity: invariantS, invariantU, abstract normed real algebra familyOperator (including ordered Phi and H3), originalTrialCore and literal originalRow. No expansion over the concrete Fock basis.
+
+For a C1 homogeneous map P of positive natural degree d, differentiate the scaling equality using t times the identity CLM and the chain rule. This gives t DP(t X)=t^d DP(X). Compactness of the closed unit ball bounds the continuous derivative. Rescale with t=1+||X||, which is strictly positive even at the origin, to obtain ||DP(X)|| <= C (1+||X||)^(d-1). Specialize using the exact existing literal row homogeneity and rows_valid. Combine with BM profile C1 and the original literalSection and finite list sum to prove originalGaussianTrial_contDiff_one for every original M and seed v.
+
+Ten native root reports: invariantS_contDiff, invariantU_contDiff, familyOperator_contDiff, originalTrialCore_contDiff, originalRow_contDiff, homogeneous_fderiv_scaled, homogeneous_fderiv_bound, originalRow_fderiv_bound, literalSection_contDiff, originalGaussianTrial_contDiff_one. Template local-exact/BFSSFixed52PolynomialDerivative.lean; runner local-exact/qualify_fixed52_polynomial_derivative.py; workflow .github/workflows/bfss-fixed52-bn-polynomial-derivative-strict.yml. Restore exact 1235-module BM closure, fresh compile/replay BN, expected 1236 modules. Frozen Lean tree, pins, standard axiom allowlist, strict warnings and resource limits unchanged. Source-reviewed candidate, native qualification pending.
+
+Next combine row value bounds and derivative bounds with BM via product rule to show derivative and quadratic multiplier L2. Reuse existing radial Gaussian integrability and finite row assembly. Then integration by parts against literal original charge and BL native domain adapter. BN does not itself establish weighted integrability, weak charge pairing, unconditional common-domain membership, numerical energy or spectral conclusions.
