@@ -11,7 +11,6 @@ open OAI.BFSSQuantum FCP.BFSSFixed52 MeasureTheory Metric Filter Set
 open scoped BigOperators Topology
 
 open private projectionSq in profileQuadratic
-open private invariantS_norm in originalGaussianTrial_memLp
 
 abbrev D := Boson 2 →L[ℝ] ℝ
 
@@ -24,14 +23,15 @@ private def direction (n : ProfileSphere) (i : SpaceIndex) : D :=
 private theorem direction_apply (n : ProfileSphere) (i : SpaceIndex) (X : Boson 2) :
     direction n i X = ∑ a : TrialColor, (n : ProfileAxis) a * X (i, a) := by
   simp only [direction, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
-    smul_eq_mul, coord, EuclideanSpace.proj_apply]
+    smul_eq_mul]
+  rfl
 
 private def squareD (L : D) (X : Boson 2) : D :=
   (2 * L X) • L
 
 private theorem square_hasFDerivAt (L : D) (X : Boson 2) :
     HasFDerivAt (fun Y => (L Y)^2) (squareD L X) X := by
-  simpa [squareD, two_nsmul, two_mul] using L.hasFDerivAt.pow 2 (x := X)
+  simpa [squareD, two_nsmul, two_mul] using (L.hasFDerivAt (x := X)).pow 2
 
 def quadraticD (w : ℚ × ℚ) (X : Boson 2) (n : ProfileSphere) : D :=
   (w.1 : ℝ) • (∑ i : SpaceIndex, ∑ a : TrialColor, squareD (coord i a) X) -
@@ -47,7 +47,7 @@ theorem quadratic_hasFDerivAt (w : ℚ × ℚ) (X : Boson 2) (n : ProfileSphere)
     HasFDerivAt.fun_sum (fun i _ => square_hasFDerivAt (direction n i) X)
   have h := (hS.const_smul (w.1 : ℝ)).sub (hP.const_smul ((w.1 : ℝ) - (w.2 : ℝ)))
   simpa only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul, quadraticD, profileQuadratic,
-    invariantS, projectionSq, trialCoordinates, direction_apply, coord, EuclideanSpace.proj_apply] using h
+    invariantS, projectionSq, direction_apply] using h
 
 theorem quadraticD_continuous (w : ℚ × ℚ) :
     Continuous (fun z : Boson 2 × ProfileSphere => quadraticD w z.1 z.2) := by
@@ -62,8 +62,8 @@ private theorem squareD_smul (L : D) (t : ℝ) (X : Boson 2) :
 
 theorem quadraticD_smul (w : ℚ × ℚ) (t : ℝ) (X : Boson 2) (n : ProfileSphere) :
     quadraticD w (t • X) n = t • quadraticD w X n := by
-  simp only [quadraticD, squareD_smul, Finset.smul_sum, smul_sub, smul_smul]
-  congr 1 <;> ring
+  simp only [quadraticD, squareD_smul, ← Finset.smul_sum, smul_sub, smul_smul,
+    mul_comm (w.1 : ℝ) t, mul_comm ((w.1 : ℝ) - (w.2 : ℝ)) t]
 
 theorem quadraticD_linear_bound (w : ℚ × ℚ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ X : Boson 2, ∀ n : ProfileSphere,
@@ -76,6 +76,7 @@ theorem quadraticD_linear_bound (w : ℚ × ℚ) :
   have ht : 0 < t := by dsimp only [t]; positivity
   let Y := t⁻¹ • X
   have hY : Y ∈ closedBall (0 : Boson 2) 1 := by
+    change t⁻¹ • X ∈ closedBall (0 : Boson 2) 1
     rw [mem_closedBall, dist_zero_right, norm_smul_of_nonneg (inv_nonneg.mpr ht.le)]
     apply (inv_mul_le_iff₀ ht).mpr
     dsimp only [t]
@@ -126,8 +127,12 @@ private theorem gaussianIntegrand_le (j : Fin 2) (X : Boson 2) (n : ProfileSpher
     gaussianIntegrand (widths j) X n ≤ Real.exp (-(29 / 40 : ℝ) * ‖X‖ ^ 2) := by
   unfold gaussianIntegrand
   apply Real.exp_le_exp.mpr
+  have hs : invariantS (trialCoordinates X) = ‖X‖ ^ 2 := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    simp only [invariantS, trialCoordinates, Fintype.sum_prod_type, Real.norm_eq_abs, sq_abs]
+    rfl
   have h := (profileQuadratic_bounds _ (width_lower j).2 n (trialCoordinates X)).1
-  rw [(width_lower j).1, invariantS_norm] at h
+  rw [(width_lower j).1, hs] at h
   push_cast at h
   linarith only [h]
 
@@ -197,7 +202,9 @@ theorem gaussianProfile_fderiv_bound (j : Fin 2) :
   refine ⟨C, hC, fun X => ?_⟩
   rw [(gaussianProfile_hasFDerivAt j X).fderiv]
   unfold averagedD
-  exact norm_integral_le_of_norm_le_const (ae_of_all _ (hb X))
+  have h := norm_integral_le_of_norm_le_const (μ := profileSphereMeasure)
+    (ae_of_all _ (hb X))
+  simpa only [measureReal_def, measure_univ, ENNReal.toReal_one, mul_one] using h
 
 #print axioms quadratic_hasFDerivAt
 #print axioms quadraticD_continuous
