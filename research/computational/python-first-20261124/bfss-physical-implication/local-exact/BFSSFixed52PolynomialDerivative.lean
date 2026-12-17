@@ -15,7 +15,7 @@ open private colorSquare phiNumerator in phiOperator
 open private h3Contraction in h3Operator
 open private colorSymmetricCube traceInsertion swapTensor in orderedH3Tensor
 open private delta in traceInsertion
-open private originalRow originalRow_smul originalRow_norm_le literalSection in originalGaussianTrial_memLp
+open private originalRow originalRow_smul literalSection from OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52HilbertMass
 
 theorem invariantS_contDiff :
     ContDiff ℝ 1 (invariantS ∘ trialCoordinates) := by
@@ -113,13 +113,15 @@ theorem homogeneous_fderiv_bound {E V : Type*}
   have hn := congrArg (fun L : E →L[ℝ] V => ‖L‖) he
   simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht.le, abs_of_nonneg (pow_nonneg ht.le d)] at hn
   change ‖fderiv ℝ P X‖ ≤ max B 0 * t ^ (d-1)
-  apply (mul_le_mul_left ht).mp
+  apply (mul_le_mul_left₀ ht).mp
   calc
     t * ‖fderiv ℝ P X‖ = t ^ d * ‖fderiv ℝ P Y‖ := hn
     _ ≤ t ^ d * max B 0 := mul_le_mul_of_nonneg_left hb (pow_nonneg ht.le _)
     _ = t * (max B 0 * t ^ (d-1)) := by
-      have hd' : d = (d-1)+1 := by omega
-      conv_lhs => rw [hd', pow_succ]
+      have hd' : d - 1 + 1 = d := by omega
+      have hp : t ^ d = t ^ (d - 1) * t := by
+        rw [← pow_succ, hd']
+      rw [hp]
       ring
 
 theorem originalRow_fderiv_bound (M : AlgebraData 2) (v : Fermion 2) (r : Row)
