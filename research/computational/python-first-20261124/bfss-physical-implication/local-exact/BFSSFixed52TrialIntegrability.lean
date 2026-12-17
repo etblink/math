@@ -53,7 +53,7 @@ theorem shifted_power_bound (x : ℝ) (hx : 0 ≤ x) (k : ℕ) :
 /-- The existing exact radial Gaussian integral controls every shifted polynomial envelope. -/
 theorem memLp_of_gaussian_envelope {V : Type*} [NormedAddCommGroup V]
     (f : Boson 2 → V) (hf : AEStronglyMeasurable f volume)
-    (C : ℝ) (hC : 0 ≤ C) (d : ℕ)
+    (C : ℝ) (_hC : 0 ≤ C) (d : ℕ)
     (hb : ∀ X, ‖f X‖ ≤ C * radius X ^ d * decay X) :
     MemLp f 2 (volume : Measure (Boson 2)) := by
   let e (X : Boson 2) := Real.exp (-(29 / 20 : ℝ) * ‖X‖ ^ 2)
@@ -144,8 +144,11 @@ theorem literalSection_fderiv_bound (M : AlgebraData 2) (v : Fermion 2) (r : Row
       product_fderiv_norm_le g P X (hgc X).differentiableAt (hPc X)
     _ ≤ (|c| * decay X) * (B * radius X ^ (r.polynomialDegree + 1)) +
         (|c| * (D * radius X * decay X)) * (A * radius X ^ r.polynomialDegree) :=
-      add_le_add (mul_le_mul hg0 hp' (norm_nonneg _) (by positivity))
-        (mul_le_mul hgd (hP X) (norm_nonneg _) (by positivity))
+      add_le_add (mul_le_mul hg0 hp' (norm_nonneg _)
+        (mul_nonneg (abs_nonneg c) (decay_nonneg X)))
+        (mul_le_mul hgd (hP X) (norm_nonneg _)
+          (mul_nonneg (abs_nonneg c)
+            (mul_nonneg (mul_nonneg hD (radius_nonneg X)) (decay_nonneg X))))
     _ = _ := by rw [pow_succ]; ring
 
 theorem literalSection_fderiv_memLp (M : AlgebraData 2) (v : Fermion 2) (r : Row)
@@ -170,9 +173,38 @@ theorem literalSection_quadratic_memLp (M : AlgebraData 2) (v : Fermion 2) (r : 
     _ ≤ radius X ^ 2 * ((|c| * decay X) * (A * radius X ^ r.polynomialDegree)) :=
       mul_le_mul (norm_pow_le_radius X 2)
         (mul_le_mul (mul_le_mul_of_nonneg_left (profile_value_bound r.width X) (abs_nonneg c))
-          (hP X) (norm_nonneg _) (by positivity))
-        (norm_nonneg _) (by positivity)
+          (hP X) (norm_nonneg _) (mul_nonneg (abs_nonneg c) (decay_nonneg X)))
+        (norm_nonneg _) (pow_nonneg (radius_nonneg X) _)
     _ = _ := by rw [pow_add]; ring
+
+/-- Finite-list integration, with the output space abstract. -/
+private theorem list_memLp {E W I : Type*} [MeasurableSpace E]
+    [NormedAddCommGroup W] (μ : Measure E) (F : I → E → W) (rs : List I)
+    (hm : ∀ r ∈ rs, MemLp (F r) 2 μ) :
+    MemLp (fun X => (rs.map (fun r => F r X)).sum) 2 μ := by
+  induction rs with
+  | nil =>
+    change MemLp (fun _ : E => (0 : W)) 2 μ
+    exact MemLp.zero'
+  | cons r rs ih =>
+    change MemLp (F r + fun X => (rs.map (fun q => F q X)).sum) 2 μ
+    exact (hm r List.mem_cons_self).add (ih fun q hq => hm q (List.mem_cons_of_mem _ hq))
+
+/-- Differentiate the finite sum before invoking the independent L2 assembly. -/
+private theorem list_hasFDerivAt {E V I : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (F : I → E → V) (rs : List I) (X : E)
+    (hd : ∀ r ∈ rs, DifferentiableAt ℝ (F r) X) :
+    HasFDerivAt (fun Y => (rs.map (fun r => F r Y)).sum)
+      (rs.map (fun r => fderiv ℝ (F r) X)).sum X := by
+  induction rs with
+  | nil => exact hasFDerivAt_const (0 : V) X
+  | cons r rs ih =>
+    change HasFDerivAt (F r + fun Y => (rs.map (fun q => F q Y)).sum)
+      (fderiv ℝ (F r) X + (rs.map (fun q => fderiv ℝ (F q) X)).sum) X
+    exact (hd r List.mem_cons_self).hasFDerivAt.add
+      (ih fun q hq => hd q (List.mem_cons_of_mem _ hq))
 
 private theorem list_derivative_memLp {E V I : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
@@ -181,31 +213,12 @@ private theorem list_derivative_memLp {E V I : Type*}
     (hd : ∀ r ∈ rs, Differentiable ℝ (F r))
     (hm : ∀ r ∈ rs, MemLp (fderiv ℝ (F r)) 2 μ) :
     MemLp (fderiv ℝ (fun X => (rs.map (fun r => F r X)).sum)) 2 μ := by
-  induction rs with
-  | nil =>
-    have he : fderiv ℝ (fun _ : E => (0 : V)) = 0 := by
-      funext X
-      simp
-    change MemLp (fderiv ℝ (fun _ : E => (0 : V))) 2 μ
-    rw [he]
-    exact MemLp.zero
-  | cons r rs ih =>
-    have ht : Differentiable ℝ (fun X => (rs.map (fun q => F q X)).sum) := by
-      have h (ls : List I) (hh : ∀ q ∈ ls, Differentiable ℝ (F q)) :
-          Differentiable ℝ (fun X => (ls.map (fun q => F q X)).sum) := by
-        induction ls with
-        | nil => exact differentiable_const _
-        | cons q qs ihq =>
-          exact (hh q List.mem_cons_self).add (ihq fun s hs => hh s (List.mem_cons_of_mem _ hs))
-      exact h rs (fun q hq => hd q (List.mem_cons_of_mem _ hq))
-    have he : fderiv ℝ (fun X => ((r::rs).map (fun q => F q X)).sum) =
-        fderiv ℝ (F r) + fderiv ℝ (fun X => (rs.map (fun q => F q X)).sum) := by
-      funext X
-      exact fderiv_fun_add (hd r List.mem_cons_self X) (ht X)
-    rw [he]
-    exact (hm r List.mem_cons_self).add (ih
-      (fun q hq => hd q (List.mem_cons_of_mem _ hq))
-      (fun q hq => hm q (List.mem_cons_of_mem _ hq)))
+  have he : fderiv ℝ (fun X => (rs.map (fun r => F r X)).sum) =
+      (fun X => (rs.map (fun r => fderiv ℝ (F r) X)).sum) := by
+    funext X
+    exact (list_hasFDerivAt F rs X (fun r hr => hd r hr X)).fderiv
+  rw [he]
+  exact list_memLp (W := E →L[ℝ] V) μ (fun r => fderiv ℝ (F r)) rs hm
 
 theorem originalGaussianTrial_fderiv_memLp (M : AlgebraData 2) (v : Fermion 2) :
     MemLp (fderiv ℝ (originalGaussianTrial M v)) 2 (volume : Measure (Boson 2)) := by
@@ -221,8 +234,9 @@ theorem originalGaussianTrial_quadratic_memLp (M : AlgebraData 2) (v : Fermion 2
       MemLp (fun X : Boson 2 => ‖X‖ ^ 2 • (rs.map (fun r => literalSection M v r X)).sum) 2 volume := by
     induction rs with
     | nil =>
-      simpa only [List.map_nil, List.sum_nil, smul_zero] using
-        (MemLp.zero : MemLp (0 : Boson 2 → Fermion 2) 2 volume)
+      change MemLp (fun X : Boson 2 => ‖X‖ ^ 2 • (0 : Fermion 2)) 2 volume
+      simp only [smul_zero]
+      exact MemLp.zero'
     | cons r rs ih =>
       have he : (fun X : Boson 2 => ‖X‖ ^ 2 • ((r::rs).map (fun q => literalSection M v q X)).sum) =
           (fun X : Boson 2 => ‖X‖ ^ 2 • literalSection M v r X) +
