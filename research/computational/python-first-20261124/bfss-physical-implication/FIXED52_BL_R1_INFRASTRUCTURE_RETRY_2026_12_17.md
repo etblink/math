@@ -1,0 +1,5 @@
+# FIXED52-BL attempt 1 — infrastructure failure; unchanged retry
+
+Verified [run 50028178814](https://github.com/etblink/math/actions/runs/50028178814), exact candidate fd3fb10d1a091bf902ecf65f2a5d5fd8105e99cc, attempt 1, job 154218770291. Frozen source preflight succeeded. Restore pinned Lean and Mathlib failed at elan installer download with curl (35) Recv failure: Connection reset by peer, before dependency build, BK restoration or BL compile. No mathematical root reports, no fresh replay, no qualification. Receipt artifact 17104355289, 835 bytes, SHA256 205beddb83b159baa39410cb90a6c616c1cdeb1b5fc408b445ba2110531298fe; no closure artifact. BK remains GREEN_QUALIFIED; BL remains NOT_QUALIFIED.
+
+Decision: no source, workflow, pin or proof changes. Requested rerun of failed job 154218770291 via GitHub; API returned success. Retry is same run ID and exact candidate (attempt 2 expected). Native outcome pending. No new manual dispatch needed unless retry itself fails. Future custody must use actual successful attempt and artifact identity, not attempt 1. This documentation commit does not alter the approved candidate's proof or execution inputs.
