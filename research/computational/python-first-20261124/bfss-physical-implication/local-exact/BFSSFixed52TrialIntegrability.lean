@@ -174,7 +174,10 @@ theorem literalSection_quadratic_memLp (M : AlgebraData 2) (v : Fermion 2) (r : 
       mul_le_mul (norm_pow_le_radius X 2)
         (mul_le_mul (mul_le_mul_of_nonneg_left (profile_value_bound r.width X) (abs_nonneg c))
           (hP X) (norm_nonneg _) (mul_nonneg (abs_nonneg c) (decay_nonneg X)))
-        (norm_nonneg _) (pow_nonneg (radius_nonneg X) _)
+        (mul_nonneg (mul_nonneg (abs_nonneg c)
+          (norm_nonneg (gaussianProfile (widths r.width) X)))
+          (norm_nonneg (originalRow M v r X)))
+        (pow_nonneg (radius_nonneg X) _)
     _ = _ := by rw [pow_add]; ring
 
 /-- Finite-list integration, with the output space abstract. -/
