@@ -1,0 +1,9 @@
+# FIXED52-BH — ordered H3 and all-family color transport
+
+CANDIDATE / NOT_QUALIFIED. Exact BG R2 closure and native qualification receipt: [BG green handoff](FIXED52_BG_R2_GREEN_BH_ORDERED_H3_CONTRACT_2026_12_17.md).
+
+For a real algebra A (not assumed commutative), define orderedProduct P Q V on a color triple by P_a Q_b V_c. Expansion of mixed operators retains exactly this product order. With mix R P at d = sum_a R_ad P_a, the scalar coefficient of P_a Q_b V_c is R_ad R_be R_cf. Exchange only the two finite triple sums, yielding orderedContract T (mix R P) (mix R Q) (mix R V) = orderedContract (rotate3 R T) P Q V, without any orthogonality requirement for this abstract identity. Reassociate and commute only scalar coefficients; never permute the operators.
+
+Bind the exact private h3Contraction via color and spatial triple sums and consume BG orderedH3Tensor_color. The resulting h3Operator and H3 family transport combine with BF's two low families and coreZ to give allFamilies_mixedK for any Family and power under the original explicit rotation, row/column orthogonality and invariantS hypotheses. Actual gauge action, Fock-vector specialization, Gaussian profile sphere-measure invariance, physical membership and domain/energy remain separate obligations.
+
+Six native roots: mixed_orderedProduct, orderedContract_mix, h3Contraction_mixedK, h3Operator_mixedK, h3Family_mixedK, allFamilies_mixedK. Template local-exact/BFSSFixed52H3OrderedBinding.lean; runner local-exact/qualify_fixed52_h3_ordered_binding.py; workflow .github/workflows/bfss-fixed52-bh-h3-ordered-binding-strict.yml. Restore exact 1224-module BG closure and add one freshly compiled and replayed module, expected 1225. No tracked Lean source changes or resource/axiom/lint relaxation. Source-reviewed candidate, not compiled here. Dispatch exact main SHA.
