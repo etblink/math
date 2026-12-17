@@ -30,15 +30,31 @@ def pureCube (u v w : Col → ℝ) : Cube := fun a b c => u a * v b * w c
 theorem rotate3_pure (R : ColorMatrixR) (u v w : Col → ℝ) (a b c : Col) :
     rotate3 R (pureCube u v w) a b c =
       pureCube (rotate1 R u) (rotate1 R v) (rotate1 R w) a b c := by
-  simp only [rotate3, weight, pureCube, rotate1, Fintype.sum_prod_type,
-    Finset.sum_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro d _
-  apply Finset.sum_congr rfl
-  intro e _
-  apply Finset.sum_congr rfl
-  intro f _
-  ring
+  simp only [rotate3, weight, pureCube, rotate1, Fintype.sum_prod_type]
+  calc
+    _ = ∑ d : Col, ∑ e : Col, ∑ f : Col,
+        (R a d * u d) * ((R b e * v e) * (R c f * w f)) := by
+      apply Finset.sum_congr rfl
+      intro d _
+      apply Finset.sum_congr rfl
+      intro e _
+      apply Finset.sum_congr rfl
+      intro f _
+      ring
+    _ = ∑ d : Col, (R a d * u d) *
+        ((∑ e : Col, R b e * v e) * (∑ f : Col, R c f * w f)) := by
+      apply Finset.sum_congr rfl
+      intro d _
+      calc
+        _ = ∑ e : Col, (R a d * u d) *
+            ((R b e * v e) * (∑ f : Col, R c f * w f)) := by
+          apply Finset.sum_congr rfl
+          intro e _
+          simp only [Finset.mul_sum]
+        _ = _ := by
+          rw [Finset.sum_mul, Finset.mul_sum]
+    _ = _ := by
+      rw [← Finset.sum_mul, ← mul_assoc]
 
 private theorem rotate3_add (R : ColorMatrixR) (T U : Cube) (a b c : Col) :
     rotate3 R (fun d e f => T d e f + U d e f) a b c =
