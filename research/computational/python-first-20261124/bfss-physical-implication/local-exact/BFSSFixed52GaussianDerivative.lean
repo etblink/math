@@ -23,7 +23,8 @@ private def direction (n : ProfileSphere) (i : SpaceIndex) : D :=
 private theorem direction_apply (n : ProfileSphere) (i : SpaceIndex) (X : Boson 2) :
     direction n i X = ∑ a : TrialColor, (n : ProfileAxis) a * X (i, a) := by
   simp only [direction, sum_apply, smul_apply,
-    smul_eq_mul] <;> rfl
+    smul_eq_mul]
+  rfl
 
 private def squareD (L : D) (X : Boson 2) : D :=
   (2 * L X) • L
@@ -50,7 +51,8 @@ theorem quadratic_hasFDerivAt (w : ℚ × ℚ) (X : Boson 2) (n : ProfileSphere)
       (fun Y : Boson 2 => profileQuadratic w n (trialCoordinates Y)) := by
     funext Y
     simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, profileQuadratic,
-      invariantS, projectionSq, direction_apply] <;> rfl
+      invariantS, projectionSq, direction_apply]
+    rfl
   rw [he] at h
   exact h
 
