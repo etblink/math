@@ -22,7 +22,7 @@ private def direction (n : ProfileSphere) (i : SpaceIndex) : D :=
 
 private theorem direction_apply (n : ProfileSphere) (i : SpaceIndex) (X : Boson 2) :
     direction n i X = ∑ a : TrialColor, (n : ProfileAxis) a * X (i, a) := by
-  simp only [direction, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+  simp only [direction, sum_apply, smul_apply,
     smul_eq_mul] <;> rfl
 
 private def squareD (L : D) (X : Boson 2) : D :=
@@ -45,8 +45,15 @@ theorem quadratic_hasFDerivAt (w : ℚ × ℚ) (X : Boson 2) (n : ProfileSphere)
       (∑ i : SpaceIndex, squareD (direction n i) X) X :=
     HasFDerivAt.fun_sum (fun i _ => square_hasFDerivAt (direction n i) X)
   have h := (hS.const_smul (w.1 : ℝ)).sub (hP.const_smul ((w.1 : ℝ) - (w.2 : ℝ)))
-  simpa only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul, quadraticD, profileQuadratic,
-    invariantS, projectionSq, direction_apply] using h
+  have he : ((w.1 : ℝ) • (fun Y : Boson 2 => ∑ i : SpaceIndex, ∑ a : TrialColor, (coord i a Y)^2) -
+      ((w.1 : ℝ) - (w.2 : ℝ)) • (fun Y : Boson 2 => ∑ i : SpaceIndex, (direction n i Y)^2)) =
+      (fun Y : Boson 2 => profileQuadratic w n (trialCoordinates Y)) := by
+    funext Y
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, profileQuadratic,
+      invariantS, projectionSq, direction_apply]
+    <;> rfl
+  rw [he] at h
+  exact h
 
 theorem quadraticD_continuous (w : ℚ × ℚ) :
     Continuous (fun z : Boson 2 × ProfileSphere => quadraticD w z.1 z.2) := by
@@ -63,6 +70,9 @@ theorem quadraticD_smul (w : ℚ × ℚ) (t : ℝ) (X : Boson 2) (n : ProfileSph
     quadraticD w (t • X) n = t • quadraticD w X n := by
   simp only [quadraticD, squareD_smul, ← Finset.smul_sum, smul_sub, smul_smul,
     mul_comm (w.1 : ℝ) t, mul_comm ((w.1 : ℝ) - (w.2 : ℝ)) t]
+
+private theorem norm_smul_D (t : ℝ) (L : D) : ‖t • L‖ = |t| * ‖L‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
 
 theorem quadraticD_linear_bound (w : ℚ × ℚ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ X : Boson 2, ∀ n : ProfileSphere,
@@ -89,7 +99,11 @@ theorem quadraticD_linear_bound (w : ℚ × ℚ) :
     (hB (mem_image_of_mem _ hYn)).trans (le_max_left _ _)
   calc
     ‖quadraticD w X n‖ = t * ‖quadraticD w Y n‖ := by
-      conv_lhs => rw [← hXY, quadraticD_smul, norm_smul_of_nonneg ht.le]
+      calc
+        ‖quadraticD w X n‖ = ‖quadraticD w (t • Y) n‖ :=
+          congrArg (fun Z : Boson 2 => ‖quadraticD w Z n‖) hXY.symm
+        _ = ‖t • quadraticD w Y n‖ := congrArg norm (quadraticD_smul w t Y n)
+        _ = _ := by rw [norm_smul_D, abs_of_nonneg ht.le]
     _ ≤ t * max B 0 := mul_le_mul_of_nonneg_left hb ht.le
     _ = max B 0 * (1 + ‖X‖) := mul_comm _ _
 
@@ -115,9 +129,10 @@ private theorem gaussianIntegrand_continuous (w : ℚ × ℚ) :
   fun_prop
 
 theorem gaussianIntegrandD_continuous (w : ℚ × ℚ) :
-    Continuous (fun z : Boson 2 × ProfileSphere => gaussianIntegrandD w z.1 z.2) :=
-  (gaussianIntegrand_continuous w).smul
-    (continuous_const.smul (quadraticD_continuous w))
+    Continuous (fun z : Boson 2 × ProfileSphere => gaussianIntegrandD w z.1 z.2) := by
+  have hh : Continuous (fun z : Boson 2 × ProfileSphere => (-(1 / 2 : ℝ)) • quadraticD w z.1 z.2) :=
+    (quadraticD_continuous w).const_smul (-(1 / 2 : ℝ))
+  exact (gaussianIntegrand_continuous w).smul hh
 
 private theorem width_lower (j : Fin 2) : (widths j).2 = 29 / 20 ∧ (widths j).2 ≤ (widths j).1 := by
   fin_cases j <;> norm_num [widths]
@@ -142,7 +157,8 @@ theorem gaussianIntegrandD_bound (j : Fin 2) :
   obtain ⟨B, hB, hb⟩ := quadraticD_linear_bound (widths j)
   refine ⟨B / 2, by positivity, fun X n => ?_⟩
   unfold gaussianIntegrandD
-  rw [norm_smul_of_nonneg (Real.exp_pos _).le, norm_smul, Real.norm_eq_abs,
+  have hg : 0 ≤ gaussianIntegrand (widths j) X n := (Real.exp_pos _).le
+  rw [norm_smul_D, abs_of_nonneg hg, norm_smul_D,
     abs_neg, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   calc
     _ ≤ Real.exp (-(29 / 40 : ℝ) * ‖X‖ ^ 2) * (1 / 2 * (B * (1 + ‖X‖))) :=
@@ -154,34 +170,47 @@ theorem gaussianIntegrandD_bound (j : Fin 2) :
 def averagedD (j : Fin 2) (X : Boson 2) : D :=
   ∫ n : ProfileSphere, gaussianIntegrandD (widths j) X n ∂profileSphereMeasure
 
+/-- Compact parameter differentiation, with the ambient space kept abstract. -/
+private theorem compact_average_hasFDerivAt {H S : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [ProperSpace H]
+    [MetricSpace S] [CompactSpace S] [MeasurableSpace S] [BorelSpace S]
+    (μ : Measure S) [IsFiniteMeasure μ]
+    (F : H → S → ℝ) (F' : H → S → H →L[ℝ] ℝ)
+    (hF : Continuous (fun z : H × S => F z.1 z.2))
+    (hD : Continuous (fun z : H × S => F' z.1 z.2))
+    (hdiff : ∀ x n, HasFDerivAt (fun y => F y n) (F' x n) x) (x : H) :
+    HasFDerivAt (fun y => ∫ n, F y n ∂μ) (∫ n, F' x n ∂μ) x := by
+  have hk : IsCompact (closedBall x 1 ×ˢ (univ : Set S)) :=
+    (isCompact_closedBall _ _).prod isCompact_univ
+  obtain ⟨C, hC⟩ := hk.bddAbove_image hD.norm.continuousOn
+  have hcont (y : H) : Continuous (F y) :=
+    hF.comp (continuous_const.prodMk continuous_id)
+  have hdcont : Continuous (F' x) :=
+    hD.comp (continuous_const.prodMk continuous_id)
+  have hb : ∀ᵐ n ∂μ, ∀ y ∈ ball x 1, ‖F' y n‖ ≤ C :=
+    Eventually.of_forall fun n y hy =>
+      hC (mem_image_of_mem _ (show (y,n) ∈ closedBall x 1 ×ˢ (univ : Set S) from
+        ⟨ball_subset_closedBall hy, mem_univ n⟩))
+  have hmeas : ∀ᶠ y in 𝓝 x, AEStronglyMeasurable (F y) μ :=
+    Eventually.of_forall fun y => (hcont y).aestronglyMeasurable
+  have hint : Integrable (F x) μ :=
+    (hcont x).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hdiff' : ∀ᵐ n ∂μ, ∀ y ∈ ball x 1, HasFDerivAt (fun z => F z n) (F' y n) y :=
+    Eventually.of_forall fun n y _ => hdiff y n
+  exact hasFDerivAt_integral_of_dominated_of_fderiv_le
+    (μ := μ) (F := F) (F' := F') (bound := fun _ => C)
+    (ball_mem_nhds x (by norm_num)) hmeas hint hdcont.aestronglyMeasurable hb
+    (integrable_const C) hdiff'
+
 theorem gaussianProfile_hasFDerivAt (j : Fin 2) (X : Boson 2) :
     HasFDerivAt (gaussianProfile (widths j)) (averagedD j X) X := by
-  obtain ⟨C, hC, hb⟩ := gaussianIntegrandD_bound j
-  have hF (Y : Boson 2) : Continuous (gaussianIntegrand (widths j) Y) :=
-    (gaussianIntegrand_continuous (widths j)).comp (continuous_const.prodMk continuous_id)
-  have hD : Continuous (gaussianIntegrandD (widths j) X) :=
-    (gaussianIntegrandD_continuous (widths j)).comp (continuous_const.prodMk continuous_id)
-  have hl (Y : Boson 2) (hY : Y ∈ ball X 1) (n : ProfileSphere) :
-      ‖gaussianIntegrandD (widths j) Y n‖ ≤ C * (2 + ‖X‖) := by
-    have hYn : ‖Y‖ ≤ ‖X‖ + 1 := by
-      have hy := mem_ball.mp hY
-      rw [dist_eq_norm] at hy
-      have h := norm_add_le (Y - X) X
-      rw [sub_add_cancel] at h
-      linarith
-    have he : Real.exp (-(29 / 40 : ℝ) * ‖Y‖ ^ 2) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (sq_nonneg _))
-    calc
-      _ ≤ C * (1 + ‖Y‖) * Real.exp (-(29 / 40 : ℝ) * ‖Y‖ ^ 2) := hb Y n
-      _ ≤ C * (1 + ‖Y‖) * 1 := mul_le_mul_of_nonneg_left he (by positivity)
-      _ ≤ C * (2 + ‖X‖) := by rw [mul_one]; gcongr; linarith
-  exact hasFDerivAt_integral_of_dominated_of_fderiv_le
-    (μ := profileSphereMeasure) (F := gaussianIntegrand (widths j))
-    (F' := gaussianIntegrandD (widths j)) (bound := fun _ => C * (2 + ‖X‖))
-    (ball_mem_nhds X (by norm_num)) (Eventually.of_forall fun Y => (hF Y).aestronglyMeasurable)
-    ((hF X).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-    hD.aestronglyMeasurable (Eventually.of_forall fun n Y hY => hl Y hY n)
-    (integrable_const _) (Eventually.of_forall fun n Y _ => gaussianIntegrand_hasFDerivAt _ Y n)
+  change HasFDerivAt (fun Y : Boson 2 => ∫ n : ProfileSphere,
+      gaussianIntegrand (widths j) Y n ∂profileSphereMeasure)
+    (∫ n : ProfileSphere, gaussianIntegrandD (widths j) X n ∂profileSphereMeasure) X
+  exact compact_average_hasFDerivAt profileSphereMeasure
+    (gaussianIntegrand (widths j)) (gaussianIntegrandD (widths j))
+    (gaussianIntegrand_continuous (widths j)) (gaussianIntegrandD_continuous (widths j))
+    (gaussianIntegrand_hasFDerivAt (widths j)) X
 
 theorem averagedD_continuous (j : Fin 2) : Continuous (averagedD j) := by
   unfold averagedD
