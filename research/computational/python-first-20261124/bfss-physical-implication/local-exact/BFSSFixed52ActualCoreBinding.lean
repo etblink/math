@@ -85,6 +85,7 @@ theorem actualColor_row (g : GaugeGroup 2) : RowOrthogonal (actualColor g) := by
   have hrow : R * R.transpose = 1 := by rw [ht, hi]
   intro a b
   have h := congrArg (fun M : Matrix Col Col ℝ => M a b) hrow
+  change (∑ d : Col, R a d * R b d) = if a = b then 1 else 0
   simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using h
 
 theorem actualColor_coordinates (g : GaugeGroup 2) (X : Boson 2) :
