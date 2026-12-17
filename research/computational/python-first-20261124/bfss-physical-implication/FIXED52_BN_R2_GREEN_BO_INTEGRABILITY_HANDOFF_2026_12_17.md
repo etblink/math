@@ -1,0 +1,7 @@
+# FIXED52-BN R2 GREEN_QUALIFIED — BO integrability handoff
+
+Verified [run 50141147348](https://github.com/etblink/math/actions/runs/50141147348), exact candidate 4d1da501af27c239885190ac5782ccfbe86855c1, attempt 1, job 154613620913. All 9552 dependency jobs, exact 1235-module BM restoration, ten native root reports only propext, Classical.choice, Quot.sound, fresh leanchecker replay of diagnostics.Fixed52ExchangeChunks.PolynomialDerivative and both strict sentinels passed. Final closure 1236. Full artifact 17161105432, 254990185 bytes, SHA256 df8c9284ceb65cc3feaf3184c3575b6474e55bfc70a3071485ecb6fcbef594d9, expiry 2027-01-16T20:21:24Z. Receipt 17161161720, 231656 bytes, SHA256 e62347e34e6f6a996a2695671e66b432a41d4b143a403a614442f52cbe5ba7f0. Native logs and provider metadata verified; archive not independently downloaded/replayed here.
+
+BN qualifies literal invariant/core/row C1, homogeneous derivative scaling and degree-minus-one growth bound, literalSection C1 and originalGaussianTrial_contDiff_one for arbitrary original M and seed v. R1 positive-scale cancellation and lint issues resolved without changes to theorem statements or resource limits.
+
+BO: use BM and BN product rule, existing literal row value bound, radial Gaussian integrability, and list assembly for L2 of full trial derivative and quadratic multiplier. Keep weak pairing against literal charge as a separate downstream obligation. No unconditional common domain, Hamiltonian domain, energy or spectral assertion yet.
