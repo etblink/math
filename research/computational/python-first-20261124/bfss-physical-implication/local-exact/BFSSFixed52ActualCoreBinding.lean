@@ -115,10 +115,12 @@ private def transportHom (U V : Op) (huv : U * V = 1) (hvu : V * U = 1) :
   map_zero' := by simp
   map_add' A B := by rw [mul_add, add_mul]
   map_mul' A B := by
+    symm
     calc
       _ = U * A * (V * U) * B * V := by
         simp only [mul_assoc]
-      _ = _ := by rw [hvu, mul_one]
+      _ = _ := by
+        rw [hvu, mul_one, mul_assoc U A B]
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one, Algebra.mul_smul_comm,
       Algebra.smul_mul_assoc, mul_one, huv]
@@ -167,7 +169,11 @@ private theorem fiberMap_right (U : Fermion 2 ≃ₗᵢ[ℂ] Fermion 2) :
   exact U.apply_symm_apply v
 
 private theorem fiberMap_left (U : Fermion 2 ≃ₗᵢ[ℂ] Fermion 2) :
-    fiberMap U.symm * fiberMap U = 1 := fiberMap_right U.symm
+    fiberMap U.symm * fiberMap U = 1 := by
+  apply ContinuousLinearMap.ext
+  intro v
+  change U.symm (U v) = v
+  exact U.symm_apply_apply v
 
 attribute [local irreducible] pairedAlgebraData
 
