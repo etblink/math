@@ -117,6 +117,7 @@ AUDITS = {
 
 def audits(e):
     evidence = {}
+    hashes = {}
     for name, roots in AUDITS.items():
         mod = "diagnostics."+name
         rel = Path("diagnostics")/(name+".lean")
@@ -135,7 +136,19 @@ def audits(e):
             e/(mod+".replay.log"),"lean")
         assert "replaying "+mod in (e/(mod+".replay.log")).read_text()
         assert digest(path) == binary_hash and digest(src) == source_hash
+        source(e, mod, src.read_bytes())
+        for suff in ("",".private",".server"):
+            f = Path(str(path)+suff)
+            if f.exists():
+                key = str(f.relative_to("lean"))
+                dst = e/"compiled"/key
+                assert key not in hashes and not dst.exists()
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                dst.write_bytes(f.read_bytes())
+                hashes[key] = digest(f)
         evidence[mod] = {"source":source_hash,"olean":binary_hash}
+    assert sum(k.endswith(".olean") for k in hashes) == len(AUDITS)
+    (e/"bk-audit-hashes.json").write_text(json.dumps(hashes,indent=2)+"\n")
     (e/"bk-audit-donors.json").write_text(json.dumps(evidence,indent=2)+"\n")
     print("BFSS_FIXED52_BK_AM_DONORS_STRICT_GREEN",flush=True)
 
@@ -166,6 +179,10 @@ def qualify(e):
     assert "replaying "+MOD in (e/(MOD+".replay.log")).read_text()
     assert digest(dst) == h
     union = json.loads((e/"donor-bj-final-hashes.json").read_text())
+    audits = json.loads((e/"bk-audit-hashes.json").read_text())
+    assert not union.keys() & audits.keys()
+    assert sum(k.endswith(".olean") for k in audits) == len(AUDITS)
+    union.update(audits)
     for suff in ("",".private",".server"):
         f = Path(str(dst)+suff)
         if f.exists():
@@ -175,7 +192,7 @@ def qualify(e):
             restore.parent.mkdir(parents=True,exist_ok=True)
             restore.write_bytes(f.read_bytes())
             union[key] = digest(f)
-    assert sum(k.endswith(".olean") for k in union) == 1228
+    assert sum(k.endswith(".olean") for k in union) == 1233
     for k,v in union.items():
         assert digest(Path("lean")/k) == digest(e/"compiled"/k) == v
     subprocess.run(["git","diff","--exit-code","HEAD","--","lean"],check=True)
