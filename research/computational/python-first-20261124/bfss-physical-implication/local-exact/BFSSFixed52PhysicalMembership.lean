@@ -23,7 +23,7 @@ theorem trial_transport {E V : Type*} [AddCommMonoid V] [Module ℝ V]
   congr 1
   apply List.map_congr_left
   intro r _
-  simp only [rowPolynomial, map_smul, hs, hu, hp, hc]
+  simp only [Function.comp_apply, rowPolynomial, map_smul, hs, hu, hp, hc]
 
 attribute [local irreducible] pairedAlgebraData originalFixed52HilbertTrial normalizedFixed52HilbertTrial
 
