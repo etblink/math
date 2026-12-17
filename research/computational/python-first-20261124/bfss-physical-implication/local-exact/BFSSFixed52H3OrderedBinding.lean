@@ -21,9 +21,8 @@ def orderedProduct (P Q V : Col → A) (p : Triple) : A :=
 
 private theorem weighted_product (s t u : ℝ) (X Y Z : A) :
     (s • X) * (t • Y) * (u • Z) = (s * t * u) • (X * Y * Z) := by
-  simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
-  congr 1
-  ring
+  simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul,
+    mul_comm, mul_left_comm, mul_assoc]
 
 theorem mixed_orderedProduct (R : ColorMatrixR) (P Q V : Col → A) (p : Triple) :
     orderedProduct (mix R P) (mix R Q) (mix R V) p =
@@ -38,7 +37,10 @@ theorem mixed_orderedProduct (R : ColorMatrixR) (P Q V : Col → A) (p : Triple)
         (R b e • Q b) * (∑ c : Col, R c f • V c) := by
       apply Finset.sum_congr rfl
       intro a _
-      rw [Finset.mul_sum, Finset.sum_mul]
+      have he : (R a d • P a) * (∑ b : Col, R b e • Q b) =
+          ∑ b : Col, (R a d • P a) * (R b e • Q b) := by
+        rw [Finset.mul_sum]
+      rw [he, Finset.sum_mul]
     _ = ∑ a : Col, ∑ b : Col, ∑ c : Col,
         (R a d • P a) * (R b e • Q b) * (R c f • V c) := by
       apply Finset.sum_congr rfl
