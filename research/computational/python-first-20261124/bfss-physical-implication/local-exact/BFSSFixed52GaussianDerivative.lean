@@ -23,8 +23,7 @@ private def direction (n : ProfileSphere) (i : SpaceIndex) : D :=
 private theorem direction_apply (n : ProfileSphere) (i : SpaceIndex) (X : Boson 2) :
     direction n i X = ∑ a : TrialColor, (n : ProfileAxis) a * X (i, a) := by
   simp only [direction, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
-    smul_eq_mul]
-  rfl
+    smul_eq_mul] <;> rfl
 
 private def squareD (L : D) (X : Boson 2) : D :=
   (2 * L X) • L
@@ -171,7 +170,7 @@ theorem gaussianProfile_hasFDerivAt (j : Fin 2) (X : Boson 2) :
       rw [sub_add_cancel] at h
       linarith
     have he : Real.exp (-(29 / 40 : ℝ) * ‖Y‖ ^ 2) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by positivity)
+      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (sq_nonneg _))
     calc
       _ ≤ C * (1 + ‖Y‖) * Real.exp (-(29 / 40 : ℝ) * ‖Y‖ ^ 2) := hb Y n
       _ ≤ C * (1 + ‖Y‖) * 1 := mul_le_mul_of_nonneg_left he (by positivity)
