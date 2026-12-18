@@ -47,7 +47,7 @@ for alpha in range(16):
   for a in range(3):
    b,c=(a+1)%3,(a+2)%3
    for beta in range(16):
-    z=int(G[j,k][alpha,beta])
+    z=int(G[j,k][alpha,beta]);
     if z:
      add(q,(tuple(sorted((variable(b,j),variable(c,k)))),t(a,beta)),z)
      add(q,(tuple(sorted((variable(c,j),variable(b,k)))),t(a,beta)),-z)
