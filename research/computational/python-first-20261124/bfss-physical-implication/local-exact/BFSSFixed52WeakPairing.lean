@@ -11,6 +11,7 @@ open FCP.BFSSFixed52 FCP.BFSSFixed52PolynomialDerivative
 open FCP.BFSSFixed52TrialIntegrability FCP.BFSSFixed52ChargeOutput
 open FCP.BFSSMOLL2G0 FCP.BFSSMOLL2H0 FCP.BFSSMOLL2J0 FCP.BFSSMOLL2L0
 open FCP.BFSSLOC5 FCP.BFSSICDB0 FCP.BFSSICDC0
+open FCP.BFSSSU2PhysicalDomainL6H5E8AY
 open FCP.BFSSSU2GaugeG1A FCP.BFSSSU2GaugeG4J
 open FCP.BFSSFixed52Independent FCP.BFSSFixed52DomainAdapter
 open MeasureTheory Filter
@@ -96,6 +97,7 @@ theorem kineticTerm_pairing {N : ℕ} (M : AlgebraData N) (a : SpinIndex)
   change (∫ x, conj c * inner ℂ (fderiv ℝ (f : Boson N → Fermion N) x e) (w x)) =
       ∫ x, c * inner ℂ (f x) (T (fderiv ℝ u x e))
   simp only [← hwD, integral_const_mul, hc, hibp, mul_neg, neg_mul]
+  rw [integral_neg, integral_const_mul]
 
 /-- Preserve both L2 membership and the pairing under a finite sum. -/
 private theorem finite_pairing {N : ℕ} {I : Type*} (s : Finset I)
@@ -199,13 +201,23 @@ theorem original_fixed52_hilbert_weak_pair (a : SpinIndex) (f : SmoothCore 2) :
 def normalizedFixed52ChargeL2 (a : SpinIndex) : FullL2 2 :=
   ‖originalFixed52HilbertTrial‖⁻¹ • fixed52ChargeL2 a
 
+/-- Transfer a pairing through a common real scalar on the abstract Hilbert carrier. -/
+private theorem scale_hilbert_pair {N : ℕ} (p q u v : FullL2 N) (c : ℝ)
+    (h : inner ℂ p u = inner ℂ q v) :
+    inner ℂ p (c • u) = inner ℂ q (c • v) := by
+  calc
+    inner ℂ p (c • u) = c • inner ℂ p u := inner_smul_right_eq_smul p u c
+    _ = c • inner ℂ q v := congrArg (fun z : ℂ => c • z) h
+    _ = inner ℂ q (c • v) := (inner_smul_right_eq_smul q v c).symm
+
 theorem normalized_fixed52_hilbert_weak_pair (a : SpinIndex) (f : SmoothCore 2) :
     inner ℂ (coreToL2 (pairedAlgebraData.charge a f)) normalizedFixed52HilbertTrial =
       inner ℂ (coreToL2 f) (normalizedFixed52ChargeL2 a) := by
-  change inner ℂ (coreToL2 (pairedAlgebraData.charge a f))
-      (‖originalFixed52HilbertTrial‖⁻¹ • originalFixed52HilbertTrial) =
-    inner ℂ (coreToL2 f) (‖originalFixed52HilbertTrial‖⁻¹ • fixed52ChargeL2 a)
-  rw [inner_smul_right_eq_smul, inner_smul_right_eq_smul, original_fixed52_hilbert_weak_pair]
+  unfold normalizedFixed52HilbertTrial normalizedFixed52ChargeL2
+  exact scale_hilbert_pair (N := 2)
+    (coreToL2 (pairedAlgebraData.charge a f)) (coreToL2 f)
+    originalFixed52HilbertTrial (fixed52ChargeL2 a)
+    ‖originalFixed52HilbertTrial‖⁻¹ (original_fixed52_hilbert_weak_pair a f)
 
 theorem original_fixed52_native_domain :
     originalPhysicalTrial ∈
