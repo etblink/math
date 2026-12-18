@@ -62,4 +62,4 @@ python fixed52_rank_one_source_readback.py ARCHIVE.zip rank_one_directions
 
 The multiplicity and tangent-route obligations are discharged within this analytical and exact computational scope. The full literal source check covers one of the 13 fitting fixtures. The other 12 fittings, the complete literal weighted moment correspondence, and the native existence theorem remain open.
 
-The exploratory all-row 111 direction 01 and 123 direction 03 processes were terminated by the host with exit 137 before producing comparison output. They contribute no evidence. The staged rank-one results completed with the existing exact arithmetic guard.
+The exploratory all-row 111 direction 01 and 123 direction 03 processes were terminated by the host with exit 137 before producing comparison output. The 123 directions 01 and 10 reached core construction and were stopped during grouped contractions without a complete comparison. All four exploratory directions contribute no evidence. The rank-one results completed with the existing exact arithmetic guard.
