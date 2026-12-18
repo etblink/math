@@ -1,0 +1,5 @@
+# FIXED52-BQ R2 attempt 1 — infrastructure interruption
+
+[Run 50324901736](https://github.com/etblink/math/actions/runs/50324901736), candidate e1d2bc8b47be24d9f631156aedaacb3fe4200dc9, job 155237144170, attempt 1. Exact source preflight and pinned Lean/Mathlib restoration passed. Frozen dependency build reported 9518/9552 at 2026-12-18T16:07:06Z; runner shutdown signal at 16:11:08Z, exit 143. No native Lean proof error observed in the retrieved logs. BP closure restoration, BQ compile/replay, and artifact upload skipped; provider lists no artifacts. R2 remains NOT_QUALIFIED / NOT_TESTED at consumer boundary. No inference about why the runner was stopped beyond the actual diagnostic. BP remains GREEN_QUALIFIED.
+
+Decision: retry the exact existing R2 job, preserving candidate, source, pins, resource limits, and all qualification requirements. The retry must be identified by actual attempt and new job ID if successful; any future donor pin must reflect that attempt, not assume attempt 1. No source or workflow repair warranted by this run. Only this documentary receipt added to main.
