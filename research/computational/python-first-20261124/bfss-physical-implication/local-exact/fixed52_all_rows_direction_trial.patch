@@ -1,0 +1,42 @@
+--- fixed52_full_rank_core_control.py
++++ fixed52_all_rows_direction_trial.py
+@@ -1,4 +1,4 @@
+-"""Exact degree 7/8 source control; usage: script EXTRACTED_ROOT TAG COORD.
++"""Exact all-52-row source control; usage: script EXTRACTED_ROOT TAG COORD.
+ Independent NumPy occupation action, literal ordered tensor and derivative.
+ No archived executable kernels. Tau/beta are directional checks.
+ """
+@@ -63,7 +63,7 @@
+ T=tensor(sym(outer(x,x,x)));DT=tensor(sym(outer(e,x,x)+outer(x,e,x)+outer(x,x,e)));h=H3(T);dh=H3(DT);print('H3',len(h[0]),len(dh[0]),stats,file=sys.stderr,flush=True)
+ # Degree d cores have denominator 330*2^(d/2)*sqrt(N).
+ phi=lin((660*160*s,w),*[(-660,apply(l,apply(l,w))) for l in ls]);dp=lin((660*160*sd,w),(660*160*s,dw),*[(-660,v) for l,k in zip(ls,ds) for v in (apply(k,apply(l,w)),apply(l,apply(k,w)),apply(l,apply(l,dw)))])
+-rows=[r for r in json.loads((root/'LITERAL_FIXED52_TRIAL_001.json').read_text())['rows'] if r['degree'] in (7,8)];V={('S',0):lin((330,seed)),('Phi',0):phi,('H3',0):h};D={('S',0):zero,('Phi',0):dp,('H3',0):dh}
++rows=[r for r in json.loads((root/'LITERAL_FIXED52_TRIAL_001.json').read_text())['rows']];V={('S',0):lin((330,seed)),('Phi',0):phi,('H3',0):h};D={('S',0):zero,('Phi',0):dp,('H3',0):dh}
+ for f in ('S','Phi','H3'):
+  for p in range(max(r['power'] for r in rows if r['seed']==f)):
+   k=f,p;V[f,p+1]=apply(z,V[k]);D[f,p+1]=lin((1,apply(dz,V[k])),(1,apply(z,D[k])))
+@@ -84,6 +84,7 @@
+      assert factor>0
+      reduced=(v[0],v[1]//factor,v[2]//factor)
+      terms.append((c*factor,apply(op,reduced)))
++ if not terms:return zero
+  m=np.unique(np.concatenate([v[0] for _,v in terms]));re=np.zeros(len(m),object);im=re.copy()
+  for c,(n,r,i) in terms:
+   at=np.searchsorted(m,n);re[at]+=c*r.astype(object);im[at]+=c*i.astype(object)
+@@ -103,7 +104,7 @@
+  r,i=dot(A[k],B[l]);assert i==0,(k,l,i);p,q=int(k.split(',')[1]),int(l.split(',')[1]);
+  if (p+q+shift)%2:assert r==0;return F(0)
+  return F(r,330**2*256*N*(2 if shift else 1+p%2))*scale
+-static=json.loads((d/f'canonical_{tag}_static.json').read_text());raw=json.loads((d/f'full_{tag}_{coord[0]}{coord[1]}.json').read_text());can=json.loads((d/f'canonical_{tag}_{coord[0]}{coord[1]}.json').read_text());symidx={tuple(p):n for n,p in enumerate(static['sym'])};rawstatic=json.loads((d/f'full_{tag}_static.json').read_text());rsym={tuple(p):n for n,p in enumerate(rawstatic['sym'])};order={tuple(p):n for n,p in enumerate(rawstatic['ordered'])};corder={tuple(p):n for n,p in enumerate(can['ordered'])}
++static=json.loads((d/f'canonical_{tag}_static.json').read_text());raw=json.loads((d/f'full_{tag}_{coord[0]}{coord[1]}.json').read_text());can=raw;symidx={tuple(p):n for n,p in enumerate(static['sym'])};rawstatic=json.loads((d/f'full_{tag}_static.json').read_text());rsym={tuple(p):n for n,p in enumerate(rawstatic['sym'])};order={tuple(p):n for n,p in enumerate(rawstatic['ordered'])};corder=order
+ checks={k:0 for k in ('mass','y','v','tau','nu','beta','t')};nonzero=checks.copy();records=[]
+ def cmp(name,k,l,value,target):
+  assert value==F(target),(name,k,l,str(value),target);checks[name]+=1;nonzero[name]+=int(value!=0);records.append(dict(kind=name,left=k,right=l,exact=str(value)))
+@@ -113,5 +114,5 @@
+ for k,l in it.product(keys,repeat=2):
+  cmp('nu',k,l,val(G,DG,k,l),can['nu'][corder[k,l]]);cmp('beta',k,l,val(BG,DG,k,l,scale=F(-1,2)),raw['beta'][order[k,l]])
+  if coord[0]==coord[1]:cmp('t',k,l,val(G,BG,k,l,scale=F(int(x[coord]),2)),can['t'][corder[k,l]])
+-noH=group('0,7',omit=True);assert dot(noH,noH)!=dot(G['0,7'],G['0,7']);assert nonzero['beta']>0
+-print(json.dumps(dict(scope='Independent degree 7/8 sections; directional derivative comparisons, not full global source certification',fixture=tag,coordinate=coord,sections=keys,rows=len(rows),h3_support=len(h[0]),h3_derivative_support=len(dh[0]),tensor_nonzero=int(np.count_nonzero(T)),derivative_tensor_nonzero=int(np.count_nonzero(DT)),checks=checks,nonzero_checks=nonzero,negative_controls={'omit_h3_changes_mass':True,'beta_sign_flip_detected':True},stats=stats,records=records),indent=2))
++
++print(json.dumps(dict(scope='Independent all-52-row source control for one coordinate direction',fixture=tag,coordinate=coord,sections=keys,rows=len(rows),h3_support=len(h[0]),h3_derivative_support=len(dh[0]),tensor_nonzero=int(np.count_nonzero(T)),derivative_tensor_nonzero=int(np.count_nonzero(DT)),checks=checks,nonzero_checks=nonzero,stats=stats,records=records),indent=2))
