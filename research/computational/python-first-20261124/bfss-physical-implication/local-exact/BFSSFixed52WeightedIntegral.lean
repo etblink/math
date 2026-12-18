@@ -52,8 +52,8 @@ theorem radial_charge_sq_integrable (M : AlgebraData 2) (a : SpinIndex) (v : Fer
   have h := weightedChargeField_memLp M a v (show 0 < (1 : ℝ) by norm_num)
   have hw := (memLp_two_iff_integrable_sq_norm h.aestronglyMeasurable).mp h
   have hq := originalGaussianTrial_charge_memLp M a v
-  apply hw.mono' (continuous_norm.pow 2).aestronglyMeasurable.mul
-    (hq.aestronglyMeasurable.norm.pow 2)
+  apply hw.mono' ((continuous_norm.pow 2).aestronglyMeasurable.mul
+    (hq.aestronglyMeasurable.norm.pow 2))
   filter_upwards [] with x
   rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)),
     weightedChargeField_norm_sq M a v (show 0 < (1 : ℝ) by norm_num)]
