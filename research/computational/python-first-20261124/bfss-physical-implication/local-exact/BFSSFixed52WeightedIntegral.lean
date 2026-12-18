@@ -19,17 +19,14 @@ open scoped BigOperators
 theorem hilbert_sq_integral {N : ℕ} (v : FullL2 N) (f : Boson N → Fermion N)
     (h : (v : Boson N → Fermion N) =ᵐ[volume] f) :
     ‖v‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
-  have hi : ((‖v‖ : ℂ) ^ 2) = ∫ x, inner ℂ (v x) (v x) :=
-    (inner_self_eq_norm_sq_to_K v).symm.trans (L2.inner_def v v)
-  simp only [inner_self_eq_norm_sq_to_K] at hi
-  have he : (∫ x : Boson N, ((‖v x‖ : ℂ) ^ 2)) =
-      ∫ x : Boson N, ((‖f x‖ : ℂ) ^ 2) := by
-    apply integral_congr_ae
-    filter_upwards [h] with x hx
-    rw [hx]
-  rw [he] at hi
-  simp only [← Complex.ofReal_pow, integral_complex_ofReal] at hi
-  exact_mod_cast hi
+  calc
+    ‖v‖ ^ 2 = RCLike.re (inner ℂ v v) := (inner_self_eq_norm_sq v).symm
+    _ = ∫ x : Boson N, RCLike.re (inner ℂ (v x) (v x)) := by
+      rw [L2.inner_def, ← integral_re (L2.integrable_inner (𝕜 := ℂ) v v)]
+    _ = ∫ x : Boson N, ‖f x‖ ^ 2 := by
+      apply integral_congr_ae
+      filter_upwards [h] with x hx
+      rw [inner_self_eq_norm_sq, hx]
 
 theorem weightedChargeField_norm_sq (M : AlgebraData 2) (a : SpinIndex) (v : Fermion 2)
     {ε : ℝ} (hε : 0 < ε) (x : Boson 2) :
