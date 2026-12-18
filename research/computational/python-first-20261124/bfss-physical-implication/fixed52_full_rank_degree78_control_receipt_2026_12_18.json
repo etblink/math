@@ -1,0 +1,110 @@
+{
+  "scope": "Independent exact directional source check; not a complete finite source certificate or a literal energy bound",
+  "fixture": "123",
+  "coordinate": [
+    2,
+    2
+  ],
+  "degrees": [
+    7,
+    8
+  ],
+  "sections": [
+    "0,7",
+    "0,8",
+    "1,7",
+    "1,8"
+  ],
+  "rows": 24,
+  "source": {
+    "path": "local-exact/fixed52_full_rank_core_control.py",
+    "commit": "16c5a5020bc51bf9c971bbb9414b38be414444ce",
+    "blob": "0562b1054af51edfbe6aa93062c1ebbb086450ee",
+    "sha256": "4a9f725269c9985ac2d36d77d3ef166f70eca5c841b2ea7d59f1716715a51232",
+    "exact_committed_match": true
+  },
+  "attempt1": {
+    "status": "FAILED_OVERFLOW_GUARD_BEFORE_COMPARISON",
+    "bound": "97528359791603220480",
+    "guard": "2^62",
+    "log_sha256": "3ca1a51298aac0f4e520aee6beb52a971c058c4e1499a1a1ba613c7a81b19989",
+    "log_blob": "66851dedd857b7eb273934d50d9379d42355a8bb"
+  },
+  "attempt2": {
+    "status": "PASS",
+    "repair": "Extract exact positive common gcd from real and imaginary entries of each nonzero primitive vector before applying insertion; propagate factor into arbitrary-precision grouped coefficient. No guard increase, no arithmetic rounding.",
+    "h3_support": 89088,
+    "h3_derivative_support": 87840,
+    "tensor_nonzero": 525,
+    "derivative_tensor_nonzero": 525,
+    "checks": {
+      "mass": 10,
+      "y": 10,
+      "v": 10,
+      "tau": 10,
+      "nu": 16,
+      "beta": 16,
+      "t": 16
+    },
+    "nonzero_checks": {
+      "mass": 6,
+      "y": 4,
+      "v": 4,
+      "tau": 6,
+      "nu": 8,
+      "beta": 8,
+      "t": 4
+    },
+    "total": 88,
+    "nonzero": 40,
+    "negative_controls": {
+      "omit_h3_changes_mass": true,
+      "beta_sign_flip_detected": true
+    },
+    "primitive_calls": 1858,
+    "max_bound": "3191343548722053120",
+    "max_support": 338822,
+    "result_bytes": 11920,
+    "result_sha256": "81b45957df06dd761bbbe236a5aff118671e013cc60874cccdadaa7ad3c4f233",
+    "result_blob": "70bc55a34d396fa50beac15ad8a763e719f5bfa7",
+    "nonzero_t": [
+      [
+        "0,7",
+        "1,7",
+        "596655582161391874250147441018349035237741541560126376247296/605605"
+      ],
+      [
+        "0,8",
+        "1,8",
+        "33527065237449850434770136142593900480812084759612019965952/55055"
+      ],
+      [
+        "1,7",
+        "0,7",
+        "-596655582161391874250147441018349035237741541560126376247296/605605"
+      ],
+      [
+        "1,8",
+        "0,8",
+        "-33527065237449850434770136142593900480812084759612019965952/55055"
+      ]
+    ]
+  },
+  "cumulative_higher_core_controls": {
+    "comparisons": 264,
+    "nonzero": 116,
+    "distinct_rows_across_degree_4_5_and_7_8": 38,
+    "fixture_tags": [
+      "011",
+      "012",
+      "123"
+    ],
+    "all_passed": true
+  },
+  "limits": [
+    "Only selected sections and one direction at each fixture; not 13 complete source-bound fits.",
+    "Prior overflow rejection is computational, not a mathematical counterexample.",
+    "Output and logs supplied as conversation attachments; exact script and compact receipt in Git.",
+    "No new Lean workflow, full quantitative source certification, or kernel existence promotion."
+  ]
+}
