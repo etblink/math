@@ -108,7 +108,7 @@ theorem literalSection_envelope (M : AlgebraData 2) (v : Fermion 2) (r : Row)
     (hr : r ∈ rows) : HasEnvelope (literalSection M v r) := by
   obtain ⟨C,hC,hb⟩ := row_value_bound M v r hr
   let c : ℝ := r.coefficient
-  refine ⟨|c|*C,r.polynomialDegree,mul_nonneg (abs_nonneg _) hC,fun x => ?_⟩
+  refine ⟨|c| * C,r.polynomialDegree,mul_nonneg (abs_nonneg _) hC,fun x => ?_⟩
   change ‖(c * gaussianProfile (widths r.width) x) • originalRow M v r x‖ ≤ _
   rw [norm_smul, norm_mul, Real.norm_eq_abs c]
   calc
