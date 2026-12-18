@@ -1,0 +1,7 @@
+# FIXED52-BR R1 GREEN_QUALIFIED — native energy identification
+
+Verified [run 50346457008](https://github.com/etblink/math/actions/runs/50346457008), exact candidate c7917d0f2fb294f50197a13894c184511face773, attempt 1, job 155312231871. All 9552 dependency jobs, exact 1239-module BQ restoration, nine native root reports, fresh leanchecker replay of diagnostics.Fixed52ExchangeChunks.NativeEnergy and both strict sentinels passed. Final closure 1240. Full artifact 17253456710, 255765516 bytes, SHA256 3b55d7cabe744bb217c2680b0c2d13bb522801ce6ab514e5e6104563db3125a2, expires 2027-01-17T18:08:14Z. Receipt 17253817973, 231984 bytes, SHA256 9de26d3c06d9557f0ccdaa028772315747f4cb8ae2fa94ba3d83f6b62b2d1007. Native logs and provider metadata inspected; archive not independently downloaded/replayed here.
+
+BR establishes exact native physical charge output identification for both original and normalized trials, and exact normalizedNativeEnergy quotient of summed ordinary charge norms over sixteen times original Hilbert mass. No projection norm loss. BQ already qualified unconditional unit physical charge-domain membership. No numerical estimate, certified inequality, Hamiltonian operator-domain, or spectral conclusion from BR.
+
+Next: recover the exact fixed52 quantitative records, compare the literal native L2 expression with the prior computational estimator and its assumptions, and choose the smallest sound integration/certification bridge. Do not substitute a numerical estimate for a rigorous bound.
