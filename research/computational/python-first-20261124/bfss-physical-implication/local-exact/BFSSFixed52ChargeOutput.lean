@@ -117,7 +117,7 @@ theorem potentialField_weighted_memLp {N : ℕ} (M : AlgebraData N) (a : SpinInd
     (u : Boson N → Fermion N) (hu : StronglyMeasurable u)
     (hw : MemLp (fun x : Boson N => ‖x‖ ^ 2 • u x) 2 volume) :
     MemLp (potentialField M a u) 2 volume := by
-  obtain ⟨K,hK,hb⟩ := potentialOperator_global_bound M a
+  obtain ⟨K,_hK,hb⟩ := potentialOperator_global_bound M a
   have hs := hw.norm.const_mul K
   apply hs.mono' (potentialField_stronglyMeasurable M a u hu).aestronglyMeasurable
   filter_upwards [] with x
