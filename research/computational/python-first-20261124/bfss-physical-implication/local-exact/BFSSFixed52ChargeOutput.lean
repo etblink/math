@@ -92,12 +92,17 @@ theorem potentialOperator_global_bound {N : ℕ} (M : AlgebraData N) (a : SpinIn
   refine ⟨K,hK,fun x => ?_⟩
   by_cases hz : x = 0
   · subst x
-    have h0 : potentialOperator M a (0 : Boson N) = 0 := by
-      have h : potentialOperator M a (0 : Boson N) =
-          (0 : ℂ) • potentialOperator M a (0 : Boson N) := by
-        simpa using potentialOperator_smul M a 0 (0 : Boson N)
-      exact h.trans (zero_smul ℂ _)
-    simp [h0]
+    have h : potentialOperator M a (0 : Boson N) =
+        (0 : ℂ) • potentialOperator M a (0 : Boson N) := by
+      simpa using potentialOperator_smul M a 0 (0 : Boson N)
+    have hn : ‖potentialOperator M a (0 : Boson N)‖ = 0 := by
+      calc
+        ‖potentialOperator M a (0 : Boson N)‖ =
+            ‖(0 : ℂ) • potentialOperator M a (0 : Boson N)‖ :=
+          congrArg (fun L : Fermion N →L[ℂ] Fermion N => ‖L‖) h
+        _ = 0 := by rw [norm_smul, norm_zero, zero_mul]
+    rw [hn]
+    exact mul_nonneg hK (sq_nonneg _)
   · have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hz
     let y : Boson N := ‖x‖⁻¹ • x
     have hy : y ∈ closedBall (0 : Boson N) 1 := by
