@@ -24,7 +24,7 @@ open MeasureTheory Filter
 open scoped BigOperators
 
 open private originalRow literalSection from OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSFixed52HilbertMass
-open private radius_one_le radius_nonneg decay_nonneg radius_pow_le norm_pow_le_radius
+open private radius_nonneg decay_nonneg radius_pow_le norm_pow_le_radius
   row_value_bound profile_value_bound list_hasFDerivAt from diagnostics.Fixed52ExchangeChunks.TrialIntegrability
 
 /-- Existential polynomial-times-Gaussian envelope, independent of the Fock dimension. -/
@@ -149,7 +149,7 @@ theorem kineticField_envelope (M : AlgebraData 2) (a : SpinIndex) (u : Boson 2 �
     (EuclideanSpace.single (i,A) 1)) hD
   have ht := envelope_clm (M.theta b A) he
   let c : ℂ := -Complex.I * (M.gamma i a b : ℂ)
-  exact envelope_smul (fun _ => c) ht ‖c‖ (norm_nonneg _) 0 (fun x => by simp)
+  exact envelope_smul (fun _ => c) ht ‖c‖ (norm_nonneg _) 0 (fun _ => by simp)
 
 theorem potentialField_envelope (M : AlgebraData 2) (a : SpinIndex) (u : Boson 2 → Fermion 2)
     (hu : HasEnvelope u) : HasEnvelope (potentialField M a u) := by
@@ -233,8 +233,8 @@ theorem normalizedWeightedOutput_reciprocal {ε : ℝ} (hε : 0 < ε) :
   change originalReciprocalFullL2CLM hε
     (‖originalFixed52HilbertTrial‖⁻¹ • weightedChargeL2 pairedAlgebraData a originalFixed52Seed hε) =
       originalMinimalPhysicalHilbertChargeColumn pairedAlgebraData pairedGaugeData normalizedNativeInput a
-  rw [reciprocal_real_smul, weightedChargeL2_reciprocal, normalized_native_component]
-  rfl
+  rw [reciprocal_real_smul, weightedChargeL2_reciprocal, normalized_native_component,
+    normalizedFixed52ChargeL2, fixed52ChargeL2]
 
 theorem normalized_weighted_graph {ε : ℝ} (hε : 0 < ε) :
     (normalizedPhysicalTrial, normalizedWeightedOutput hε) ∈
