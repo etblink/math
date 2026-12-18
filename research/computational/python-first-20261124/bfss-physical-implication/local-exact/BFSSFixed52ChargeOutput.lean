@@ -93,7 +93,10 @@ theorem potentialOperator_global_bound {N : ℕ} (M : AlgebraData N) (a : SpinIn
   by_cases hz : x = 0
   · subst x
     have h0 : potentialOperator M a (0 : Boson N) = 0 := by
-      simpa using potentialOperator_smul M a 0 (0 : Boson N)
+      have h : potentialOperator M a (0 : Boson N) =
+          (0 : ℂ) • potentialOperator M a (0 : Boson N) := by
+        simpa using potentialOperator_smul M a 0 (0 : Boson N)
+      exact h.trans (zero_smul ℂ _)
     simp [h0]
   · have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hz
     let y : Boson N := ‖x‖⁻¹ • x
