@@ -1,0 +1,140 @@
+{
+  "scope": "Independent finite source controls, not a certified bound on BT literal integrals.",
+  "archive": {
+    "filename": "BFSS_fixed52_complete_computational_certificate_2026-11-28.zip",
+    "sha256": "049469a0b3fe72849708a001906412efdc8ed965958e4f2302804408eecf2608"
+  },
+  "higher_core": {
+    "source": "local-exact/fixed52_higher_core_control.py",
+    "blob": "71bf6a1ffd926643b98d11a2346476b521c7dda2",
+    "sha256": "170d3b0cfc0455fc13613c5684dafb16e1fa1b6de5e6c591f7960081aa73ea25",
+    "source_commit": "c3e98fafe1ffb1c96479adf61b1518c315d1de7c",
+    "source_matches_executed_bytes": true,
+    "rows": 14,
+    "sections": [
+      "0,4",
+      "0,5",
+      "1,4",
+      "1,5"
+    ],
+    "families": [
+      "S",
+      "Phi",
+      "H3"
+    ],
+    "checks_per_fixture": {
+      "mass": 10,
+      "y": 10,
+      "v": 10,
+      "tau": 10,
+      "nu": 16,
+      "beta": 16,
+      "t": 16
+    },
+    "fixtures": [
+      {
+        "tag": "011",
+        "coordinate": [
+          2,
+          2
+        ],
+        "h3_support": 58144,
+        "h3_derivative_support": 57808,
+        "tensor_nonzero": 350,
+        "derivative_tensor_nonzero": 350,
+        "nonzero_checks": {
+          "mass": 6,
+          "y": 4,
+          "v": 4,
+          "tau": 6,
+          "nu": 8,
+          "beta": 8,
+          "t": 0
+        },
+        "primitive_calls": 1432,
+        "max_bound": 1447746600960,
+        "max_support": 107108,
+        "output_blob": "d5cb58813238ece6d364527f7b955cfe31a5fc45",
+        "output_sha256": "7202ec6949166edd67b7f95bf6e5253d0d1e3ed732ac2dfed86e8d07b55fc591"
+      },
+      {
+        "tag": "012",
+        "coordinate": [
+          2,
+          2
+        ],
+        "h3_support": 59200,
+        "h3_derivative_support": 58768,
+        "tensor_nonzero": 350,
+        "derivative_tensor_nonzero": 350,
+        "nonzero_checks": {
+          "mass": 6,
+          "y": 4,
+          "v": 4,
+          "tau": 6,
+          "nu": 8,
+          "beta": 8,
+          "t": 4
+        },
+        "primitive_calls": 1432,
+        "max_bound": 37481707929600,
+        "max_support": 107108,
+        "output_blob": "19a4651b57ba3acac6c7b6f3c08177f6bc0a7b8e",
+        "output_sha256": "64feb0d2662166c5e71e1399a01c401ded2c920fe5ccc9e83830438f01fe6be0"
+      }
+    ],
+    "all_176_comparisons_passed": true,
+    "nonzero_comparisons": 76,
+    "negative_controls": "Omitting H3 changes mass; nonzero beta values detect sign flip. 011 has no nonzero t; 012 has four, including exact reversed-order sign pairs.",
+    "t_012_nonzero": [
+      [
+        "0,4",
+        "1,4",
+        "24704565661170266899943393340420485449760492224512000/1001"
+      ],
+      [
+        "0,5",
+        "1,5",
+        "5149119367945484571465057860094343142811782646645915648/11011"
+      ],
+      [
+        "1,4",
+        "0,4",
+        "-24704565661170266899943393340420485449760492224512000/1001"
+      ],
+      [
+        "1,5",
+        "0,5",
+        "-5149119367945484571465057860094343142811782646645915648/11011"
+      ]
+    ],
+    "first_attempt": {
+      "status": "READER_KEY_ERROR",
+      "reason": "Directional raw receipt contains no sym/ordered labels; read labels from raw static receipt, not direction receipt. H3 and derivatives constructed, comparison not reached. Retained failed log.",
+      "log_sha256": "faa7f522ee0f4d53ee3bdff3a98a13544746507583349d1cdf48df20371754b9",
+      "second_change": "Optimize dense scratch collection via touched Boolean bitmap; same integer vector operations."
+    }
+  },
+  "weighted_operator": {
+    "source": "local-exact/fixed52_weighted_operator_control.py",
+    "blob": "a84e5edf0a82f3ffe291718a13bef2e4ea633679",
+    "sha256": "94ba8c90e3dc7b24585727e65db21514b91c27639ff7fa03d9d2797bf11d361c",
+    "source_commit": "2416e677d952fd5c7a1baa85055e5608d1214bc5",
+    "source_matches_executed_bytes": true,
+    "output_sha256": "34466bdb11284c0f1bed3c310ee5566ed34c0b7059b2e43c647bb445265357de",
+    "kinetic_anticommutator_blocks": 729,
+    "potential_square_terms": 324,
+    "mixed_skew_blocks": 27,
+    "divergence_terms": 432,
+    "B2_blocks": 27,
+    "CV_terms": 25920,
+    "negative_controls": 3,
+    "all_passed": true
+  },
+  "limits": [
+    "Tau and beta are directional, not full aggregate sums.",
+    "Degree 4/5 only; both fixtures rank two, not full rank.",
+    "Independent operator check works in normalized abstract Clifford algebra; source normalization is the existing source review, not a new kernel proof.",
+    "No global reconstruction equivalence, measured error bound or literal scalar margin certified."
+  ]
+}
