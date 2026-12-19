@@ -50,4 +50,4 @@ O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.jso
 ## Open questions this ledger raises
 
 1. **Can O4 be bypassed?** BT defines `literalH` directly from ‖Qₐψ‖². A direct pointwise expansion of ‖Qₐψ‖² would replace the integration by parts with more families, because cross terms ⟨T∂ψ, Bψ⟩ remain. That trades O4 for a larger O5. Which choice minimizes the unproved surface? Unresolved.
-2. **What is the smallest moment object?** The audit diagonalizes K⁻¹: G = Λ^{1/2}G₀Λ^{1/2}, with G₀ a standard Wishart(9, I/2). That suggests one universal moment table for G₀, independent of orientation and widths, plus a scaling lemma. A bounded exact Python check of this is next.
+2. **What is the smallest moment object?** The audit diagonalizes K⁻¹: G = Λ^{1/2}G₀Λ^{1/2}, with G₀ a standard Wishart(9, I/2). That suggests one universal moment table for G₀, independent of orientation and widths, plus a scaling lemma. The [Wishart compression check](FIXED52_WISHART_COMPRESSION_EXPLORATION_2026_12_19.md) confirms a stronger version: a general-covariance Gram recursion needs no diagonalization at all.

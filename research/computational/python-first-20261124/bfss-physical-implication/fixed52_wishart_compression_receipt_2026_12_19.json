@@ -1,0 +1,131 @@
+{
+ "schema": "fixed52-exact-exploration-v1",
+ "date": "2026-12-19 Pacific",
+ "baseline": "b731be12bb62f0df40d00609e6c31b525f5d266b",
+ "evidence_type": "bounded exact computation (Python Fractions); exploratory, not a proof",
+ "script": "local-exact/explore_wishart_compression.py",
+ "script_blob": "91b2b109d637dc32467e9886309eabbeba8f75ec",
+ "command": "python3 -I explore_wishart_compression.py DEGREE OUT.json  (Python 3.13.5)",
+ "runs": {
+  "4": {
+   "scope": "bounded exact exploration; not a proof",
+   "degree": 4,
+   "monomials": 210,
+   "nonzero_universal_moments": 75,
+   "stein_equals_mgf": true,
+   "mismatch_examples": [],
+   "nonzero_with_half_integer_eigenvalue_power": 0,
+   "sample": {
+    "0,0,0,0,0,0": "1",
+    "0,0,0,0,0,2": "9/4",
+    "0,0,0,0,1,1": "0",
+    "0,0,0,0,2,0": "9/4",
+    "0,0,0,1,0,1": "0",
+    "0,0,0,1,1,0": "0",
+    "0,0,0,2,0,0": "9/4"
+   },
+   "E_trG": "27/2",
+   "seconds": {
+    "stein": 0.0,
+    "mgf": 0.0
+   }
+  },
+  "6": {
+   "scope": "bounded exact exploration; not a proof",
+   "degree": 6,
+   "monomials": 924,
+   "nonzero_universal_moments": 291,
+   "stein_equals_mgf": true,
+   "mismatch_examples": [],
+   "nonzero_with_half_integer_eigenvalue_power": 0,
+   "negative_controls": {
+    "rows_8": {
+     "mismatches_to_degree_6": 290,
+     "detected": true
+    },
+    "stein_factor_1": {
+     "mismatches_to_degree_6": 283,
+     "detected": true
+    }
+   },
+   "sample": {
+    "0,0,0,0,0,0": "1",
+    "0,0,0,0,0,2": "9/4",
+    "0,0,0,0,1,1": "0",
+    "0,0,0,0,2,0": "9/4",
+    "0,0,0,1,0,1": "0",
+    "0,0,0,1,1,0": "0",
+    "0,0,0,2,0,0": "9/4"
+   },
+   "E_trG": "27/2",
+   "seconds": {
+    "stein": 0.01,
+    "mgf": 0.01
+   }
+  },
+  "8": {
+   "scope": "bounded exact exploration; not a proof",
+   "degree": 8,
+   "monomials": 3003,
+   "nonzero_universal_moments": 882,
+   "stein_equals_mgf": true,
+   "mismatch_examples": [],
+   "nonzero_with_half_integer_eigenvalue_power": 0,
+   "sample": {
+    "0,0,0,0,0,0": "1",
+    "0,0,0,0,0,2": "9/4",
+    "0,0,0,0,1,1": "0",
+    "0,0,0,0,2,0": "9/4",
+    "0,0,0,1,0,1": "0",
+    "0,0,0,1,1,0": "0",
+    "0,0,0,2,0,0": "9/4"
+   },
+   "E_trG": "27/2",
+   "seconds": {
+    "stein": 0.06,
+    "mgf": 0.03
+   }
+  },
+  "11": {
+   "scope": "bounded exact exploration; not a proof",
+   "general_covariance": {
+    "S_half_identity_matches_universal": true,
+    "diagonal_scaling_mismatches": 0,
+    "checked_degree": 6,
+    "rotated_second_moment_mismatches_vs_isserlis": 0,
+    "R_orthogonal": true
+   },
+   "degree": 11,
+   "monomials": 12376,
+   "nonzero_universal_moments": 3430,
+   "stein_equals_mgf": true,
+   "mismatch_examples": [],
+   "nonzero_with_half_integer_eigenvalue_power": 0,
+   "negative_controls": {
+    "rows_8": {
+     "mismatches_to_degree_6": 290,
+     "detected": true
+    },
+    "stein_factor_1": {
+     "mismatches_to_degree_6": 283,
+     "detected": true
+    }
+   },
+   "sample": {
+    "0,0,0,0,0,0": "1",
+    "0,0,0,0,0,2": "9/4",
+    "0,0,0,0,1,1": "0",
+    "0,0,0,0,2,0": "9/4",
+    "0,0,0,1,0,1": "0",
+    "0,0,0,1,1,0": "0",
+    "0,0,0,2,0,0": "9/4"
+   },
+   "E_trG": "27/2",
+   "seconds": {
+    "stein": 0.29,
+    "mgf": 0.18
+   }
+  }
+ },
+ "execution_note": "Degrees 4 and 8 ran before a workspace restart with an earlier script revision that had no negative controls or general-covariance checks; their outputs here are from that run. Degrees 6 and 11 were run after the restart with the committed script blob."
+}
