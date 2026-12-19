@@ -412,7 +412,7 @@ def degrees(pair):
     return tuple(int(label.split(",")[1]) for label in pair)
 
 
-def replay(archive, tag, fixture, direct=False):
+def replay(archive, tag, fixture, direct=False, selected=None):
     def read(name):
         return json.loads(archive.read("replay/" + name + ".json"))
 
@@ -432,7 +432,11 @@ def replay(archive, tag, fixture, direct=False):
     assert len(symmetric) == 136 and len(ordered) == 256
     assert symmetric == parse_pairs(raw_static, "sym") == parse_pairs(aggregate, "sym")
     assert ordered == parse_pairs(raw_static, "ordered")
-    weights = fixture["reduced_multiplicities"]
+    all_weights = fixture["reduced_multiplicities"]
+    weights = all_weights if selected is None else {
+        direction: weight for direction, weight in all_weights.items() if direction in selected
+    }
+    assert weights and (selected is None or selected == weights.keys())
 
     counts, nonzero = Counter(), Counter()
     raw_counts, raw_nonzero = Counter(), Counter()
@@ -522,18 +526,19 @@ def replay(archive, tag, fixture, direct=False):
             print(f"{tag} direction {direction} × {multiplicity}", file=sys.stderr, flush=True)
             del derivative, b_action
 
-        for family in aggregates:
-            verify_values(family, aggregates[family], aggregate[family])
-        for a, xa in enumerate(diag):
-            target = read(f"canonical_{tag}_{a}{a}")
-            assert parse_pairs(target, "ordered") == ordered and target["coord"] == [a, a]
-            if xa:
-                direction = representative(diag, (a,a), compressed=True, include_zero_columns=0 in diag)
-                nu, t = diagonal[direction]
-            else:
-                nu = t = [0] * len(ordered)
-            verify_values("nu", nu, [xa*Fraction(value) for value in target["nu"]])
-            verify_values("t", t, target["t"])
+        if weights == all_weights:
+            for family in aggregates:
+                verify_values(family, aggregates[family], aggregate[family])
+            for a, xa in enumerate(diag):
+                target = read(f"canonical_{tag}_{a}{a}")
+                assert parse_pairs(target, "ordered") == ordered and target["coord"] == [a, a]
+                if xa:
+                    direction = representative(diag, (a,a), compressed=True, include_zero_columns=0 in diag)
+                    nu, t = diagonal[direction]
+                else:
+                    nu = t = [0] * len(ordered)
+                verify_values("nu", nu, [xa*Fraction(value) for value in target["nu"]])
+                verify_values("t", t, target["t"])
         return {
             "fixture": tag, "role": fixture["role"], "multiplicities": weights,
             "canonical_comparisons": counts, "nonzero_canonical_comparisons": nonzero,
@@ -553,15 +558,19 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("tags", nargs="+")
     parser.add_argument("--direct", action="store_true", help="differentiate every representative literally")
+    parser.add_argument("--direction", action="append", help="verify just this direction, may be repeated")
     args = parser.parse_args()
     output, tags = args.output, args.tags
     output.mkdir(parents=True, exist_ok=True)
     fixtures = verify(args.archive)["fixtures"]
     assert tags and len(set(tags)) == len(tags) and set(tags) <= fixtures.keys()
+    selected = set(args.direction) if args.direction else None
+    assert selected is None or len(tags) == 1, "Specify one fixture with --direction."
     with ZipFile(args.archive) as archive:
         for tag in tags:
-            result = replay(archive, tag, fixtures[tag], direct=args.direct)
-            destination = output / f"literal_{tag}.json"
+            result = replay(archive, tag, fixtures[tag], direct=args.direct, selected=selected)
+            suffix = "" if selected is None else "_" + "-".join(sorted(selected))
+            destination = output / f"literal_{tag}{suffix}.json"
             candidate = destination.with_suffix(".tmp")
             candidate.write_text(json.dumps(result, indent=2) + "\n")
             candidate.replace(destination)
