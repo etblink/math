@@ -77,6 +77,17 @@ This is the sequence the FIXED52 and G18HBD gates followed. Letters (AA, AB, …
 - **Strict-mode Lean pitfall.** `warningAsError` turns every linter warning into an error. In particular, unused alternatives in `first | … | …` fail under `linter.unreachableTactic` (see [FIXED52-BU R1](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R1_FAILURE_R2_UNREACHABLE_TACTIC_REPAIR_2026_12_19.md)). The same goes for unused `have`s and similar leftovers. When a candidate can't be elaborated locally, write exactly one proof path per step.
 - **Dispatching CI needs a valid token.** On December 19 the session's `GH_TOKEN` was invalid. Git push worked through the session proxy and public API reads worked unauthenticated, but `gh workflow run` needs a valid token. Without one, the owner dispatches.
 
+## 5a. Preserving work: commit each result immediately
+
+The workspace is temporary. Anything not pushed to `main` can disappear on a restart: scratch logs, downloaded ZIPs, compiled objects. The [December 19 endpoint handoff](../computational/python-first-20261124/bfss-physical-implication/FIXED52_SCALAR_MARGIN_AND_ENDPOINT_HANDOFF_2026_12_19.md) records donor ZIPs lost from scratch this way, and [FIXED52 literal source replay](../computational/python-first-20261124/bfss-physical-implication/FIXED52_LITERAL_SOURCE_REPLAY_2026_12_18.md) records a mid-run restart. Earlier Project Leads worked as follows, and successors should too.
+
+1. **One result, one commit, pushed right away.** Commit before starting the next step. Each commit holds the source, a dated memo, a machine receipt and the roadmap line. On December 19, for example, `3effcf7`, `fb748188`, `79fea682` and `c53b1dd9` each record one proved step, minutes apart. Failures, transient infrastructure errors and unchanged retries get their own commits too (`d548fe43`, `990b7c86`, `158d51d4`).
+2. **Logs and receipts go in the repository**, not just scratch. Each receipt carries the exact command, source blob, output hash, exit codes and the full axiom report. A short log goes in as a file with a SHA-256 index (example: `fixed52_local_chain_replay_logs_2026_12_19/`). For CI runs, save the decoded job log, which the public API serves.
+3. **Check every commit before pushing.** Run `git show --stat HEAD` and confirm the files match the message, and run `git status --short` to confirm nothing intended was left unstaged. A bad pathspec makes `git add` abort without staging anything; that's how `708e198` was pushed holding only a rename.
+4. **Correct with a follow-up, never a rewrite.** A new commit should say which earlier commit it completes or corrects, and why (examples: `4248f99`, `349b5f7`). Don't amend or force-push anything already pushed.
+5. **After a restart, record only what you observed.** If a run's output is lost, record the checks you actually saw finish, mark the rest not executed, and rerun before relying on it.
+6. **Push before the reply ends.** Background processes stop a few minutes after a reply, and the workspace may not survive until the next message. Before replying, `main` should hold everything this session produced.
+
 ## 6. Repository rules
 
 - Never rewrite history, force-push, delete evidence or bulk-rename. Don't rename or move `preprints/` folders, and don't reformat `CONTENTS.md` or `overview.tex`.
