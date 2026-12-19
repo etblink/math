@@ -83,3 +83,7 @@ node research/maintenance/rska-pilot/network.mjs reuse FPQ-1T
 ```
 
 [FPQ evidence index](../../formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json) and [consolidation boundary](../../formal-papers-qualification/FPQ_CONSOLIDATION_BOUNDARY_2026_12_06.md).
+
+## December 19 FIXED52 scalar proof handoff
+
+For the active weighted-trial branch, the [source and endpoint dependency table](../../computational/python-first-20261124/bfss-physical-implication/FIXED52_SCALAR_MARGIN_AND_ENDPOINT_HANDOFF_2026_12_19.md) maps BQ, BR, BS, BT, AL, G18HBD35 and G18HBD68E to the literal quarter-regulated consumer. It records the standalone Lean proof, the exact scalar receipt and the first missing dependency from the local donor import probe.
