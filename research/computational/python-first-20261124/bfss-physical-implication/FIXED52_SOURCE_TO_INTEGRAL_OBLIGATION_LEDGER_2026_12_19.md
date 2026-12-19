@@ -1,0 +1,53 @@
+# FIXED52 source-to-integral obligation ledger (option B)
+
+December 19, 2026 Pacific. Project Lead record, answering refinement 2 of the owner's review instructions. This ledger lists every step between BT's native integrals and the final arithmetic, with one status label each. It separates the seven literal family identities, the explicit hypotheses under option B, from every other obligation. Nothing here is new mathematics. Update the ledger, by dated supersession, whenever a status changes.
+
+**Status labels.**
+
+- **Q**: strictly CI-qualified.
+- **L**: local strict Lean elaboration and kernel replay.
+- **A**: analytical derivation only.
+- **C**: exact computation (Python or C++) with a receipt.
+- **H**: explicit hypothesis allowed under option B.
+- **U**: unproved native obligation.
+
+The target is BT's `66(literalA + literalH/16) < 25·literalMass`, which BU (**Q**) turns into a nonzero native kernel vector.
+
+## Ledger
+
+| # | Obligation | What it states | Status today | Where |
+|---|---|---|---|---|
+| O0 | Definitions and weight split | `literalMass`, `literalH`, `literalA` are the native integrals of ‖ψ‖², ‖Qₐψ‖² and ‖x‖²‖Qₐψ‖². The regulated weighted norm splits as ∫‖x‖²‖Qψ‖² + ε²∫‖Qψ‖² | **Q** | BT (`weightedChargeL2_sq_integral_split`, `normalized_weighted_energy_integral`) |
+| O1 | Coordinate and measure correspondence | Native `Boson 2 = EuclideanSpace ℝ (SpaceIndex × ColorIndex 2)`, the native `profileSphereMeasure`, and `gaussianProfile w X = ∫ exp(−(a·s − (a−b)|Xn|²)/2)` correspond to the local `Boson`, `law` and `profile`. The 1/2 in the exponent must be tracked, and the integrals transported | **U** | The local chain builds its own objects; no bridge theorem exists |
+| O2 | Trial expansion | ‖ψ(X)‖² = Σ_{r,s} c_r c_s F_r F_s Sᵅ Uᵝ ⟨core_r, core_s⟩, a finite algebraic expansion of the native `trial` | **U** (routine) | `BFSSFixed52LiteralFirstJet.trial` |
+| O3 | Charge action and profile differentiation | Qₐψ = −i/√2 · Tₐ∂ψ + Bₐψ acting on the trial, with ∂ of the averaged profiles as averaged Gaussians times polynomials | Native ingredients are **Q** (BM Gaussian derivative, BN regularity, BO derivative and weighted L²). The explicit pointwise formula is **U** | BM–BO handoffs |
+| O4 | Weighted integration-by-parts identity | (1/16)Σ‖√W Qψ‖² = ∫W(½\|∇ψ\|² + Re⟨ψ,(u+Y)ψ⟩) − (1/32)∫∂W·Re⟨ψ,A∂ψ⟩ − Re[i/(16√2)∫∂W⟨ψ,Cψ⟩], with the Clifford facts A+Aᵀ = 32δ, ΣB² = 16u, ΣBT = −C, div C = −16Z/i, and boundary terms killed by Gaussian decay | **A** (derivation) + **C** (abstract Clifford audit `872b58b7`) | [Final audit §3](local-exact/FINAL_ANALYTICAL_AUDIT.md) |
+| O5 | **Seven literal family identities** | The pointwise core inner products equal the frozen polynomials in (s, u, v) and the component factors: mass, y, v, τ, β, ν and t. That is 54 family-and-degree cases and 1,312 identities | **C** (exact occupation replay and rank witnesses) + **A** (global polynomial uniqueness) → **H** under option B | [Literal source replay](FIXED52_LITERAL_SOURCE_REPLAY_2026_12_18.md), [rank receipt](fixed52_literal_source_rank_receipt_2026_12_18.json) |
+| O6 | Section-pair assembly | The 52 rows group into 16 homogeneous sections, giving 256 ordered pairs and 12 width blocks. This covers the frozen integer coefficients, the common divisor 330·16·(√2)^(D mod 2)·√8072064, and the pair corrections −1/8 β, −1/8 v and +1/8 tr(B t) | **A** + **C** | Final audit §1 and §3 |
+| O7 | Gaussian moment law | Every polynomial moment is determined by a recursion in K⁻¹; existence, uniqueness and square-root elimination | **L** | W2 steps 1–4 (`d90e726`, `0e50c8a`, `090513c`, `e90f67e`) |
+| O8 | Moment evaluation | The 155 covariance moments of the audit, at Gram degree ≤ 11, expressed in K⁻¹ (or in the eigenvalues of K⁻¹) | **C** (determinant MGF, `33ad0c17`) / **U** natively | Final audit §3 |
+| O9 | Orientation integration | Integration over the uniform t = n·m ∈ [−1,1] by the substitution t/√Δ, giving 1,220 integrated requests | Degree-1 pieces **L** (`rationalOrientation`, trace assembly); the rest **C** / **U** | OrientationMoment, Trace, TraceAssembly |
+| O10 | Normalization | The π^{27/2} and b^{1/4} amplitudes cancel in the quotient, via `gaussianCommonScale` | **L** (partly) / **U** (applying it to the assembled integrals) | ScalarMargin |
+| O11 | Final arithmetic | 25M − 66(A + H/16) > 0 for the exact rationals, and the transfer by common scale | **L** (`BFSSFixed52ScalarMargin`) | Scalar margin handoff |
+
+**Under option B:**
+
+- Only **O5** may remain a hypothesis.
+- O1–O4, O6 and O8–O10 must be proved natively. Until they are, each one stays an explicitly named premise and is never folded into O5.
+- A native margin theorem must take O5's statements as named hypotheses on the native cores. It must not assume anything about the integrals themselves.
+
+## Custody gap (time-sensitive)
+
+O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.json` (blob `aef623ab…`). That file lives only in the owner-supplied November 28 supplemental archive: SHA-256 `049469a0b3fe72849708a001906412efdc8ed965958e4f2302804408eecf2608`, 2,479,093 bytes, 406 entries. The archive is **not on GitHub**. The previous lead used it from a session upload, and its checks are recorded in [the recovered-archive receipt](fixed52_recovered_archive_replay_and_first_jet_receipt_2026_12_18.json). Today the pinned MGF audit fails at once with `FileNotFoundError`, because the file is missing.
+
+**Action:** the owner attaches the archive. It is then committed unchanged under `research/computational/python-first-20261124/original-archives/` with its SHA-256 verified.
+
+## Corrections to earlier records
+
+- The [scope record](FIXED52_NATIVE_MARGIN_SCOPE_2026_12_19.md) and the December 19 handoff described W2 as "2,254 coefficients". That figure was the MGF expansion size in the failed degree-10 attempt. The successful degree-11 audit uses 3,430 MGF terms, but the quantities that actually need computing are **155 covariance moments** and **1,220 integrated requests**. The compression comes from the invariant reduction to (s, u, v) and Cayley–Hamilton.
+- The trace derivation's "seven contraction families" are the O5 objects. The pair corrections and the profile-derivative terms belong to O4 and O6, not O5.
+
+## Open questions this ledger raises
+
+1. **Can O4 be bypassed?** BT defines `literalH` directly from ‖Qₐψ‖². A direct pointwise expansion of ‖Qₐψ‖² would replace the integration by parts with more families, because cross terms ⟨T∂ψ, Bψ⟩ remain. That trades O4 for a larger O5. Which choice minimizes the unproved surface? Unresolved.
+2. **What is the smallest moment object?** The audit diagonalizes K⁻¹: G = Λ^{1/2}G₀Λ^{1/2}, with G₀ a standard Wishart(9, I/2). That suggests one universal moment table for G₀, independent of orientation and widths, plus a scaling lemma. A bounded exact Python check of this is next.
