@@ -100,3 +100,22 @@ The owner relayed an independent review that supported the direction, and set si
 - **(c)** O1, the native coordinate and measure bridge. It is independent of the archive and can proceed in parallel.
 - **(d)** With the archive: state O5 natively as hypotheses and assemble O6.
 - **(e)** CI: one integrated milestone gate that reuses the BU closure, once (a) through (c) are in place.
+
+## 9. Addendum, late afternoon: O9 proved at local-replay level
+
+- [Inverse pair-matrix formulas](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O9_PAIR_INVERSE_LOCAL_REPLAY_2026_12_19.md) (`9f07774`, **L**).
+- [Exact chain check](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O9_ORIENTATION_CHAIN_CHECK_2026_12_19.md) of all 1,220 audit requests through the Lean-proved formulas (`12f6bd3`, **C**).
+- [Orientation sums](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O9_ORIENTATION_SUM_LOCAL_REPLAY_2026_12_19.md) (`0860b81`, **L**).
+- [Bridge](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O9_ORIENTATION_BRIDGE_LOCAL_REPLAY_2026_12_19.md): `kind_integral` for every table triple and contraction kind (`19bb364`, **L**). Compiled evaluation of the Lean definitions matches the Python chain on 63 sample cases.
+
+**Next, in order:**
+
+1. A Lean statement of the Gram invariants s, u, v as Polys, with u = (p₁² − p₂)/2 and det G = (p₁³ − 3p₁p₂ + 2p₃)/6.
+2. O5 as explicit hypotheses, and the O6 section assembly. The trial weight must be written as Σ frozen coefficient × invariant monomial × contraction kind, by width pair. Read the frozen reconstruction's field structure (`records[f][pair]` → `exponents`, `G_power`, `coefficient`) and the audit's `calc` calls (which families feed mass, H and aux, with factors ±1/2, ±1/8, and the s-shift for H→aux).
+3. A kernel-decided total, and the margin 66(A + H/16) < 25M as a theorem conditional on O1–O5.
+4. Then propose the CI milestone gate, reusing the BU closure.
+
+**Tactic notes.**
+- `field_simp` can hit a recursion limit on big real expressions. Restate the term with `gR`/`dltR`-style definitions, `generalize` them to atoms, then use `ring`.
+- With `<;>`, a closing tactic that never runs on any goal is flagged as "does nothing" under the strict linters.
+

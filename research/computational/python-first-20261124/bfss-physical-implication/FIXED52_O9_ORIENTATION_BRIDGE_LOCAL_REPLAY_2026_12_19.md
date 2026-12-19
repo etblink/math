@@ -19,6 +19,8 @@ December 19, 2026 Pacific. Project Lead record. Evidence type: **local Lean repl
 
 There are six roots, all on `propext`, `Classical.choice` and `Quot.sound`. Strict elaboration and `leanchecker` replay passed. [Receipt](fixed52_orientation_bridge_receipt_2026_12_19.json) · [logs](fixed52_orientation_bridge_logs_2026_12_19/).
 
+**Computable side matches the Python chain.** I evaluated `rfValue (kindRF …)` with compiled `#eval` for 63 cases: width pairs (0,0), (0,1) and (1,1), table keys (1,2,1,0), (2,0,1,1), (1,3,0,2), (2,1,2,0), (0,4,1,0) and (1,0,0,3), and the four kinds trace, uu, vv and uvt (trace only for the scalar key). All 63 equal the values of `J` in `explore_o9_orientation_chain.py`. This was a scratch probe with compiled evaluation, not a kernel proof; it shows the definitions are ready for a kernel-decided margin.
+
 **O9 status.** Combine this with `table_moments`, which gives MomF = `evalTr K⁻¹ (entry)` for every moment functional, and with `weighted_moment_reduction`. The orientation-averaged Gaussian integral of any power-sum moment contracted by a kind then equals the common scale times a rational that the kernel can compute. The [chain check](FIXED52_O9_ORIENTATION_CHAIN_CHECK_2026_12_19.md) shows these rationals reproduce all 1,220 audit requests.
 
 **What remains for the conditional margin:**
