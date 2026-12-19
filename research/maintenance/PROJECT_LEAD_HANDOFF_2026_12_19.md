@@ -40,6 +40,10 @@ Donor closures for the combined consumer live in expiring run artifacts:
 
 The December 19 endpoint handoff says the downloaded ZIP bytes existed only in scratch storage before a restart. Unless the consumer runs before January 5, or the bytes are preserved under the custody rules, the combined replay will have to rebuild G18HBD68E's closure from source.
 
+## 3a. Addendum, 08:30 Pacific: AL depends on AF–AI artifacts
+
+Static import analysis shows AL's Haar-fixedness can't be restored from AL's own artifact. Its closure includes the AJ global assembly, which AL rebuilt from the AF, AG, AH and AI artifacts, and those expire on January 8–9. The owner approved manual dispatch from `main`. The first dispatch is therefore the [donor artifact custody operation](../computational/python-first-20261124/bfss-physical-implication/FIXED52_DONOR_ARTIFACT_CUSTODY_CONTRACT_2026_12_19.md): 168 artifacts, 1.71 GB, re-uploaded with maximum retention. The combined consumer is staged as an unelaborated candidate. Its workflow follows once custody succeeds.
+
 ## 4. Proposed next operations (priority order)
 
 1. **Combined conditional endpoint consumer, before January 5.** One strict gate with the theorem "literal margin `25M − 66(A+H/16) > 0` ⇒ a nonzero vector in the native Hamiltonian domain with Hamiltonian value zero." It reuses BT, AL and G18HBD68E exactly. This locks in the native implication while the donors still exist, and it isolates the margin as the only open premise. It needs the owner, or a valid token, to dispatch, plus a reviewed contract.
