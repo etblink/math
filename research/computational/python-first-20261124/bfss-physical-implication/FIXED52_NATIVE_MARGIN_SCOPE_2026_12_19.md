@@ -50,3 +50,7 @@ A certified enclosure doesn't avoid W1 or W2. It only relaxes W3's precision, wi
 - **C. Stop the native program at BU.** Treat the margin as an audited computer-assisted argument, and spend the effort on independent review of the finite-to-analytic join and the archive.
 
 The owner decides the path, since each option commits weeks of gate work. Whatever is chosen, the first concrete step for A or B is the same: a general Gaussian moment lemma beyond degree 1. That can be developed locally in Lean now.
+
+## Owner decision (December 19, 12:35 Pacific)
+
+The owner chose **option B**. Prove the Gaussian and orientation moments (W2) and the assembly and arithmetic (W3) natively, with the seven family identities (W1) stated as explicit Lean hypotheses. W1 stays the audited finite computation until it's taken up separately. The first step is a general Gaussian moment lemma beyond Gram degree 1, developed locally with `local_lean_strict.sh` and committed one step at a time.
