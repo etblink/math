@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 19 Project Lead procedure and handoff
+
+The [operating procedure](PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) documents session start (shallow clone plus RSKA snapshot fetches), evidence labels, the native gate lifecycle, workflow trigger safety, artifact expiry and the handoff protocol. The [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) reconciles the roadmap and README with the AS–BT receipts, records environment limits and the 2027-01-05 donor-artifact expiry, and proposes the next three operations. Navigation only: no scientific, Lean or CI change.
+
 ## December 11 qualified research review
 
 The [reuse audit](rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md) covers the downstream corpus at FIXED52-AR R2. [RSKA V6](rska-pilot/NETWORK_GUIDE_2026_12_05.md) adds 70 qualification records, eight obligations, an implementation stop and a literal evidence search. The current frontier starts with binding the frozen color coefficients. Node validation passed against hash-verified Git objects in a partial workspace. Historical maintenance decisions and their dated frontiers follow.

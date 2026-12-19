@@ -1,0 +1,56 @@
+# Project Lead handoff — December 19, 2026
+
+Baseline `63b7ae5785cb12dc1b8cda4a5dd83059bca07221` (main, 2026-12-19 07:26 Pacific). Incoming Project Lead: Claude (Opus 5.5), assigned by the owner today. Procedure: [Project Lead operating procedure](PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md). This record reconciles navigation and environment facts. It adds no mathematics, Lean, computation or CI, and changes no qualification status.
+
+## 1. Where BFSS existence stands
+
+The root README and the roadmap's obligation list still described the December 11 frontier (KN-COLOR-BIND, then physical membership, then weighted-trial binding). The receipts from December 12–18 supersede that list. Each run below was verified from provider metadata and native logs by the previous Project Lead, as its memo states. I read the memos. I did not download or replay the archives.
+
+| Former obligation | Superseding GREEN receipts |
+|---|---|
+| Frozen color cancellation | AS–BA chain, then [BB](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BB_GREEN_OPERATOR_BINDING_HANDOFF_2026_12_15.md): `literal_two_planes_zero` over all 256 blocks, 144 exchange orbits and 19,136 records. Then [BC](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BC_GREEN_BD_GAUGE_BINDING_CONTRACT_2026_12_15.md)–[BI](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BI_R2_GREEN_BJ_PROFILE_CONTRACT_2026_12_17.md): `originalSeedCore_actualGauge_forward` |
+| Physical membership | [BJ](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BJ_R2_GREEN_BK_PHYSICAL_MEMBERSHIP_HANDOFF_2026_12_17.md), [BK](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BK_R2_GREEN_BL_DOMAIN_REUSE_HANDOFF_2026_12_17.md): `original_fixed52_physical`, `normalized_fixed52_physical_unit` |
+| Bind the weighted trial | [BL](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BL_R2_GREEN_BM_GAUSSIAN_DERIVATIVE_HANDOFF_2026_12_17.md)–[BQ](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BQ_R2_GREEN_NATIVE_DOMAIN_MILESTONE_2026_12_18.md) (native charge-form domain, unit norm), [BR](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BR_R1_GREEN_QUANTITATIVE_ENERGY_HANDOFF_2026_12_18.md) (energy), [BS](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BS_R2_GREEN_BT_WEIGHTED_INTEGRAL_HANDOFF_2026_12_18.md) (weighted graph), [BT](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BT_R2_GREEN_QUANTITATIVE_MARGIN_HANDOFF_2026_12_18.md) (exact integrals; at ε = 1/4 the ratio threshold is equivalent to `25M − 66(A + H/16) > 0`) |
+
+The [post-BT audit](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BT_POST_QUALIFICATION_ENDPOINT_AND_SCALAR_SOURCE_AUDIT_2026_12_18.md) also records the following. AL already proves unconditional Haar-fixedness of the same normalized trial. G18HBD68E (independent) discharges the aggregate Hardy premise, and `original_kernel_of_fixed_weighted_trial` consumes it.
+
+**Remaining native gaps, as I read the receipts:**
+
+1. **The strict literal scalar margin.** This is the numerical inequality `25M − 66(A + H/16) > 0` for the literal integrals, or the common-scale bound in the [December 19 endpoint handoff](../computational/python-first-20261124/bfss-physical-implication/FIXED52_SCALAR_MARGIN_AND_ENDPOINT_HANDOFF_2026_12_19.md). It is established only by the exact Python and C++ replay and the reviewed analytical premises, not in Lean.
+2. **A combined consumer.** BT, AL and G18HBD68E have to be compiled and replayed together. That hasn't been done.
+
+Today's local Lean work is aimed at gap 1. The sphere law, orientation moments, Gaussian volume, weighted moments, first Gram moment, and inverse trace with angular evaluation each passed local replay and have receipts. `BFSSFixed52TraceAssembly.lean` is staged and **not elaborated**. The [trace derivation](../computational/python-first-20261124/bfss-physical-implication/FIXED52_TRACE_ASSEMBLY_DERIVATION_2026_12_19.md) and [error budget](../computational/python-first-20261124/bfss-physical-implication/FIXED52_ENDPOINT_ERROR_BUDGET_2026_12_19.md) are analytical. A symmetric relative error of 1/500 is sufficient for existence alone, and it has not been demonstrated.
+
+Overall status is unchanged: an audited computer-assisted argument with a squared kernel projection of at least about 0.0044495397. It is not an integrated native theorem.
+
+## 2. Environment facts found today
+
+- **Clone and RSKA.** A shallow clone works. RSKA `check` passed (`"result": "PASS"`, 3,018 previous keys, 303 + 122 pins) after I fetched the two snapshot commits by SHA. `frontier` runs, but it still reports `KN-COLOR-BIND` as the next gate, because V6 (December 11) doesn't index AS–BT or the December 19 local records. The only working-tree drift it reports is the roadmap, which is mutable by design.
+- **Lean.** Hosts for the toolchain and the Mathlib cache were rejected by the session network allowlist (`releases.lean-lang.org`, `lakecache.blob.core.windows.net`), so no local Lean replay was possible here today. `raw.githubusercontent.com` and GitHub were reachable.
+- **CI.** The session `GH_TOKEN` was invalid. Unauthenticated public API reads worked, and dispatch was not attempted. The latest runs are BT R2 GREEN `50391328310` and its R1 failure `50385448743`.
+- **Workflows.** 211 are present. All 211 can be dispatched manually, and 27 also have push triggers limited to two non-`main` branches. Details are in the procedure, section 4.
+
+## 3. Time-sensitive risk
+
+Donor closures for the combined consumer live in expiring run artifacts:
+
+- G18HBD68E (`47680604891`) expires **2027-01-05**.
+- AL (`48683264259`) expires 2027-01-10.
+- BT (`50391328310`) expires 2027-01-17.
+
+The December 19 endpoint handoff says the downloaded ZIP bytes existed only in scratch storage before a restart. Unless the consumer runs before January 5, or the bytes are preserved under the custody rules, the combined replay will have to rebuild G18HBD68E's closure from source.
+
+## 4. Proposed next operations (priority order)
+
+1. **Combined conditional endpoint consumer, before January 5.** One strict gate with the theorem "literal margin `25M − 66(A+H/16) > 0` ⇒ a nonzero vector in the native Hamiltonian domain with Hamiltonian value zero." It reuses BT, AL and G18HBD68E exactly. This locks in the native implication while the donors still exist, and it isolates the margin as the only open premise. It needs the owner, or a valid token, to dispatch, plus a reviewed contract.
+2. **Native scalar margin.** Elaborate the staged trace assembly in an environment that has the Mathlib cache. Then choose between exact rational evaluation of all seven contraction families and a certified enclosure within the error budget. Check the literal contraction degrees against the archive before choosing higher-moment targets (see the trace derivation).
+3. **Navigation catch-up.** Build RSKA V7 to index AS–BT and the December 19 local records, so that `frontier` no longer points to a closed obligation.
+
+Before any further proof, an independent review (a separate agent or an outside expert who hasn't seen this reasoning) should read the finite-to-analytic join in the [final analytical audit](../computational/python-first-20261124/bfss-physical-implication/local-exact/FINAL_ANALYTICAL_AUDIT.md). That join is still the residual assurance boundary.
+
+## 5. Navigation changes in this commit
+
+- The roadmap's "Current proof obligations" section and header date now reflect sections 1 and 4 above. Its earlier list stays readable at the baseline commit.
+- The root README priority paragraph now names the remaining scalar margin and combined consumer.
+- AGENTS.md, the research README and the maintenance register link to the procedure and to this handoff.
+- No scientific record, receipt, Lean file or workflow was edited.
