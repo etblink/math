@@ -95,7 +95,7 @@ The owner relayed an independent review that supported the direction, and set si
 
 **Next steps, in order:**
 
-- **(a)** Write a computable Gram-polynomial evaluator with coefficients in ℚ[K⁻¹], prove it is an `IsMomentFunctional`, and test it against the universal table.
+- **(a)** *Superseded by a smaller object.* An [invariant exploration](../computational/python-first-20261124/bfss-physical-implication/FIXED52_HAFF_INVARIANT_RECURSION_EXPLORATION_2026_12_19.md) (`768fba9`, **C**) shows that the trial's 155 moments are triples αI + βK⁻¹ + γK⁻² over ℚ[e₁, e₂, e₃], about 1,900 coefficients in all. The [matrix Stein–Haff identity](../computational/python-first-20261124/bfss-physical-implication/FIXED52_W2_HAFF_IDENTITY_LOCAL_REPLAY_2026_12_19.md) is proved for every moment functional (`d95d62e`, **L**). **Next:** Cayley–Hamilton for `Gm` and K⁻¹ in power-sum form; then a computable triple evaluator, built level by level in Gram weight, with correctness by induction from `haff`; then the 155 values.
 - **(b)** O9, orientation integration, generalizing `rationalOrientation`.
 - **(c)** O1, the native coordinate and measure bridge. It is independent of the archive and can proceed in parallel.
 - **(d)** With the archive: state O5 natively as hypotheses and assemble O6.
