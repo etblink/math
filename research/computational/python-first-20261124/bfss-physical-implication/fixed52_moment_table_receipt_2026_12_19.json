@@ -1,0 +1,50 @@
+{
+ "schema": "fixed52-local-lean-replay-v1",
+ "date": "2026-12-19 Pacific",
+ "baseline": "107e2b329a6bb208cdaff46b9c7e0c7952acf0f0",
+ "lean": "4.34.1 (commit 5045d0056413266e57c625dcd7c365b10e377c52)",
+ "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "command": "research/maintenance/tools/local_lean_strict.sh research/computational/python-first-20261124/bfss-physical-implication/local-exact OUT BFSSFixed52MomentTable",
+ "module": "BFSSFixed52MomentTable",
+ "source_blob": "62e6c2524204fecdf3dd2d5814a97108a4db1f38",
+ "olean_sha256": "220c12253d6da7fa993db8459ccce4e89a44150334ecaaaf1122be039811dd86",
+ "lean_exit": 0,
+ "leanchecker_exit": 0,
+ "wall_seconds": 128,
+ "kernel_decision": "table_ok : checkAll table = true by decide +kernel (no native_decide); replayed by leanchecker",
+ "generator": {
+  "gen_fixed52_moment_table.py": "b5544332b2f0a497a6c0552078fc173f02c87977",
+  "explore_haff_power_sum_relations.py": "5f0f051b5ffe2e75a4ccb4ac6857935faa9dc1e3",
+  "explore_haff_invariant_recursion.py": "b8c0f482902d2e8ee00b5cd5c8bff175b6e618b8",
+  "deterministic": "two runs byte-identical"
+ },
+ "table": {
+  "entries": 244,
+  "coefficients": 4624,
+  "keys": "k <= 3, k + i + 2j + 3l <= 11"
+ },
+ "negative_controls": {
+  "one_coefficient_doubled_in_entry100_key_1_1_0_3": "checkAll false; 2 entries fail (the entry and its trace dependant)",
+  "k3_entries_removed": "checkAll false"
+ },
+ "imports_replayed": {
+  "BFSSFixed52MomentChecker": "a78c092c21b2c13aa77d538d74cd774c87b9f9f5"
+ },
+ "axioms": {
+  "FCP.BFSSFixed52MomentChecker.table_ok": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "FCP.BFSSFixed52MomentChecker.table_moments": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "logs": {
+  "BFSSFixed52MomentTable.compile.log": "d7692e3a64f22df720d5812a4f8bf1a0cdb9f386efdfe325645a6b0c9859824e",
+  "BFSSFixed52MomentTable.replay.log": "6d4fd7526669d0db4b32aea9f430bdd80ed3f5a23830cd432776981408d8a49f"
+ },
+ "status": "Local Lean replay. Not CI-qualified."
+}
