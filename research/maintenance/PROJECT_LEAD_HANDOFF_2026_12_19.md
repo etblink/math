@@ -42,7 +42,7 @@ The December 19 endpoint handoff says the downloaded ZIP bytes existed only in s
 
 ## 3a. Addendum, 08:30 Pacific: AL depends on AF–AI artifacts
 
-Static import analysis shows AL's Haar-fixedness can't be restored from AL's own artifact. Its closure includes the AJ global assembly, which AL rebuilt from the AF, AG, AH and AI artifacts, and those expire on January 8–9. The owner approved manual dispatch from `main`. The first dispatch is therefore the [donor artifact custody operation](../computational/python-first-20261124/bfss-physical-implication/FIXED52_DONOR_ARTIFACT_CUSTODY_CONTRACT_2026_12_19.md): 168 artifacts, 1.71 GB, re-uploaded with maximum retention. The combined consumer is staged as an unelaborated candidate. Its workflow follows once custody succeeds.
+Static import analysis shows AL's Haar-fixedness can't be restored from AL's own artifact. Its closure includes the AJ global assembly, which AL rebuilt from the AF, AG, AH and AI artifacts, and those expire on January 8–9. The owner approved manual dispatch from `main`. The first dispatch is therefore the [donor artifact custody operation](../computational/python-first-20261124/bfss-physical-implication/FIXED52_DONOR_ARTIFACT_CUSTODY_CONTRACT_2026_12_19.md): 168 artifacts, 1.71 GB, re-uploaded with maximum retention. The combined consumer is staged as an unelaborated candidate. Its workflow follows once custody succeeds. **Update:** custody went [GREEN](../computational/python-first-20261124/bfss-physical-implication/FIXED52_DONOR_CUSTODY_GREEN_2026_12_19.md) in run 50510177934. All 168 artifacts are preserved until 2027-03-19, and the AL and BT digests match their earlier receipts. Next: write the BU workflow.
 
 ## 4. Proposed next operations (priority order)
 

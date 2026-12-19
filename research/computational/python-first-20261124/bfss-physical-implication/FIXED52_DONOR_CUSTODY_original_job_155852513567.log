@@ -1,0 +1,715 @@
+﻿2026-12-19T16:19:06.0302788Z Current runner version: '2.338.2'
+2026-12-19T16:19:06.0339134Z ##[group]Runner Image Provisioner
+2026-12-19T16:19:06.0340635Z Hosted Compute Agent
+2026-12-19T16:19:06.0341651Z Version: 20261207.648
+2026-12-19T16:19:06.0343755Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T16:19:06.0345019Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T16:19:06.0346241Z Worker ID: {0791fb14-4295-4bf0-aed5-fde80e1f4452}
+2026-12-19T16:19:06.0347507Z Region: eastus
+2026-12-19T16:19:06.0348446Z Cloud: Azure
+2026-12-19T16:19:06.0349528Z ##[endgroup]
+2026-12-19T16:19:06.0352366Z ##[group]Operating System
+2026-12-19T16:19:06.0353542Z Ubuntu
+2026-12-19T16:19:06.0354456Z 26.04.1
+2026-12-19T16:19:06.0355371Z LTS
+2026-12-19T16:19:06.0356495Z ##[endgroup]
+2026-12-19T16:19:06.0357436Z ##[group]Runner Image
+2026-12-19T16:19:06.0358531Z Image: ubuntu-26.04
+2026-12-19T16:19:06.0359549Z Version: 20261214.36.1
+2026-12-19T16:19:06.0361768Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-19T16:19:06.0364817Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-19T16:19:06.0366572Z ##[endgroup]
+2026-12-19T16:19:06.0368809Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T16:19:06.0371947Z Actions: read
+2026-12-19T16:19:06.0373164Z Contents: read
+2026-12-19T16:19:06.0374266Z Metadata: read
+2026-12-19T16:19:06.0375218Z ##[endgroup]
+2026-12-19T16:19:06.0378400Z Secret source: Actions
+2026-12-19T16:19:06.0380053Z Cache mode: write
+2026-12-19T16:19:06.0381406Z Prepare workflow directory
+2026-12-19T16:19:06.0881311Z Prepare all required actions
+2026-12-19T16:19:06.0988563Z Getting action download info
+2026-12-19T16:19:06.3702295Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T16:19:06.4982375Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T16:19:06.7227345Z Complete job name: fixed52custody
+2026-12-19T16:19:06.8130388Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-19T16:19:06.8131472Z with:
+2026-12-19T16:19:06.8132129Z   ref: 99910de6739b1ddae9b79a49f357446660ee41e4
+2026-12-19T16:19:06.8132761Z   persist-credentials: false
+2026-12-19T16:19:06.8133287Z   fetch-depth: 1
+2026-12-19T16:19:06.8133750Z   repository: etblink/math
+2026-12-19T16:19:06.8137725Z   token: ***
+2026-12-19T16:19:06.8138174Z   ssh-strict: true
+2026-12-19T16:19:06.8138620Z   ssh-user: git
+2026-12-19T16:19:06.8139066Z   clean: true
+2026-12-19T16:19:06.8139531Z   sparse-checkout-cone-mode: true
+2026-12-19T16:19:06.8140082Z   fetch-tags: false
+2026-12-19T16:19:06.8140537Z   show-progress: true
+2026-12-19T16:19:06.8140991Z   lfs: false
+2026-12-19T16:19:06.8141417Z   submodules: false
+2026-12-19T16:19:06.8141885Z   set-safe-directory: true
+2026-12-19T16:19:06.8142569Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:19:06.8143383Z ##[endgroup]
+2026-12-19T16:19:06.9249363Z Syncing repository: etblink/math
+2026-12-19T16:19:06.9252198Z ##[group]Getting Git version info
+2026-12-19T16:19:06.9253280Z Working directory is '/home/runner/work/math/math'
+2026-12-19T16:19:06.9255004Z [command]/usr/bin/git version
+2026-12-19T16:19:06.9255838Z git version 2.56.1
+2026-12-19T16:19:06.9258418Z ##[endgroup]
+2026-12-19T16:19:06.9265049Z Temporarily overriding HOME='/home/runner/work/_temp/1beaff82-8f53-479f-b980-3fb2e421a99b' before making global git config changes
+2026-12-19T16:19:06.9267360Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:19:06.9269964Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-19T16:19:06.9347247Z Deleting the contents of '/home/runner/work/math/math'
+2026-12-19T16:19:06.9351541Z ##[group]Initializing the repository
+2026-12-19T16:19:06.9357993Z [command]/usr/bin/git init /home/runner/work/math/math
+2026-12-19T16:19:06.9495948Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T16:19:06.9498337Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T16:19:06.9500200Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T16:19:06.9501892Z hint: call:
+2026-12-19T16:19:06.9503077Z hint:
+2026-12-19T16:19:06.9504015Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T16:19:06.9504842Z hint:
+2026-12-19T16:19:06.9505440Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T16:19:06.9506527Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T16:19:06.9507405Z hint:
+2026-12-19T16:19:06.9508171Z hint: 	git branch -m <name>
+2026-12-19T16:19:06.9509077Z hint:
+2026-12-19T16:19:06.9510111Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T16:19:06.9511770Z Initialized empty Git repository in /home/runner/work/math/math/.git/
+2026-12-19T16:19:06.9523248Z [command]/usr/bin/git remote add origin https://github.com/etblink/math
+2026-12-19T16:19:06.9590076Z ##[endgroup]
+2026-12-19T16:19:06.9591234Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:19:06.9595743Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T16:19:06.9649700Z ##[endgroup]
+2026-12-19T16:19:06.9651743Z ##[group]Setting up auth
+2026-12-19T16:19:06.9658543Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:19:06.9697342Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:19:07.0313369Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:19:07.0359320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:19:07.0677631Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:19:07.0718281Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:19:07.1006608Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T16:19:07.1052159Z ##[endgroup]
+2026-12-19T16:19:07.1053719Z ##[group]Fetching the repository
+2026-12-19T16:19:07.1063869Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 99910de6739b1ddae9b79a49f357446660ee41e4
+2026-12-19T16:19:30.4929939Z From https://github.com/etblink/math
+2026-12-19T16:19:30.4930650Z  * branch                99910de6739b1ddae9b79a49f357446660ee41e4 -> FETCH_HEAD
+2026-12-19T16:19:30.4939772Z ##[endgroup]
+2026-12-19T16:19:30.4940798Z ##[group]Determining the checkout info
+2026-12-19T16:19:30.4945123Z ##[endgroup]
+2026-12-19T16:19:30.4957250Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T16:19:30.5024968Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:19:30.5059031Z ##[group]Checking out the ref
+2026-12-19T16:19:30.5065028Z [command]/usr/bin/git checkout --progress --force 99910de6739b1ddae9b79a49f357446660ee41e4
+2026-12-19T16:19:31.6777915Z Updating files:   9% (17503/183444)
+2026-12-19T16:19:31.7754457Z Updating files:  10% (18345/183444)
+2026-12-19T16:19:31.8820470Z Updating files:  11% (20179/183444)
+2026-12-19T16:19:31.9864585Z Updating files:  12% (22014/183444)
+2026-12-19T16:19:32.0833513Z Updating files:  13% (23848/183444)
+2026-12-19T16:19:32.1845931Z Updating files:  14% (25683/183444)
+2026-12-19T16:19:32.2998177Z Updating files:  15% (27517/183444)
+2026-12-19T16:19:32.4160784Z Updating files:  16% (29352/183444)
+2026-12-19T16:19:32.5576097Z Updating files:  17% (31186/183444)
+2026-12-19T16:19:32.6349406Z Updating files:  18% (33020/183444)
+2026-12-19T16:19:32.6783960Z Updating files:  18% (34123/183444)
+2026-12-19T16:19:32.7900224Z Updating files:  19% (34855/183444)
+2026-12-19T16:19:32.8898658Z Updating files:  20% (36689/183444)
+2026-12-19T16:19:32.9991429Z Updating files:  21% (38524/183444)
+2026-12-19T16:19:33.1165742Z Updating files:  22% (40358/183444)
+2026-12-19T16:19:33.2334831Z Updating files:  23% (42193/183444)
+2026-12-19T16:19:33.3388573Z Updating files:  24% (44027/183444)
+2026-12-19T16:19:33.4437975Z Updating files:  25% (45861/183444)
+2026-12-19T16:19:33.5682735Z Updating files:  26% (47696/183444)
+2026-12-19T16:19:33.6349245Z Updating files:  27% (49530/183444)
+2026-12-19T16:19:33.6750308Z Updating files:  27% (50722/183444)
+2026-12-19T16:19:33.7885277Z Updating files:  28% (51365/183444)
+2026-12-19T16:19:34.2398132Z Updating files:  29% (53199/183444)
+2026-12-19T16:19:34.4056304Z Updating files:  30% (55034/183444)
+2026-12-19T16:19:34.5120036Z Updating files:  31% (56868/183444)
+2026-12-19T16:19:34.6351289Z Updating files:  32% (58703/183444)
+2026-12-19T16:19:35.0497319Z Updating files:  32% (58913/183444)
+2026-12-19T16:19:35.1824948Z Updating files:  33% (60537/183444)
+2026-12-19T16:19:35.3230690Z Updating files:  34% (62371/183444)
+2026-12-19T16:19:35.4401869Z Updating files:  35% (64206/183444)
+2026-12-19T16:19:35.5499693Z Updating files:  36% (66040/183444)
+2026-12-19T16:19:35.6349202Z Updating files:  37% (67875/183444)
+2026-12-19T16:19:35.6937759Z Updating files:  37% (68859/183444)
+2026-12-19T16:19:35.8114487Z Updating files:  38% (69709/183444)
+2026-12-19T16:19:35.9493386Z Updating files:  39% (71544/183444)
+2026-12-19T16:19:36.0930960Z Updating files:  40% (73378/183444)
+2026-12-19T16:19:36.2260744Z Updating files:  41% (75213/183444)
+2026-12-19T16:19:36.6399280Z Updating files:  42% (77047/183444)
+2026-12-19T16:19:36.8319131Z Updating files:  42% (77351/183444)
+2026-12-19T16:19:36.9807008Z Updating files:  43% (78881/183444)
+2026-12-19T16:19:37.1199158Z Updating files:  44% (80716/183444)
+2026-12-19T16:19:37.2649182Z Updating files:  45% (82550/183444)
+2026-12-19T16:19:37.4168112Z Updating files:  46% (84385/183444)
+2026-12-19T16:19:37.5810842Z Updating files:  47% (86219/183444)
+2026-12-19T16:19:37.6349235Z Updating files:  48% (88054/183444)
+2026-12-19T16:19:37.7382502Z Updating files:  48% (88585/183444)
+2026-12-19T16:19:37.8561417Z Updating files:  49% (89888/183444)
+2026-12-19T16:19:37.9747416Z Updating files:  50% (91722/183444)
+2026-12-19T16:19:38.0867204Z Updating files:  51% (93557/183444)
+2026-12-19T16:19:38.2003001Z Updating files:  52% (95391/183444)
+2026-12-19T16:19:38.3114432Z Updating files:  53% (97226/183444)
+2026-12-19T16:19:38.4270467Z Updating files:  54% (99060/183444)
+2026-12-19T16:19:38.5421535Z Updating files:  55% (100895/183444)
+2026-12-19T16:19:38.6353210Z Updating files:  56% (102729/183444)
+2026-12-19T16:19:38.6720458Z Updating files:  56% (104099/183444)
+2026-12-19T16:19:38.8249828Z Updating files:  57% (104564/183444)
+2026-12-19T16:19:38.9311682Z Updating files:  58% (106398/183444)
+2026-12-19T16:19:39.0540560Z Updating files:  59% (108232/183444)
+2026-12-19T16:19:39.1794426Z Updating files:  60% (110067/183444)
+2026-12-19T16:19:39.3106609Z Updating files:  61% (111901/183444)
+2026-12-19T16:19:39.6349099Z Updating files:  62% (113736/183444)
+2026-12-19T16:19:39.6413103Z Updating files:  62% (115457/183444)
+2026-12-19T16:19:39.7407399Z Updating files:  63% (115570/183444)
+2026-12-19T16:19:39.8530572Z Updating files:  64% (117405/183444)
+2026-12-19T16:19:39.9753517Z Updating files:  65% (119239/183444)
+2026-12-19T16:19:40.0764527Z Updating files:  66% (121074/183444)
+2026-12-19T16:19:40.2021899Z Updating files:  67% (122908/183444)
+2026-12-19T16:19:40.3265138Z Updating files:  68% (124742/183444)
+2026-12-19T16:19:40.4408690Z Updating files:  69% (126577/183444)
+2026-12-19T16:19:40.5418970Z Updating files:  70% (128411/183444)
+2026-12-19T16:19:40.6348827Z Updating files:  71% (130246/183444)
+2026-12-19T16:19:40.6383873Z Updating files:  71% (132012/183444)
+2026-12-19T16:19:40.7429781Z Updating files:  72% (132080/183444)
+2026-12-19T16:19:40.8420203Z Updating files:  73% (133915/183444)
+2026-12-19T16:19:40.9364242Z Updating files:  74% (135749/183444)
+2026-12-19T16:19:41.0293965Z Updating files:  75% (137583/183444)
+2026-12-19T16:19:41.1200658Z Updating files:  76% (139418/183444)
+2026-12-19T16:19:41.2169696Z Updating files:  77% (141252/183444)
+2026-12-19T16:19:41.3342385Z Updating files:  78% (143087/183444)
+2026-12-19T16:19:41.4377026Z Updating files:  79% (144921/183444)
+2026-12-19T16:19:41.5504036Z Updating files:  80% (146756/183444)
+2026-12-19T16:19:41.6350290Z Updating files:  81% (148590/183444)
+2026-12-19T16:19:41.6687432Z Updating files:  81% (149888/183444)
+2026-12-19T16:19:41.7775872Z Updating files:  82% (150425/183444)
+2026-12-19T16:19:41.8860659Z Updating files:  83% (152259/183444)
+2026-12-19T16:19:42.0646520Z Updating files:  84% (154093/183444)
+2026-12-19T16:19:42.1985798Z Updating files:  85% (155928/183444)
+2026-12-19T16:19:42.3369530Z Updating files:  86% (157762/183444)
+2026-12-19T16:19:42.4979974Z Updating files:  87% (159597/183444)
+2026-12-19T16:19:42.6348946Z Updating files:  88% (161431/183444)
+2026-12-19T16:19:42.6447205Z Updating files:  88% (163113/183444)
+2026-12-19T16:19:42.7834636Z Updating files:  89% (163266/183444)
+2026-12-19T16:19:42.8884221Z Updating files:  90% (165100/183444)
+2026-12-19T16:19:43.2072360Z Updating files:  91% (166935/183444)
+2026-12-19T16:19:43.6362692Z Updating files:  92% (168769/183444)
+2026-12-19T16:19:43.6944980Z Updating files:  92% (170366/183444)
+2026-12-19T16:19:44.1663188Z Updating files:  93% (170603/183444)
+2026-12-19T16:19:44.5968340Z Updating files:  94% (172438/183444)
+2026-12-19T16:19:44.6347828Z Updating files:  95% (174272/183444)
+2026-12-19T16:19:45.1464123Z Updating files:  95% (174401/183444)
+2026-12-19T16:19:45.7787637Z Updating files:  96% (176107/183444)
+2026-12-19T16:19:45.9283216Z Updating files:  96% (177292/183444)
+2026-12-19T16:19:46.3207912Z Updating files:  97% (177941/183444)
+2026-12-19T16:19:46.6034512Z Updating files:  98% (179776/183444)
+2026-12-19T16:19:46.6376417Z Updating files:  99% (181610/183444)
+2026-12-19T16:19:46.7615452Z Updating files:  99% (181858/183444)
+2026-12-19T16:19:46.7616416Z Updating files: 100% (183444/183444)
+2026-12-19T16:19:46.7616999Z Updating files: 100% (183444/183444), done.
+2026-12-19T16:19:46.9387283Z Note: switching to '99910de6739b1ddae9b79a49f357446660ee41e4'.
+2026-12-19T16:19:46.9387755Z 
+2026-12-19T16:19:46.9388109Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-19T16:19:46.9388898Z changes and commit them, and you can discard any commits you make in this
+2026-12-19T16:19:46.9389661Z state without impacting any branches by switching back to a branch.
+2026-12-19T16:19:46.9390119Z 
+2026-12-19T16:19:46.9390414Z If you want to create a new branch to retain commits you create, you may
+2026-12-19T16:19:46.9464633Z do so (now or later) by using -c with the switch command. Example:
+2026-12-19T16:19:46.9465160Z 
+2026-12-19T16:19:46.9465343Z   git switch -c <new-branch-name>
+2026-12-19T16:19:46.9465548Z 
+2026-12-19T16:19:46.9465676Z Or undo this operation with:
+2026-12-19T16:19:46.9465867Z 
+2026-12-19T16:19:46.9465965Z   git switch -
+2026-12-19T16:19:46.9466108Z 
+2026-12-19T16:19:46.9466358Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-19T16:19:46.9466692Z 
+2026-12-19T16:19:46.9467024Z HEAD is now at 99910de67 Add FIXED52 donor artifact custody workflow and stage combined endpoint candidate
+2026-12-19T16:19:46.9661529Z ##[endgroup]
+2026-12-19T16:19:46.9712245Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T16:19:46.9741613Z 99910de6739b1ddae9b79a49f357446660ee41e4
+2026-12-19T16:19:46.9751385Z ##[group]Removing auth
+2026-12-19T16:19:46.9755454Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:19:46.9786376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:19:47.0315199Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:19:47.0344205Z http.https://github.com/.extraheader
+2026-12-19T16:19:47.0351584Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T16:19:47.0386805Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:19:47.0915332Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:19:47.0951950Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:19:47.1475777Z ##[endgroup]
+2026-12-19T16:19:47.1698030Z ##[group]Run set -euo pipefail
+2026-12-19T16:19:47.1698434Z [36;1mset -euo pipefail[0m
+2026-12-19T16:19:47.1698765Z [36;1mE="$RUNNER_TEMP/bfss-fixed52-custody"[0m
+2026-12-19T16:19:47.1699082Z [36;1mmkdir -p "$E"[0m
+2026-12-19T16:19:47.1699352Z [36;1mtest "$GITHUB_REF" = refs/heads/main[0m
+2026-12-19T16:19:47.1699671Z [36;1m[[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-19T16:19:47.1700007Z [36;1mtest "$APPROVED_SHA" = "$GITHUB_SHA"[0m
+2026-12-19T16:19:47.1700347Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-19T16:19:47.1700994Z [36;1mtest "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-donor-artifact-custody.yml@refs/heads/main"[0m
+2026-12-19T16:19:47.1701625Z [36;1mtest "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"[0m
+2026-12-19T16:19:47.1702220Z [36;1mgit rev-parse HEAD > "$E/tested-sha.txt"[0m
+2026-12-19T16:19:47.1703337Z [36;1mgit ls-tree HEAD -- "research/computational/python-first-20261124/bfss-physical-implication/local-exact/custody_fixed52_donor_artifacts.py" ".github/workflows/bfss-fixed52-donor-artifact-custody.yml" > "$E/custody-tested-blobs.txt"[0m
+2026-12-19T16:19:47.1704410Z [36;1mtest "$(wc -l < "$E/custody-tested-blobs.txt")" -eq 2[0m
+2026-12-19T16:19:47.1705143Z [36;1mpython3 -m py_compile "research/computational/python-first-20261124/bfss-physical-implication/local-exact/custody_fixed52_donor_artifacts.py"[0m
+2026-12-19T16:19:47.1705883Z [36;1mdf -h "$RUNNER_TEMP" | tee "$E/disk-before.txt"[0m
+2026-12-19T16:19:47.1706255Z [36;1mecho BFSS_FIXED52_CUSTODY_EXACT_PREFLIGHT_PASS[0m
+2026-12-19T16:19:47.1747536Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:19:47.1747898Z env:
+2026-12-19T16:19:47.1748162Z   APPROVED_SHA: 99910de6739b1ddae9b79a49f357446660ee41e4
+2026-12-19T16:19:47.1748483Z ##[endgroup]
+2026-12-19T16:19:47.2453967Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-19T16:19:47.2454342Z /dev/root       145G   63G   83G  44% /
+2026-12-19T16:19:47.2457815Z BFSS_FIXED52_CUSTODY_EXACT_PREFLIGHT_PASS
+2026-12-19T16:19:47.2502491Z ##[group]Run set -euo pipefail
+2026-12-19T16:19:47.2502858Z [36;1mset -euo pipefail[0m
+2026-12-19T16:19:47.2503152Z [36;1mE="$RUNNER_TEMP/bfss-fixed52-custody"[0m
+2026-12-19T16:19:47.2503962Z [36;1mpython3 -I "research/computational/python-first-20261124/bfss-physical-implication/local-exact/custody_fixed52_donor_artifacts.py" download "$E" 2>&1 | tee "$E/custody.log"[0m
+2026-12-19T16:19:47.2504903Z [36;1mtest "$(tail -n1 "$E/custody.log")" = BFSS_FIXED52_DONOR_ARTIFACT_CUSTODY_COMPLETE[0m
+2026-12-19T16:19:47.2505367Z [36;1mdf -h "$RUNNER_TEMP" | tee "$E/disk-after.txt"[0m
+2026-12-19T16:19:47.2542225Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:19:47.2542564Z env:
+2026-12-19T16:19:47.2545469Z   GH_TOKEN: ***
+2026-12-19T16:19:47.2545682Z ##[endgroup]
+2026-12-19T16:19:49.6326302Z CUSTODY G18HBD68E 16001844883 bfss-g18hbd68e-weighted-range-endpoint-8171524518b94458e472e10335deecffc3ace1e0-1-dependencies 55144 4320d63485db1dcf4ec373b3694ff3ab0551a61cb1ae44fa636a6df02080b330
+2026-12-19T16:19:50.0028669Z CUSTODY G18HBD68E 16002238790 bfss-g18hbd68e-weighted-range-endpoint-8171524518b94458e472e10335deecffc3ace1e0-1 56798 45344a6a81b14ce20db834f0c9fb18d7c3be74b3c3b3db9d9d3e7d237024a009
+2026-12-19T16:19:50.8494587Z CUSTODY AF 16332539786 bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0-dependencies 30546 5f12376ff0a0cbb0bcb2df557ea9b459c1588c5995858ffae656cecff15108eb
+2026-12-19T16:19:51.5733495Z CUSTODY AF 16333713999 bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-0 16674070 b414a14876c7434e75fbb82c755ddd1d898bc9986f6c47163f69e7b9ae0685d5
+2026-12-19T16:19:51.9144291Z CUSTODY AF 16334406512 bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1-dependencies 30551 80aad2547f051af8613dc1fcd98ec0a163eef523bbbeb32292fafe87a2feaeab
+2026-12-19T16:19:52.6017007Z CUSTODY AF 16336228674 bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-shard-1 17568272 9e57088035d8a28cfec3c628a4bb7c4be065aeced91c3826c51943f32df1f36f
+2026-12-19T16:19:53.0760810Z CUSTODY AF 16337954877 bfss-fixed52-af-cross-shard-replay-90c67b804b474113efd92390be09d40249dff7ef-1-receiver 646387 0b16abd892b61f2973f1a0dfbf2e542c89842f767715681bab208f3d707d8b1a
+2026-12-19T16:19:54.3570364Z CUSTODY AG 16340644299 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-6-dependencies 31012 d4f56b7ff5a83b8687c8279063016a1f1b6a97b43b41992b1126359f00bd2c80
+2026-12-19T16:19:54.6496083Z CUSTODY AG 16341817725 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-9-dependencies 30820 5f5e2b210e38a69228f8bbc0999c7cb1722c4dbfcfbaa854262e1f3e96a55900
+2026-12-19T16:19:54.9743325Z CUSTODY AG 16341882810 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-3-dependencies 30753 cab2f95da215719ecbb04ef45de64663995df879f928b6d7646fb3a1b833cc67
+2026-12-19T16:19:55.2764819Z CUSTODY AG 16342056793 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-7-dependencies 30524 f90721d454767da2dfc8891d8f80a64fb7d10759af77d1029fe73848365f7beb
+2026-12-19T16:19:56.0399184Z CUSTODY AG 16342194693 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-9 18318335 57b7e510afc8c83fdcfdf018e37316b4617ad9f110c570e672f25ab701cbcb70
+2026-12-19T16:19:56.6911658Z CUSTODY AG 16342572451 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-6 17585063 a241e10a3f86c93fa72651273bad4bf43745a40ce00854bc0a6b061f509417ed
+2026-12-19T16:19:57.3855558Z CUSTODY AG 16342767418 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-4 17570571 6836ac7f898203d9a0b133c303d95c4081d3258e323fe36c7893746c0961be3c
+2026-12-19T16:19:57.7297103Z CUSTODY AG 16342941562 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-2-dependencies 30923 f65344b2e06e38a87c5b4d05c82ad1298e897bae6a77930e8699c1ea8c90834b
+2026-12-19T16:19:58.1277900Z CUSTODY AG 16342975528 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-8-dependencies 30437 d9b2856948ead1935174f4923bafa104f330a4b8e064cb512b4b279ad885dccb
+2026-12-19T16:19:58.4288893Z CUSTODY AG 16343026129 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-4-dependencies 30495 cfc22b01a41db9efd2b2c3a8f65cba55b1c2277a81a58f84d1c7c68641d32355
+2026-12-19T16:19:59.1167557Z CUSTODY AG 16343267553 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-7 16676620 f2740002b914f16a273c7e8013f1e7fc241ef883c607afa1bfe88e933ed6a6d3
+2026-12-19T16:19:59.4944201Z CUSTODY AG 16343337503 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-5-dependencies 30873 ed874c18d10c306925e5c07a1d2334eeb9899aa975ac97c1dbe523e90945a86e
+2026-12-19T16:20:00.1186713Z CUSTODY AG 16343836083 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-8 17570623 023418a381eea97d93720b03f531fa24aec5c6f4fb5b98460e48712e3c32da8d
+2026-12-19T16:20:00.3930734Z CUSTODY AG 16344607379 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-15-dependencies 30583 1798d6050a5c9d538a58931259c358249f0f99a125a3e8cf9ca32ea466cadf48
+2026-12-19T16:20:01.0618028Z CUSTODY AG 16344646239 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-3 17583344 78f8e58d37a40f8257021981caca33a8578a15a87b26a5d22c500fc7a28eb71f
+2026-12-19T16:20:01.3376968Z CUSTODY AG 16344717992 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-13-dependencies 31042 9158c0c374c878d4621796347e22a5cd4cf349a9fd3fad12f16073a9ccd025cc
+2026-12-19T16:20:02.0259451Z CUSTODY AG 16344856116 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-2 17573198 c3701c4a9b98b07315d96880d925335f3e3c6e59e21c4812cf6767d02bcb7539
+2026-12-19T16:20:02.3275133Z CUSTODY AG 16344911925 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-10-dependencies 31242 472876be061517245e6c552585f54bed5002203c9e811afcb583987049000ed2
+2026-12-19T16:20:03.0628815Z CUSTODY AG 16345046318 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-5 17578372 79ce7236628be3468c7427cb374dd2fdcf2ef2b389e809be2b025b09fe76c53f
+2026-12-19T16:20:03.3299412Z CUSTODY AG 16345072126 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-11-dependencies 31489 6f63d8c858f8657ae4a3ca46e0f009f3bb0d8feed84447591847624a97747c80
+2026-12-19T16:20:03.6270769Z CUSTODY AG 16345438129 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-12-dependencies 31478 a049693b53da3e07b5d0f076875a8fbf58f3b2fa32f318d2e80ab5310d55aa61
+2026-12-19T16:20:03.9350792Z CUSTODY AG 16345552458 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-16-dependencies 30734 95d6fa2fb4da9a3d9833fda0918c1b7b4fd3f13e3aa8574d107db6c11d185669
+2026-12-19T16:20:04.6119345Z CUSTODY AG 16345838050 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-13 18299800 1096cf6f9d1d37e199684765ea62a68832d4d024076e48bedb4561fef9de450a
+2026-12-19T16:20:04.9345557Z CUSTODY AG 16346126966 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-17-dependencies 30650 0b436c875f78e737a46285a17d20072635f09c0317cc76769ee5ea9b9696da5c
+2026-12-19T16:20:05.5394781Z CUSTODY AG 16346263072 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-15 17580951 eb200a825b7024afcdf4ee9617d779c9a141c3dfb9b478bd90c64c96074f8e54
+2026-12-19T16:20:06.1611414Z CUSTODY AG 16346488286 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-12 18308313 56ecb98c4bd6c858d7ca6a6a29b36a46dd228acfa1480aeacfe62240163bd717
+2026-12-19T16:20:06.4718474Z CUSTODY AG 16346549158 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-18-dependencies 30430 9fc997fe4796b471c5a4da07ee654bc366457809104914d4397f1c0105b168ef
+2026-12-19T16:20:07.1251921Z CUSTODY AG 16346592016 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-10 18307706 3337f577080d66852ecfb8a3ed188425b3cb0bf9ef9ef1825f3d3a73f6aaed34
+2026-12-19T16:20:07.4384965Z CUSTODY AG 16346650856 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-14-dependencies 30920 d9c7fa4b862a8d52ef99fdcd556fcba647f02a3e3e1e30620cbb5b7897d419c3
+2026-12-19T16:20:08.1720510Z CUSTODY AG 16347154670 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-17 18312791 be7e5a7056c861f316f682e0acf58058319bdf84eeb1c3686beb88b3022443b2
+2026-12-19T16:20:08.7659953Z CUSTODY AG 16347324954 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-16 17573806 75511f19868776231055e5b73c8887b697b41b3c0ce51f5f862b33088ce85669
+2026-12-19T16:20:09.4947899Z CUSTODY AG 16347486867 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-11 18305074 8f3c654e39de56a2f55b3b0c0b9736420151856c8a77a611a333c72be78d7689
+2026-12-19T16:20:09.9013855Z CUSTODY AG 16347751873 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-19-dependencies 30809 7781d9031ba687ed30630e580afd2833a0abaa8b6b60e78d992e1e2e6b6ed440
+2026-12-19T16:20:10.1956301Z CUSTODY AG 16348598152 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-22-dependencies 30743 3fb11f7468e69968233525b4cea8d6513d9cc8bb7352c57f94f5ae48b2119904
+2026-12-19T16:20:10.9335468Z CUSTODY AG 16349131372 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-14 18307385 0703ed8e24e3608db88b3ca5f1c7833e84ebbd196a0006dc419c81ec068d5997
+2026-12-19T16:20:11.2141219Z CUSTODY AG 16349219581 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-23-dependencies 30725 cccf67778b8f8c048f152fa5374626a85570eff041b7a15d37bffbc644a95b33
+2026-12-19T16:20:11.5699557Z CUSTODY AG 16349336973 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-20-dependencies 30776 7cedeca9a432393bdc8cddf82854a0646320f7e1d8915634bed56d55a6460e96
+2026-12-19T16:20:12.2617462Z CUSTODY AG 16349559095 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-25 18303912 7ae89c5e89e8a50a3b65314229ac5331a8bca5d19c332c04d7c8cb4f507116d2
+2026-12-19T16:20:12.6444194Z CUSTODY AG 16349601969 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-25-dependencies 30803 df127204ba2e087020bddd6e6544be54c912a15e8efb126baf9fd6187fc6c201
+2026-12-19T16:20:12.9434771Z CUSTODY AG 16349885083 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-21-dependencies 30906 924d821ee83346f5427209b8734eacbd2e0d75415efda5d97c79e1c3a6b8f6de
+2026-12-19T16:20:13.2697825Z CUSTODY AG 16350161008 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-24-dependencies 30816 c99f509da4d3f72741f6da7f42cde72b2fdee242be21c79ce49b242483e7f699
+2026-12-19T16:20:13.9070991Z CUSTODY AG 16350183862 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-19 18305132 451e8fac31c01c4f3bd5261d3adc12a902260a61319caaa58821da4e5bee344c
+2026-12-19T16:20:14.6322380Z CUSTODY AG 16350305069 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-18 18313579 1ba309ea9e43800d78364613f4d8c1df85eacffa379f9199b28fc55767c0fc90
+2026-12-19T16:20:15.3811346Z CUSTODY AG 16350328193 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-20 18314521 00d818f7e4b5856c5f88ae0e6fb7ee9d0fa00955abf0b2ef8e6bc930198012ae
+2026-12-19T16:20:15.9452930Z CUSTODY AG 16350875958 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-21 18305836 29dee1d1d89ce17d90394cf8699a24a7c755e8729f9fdaf6c03d049bc9464bac
+2026-12-19T16:20:16.7619255Z CUSTODY AG 16351056098 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-23 17582508 b0882f5db715d2c20138b3e6b5f3e8f7db3365d5f3e924e6b008ee2b551d18cf
+2026-12-19T16:20:17.0882833Z CUSTODY AG 16351523447 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-33-dependencies 30823 a9feee2c4867a0d54a27e0434b2308b8e936cb81b212e8af1abb9144ffe33bb3
+2026-12-19T16:20:17.3396182Z CUSTODY AG 16351548568 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-28-dependencies 31199 15bdb38862ac380c342f69c195eb91ad154493e6aa44f42eaeb08ebe69b823c8
+2026-12-19T16:20:17.6278403Z CUSTODY AG 16351550558 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-26-dependencies 31668 a29e7074340557b9a043feedf0c120cc62bec9f3d38eb9821daf1c24a707dbe2
+2026-12-19T16:20:17.9437797Z CUSTODY AG 16351794781 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-30-dependencies 31189 bee7190cf7ca81bbf168c1571b152bebbd90d133c79baa6962759d281e395b9a
+2026-12-19T16:20:18.6921474Z CUSTODY AG 16351795521 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-24 17583193 c01ce6756f580fe826328d24560e1ea76bba902a62639314ee8f872d81b23259
+2026-12-19T16:20:18.9772275Z CUSTODY AG 16351808474 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-31-dependencies 30666 4c9626f80b4360fddf165f928c7cb5ca7f05bd574a279a006343f8ecfa42d7c2
+2026-12-19T16:20:19.3482838Z CUSTODY AG 16352113172 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-32-dependencies 31767 ebd56e953fb5739c1e54143874ccd11bcfb605500fc43842c1e33d24cc4871e7
+2026-12-19T16:20:20.0827923Z CUSTODY AG 16352184536 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-28 18296350 674616b016d42badddc176b60af0fde4dadecfa817101035e5bf6a3cce565c92
+2026-12-19T16:20:20.6855428Z CUSTODY AG 16352315775 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-22 18301271 643ad3261edac82255f4ba490e66b08841556312298f5b9465a94f0930069535
+2026-12-19T16:20:21.0708271Z CUSTODY AG 16352331845 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-27-dependencies 30820 a26ebb901e998b2a7557d88464dec671fc92fe7c5aaf532b0acdb13d070b5506
+2026-12-19T16:20:21.6407127Z CUSTODY AG 16352429639 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-31 17571404 fb74d3c39b8c5cba48bceb1b21f92b6ca129cfc20796f37b9139af8227089cb0
+2026-12-19T16:20:21.9289970Z CUSTODY AG 16352462295 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-29-dependencies 30575 20b22789f2fa2c114aa621e81af47137ed6b087f99cf9952889a37fdc0fe62aa
+2026-12-19T16:20:22.5544512Z CUSTODY AG 16352753274 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-29 18312354 208610d5ca9fa23677db01e6e5e4f1cd41f90ea9e8e859aa2bc6e71356cff97c
+2026-12-19T16:20:22.8984290Z CUSTODY AG 16352949863 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-34-dependencies 31197 41032c75e9eaad5f7ef691c85841c527b6ae8e3619d63cea27d8971d791df0d2
+2026-12-19T16:20:23.2375898Z CUSTODY AG 16353114650 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-36-dependencies 31353 df9da1ee391dfe65320991e5bf8234c1c6af6db51c64bbb75a616bc5c1737941
+2026-12-19T16:20:23.5179029Z CUSTODY AG 16353707918 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-35-dependencies 31006 72dbe91b010bc961cd213fb0a7b37b8f4d241c3abf8da74797da85058be9dcae
+2026-12-19T16:20:24.2087584Z CUSTODY AG 16353941352 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-30 18306954 117ef1bbae3a11c5029bac39bba4967230d70a5a721ff1632218cf0db9d53700
+2026-12-19T16:20:24.8156544Z CUSTODY AG 16353961611 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-27 18312198 39ccbff6a86da5d07ff09e705156518593eafcbbd2a5d5c8082291a21c00e757
+2026-12-19T16:20:25.6069304Z CUSTODY AG 16353965502 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-26 18305081 3c898530b1d7b186e293597e4c445a69495c3edf710e10c26f61b4211e0d634a
+2026-12-19T16:20:26.1708309Z CUSTODY AG 16354127784 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-32 17573966 816dc9340f4ef36b3f20722b3f106eccfbc501f1d3bbff44c02569361ac1c3b2
+2026-12-19T16:20:26.7609274Z CUSTODY AG 16354174609 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-36 18310071 e2fea31ab83494bf894254ebe42e3fa4c0124d88b15662de9a4f542f8654bc0d
+2026-12-19T16:20:27.1706922Z CUSTODY AG 16354267990 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-39-dependencies 30723 57ccc17205408a6ae2a275f7e1ceafdef85a4e80df4e7751b7d5f285f5d73da7
+2026-12-19T16:20:27.9035683Z CUSTODY AG 16354814830 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-35 18301364 0edc53b9dd6afa4e2b75e5a7f9f171e494937fdf558ff2a706d3514aff8685da
+2026-12-19T16:20:28.5710502Z CUSTODY AG 16355003416 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-39 17576041 b43d58c76ca9c85aee5e76ba7887253bd91d2231fcb299f45c9a9b87a9796106
+2026-12-19T16:20:29.1756222Z CUSTODY AG 16355238572 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-40 17580525 39ec5e2a3c03ab9d4e676a13cfff6706e0a45da3c74ffeec352dee6b21b4d183
+2026-12-19T16:20:29.4796284Z CUSTODY AG 16355369857 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-43-dependencies 30905 c80fe51e8216f75a2b5d0e0b2308ce3f2366dab6e4eb6214791ede059c0dc452
+2026-12-19T16:20:29.8901440Z CUSTODY AG 16355483039 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-38-dependencies 30462 22b613d72896daa943f63b0120e54c59436f79708668369faf1e27929519edd5
+2026-12-19T16:20:30.5453884Z CUSTODY AG 16355585023 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-33 18303970 b2ef643ac6fcb4d34d13240d490aeee6473a1a282b3258a5d694bdf9d25a1441
+2026-12-19T16:20:30.8219595Z CUSTODY AG 16355687949 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-40-dependencies 31034 f5804c65a4155c07e9ac31e1b517b8876c797ec39466d185bd8dc55e19cfe3d2
+2026-12-19T16:20:31.1043561Z CUSTODY AG 16356060517 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-37-dependencies 31185 f12548968a15a74dba3f7175a3093e8a2209e4987b8003c01d810500bd5c3262
+2026-12-19T16:20:31.7681690Z CUSTODY AG 16356143712 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-41 18301274 5dbc6bb1c25e827e1ab4fd6b2f5687f05a73c1b653060cc7c0bc9f4ea1fadfdb
+2026-12-19T16:20:32.4929542Z CUSTODY AG 16356158611 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-34 18313384 17661aafb2246ab5717f31db081da182cd436b0c49a19dd9e506ae2bd822cabc
+2026-12-19T16:20:33.1524609Z CUSTODY AG 16356319161 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-38 18305560 75efc863a3aebf0c099a59763ce3aa869efbbb813e7b3a136a321194e6e5b51e
+2026-12-19T16:20:33.4554913Z CUSTODY AG 16356489326 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-47-dependencies 31494 253927536c707ed26a9eabd162a16975d3b9127e89d61869666ea520b9c9461a
+2026-12-19T16:20:34.1680643Z CUSTODY AG 16356648142 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-37 18303016 ca0d042f23dfa0ceefc7135f2431e1cfaaa609a78e89516896ae06d4e174765f
+2026-12-19T16:20:34.5101036Z CUSTODY AG 16356888252 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-42-dependencies 30898 5b282e055d58504e77f906ae90683f5828c8e4b6071f650020667144ca6bc531
+2026-12-19T16:20:34.8155563Z CUSTODY AG 16357060088 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-41-dependencies 30874 0883e7df422656a29eacbf306c8e5b285c2bb0f04af00780a905e5073a4d41b2
+2026-12-19T16:20:35.1022523Z CUSTODY AG 16357442873 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-46-dependencies 31564 8c196bf70fe01de39122516448f40c4676f1bf52516c1b786b21a99a5eaebc65
+2026-12-19T16:20:35.8459711Z CUSTODY AG 16357464186 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-47 17577667 896c4ff20234dc3c9ec47d265e189b0f73a584a30d7a2568a4d3620ce025ff1c
+2026-12-19T16:20:36.5044602Z CUSTODY AG 16357864158 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-48 17584649 8a5241a2ceb7a13b2692577c2af6c1435f6cb7526f32bf95385367b0073fd022
+2026-12-19T16:20:36.7801482Z CUSTODY AG 16357917732 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-48-dependencies 30794 9cc42e17b88a72df1a4f0fb2ae68bf011cc3764d0de121258fcc82f0e5ef08da
+2026-12-19T16:20:37.0325723Z CUSTODY AG 16358085936 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-44-dependencies 30574 82c47f84abc0e061b03e89c2ca2de4cfaacf36771f295dbc4d6c6d3a0a3e628c
+2026-12-19T16:20:37.3271496Z CUSTODY AG 16358307306 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-45-dependencies 30764 5d238e40705eab2f2ef409efc9fac2f4873a68b697796fd2fd7298d289e1f0f1
+2026-12-19T16:20:37.9835593Z CUSTODY AG 16358930270 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-43 18313749 443a1ea5ffcfd5bb524545944acf74afe9bd4cfde27fa83c8229e55b9f934665
+2026-12-19T16:20:38.3032733Z CUSTODY AG 16358959991 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-54-dependencies 31035 f340979ed485d0400bbfb39b107f1ad0207a1e636ecef6eaed490b7dd4a84e4f
+2026-12-19T16:20:38.5864837Z CUSTODY AG 16359113072 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-50-dependencies 30734 0e8a26c99475c23afbc559b97c66d5988ccc98a5e3f98fb00e230f49eeff6fc9
+2026-12-19T16:20:39.1648510Z CUSTODY AG 16359232149 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-45 18313400 b764587861d675c18171a80970ad25a205bc6ba4f65fa53e233fc0105ac18bba
+2026-12-19T16:20:39.4603822Z CUSTODY AG 16359320724 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-49-dependencies 30673 e1c6fd1fedfe762de58ce8a1c15a2e9379a80a9d8b22343528e29bcb840b7029
+2026-12-19T16:20:40.1611091Z CUSTODY AG 16359509966 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-50 18300244 aaa0c2483f232f5caa30efbfd5393700c750b59026e8c2504fa96092847afcb1
+2026-12-19T16:20:40.4907709Z CUSTODY AG 16359713599 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-53-dependencies 30763 71e79c5773efc736927758553d29ab31f0eca30926aa9c3102ae4a257c3d65b5
+2026-12-19T16:20:41.0542595Z CUSTODY AG 16359941292 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-44 18303810 1b46da582b893f5a54088051b11f87ecab788a86c2a4279cc01af443722c0de3
+2026-12-19T16:20:41.6419988Z CUSTODY AG 16360005681 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-42 18310487 36099bf3195c4a4a87343510925626dff63e86df2b84b2d87fc79a65c5e51857
+2026-12-19T16:20:41.9527500Z CUSTODY AG 16360339483 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-52-dependencies 31408 77c4724c9c87ef99341fc305eecbda93d0989b28f923b7e0f32c638753d69b3b
+2026-12-19T16:20:42.6459253Z CUSTODY AG 16360600057 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-46 18304872 abb96fd08a42ac474d010c20c9c4c5540dd32b0be5c8c3b27f0f698593df8537
+2026-12-19T16:20:43.0674885Z CUSTODY AG 16360716253 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-51-dependencies 31324 ed240a4656c56c755288321f464cd4f99f5b224b30c69b6548e5ffc7085f419e
+2026-12-19T16:20:43.7820393Z CUSTODY AG 16361011095 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-49 18303958 75f1623947649a7bc11b5ecb646fbd9f716d4a6916ec320081fe751af43be2ab
+2026-12-19T16:20:44.1606214Z CUSTODY AG 16361131804 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-56-dependencies 30822 d7dabff19ea863a01ab8da4bb6c263a0b206ff60bc39b1790a6f383642e4b350
+2026-12-19T16:20:44.7652319Z CUSTODY AG 16361188193 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-55 17573203 192b2108453025bc71466651a617b393c5fb4d0a1bfa2e11b0a5d5b413194019
+2026-12-19T16:20:45.3233970Z CUSTODY AG 16361198879 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-56 16673631 f78ab1bffcd568b3b58b722a921242b186ea95843e16b07ab0b2c5ef5a02e570
+2026-12-19T16:20:45.6781777Z CUSTODY AG 16361255885 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-55-dependencies 30715 baaa550602be6d13d9e8fb8c4eaa94c7cd6ce1985af48215d6d2cc6cd4c8cc6e
+2026-12-19T16:20:46.3042336Z CUSTODY AG 16361568629 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-53 18307794 a67e29a8d20a02e87bf1e843229327ba26642facff80b7fae0fad73758ab2132
+2026-12-19T16:20:46.6899061Z CUSTODY AG 16361759071 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-61-dependencies 31112 2c2d3d88f558ec66b48d67f6d98a9482e18e0800eb9c2a91b9bbc4893454cb0c
+2026-12-19T16:20:47.3270004Z CUSTODY AG 16361953596 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-54 18318365 5069719d69e7a70a75f57e1c525399577ba55a10852f4606541aed272499e19f
+2026-12-19T16:20:47.7633670Z CUSTODY AG 16362064621 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-60-dependencies 30489 35c675b168426c5182a1a61688bc834a84d0a575c545d9837ddaf4b9a56e3877
+2026-12-19T16:20:48.0724236Z CUSTODY AG 16362297422 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-57-dependencies 30796 3b92b35993a72e86c9a25de0697118831573885b0f6e287600627228d7e6552e
+2026-12-19T16:20:48.8186073Z CUSTODY AG 16362305827 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-51 18309222 3b751785cce08cde7821b8ce531271608b398b8e0f9fe3f970cc66c0e0dd884d
+2026-12-19T16:20:49.4279344Z CUSTODY AG 16362305954 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-52 18304620 7b03713a9bc1ceecd5b77875223daba9748b389479c30f2375fdb97fd36f5b81
+2026-12-19T16:20:49.7189193Z CUSTODY AG 16362613575 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-63-dependencies 31231 f1ff0f9963ef02d1c8545ab11ca249ee4825ef724a7885150431d0b40c97679b
+2026-12-19T16:20:49.9987101Z CUSTODY AG 16362802945 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-58-dependencies 30653 48bbcf0091b422a1e9a52ab0f147165bd3bfd017705bbb4a7d0cf00d6d320184
+2026-12-19T16:20:50.5376049Z CUSTODY AG 16362804527 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-57 17584980 a2a2b1667fb8026591c3b2f851c97689ebe34c263df411ac957b6145d85e3871
+2026-12-19T16:20:50.8549677Z CUSTODY AG 16362804673 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-59-dependencies 30873 a50100181b7f76dffa3c0b7b886dfc741faa964ad5840d4f0426d842f6e7a6a1
+2026-12-19T16:20:51.5417759Z CUSTODY AG 16363233613 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-58 17580444 a9e102941b2810da7c35355977bc2a83aff5619af0cdba1125a965096297682e
+2026-12-19T16:20:52.1886964Z CUSTODY AG 16363509813 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-61 17575737 16b85311527c8b7242b9c245fd6cfd3b7e671b85fef72ba2470b13deb3f0bd39
+2026-12-19T16:20:52.4517481Z CUSTODY AG 16363597209 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-62-dependencies 30581 bdd7ea5b7c30ab702cd30941dbfeba607dcc231b82573f885672d93913a2c58f
+2026-12-19T16:20:53.0456746Z CUSTODY AG 16364417741 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-59 17571042 2913d4af0b09eb5b7503385dbafff2b108bb2b5c3e922caaa035f01fae3a723d
+2026-12-19T16:20:53.7053288Z CUSTODY AG 16364556616 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-63 16676399 2a4153d4143574d989083ff9d06077a1c3acf6d0145f331b84004ab5c2190d2f
+2026-12-19T16:20:54.2985241Z CUSTODY AG 16364716202 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-60 17579877 f90d283b22b85181ce50f465be6a6ffb66158163ed9e668b2947aff40142cd06
+2026-12-19T16:20:55.4219988Z CUSTODY AG 16365130022 bfss-fixed52-ag-remaining-shards-8cdf9bbae927ef4ab047ed8619c004bb835dba92-1-shard-62 17571201 6e7782107c7aba9efb12a4e7a1c281dacb1552abb808540d613706235f6619a0
+2026-12-19T16:20:56.3584255Z CUSTODY AH 16382315979 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-4 665996 e7d3aea8e8ad0c89b4fce6620ec358e18dfedde72e704f0bae6edc2cb4c875b1
+2026-12-19T16:20:56.7212664Z CUSTODY AH 16384139854 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-2 666086 3de14231f065bd9956a8e14ad349b2fcdaf51929b7f9504771fd7c5f08312b5a
+2026-12-19T16:20:57.0857136Z CUSTODY AH 16384265092 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-6 653309 6c24b7f3bda3c15034f9c2802efab417eddacb954ca4f85fb195013451e2c97f
+2026-12-19T16:20:57.4427242Z CUSTODY AH 16385421532 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-14 678834 d8438d1299ae9fcd0e4cc528f26301da340fe884a345fa48b986c3e77f967519
+2026-12-19T16:20:57.7828067Z CUSTODY AH 16385713517 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-12 689782 e9b9582e1e6529bf95a7d4c541ca8177c5aca92118c1cd2b0c0ed193f1d2ab90
+2026-12-19T16:20:58.1313915Z CUSTODY AH 16386935408 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-16 678773 60706cd397c6597206ff14968308b3fe1b542edf43fc69cf5bfc8241dd723bb0
+2026-12-19T16:20:58.4764003Z CUSTODY AH 16387155747 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-8 677544 4daed914def5197d675da7f02138d5a11018c576a7fc954948dc4a62ae6057c9
+2026-12-19T16:20:58.8944261Z CUSTODY AH 16387577881 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-10 689248 a4992939a578d285835b27a11c2c248a0eb07a546dcc6c190c89530b8bfd797a
+2026-12-19T16:20:59.2553686Z CUSTODY AH 16391756339 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-18 689671 e18723670c583f27c682c2d631775e64b9a25fe367a5c27558a4d00300081b0e
+2026-12-19T16:20:59.6406030Z CUSTODY AH 16391908152 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-22 679446 b22dbf068633499937ebf8b85db417f313e546867194f085cb9a4198458ce04d
+2026-12-19T16:20:59.9612367Z CUSTODY AH 16392702417 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-20 689578 3d152365ce7c33f322f2498290b843658d92120e0586fbba5496556b21e59d26
+2026-12-19T16:21:00.3562618Z CUSTODY AH 16393203879 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-24 679117 adf05a757e4486918e9dbde86524c12ed1765b713c98ef617e69fcc59fcd28aa
+2026-12-19T16:21:00.7126220Z CUSTODY AH 16393796392 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-32 678089 da819a07b80423f9745f22994f62eb385873be1206e3b19b2884892f1d340fcb
+2026-12-19T16:21:01.0243022Z CUSTODY AH 16395547408 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-30 679027 a4c620636f1c5846f4170d939d823e113683453c208f328137c5c0eb04193f44
+2026-12-19T16:21:01.4364688Z CUSTODY AH 16396093099 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-28 689651 7aeb0afaa6b7800bcf3bc462b033b3952332ec0d8a294cbd2a6facfb312d67c1
+2026-12-19T16:21:01.7958739Z CUSTODY AH 16398425731 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-26 690546 4a40e112eab80c69bbb406e8ab7eddcd2faba6690949fb4b0cb9a700e215a183
+2026-12-19T16:21:02.2409833Z CUSTODY AH 16398667675 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-34 688925 94baa03c154b49e702726d13cf74cd47e7d15ec80a93dbf6b2a1b78a6ec1aa36
+2026-12-19T16:21:02.5665349Z CUSTODY AH 16401996269 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-44 689683 09cee307758d4d1cba6e6f9c533ad280c2fe5c87f092fb86a2bbfd91795a6a16
+2026-12-19T16:21:02.9192435Z CUSTODY AH 16402108359 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-40 678519 51f1966a4106ac6e6defb4444e9a27420503e393e9382b3671f492a6db9e1e0d
+2026-12-19T16:21:03.2667892Z CUSTODY AH 16402242928 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-36 689636 d869f0c11f70789519b080556df0bf19f94aa225197469bbbf0b765cab4ff56c
+2026-12-19T16:21:03.6148398Z CUSTODY AH 16402918321 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-48 678963 12aa09d3aa0963a70a8f24f84818ace3bb71cf4e65e16cce4b672870f9b23265
+2026-12-19T16:21:03.9489691Z CUSTODY AH 16403225566 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-38 678510 500b59e7be6d4e0c5b28d332133a857dd793ccdb9f7ca44a3ebf31a9ac537964
+2026-12-19T16:21:04.2864392Z CUSTODY AH 16403321148 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-42 689792 e374deb8bb5eef7b3cee2d154f9fe4befcfceec0fb9c9b2f659391597a814f3d
+2026-12-19T16:21:04.6765951Z CUSTODY AH 16405252342 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-46 679758 85436b3b24412a4bb9eddef62af9e93d3c5d6521155cbe169e0132a8426fbccd
+2026-12-19T16:21:05.0867814Z CUSTODY AH 16406628569 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-58 668292 c4a6249e8d16ea77fb688fe732af66d3f7509c9e396a6db7de4e7b3613ea7614
+2026-12-19T16:21:05.4331568Z CUSTODY AH 16407474079 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-62 654578 5ef1abb782ffaa97917f5f3aec69b9f40ab69ad222eecb2932b74eb315b08372
+2026-12-19T16:21:05.8017161Z CUSTODY AH 16407747439 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-50 690242 316513f6760837389943702103036bd3227105ff33157cc212cac657b9daa008
+2026-12-19T16:21:06.1840769Z CUSTODY AH 16409415372 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-56 655269 b28311ea604ae3d7d36340b5d5b1050db5aa3012f42dc3a43db304f8fdf203ae
+2026-12-19T16:21:06.6125040Z CUSTODY AH 16409663582 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-60 668076 5bef644582e55b0ee081d465be729f466931af7dd22365243d0fe25534520208
+2026-12-19T16:21:06.9595833Z CUSTODY AH 16409835700 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-52 690127 cd530d87d6d4911972a9c1e5a482fd3a69aff2a9f70c4dc9092a2fd2a2cbe343
+2026-12-19T16:21:07.3528700Z CUSTODY AH 16409947153 bfss-fixed52-ah-paired-replay-a04b36faf9c696f43cb620297b36e53cc9dc68aa-1-pair-54 679327 447baf75b11ae2eccd34100c876795ee77c6aa0d4fa877a9d153651c4933b11e
+2026-12-19T16:21:08.4820656Z CUSTODY AI 16430760372 bfss-fixed52-ai-block-check-3331929cfc71c2ba42bd95af544e3828ab009c41-1 3122851 007ffc4be3d80376aa8852e8619628af62eca2da513110ddc5745800886b171e
+2026-12-19T16:21:09.8868949Z CUSTODY AL 16477065440 bfss-fixed52-al-haar-fixedness-e4311692fda5f1fbe340e07d5f245b02a063c023-1 19200846 152a19bb7445e2706cc0d714f2dfdc367fcfc188855632e9c493bae932b8627c
+2026-12-19T16:21:14.8250412Z CUSTODY BS 17264834809 bfss-fixed52-bs-weighted-trial-e3b1781a7f7d5e0770dd11e0fd90e398de53c33e-1 255971318 5a76ccd9c846e552793f214164395690529601042ebad2ead015efb6b9e7644e
+2026-12-19T16:21:15.1553196Z CUSTODY BS 17265004289 bfss-fixed52-bs-receipt-e3b1781a7f7d5e0770dd11e0fd90e398de53c33e-1 235042 70f53f7291ea65233860225cbe01cc29648c50ddae9ad907e9fa478d3bfa0aa1
+2026-12-19T16:21:20.6837762Z CUSTODY BT 17270529900 bfss-fixed52-bt-weighted-integral-30fabb1b7c5c7b5832eb22364672c5c025b9e83b-1 256122395 7f8d24ef019deb864f4bfad786c9d975b64e09f2c81a9ef48c9b929aa204afbd
+2026-12-19T16:21:21.0273607Z CUSTODY BT 17272763064 bfss-fixed52-bt-receipt-30fabb1b7c5c7b5832eb22364672c5c025b9e83b-1 233030 80c8850c7045e5f3390b470b055243f5c6a5bcbf27780033c520e87c234ab22a
+2026-12-19T16:21:21.0282278Z {"artifacts": 168, "bytes": 1706293137, "per_run": {"G18HBD68E": 2, "AF": 5, "AG": 124, "AH": 31, "AI": 1, "AL": 1, "BS": 2, "BT": 2}, "provider_digest_missing": 0, "repository_retention_days": "90"}
+2026-12-19T16:21:22.2343498Z BFSS_FIXED52_DONOR_ARTIFACT_CUSTODY_COMPLETE
+2026-12-19T16:21:22.2485274Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-19T16:21:22.2485718Z /dev/root       145G   64G   81G  45% /
+2026-12-19T16:21:22.2580992Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-19T16:21:22.2581412Z with:
+2026-12-19T16:21:22.2581790Z   name: bfss-fixed52-donor-custody-receipt-99910de6739b1ddae9b79a49f357446660ee41e4-1
+2026-12-19T16:21:22.2582991Z   path: /home/runner/work/_temp/bfss-fixed52-custody/*.log
+/home/runner/work/_temp/bfss-fixed52-custody/*.txt
+/home/runner/work/_temp/bfss-fixed52-custody/*.json
+
+2026-12-19T16:21:22.2583667Z   if-no-files-found: warn
+2026-12-19T16:21:22.2583898Z   retention-days: 90
+2026-12-19T16:21:22.2584116Z   compression-level: 6
+2026-12-19T16:21:22.2584333Z   overwrite: false
+2026-12-19T16:21:22.2584553Z   include-hidden-files: false
+2026-12-19T16:21:22.2584793Z ##[endgroup]
+2026-12-19T16:21:22.4259717Z (node:3078) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T16:21:22.4260767Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T16:21:22.4404785Z With the provided path, there will be 7 files uploaded
+2026-12-19T16:21:22.4405639Z Artifact name is valid!
+2026-12-19T16:21:22.4406027Z Root directory input is valid!
+2026-12-19T16:21:22.6473676Z Beginning upload of artifact content to blob storage
+2026-12-19T16:21:22.6795173Z (node:3078) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T16:21:22.7325371Z Uploaded bytes 23617
+2026-12-19T16:21:22.7526091Z Finished uploading artifact content to blob storage!
+2026-12-19T16:21:22.7527211Z SHA256 digest of uploaded artifact zip is 47218e7fd8f801db3c74b6305b10c76e1c84c8da6478e23d5a8ebceb781d68f3
+2026-12-19T16:21:22.7528702Z Finalizing artifact upload
+2026-12-19T16:21:23.0697006Z Artifact bfss-fixed52-donor-custody-receipt-99910de6739b1ddae9b79a49f357446660ee41e4-1.zip successfully finalized. Artifact ID 17318542167
+2026-12-19T16:21:23.0698577Z Artifact bfss-fixed52-donor-custody-receipt-99910de6739b1ddae9b79a49f357446660ee41e4-1 has been successfully uploaded! Final size is 23617 bytes. Artifact ID is 17318542167
+2026-12-19T16:21:23.0704955Z Artifact download URL: https://github.com/etblink/math/actions/runs/50510177934/artifacts/17318542167
+2026-12-19T16:21:23.0886693Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-19T16:21:23.0887137Z with:
+2026-12-19T16:21:23.0887524Z   name: bfss-fixed52-donor-custody-zips-99910de6739b1ddae9b79a49f357446660ee41e4-1
+2026-12-19T16:21:23.0888056Z   path: /home/runner/work/_temp/bfss-fixed52-custody/zips/
+2026-12-19T16:21:23.0888395Z   if-no-files-found: error
+2026-12-19T16:21:23.0888637Z   compression-level: 0
+2026-12-19T16:21:23.0888861Z   retention-days: 90
+2026-12-19T16:21:23.0889096Z   overwrite: false
+2026-12-19T16:21:23.0889319Z   include-hidden-files: false
+2026-12-19T16:21:23.0889564Z ##[endgroup]
+2026-12-19T16:21:23.2613457Z (node:3092) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T16:21:23.2614341Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T16:21:23.2957085Z With the provided path, there will be 168 files uploaded
+2026-12-19T16:21:23.2963804Z Artifact name is valid!
+2026-12-19T16:21:23.2964379Z Root directory input is valid!
+2026-12-19T16:21:23.5037410Z Beginning upload of artifact content to blob storage
+2026-12-19T16:21:23.5769053Z (node:3092) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T16:21:23.7635732Z Uploaded bytes 8388608
+2026-12-19T16:21:23.8203296Z Uploaded bytes 16777216
+2026-12-19T16:21:23.8392426Z Uploaded bytes 25165824
+2026-12-19T16:21:23.9173027Z Uploaded bytes 33554432
+2026-12-19T16:21:23.9399554Z Uploaded bytes 41943040
+2026-12-19T16:21:24.0024960Z Uploaded bytes 50331648
+2026-12-19T16:21:24.0426947Z Uploaded bytes 58720256
+2026-12-19T16:21:24.0448516Z Uploaded bytes 67108864
+2026-12-19T16:21:24.0885158Z Uploaded bytes 75497472
+2026-12-19T16:21:24.1108176Z Uploaded bytes 83886080
+2026-12-19T16:21:24.1576142Z Uploaded bytes 92274688
+2026-12-19T16:21:24.1996456Z Uploaded bytes 100663296
+2026-12-19T16:21:24.2171801Z Uploaded bytes 109051904
+2026-12-19T16:21:24.2253554Z Uploaded bytes 117440512
+2026-12-19T16:21:24.3261666Z Uploaded bytes 125829120
+2026-12-19T16:21:24.3390338Z Uploaded bytes 134217728
+2026-12-19T16:21:24.3412973Z Uploaded bytes 142606336
+2026-12-19T16:21:24.4419651Z Uploaded bytes 150994944
+2026-12-19T16:21:24.4488989Z Uploaded bytes 159383552
+2026-12-19T16:21:24.4854771Z Uploaded bytes 167772160
+2026-12-19T16:21:24.5091244Z Uploaded bytes 176160768
+2026-12-19T16:21:24.5711031Z Uploaded bytes 184549376
+2026-12-19T16:21:24.5759966Z Uploaded bytes 192937984
+2026-12-19T16:21:24.6207949Z Uploaded bytes 201326592
+2026-12-19T16:21:24.6548864Z Uploaded bytes 209715200
+2026-12-19T16:21:24.6618351Z Uploaded bytes 218103808
+2026-12-19T16:21:24.7381145Z Uploaded bytes 226492416
+2026-12-19T16:21:24.7856941Z Uploaded bytes 234881024
+2026-12-19T16:21:24.8078828Z Uploaded bytes 243269632
+2026-12-19T16:21:24.8872692Z Uploaded bytes 251658240
+2026-12-19T16:21:24.9111303Z Uploaded bytes 260046848
+2026-12-19T16:21:24.9193800Z Uploaded bytes 268435456
+2026-12-19T16:21:24.9772707Z Uploaded bytes 276824064
+2026-12-19T16:21:24.9817587Z Uploaded bytes 285212672
+2026-12-19T16:21:25.0272552Z Uploaded bytes 293601280
+2026-12-19T16:21:25.0679604Z Uploaded bytes 301989888
+2026-12-19T16:21:25.1157976Z Uploaded bytes 310378496
+2026-12-19T16:21:25.1571659Z Uploaded bytes 318767104
+2026-12-19T16:21:25.1772214Z Uploaded bytes 327155712
+2026-12-19T16:21:25.2107176Z Uploaded bytes 335544320
+2026-12-19T16:21:25.2598500Z Uploaded bytes 343932928
+2026-12-19T16:21:25.2938967Z Uploaded bytes 352321536
+2026-12-19T16:21:25.3428757Z Uploaded bytes 360710144
+2026-12-19T16:21:25.3475009Z Uploaded bytes 369098752
+2026-12-19T16:21:25.3720716Z Uploaded bytes 377487360
+2026-12-19T16:21:25.4758675Z Uploaded bytes 385875968
+2026-12-19T16:21:25.5092396Z Uploaded bytes 394264576
+2026-12-19T16:21:25.5282396Z Uploaded bytes 402653184
+2026-12-19T16:21:25.5501169Z Uploaded bytes 411041792
+2026-12-19T16:21:25.6278150Z Uploaded bytes 419430400
+2026-12-19T16:21:25.6443043Z Uploaded bytes 427819008
+2026-12-19T16:21:25.6823573Z Uploaded bytes 436207616
+2026-12-19T16:21:25.6845443Z Uploaded bytes 444596224
+2026-12-19T16:21:25.7569990Z Uploaded bytes 452984832
+2026-12-19T16:21:25.7704484Z Uploaded bytes 461373440
+2026-12-19T16:21:25.8167713Z Uploaded bytes 469762048
+2026-12-19T16:21:25.8186282Z Uploaded bytes 478150656
+2026-12-19T16:21:25.8874566Z Uploaded bytes 486539264
+2026-12-19T16:21:25.9546038Z Uploaded bytes 494927872
+2026-12-19T16:21:25.9682963Z Uploaded bytes 503316480
+2026-12-19T16:21:25.9881698Z Uploaded bytes 511705088
+2026-12-19T16:21:26.0406270Z Uploaded bytes 520093696
+2026-12-19T16:21:26.1218243Z Uploaded bytes 528482304
+2026-12-19T16:21:26.1297062Z Uploaded bytes 536870912
+2026-12-19T16:21:26.1722573Z Uploaded bytes 545259520
+2026-12-19T16:21:26.1957458Z Uploaded bytes 553648128
+2026-12-19T16:21:26.2534060Z Uploaded bytes 562036736
+2026-12-19T16:21:26.2616944Z Uploaded bytes 570425344
+2026-12-19T16:21:26.3163864Z Uploaded bytes 578813952
+2026-12-19T16:21:26.3393680Z Uploaded bytes 587202560
+2026-12-19T16:21:26.3833103Z Uploaded bytes 595591168
+2026-12-19T16:21:26.3969403Z Uploaded bytes 603979776
+2026-12-19T16:21:26.4555258Z Uploaded bytes 612368384
+2026-12-19T16:21:26.4722789Z Uploaded bytes 620756992
+2026-12-19T16:21:26.5039625Z Uploaded bytes 629145600
+2026-12-19T16:21:26.5273570Z Uploaded bytes 637534208
+2026-12-19T16:21:26.5804619Z Uploaded bytes 645922816
+2026-12-19T16:21:26.5856708Z Uploaded bytes 654311424
+2026-12-19T16:21:26.6366323Z Uploaded bytes 662700032
+2026-12-19T16:21:26.6601125Z Uploaded bytes 671088640
+2026-12-19T16:21:26.7239444Z Uploaded bytes 679477248
+2026-12-19T16:21:26.7373044Z Uploaded bytes 687865856
+2026-12-19T16:21:26.7394594Z Uploaded bytes 696254464
+2026-12-19T16:21:26.7844458Z Uploaded bytes 704643072
+2026-12-19T16:21:26.8614183Z Uploaded bytes 713031680
+2026-12-19T16:21:26.8652814Z Uploaded bytes 721420288
+2026-12-19T16:21:26.8830880Z Uploaded bytes 729808896
+2026-12-19T16:21:26.9373118Z Uploaded bytes 738197504
+2026-12-19T16:21:26.9615446Z Uploaded bytes 746586112
+2026-12-19T16:21:26.9653748Z Uploaded bytes 754974720
+2026-12-19T16:21:27.0270724Z Uploaded bytes 763363328
+2026-12-19T16:21:27.0578185Z Uploaded bytes 771751936
+2026-12-19T16:21:27.1709343Z Uploaded bytes 780140544
+2026-12-19T16:21:27.1785023Z Uploaded bytes 788529152
+2026-12-19T16:21:27.1940173Z Uploaded bytes 796917760
+2026-12-19T16:21:27.1981068Z Uploaded bytes 805306368
+2026-12-19T16:21:27.2818002Z Uploaded bytes 813694976
+2026-12-19T16:21:27.2988236Z Uploaded bytes 822083584
+2026-12-19T16:21:27.3378709Z Uploaded bytes 830472192
+2026-12-19T16:21:27.3681431Z Uploaded bytes 838860800
+2026-12-19T16:21:27.3967227Z Uploaded bytes 847249408
+2026-12-19T16:21:27.4113934Z Uploaded bytes 855638016
+2026-12-19T16:21:27.4462605Z Uploaded bytes 864026624
+2026-12-19T16:21:27.4865929Z Uploaded bytes 872415232
+2026-12-19T16:21:27.5551436Z Uploaded bytes 880803840
+2026-12-19T16:21:27.6188766Z Uploaded bytes 889192448
+2026-12-19T16:21:27.6293364Z Uploaded bytes 897581056
+2026-12-19T16:21:27.6576679Z Uploaded bytes 905969664
+2026-12-19T16:21:27.6611893Z Uploaded bytes 914358272
+2026-12-19T16:21:27.7463220Z Uploaded bytes 922746880
+2026-12-19T16:21:27.7476450Z Uploaded bytes 931135488
+2026-12-19T16:21:27.8246456Z Uploaded bytes 939524096
+2026-12-19T16:21:27.8375647Z Uploaded bytes 947912704
+2026-12-19T16:21:27.8844521Z Uploaded bytes 956301312
+2026-12-19T16:21:27.9235198Z Uploaded bytes 964689920
+2026-12-19T16:21:27.9436395Z Uploaded bytes 973078528
+2026-12-19T16:21:27.9666090Z Uploaded bytes 981467136
+2026-12-19T16:21:27.9983487Z Uploaded bytes 989855744
+2026-12-19T16:21:28.0290987Z Uploaded bytes 998244352
+2026-12-19T16:21:28.0482881Z Uploaded bytes 1006632960
+2026-12-19T16:21:28.1249436Z Uploaded bytes 1015021568
+2026-12-19T16:21:28.1469681Z Uploaded bytes 1023410176
+2026-12-19T16:21:28.1548752Z Uploaded bytes 1031798784
+2026-12-19T16:21:28.1785382Z Uploaded bytes 1040187392
+2026-12-19T16:21:28.2400783Z Uploaded bytes 1048576000
+2026-12-19T16:21:28.2633476Z Uploaded bytes 1056964608
+2026-12-19T16:21:28.3058633Z Uploaded bytes 1065353216
+2026-12-19T16:21:28.3235109Z Uploaded bytes 1073741824
+2026-12-19T16:21:28.3407880Z Uploaded bytes 1082130432
+2026-12-19T16:21:28.4258209Z Uploaded bytes 1090519040
+2026-12-19T16:21:28.4486314Z Uploaded bytes 1098907648
+2026-12-19T16:21:28.5050789Z Uploaded bytes 1107296256
+2026-12-19T16:21:28.5483203Z Uploaded bytes 1115684864
+2026-12-19T16:21:28.5530977Z Uploaded bytes 1124073472
+2026-12-19T16:21:28.5704041Z Uploaded bytes 1132462080
+2026-12-19T16:21:28.6580338Z Uploaded bytes 1140850688
+2026-12-19T16:21:28.6753574Z Uploaded bytes 1149239296
+2026-12-19T16:21:28.6799923Z Uploaded bytes 1157627904
+2026-12-19T16:21:28.7233411Z Uploaded bytes 1166016512
+2026-12-19T16:21:28.7933709Z Uploaded bytes 1174405120
+2026-12-19T16:21:28.7973940Z Uploaded bytes 1182793728
+2026-12-19T16:21:28.8188698Z Uploaded bytes 1191182336
+2026-12-19T16:21:28.8948367Z Uploaded bytes 1199570944
+2026-12-19T16:21:28.8997374Z Uploaded bytes 1207959552
+2026-12-19T16:21:28.9250479Z Uploaded bytes 1216348160
+2026-12-19T16:21:29.0001466Z Uploaded bytes 1224736768
+2026-12-19T16:21:29.0313615Z Uploaded bytes 1233125376
+2026-12-19T16:21:29.0566723Z Uploaded bytes 1241513984
+2026-12-19T16:21:29.0745116Z Uploaded bytes 1249902592
+2026-12-19T16:21:29.0973652Z Uploaded bytes 1258291200
+2026-12-19T16:21:29.1838824Z Uploaded bytes 1266679808
+2026-12-19T16:21:29.2130265Z Uploaded bytes 1275068416
+2026-12-19T16:21:29.2278434Z Uploaded bytes 1283457024
+2026-12-19T16:21:29.2468345Z Uploaded bytes 1291845632
+2026-12-19T16:21:29.3194062Z Uploaded bytes 1300234240
+2026-12-19T16:21:29.3391547Z Uploaded bytes 1308622848
+2026-12-19T16:21:29.3429966Z Uploaded bytes 1317011456
+2026-12-19T16:21:29.3549525Z Uploaded bytes 1325400064
+2026-12-19T16:21:29.4459365Z Uploaded bytes 1333788672
+2026-12-19T16:21:29.4512481Z Uploaded bytes 1342177280
+2026-12-19T16:21:29.4745354Z Uploaded bytes 1350565888
+2026-12-19T16:21:29.5296247Z Uploaded bytes 1358954496
+2026-12-19T16:21:29.5780573Z Uploaded bytes 1367343104
+2026-12-19T16:21:29.5793112Z Uploaded bytes 1375731712
+2026-12-19T16:21:29.6685218Z Uploaded bytes 1384120320
+2026-12-19T16:21:29.6782929Z Uploaded bytes 1392508928
+2026-12-19T16:21:29.7167339Z Uploaded bytes 1400897536
+2026-12-19T16:21:29.7257029Z Uploaded bytes 1409286144
+2026-12-19T16:21:29.7922592Z Uploaded bytes 1417674752
+2026-12-19T16:21:29.8336774Z Uploaded bytes 1426063360
+2026-12-19T16:21:29.8473346Z Uploaded bytes 1434451968
+2026-12-19T16:21:29.8502948Z Uploaded bytes 1442840576
+2026-12-19T16:21:29.8952860Z Uploaded bytes 1451229184
+2026-12-19T16:21:29.9464080Z Uploaded bytes 1459617792
+2026-12-19T16:21:30.0164013Z Uploaded bytes 1468006400
+2026-12-19T16:21:30.0308475Z Uploaded bytes 1476395008
+2026-12-19T16:21:30.0380263Z Uploaded bytes 1484783616
+2026-12-19T16:21:30.0475316Z Uploaded bytes 1493172224
+2026-12-19T16:21:30.1395003Z Uploaded bytes 1501560832
+2026-12-19T16:21:30.2051232Z Uploaded bytes 1509949440
+2026-12-19T16:21:30.2297471Z Uploaded bytes 1518338048
+2026-12-19T16:21:30.2370845Z Uploaded bytes 1526726656
+2026-12-19T16:21:30.3241750Z Uploaded bytes 1535115264
+2026-12-19T16:21:30.3490895Z Uploaded bytes 1543503872
+2026-12-19T16:21:30.3567149Z Uploaded bytes 1551892480
+2026-12-19T16:21:30.3802402Z Uploaded bytes 1560281088
+2026-12-19T16:21:30.4733101Z Uploaded bytes 1568669696
+2026-12-19T16:21:30.4944103Z Uploaded bytes 1577058304
+2026-12-19T16:21:30.5276749Z Uploaded bytes 1585446912
+2026-12-19T16:21:30.5394256Z Uploaded bytes 1593835520
+2026-12-19T16:21:30.5917319Z Uploaded bytes 1602224128
+2026-12-19T16:21:30.6214495Z Uploaded bytes 1610612736
+2026-12-19T16:21:30.6906241Z Uploaded bytes 1619001344
+2026-12-19T16:21:30.7280804Z Uploaded bytes 1627389952
+2026-12-19T16:21:30.7361933Z Uploaded bytes 1635778560
+2026-12-19T16:21:30.7479409Z Uploaded bytes 1644167168
+2026-12-19T16:21:30.8394443Z Uploaded bytes 1652555776
+2026-12-19T16:21:30.8478784Z Uploaded bytes 1660944384
+2026-12-19T16:21:30.8604829Z Uploaded bytes 1669332992
+2026-12-19T16:21:30.8815100Z Uploaded bytes 1677721600
+2026-12-19T16:21:30.9641755Z Uploaded bytes 1686110208
+2026-12-19T16:21:30.9821264Z Uploaded bytes 1694498816
+2026-12-19T16:21:31.0056157Z Uploaded bytes 1702887424
+2026-12-19T16:21:31.0650506Z Uploaded bytes 1706348525
+2026-12-19T16:21:31.0933186Z Finished uploading artifact content to blob storage!
+2026-12-19T16:21:31.0936509Z SHA256 digest of uploaded artifact zip is 8f5f0b9ff7f1e996638f5f58ddb5ded400c882daa3106e2d4ec3588f4ff73a20
+2026-12-19T16:21:31.0938572Z Finalizing artifact upload
+2026-12-19T16:21:31.4274801Z Artifact bfss-fixed52-donor-custody-zips-99910de6739b1ddae9b79a49f357446660ee41e4-1.zip successfully finalized. Artifact ID 17318936734
+2026-12-19T16:21:31.4276558Z Artifact bfss-fixed52-donor-custody-zips-99910de6739b1ddae9b79a49f357446660ee41e4-1 has been successfully uploaded! Final size is 1706348525 bytes. Artifact ID is 17318936734
+2026-12-19T16:21:31.4282213Z Artifact download URL: https://github.com/etblink/math/actions/runs/50510177934/artifacts/17318936734
+2026-12-19T16:21:31.4567381Z Post job cleanup.
+2026-12-19T16:21:31.5463146Z [command]/usr/bin/git version
+2026-12-19T16:21:31.5507003Z git version 2.56.1
+2026-12-19T16:21:31.5550791Z Temporarily overriding HOME='/home/runner/work/_temp/6f0e6eb5-ebf4-4da9-afe0-6fcf9d4cd86a' before making global git config changes
+2026-12-19T16:21:31.5552488Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:21:31.5556073Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-19T16:21:31.5599363Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:21:31.5638627Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:21:31.6278044Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:21:31.6319481Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:21:31.6955457Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:21:31.7000355Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:21:31.7678870Z Cleaning up orphan processes
+2026-12-19T16:21:31.8061398Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
