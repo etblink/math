@@ -79,3 +79,24 @@ The owner chose [option B](../computational/python-first-20261124/bfss-physical-
 - **Build a verified evaluator.** Write a computable evaluator on an explicit polynomial representation (lists of exponent vectors with ℚ coefficients, not `Finsupp`). Its output is a polynomial in the entries of `S`. Prove it correct once against `normalMoment ∘ pull`, then let the kernel evaluate the 2,254 needed coefficients, as the AF–AJ gates did for their finite checks. Don't use `native_decide`.
 - **Orientation integrals.** Substitute `K⁻¹ = adj K / det K` with `K = precision γ h k n m`, then integrate over the orientation parameter by extending `rationalOrientation`.
 - **Cross-check against the archive.** The archive's determinant-MGF computation (`audit_mgf_integral.py`, `cap=11`) gives exact expected values. Its degree-10 attempt failed closed. Use these values as regression targets, never as inputs.
+
+## 8. Addendum, afternoon: owner refinements after independent review
+
+The owner relayed an independent review that supported the direction, and set six refinements. Results, each committed separately:
+
+1. **Existence and uniqueness, square-root elimination** — [W2 step 4](../computational/python-first-20261124/bfss-physical-implication/FIXED52_W2_MOMENT_UNIQUENESS_LOCAL_REPLAY_2026_12_19.md), `e90f67e`, local replay (**L**).
+2. **Obligation ledger** — [ledger](../computational/python-first-20261124/bfss-physical-implication/FIXED52_SOURCE_TO_INTEGRAL_OBLIGATION_LEDGER_2026_12_19.md), `b731be1`. It lists O0–O11. Only the seven literal family identities (O5) may stay hypotheses. The coordinate and measure bridge (O1), trial expansion (O2), charge action (O3), weighted integration by parts (O4), section assembly (O6), moment evaluation (O8), orientation (O9) and normalization (O10) are explicit open obligations.
+3. **Compression** — [exact Wishart check](../computational/python-first-20261124/bfss-physical-implication/FIXED52_WISHART_COMPRESSION_EXPLORATION_2026_12_19.md), `002a051`, exact computation (**C**). A Gram-level recursion matches an independent determinant MGF on all 12,376 monomials to degree 11. It reproduces the audit's 3,430 nonzero moments, needs no eigenvalue square roots, and catches both negative controls. **Decision:** W2 works at the Gram level with general covariance S = K⁻¹/2. Earlier records' figure of "2,254 coefficients" is corrected: the quantities actually needed are 155 covariance moments and 1,220 integrated requests.
+4. **General-covariance Gram recursion in Lean** — [W2 step 5](../computational/python-first-20261124/bfss-physical-implication/FIXED52_W2_GRAM_RECURSION_LOCAL_REPLAY_2026_12_19.md), `d8af154`, local replay (**L**).
+
+**The environment restarted once,** during the compression check. Only outputs actually observed are recorded, and the affected runs were repeated afterwards.
+
+**Needs the owner:** the November 28 supplemental archive (SHA-256 `049469a0…`, 2,479,093 bytes) is not on GitHub. It holds the frozen reconstruction that O5, O6 and O8 consume, and the pinned MGF audit can't run without it.
+
+**Next steps, in order:**
+
+- **(a)** Write a computable Gram-polynomial evaluator with coefficients in ℚ[K⁻¹], prove it is an `IsMomentFunctional`, and test it against the universal table.
+- **(b)** O9, orientation integration, generalizing `rationalOrientation`.
+- **(c)** O1, the native coordinate and measure bridge. It is independent of the archive and can proceed in parallel.
+- **(d)** With the archive: state O5 natively as hypotheses and assemble O6.
+- **(e)** CI: one integrated milestone gate that reuses the BU closure, once (a) through (c) are in place.
