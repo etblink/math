@@ -64,3 +64,18 @@ Before any further proof, an independent review (a separate agent or an outside 
 The owner allowed the Lean and Mathlib cache hosts, so local Lean now works. See procedure section 5 for setup and the GitHub toolchain workaround. The staged trace assembly elaborated and replayed on its first attempt, and the whole nine-module local margin chain replays from committed sources ([record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_TRACE_ASSEMBLY_LOCAL_REPLAY_2026_12_19.md)).
 
 Next session: bind BT's `literalA`, `literalH` and `literalMass` to the local common-scale lemmas, and choose between exact rational evaluation and a certified enclosure. This needs either the BT/BU closure restored locally (the artifact host `productionresultssa3.blob.core.windows.net` is still blocked) or a CI gate that imports BU.
+
+## 7. Addendum, 13:05 Pacific: option B, W2 steps 1–3
+
+The owner chose [option B](../computational/python-first-20261124/bfss-physical-implication/FIXED52_NATIVE_MARGIN_SCOPE_2026_12_19.md): native moments and assembly, with the seven family identities as explicit hypotheses. Three W2 steps passed local Lean replay, each committed with its receipt and logs.
+
+1. [`stein`](../computational/python-first-20261124/bfss-physical-implication/FIXED52_W2_STEIN_LOCAL_REPLAY_2026_12_19.md) (`d90e726`): `normalMoment (X i · P) = ½ normalMoment (∂ᵢ P)`.
+2. [`correlated_stein`](../computational/python-first-20261124/bfss-physical-implication/FIXED52_W2_CORRELATED_STEIN_LOCAL_REPLAY_2026_12_19.md) (`0e50c8a`): the same identity through `pull T`, depending only on `T Tᵀ`.
+3. [`covariance_recursion`](../computational/python-first-20261124/bfss-physical-implication/FIXED52_W2_COVARIANCE_MOMENTS_LOCAL_REPLAY_2026_12_19.md) (`090513c`): with `Bᵀ B = block K`, the moment functional obeys a recursion in `K⁻¹` alone.
+
+**Next: W2 step 4, evaluation.** This is a design proposal, not yet started.
+
+- **Avoid coordinate expansion.** Expanding degree-22 polynomials in the 27 coordinates is impractical. Instead, derive from `covariance_recursion` a Gram-level (Wishart) recursion: for `G = XᵀX` with 9 independent rows of covariance `S = K⁻¹/2`, express `E[G_ab · f(G)]` through `E[f]` and `E[∂f/∂G]`. That keeps the polynomials in the 6 Gram entries.
+- **Build a verified evaluator.** Write a computable evaluator on an explicit polynomial representation (lists of exponent vectors with ℚ coefficients, not `Finsupp`). Its output is a polynomial in the entries of `S`. Prove it correct once against `normalMoment ∘ pull`, then let the kernel evaluate the 2,254 needed coefficients, as the AF–AJ gates did for their finite checks. Don't use `native_decide`.
+- **Orientation integrals.** Substitute `K⁻¹ = adj K / det K` with `K = precision γ h k n m`, then integrate over the orientation parameter by extending `rationalOrientation`.
+- **Cross-check against the archive.** The archive's determinant-MGF computation (`audit_mgf_integral.py`, `cap=11`) gives exact expected values. Its degree-10 attempt failed closed. Use these values as regression targets, never as inputs.
