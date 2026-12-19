@@ -36,11 +36,13 @@ The target is BT's `66(literalA + literalH/16) < 25·literalMass`, which BU (**Q
 - O1–O4, O6 and O8–O10 must be proved natively. Until they are, each one stays an explicitly named premise and is never folded into O5.
 - A native margin theorem must take O5's statements as named hypotheses on the native cores. It must not assume anything about the integrals themselves.
 
-## Custody gap (time-sensitive)
+## Custody gap (closed 2026-12-19)
 
-O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.json` (blob `aef623ab…`). That file lives only in the owner-supplied November 28 supplemental archive: SHA-256 `049469a0b3fe72849708a001906412efdc8ed965958e4f2302804408eecf2608`, 2,479,093 bytes, 406 entries. The archive is **not on GitHub**. The previous lead used it from a session upload, and its checks are recorded in [the recovered-archive receipt](fixed52_recovered_archive_replay_and_first_jet_receipt_2026_12_18.json). Today the pinned MGF audit fails at once with `FileNotFoundError`, because the file is missing.
+O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.json` (blob `aef623ab…`). That file lives in the owner-supplied November 28 supplemental archive: SHA-256 `049469a0b3fe72849708a001906412efdc8ed965958e4f2302804408eecf2608`, 2,479,093 bytes, 406 entries. Earlier today the archive was not on GitHub, and the pinned MGF audit failed with `FileNotFoundError`. The previous lead's checks are in [the recovered-archive receipt](fixed52_recovered_archive_replay_and_first_jet_receipt_2026_12_18.json).
 
-**Action:** the owner attaches the archive. It is then committed unchanged under `research/computational/python-first-20261124/original-archives/` with its SHA-256 verified.
+**Closed.** The owner attached the archive. Its SHA-256, size, entry count and CRCs all match, and it holds the pinned reconstruction blob. It is now committed unchanged as [`BFSS_fixed52_complete_computational_certificate_2026-11-28.zip`](../original-archives/BFSS_fixed52_complete_computational_certificate_2026-11-28.zip) with a [custody receipt](../original-archives/BFSS_fixed52_complete_computational_certificate_2026-11-28.custody.json), in commit `14a997c`.
+
+**Replay from GitHub alone.** The pinned MGF audit was rerun in a scratch copy, with the reconstruction extracted from the committed archive. It exits 0, with 12/12 width blocks and 3/3 totals exact and the strict margin true. Its JSON output is identical to the committed [`audit_mgf_integral.json`](local-exact/audit_mgf_integral.json). See the [replay receipt](fixed52_mgf_audit_archive_replay_receipt_2026_12_19.json). This is exact computation (**C**). It changes no Lean status: O8 is still **U** natively, and O5/O6 still need native statements.
 
 ## Corrections to earlier records
 

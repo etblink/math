@@ -91,7 +91,7 @@ The owner relayed an independent review that supported the direction, and set si
 
 **The environment restarted once,** during the compression check. Only outputs actually observed are recorded, and the affected runs were repeated afterwards.
 
-**Needs the owner:** the November 28 supplemental archive (SHA-256 `049469a0…`, 2,479,093 bytes) is not on GitHub. It holds the frozen reconstruction that O5, O6 and O8 consume, and the pinned MGF audit can't run without it.
+**Archive custody — closed.** The owner supplied the November 28 supplemental archive. It is committed unchanged at `14a997c`, SHA-256 `049469a0…` verified. The pinned MGF audit now replays from GitHub alone, and its output is identical to the committed result ([receipt](../computational/python-first-20261124/bfss-physical-implication/fixed52_mgf_audit_archive_replay_receipt_2026_12_19.json)).
 
 **Next steps, in order:**
 
