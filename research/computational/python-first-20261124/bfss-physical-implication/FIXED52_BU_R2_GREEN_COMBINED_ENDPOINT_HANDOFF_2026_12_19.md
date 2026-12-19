@@ -58,7 +58,7 @@ The [decoded job log](FIXED52_BU_R2_original_job_155884079610.log) is preserved 
 
 A margin gate can now import `diagnostics.BFSSFixed52CombinedEndpoint` by restoring closure artifact 17327040900 with a digest check, without rebuilding AL. If it proves `66 * (literalA + literalH / 16) < 25 * literalMass` natively, then `quarter_margin_nonzero_kernel` gives native existence. Two routes are possible:
 
-- **Exact rational evaluation of the seven contraction families.** Continue the December 19 [local Gaussian and orientation lemmas](FIXED52_SCALAR_MARGIN_AND_ENDPOINT_HANDOFF_2026_12_19.md) and the staged [trace assembly](local-exact/candidates/BFSSFixed52TraceAssembly.lean).
+- **Exact rational evaluation of the seven contraction families.** Continue the December 19 [local Gaussian and orientation lemmas](FIXED52_SCALAR_MARGIN_AND_ENDPOINT_HANDOFF_2026_12_19.md) and the staged [trace assembly](local-exact/BFSSFixed52TraceAssembly.lean).
 - **A certified enclosure** within the [error budget](FIXED52_ENDPOINT_ERROR_BUDGET_2026_12_19.md).
 
 Before relying on either route, compare the literal contraction degrees against the archive.

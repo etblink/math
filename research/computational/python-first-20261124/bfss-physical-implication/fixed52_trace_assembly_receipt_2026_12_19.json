@@ -1,0 +1,112 @@
+{
+ "schema": "fixed52-local-lean-replay-v1",
+ "date": "2026-12-19 Pacific",
+ "baseline": "e6194f931ddd0d2826974d5c240e701ac66e4656",
+ "lean": "4.34.1 (commit 5045d0056413266e57c625dcd7c365b10e377c52; toolchain from the GitHub v4.34.1 release asset)",
+ "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612 (lake exe cache get from cache.mathlib.org, 8908 files)",
+ "command": "research/maintenance/tools/local_lean_strict.sh research/computational/python-first-20261124/bfss-physical-implication/local-exact OUT <modules in order>",
+ "flags": "-DElab.async=false -DautoImplicit=false -DwarningAsError=true; stock leanchecker -v",
+ "modules": [
+  {
+   "module": "BFSSFixed52ScalarMargin",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 25,
+   "source_blob": "f334657404b35f5dc419dbaec6fb4082655c4a0c",
+   "olean_sha256": "e62c80a83c8307dfc8ae85345fc75d7732f9bd7e3b7d61c2bcf34f8a0a3d0d77"
+  },
+  {
+   "module": "BFSSFixed52OrientationMoment",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 26,
+   "source_blob": "13060f80c757fcd42a262a39efbd2ccff82e58a2",
+   "olean_sha256": "9f187878ead0f0684db6b6c4385b650a43dd41987ba49251f8e1055bca95cbb1"
+  },
+  {
+   "module": "BFSSFixed52SphereLaw",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 26,
+   "source_blob": "b87503a17897f52936cfb6cac5021a071ea3c99d",
+   "olean_sha256": "9c4542e26daad5c69e1793cff0c228cc4c5da424375a732ee26eeee8e9d282a1"
+  },
+  {
+   "module": "BFSSFixed52GaussianVolume",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 26,
+   "source_blob": "cdd20630b4691635af97f21cc83158bbde08c2a1",
+   "olean_sha256": "04beecdad4f179c0173d537f8cbaceedb74bbef31d74d8b57af5db6421ca8bff"
+  },
+  {
+   "module": "BFSSFixed52WeightedMoments",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 27,
+   "source_blob": "ff71758e8cb2abef6139b1101a597981e0e3fc1b",
+   "olean_sha256": "a918fbc6a6409923285b19c39f73940d28030b8a60545e487fdb40a20ee78b10"
+  },
+  {
+   "module": "BFSSFixed52FirstGram",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 24,
+   "source_blob": "d29cf22fff0787b3eb3000b5393ec25b875f936f",
+   "olean_sha256": "5e5036c72270321096cb8bc1375d13216fdae7f290acaf90cfa62245be1335d8"
+  },
+  {
+   "module": "BFSSFixed52GramSphere",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 24,
+   "source_blob": "25a66ae00cdfed497f949f1b7f522606c3c9497d",
+   "olean_sha256": "ea186b543879e8cd2f010f37caeb60b1574cc90a26fbccf6e23c566740f17eba"
+  },
+  {
+   "module": "BFSSFixed52Trace",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 38,
+   "source_blob": "b70f1527ece8bf79e0f888d0fb445f0aec03cdc6",
+   "olean_sha256": "d929ecfbfd62467aa3fb630c4d66e389f4ea9d0901490e12e5432534b655dba5"
+  },
+  {
+   "module": "BFSSFixed52TraceAssembly",
+   "lean_exit": 0,
+   "leanchecker_exit": 0,
+   "wall_seconds": 23,
+   "source_blob": "c8edd506bd17484150f0ee838df494dbd455ce26",
+   "olean_sha256": "2ebc7961b55a40f797278eb2ff6cee44c689f84b2c344bb1f51a36481381634d"
+  }
+ ],
+ "trace_assembly_axioms": {
+  "FCP.BFSSFixed52TraceAssembly.averaged_gram_marginal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "FCP.BFSSFixed52TraceAssembly.averaged_gram_integrable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "FCP.BFSSFixed52TraceAssembly.pair_gram_integrable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "FCP.BFSSFixed52TraceAssembly.averaged_trace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "FCP.BFSSFixed52TraceAssembly.averaged_trace_rational": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "determinism": "Two separate local runs produced identical olean SHA-256 for every module. Olean hashes differ from the earlier December 19 local receipts although source blobs match (e.g. BFSSFixed52FirstGram d29cf22f, BFSSFixed52Trace b70f1527); those receipts do not record their compile command, so the byte difference is attributed to invocation, not content.",
+ "status": "Local Lean replay. Not CI-qualified; no theorem promoted."
+}

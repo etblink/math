@@ -65,7 +65,15 @@ This is the sequence the FIXED52 and G18HBD gates followed. Letters (AA, AB, …
 ## 5. Local work
 
 - Do analytical work and bounded exact computation locally, under the scoped releases. Pin the exact inputs, keep failed controls next to passing ones, and separate direct computation from derived identities.
-- **Local Lean needs the Mathlib cache.** This workspace has 2 CPUs. The pinned toolchain and the Mathlib cache come from `releases.lean-lang.org` and `lakecache.blob.core.windows.net`, which the December 19 network allowlist rejected. A full Mathlib build from source isn't practical here. Earlier local replays were done in an environment that had the cache. Without it, stage the source as a candidate and say so, or ask the owner to allow those hosts.
+- **Local Lean works (since December 19, 11:55 Pacific).** The owner allowed `cache.mathlib.org`, `lakecache.blob.core.windows.net` and `releases.lean-lang.org`. Elan downloads toolchains from `release.lean-lang.org` (singular), which was still blocked, so install the pinned toolchain from GitHub instead. GitHub serves the same release:
+  ```sh
+  curl -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+  curl -fsSLO https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst
+  pip install --break-system-packages zstandard   # no zstd binary in the workspace
+  # extract into ~/.elan/toolchains/leanprover--lean4---v4.34.1 with the top-level folder stripped
+  cd lean && lake exe cache get                    # 8908 files from cache.mathlib.org, a few minutes
+  ```
+  Then run [`tools/local_lean_strict.sh`](tools/local_lean_strict.sh) `SRC_DIR OUT_DIR MODULE...`. It compiles each module with CI's strict flags, replays it with `leanchecker`, and prints blob, `.olean` hash and axioms. Standalone `local-exact` modules take 10–40 seconds each. Building the OAI donor library (for anything that imports `lean/OAI` or `diagnostics`) is far heavier on 2 CPUs. For those, prefer CI dispatch, or restore a closure artifact once the artifact host (`productionresultssa3.blob.core.windows.net`) is allowed. Record the exact command in every receipt.
 - **Strict-mode Lean pitfall.** `warningAsError` turns every linter warning into an error. In particular, unused alternatives in `first | … | …` fail under `linter.unreachableTactic` (see [FIXED52-BU R1](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R1_FAILURE_R2_UNREACHABLE_TACTIC_REPAIR_2026_12_19.md)). The same goes for unused `have`s and similar leftovers. When a candidate can't be elaborated locally, write exactly one proof path per step.
 - **Dispatching CI needs a valid token.** On December 19 the session's `GH_TOKEN` was invalid. Git push worked through the session proxy and public API reads worked unauthenticated, but `gh workflow run` needs a valid token. Without one, the owner dispatches.
 

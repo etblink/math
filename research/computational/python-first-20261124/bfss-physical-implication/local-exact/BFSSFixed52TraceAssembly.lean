@@ -1,7 +1,9 @@
 import BFSSFixed52Trace
 
-/-! PROOF CANDIDATE: source-reviewed against pinned Mathlib, not elaborated or kernel replayed.
-Keep outside the qualified import closure until strict replay. -/
+/-! Local Lean replay (December 19, 2026): strict elaboration and stock leanchecker replay with
+Lean 4.34.1 and Mathlib d13f23b7, receipt fixed52_trace_assembly_receipt_2026_12_19.json.
+Not CI-qualified. Staged as a candidate earlier on December 19; first elaborated unchanged
+apart from this header. -/
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 1800000

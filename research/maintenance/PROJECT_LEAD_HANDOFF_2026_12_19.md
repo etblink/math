@@ -58,3 +58,9 @@ Before any further proof, an independent review (a separate agent or an outside 
 - The root README priority paragraph now names the remaining scalar margin and combined consumer.
 - AGENTS.md, the research README and the maintenance register link to the procedure and to this handoff.
 - No scientific record, receipt, Lean file or workflow was edited.
+
+## 6. Addendum, 12:20 Pacific: local Lean
+
+The owner allowed the Lean and Mathlib cache hosts, so local Lean now works. See procedure section 5 for setup and the GitHub toolchain workaround. The staged trace assembly elaborated and replayed on its first attempt, and the whole nine-module local margin chain replays from committed sources ([record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_TRACE_ASSEMBLY_LOCAL_REPLAY_2026_12_19.md)).
+
+Next session: bind BT's `literalA`, `literalH` and `literalMass` to the local common-scale lemmas, and choose between exact rational evaluation and a certified enclosure. This needs either the BT/BU closure restored locally (the artifact host `productionresultssa3.blob.core.windows.net` is still blocked) or a CI gate that imports BU.
