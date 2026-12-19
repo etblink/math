@@ -2,8 +2,10 @@ import diagnostics.Fixed52ExchangeChunks.WeightedIntegral
 import diagnostics.BFSSFixed52HaarAudit
 import diagnostics.P3AuxHardyG18HBD68EWeightedRangeEndpointAudit
 
-/-! PROOF CANDIDATE (FIXED52-BU): source-reviewed against the donor statements on main
-at 88231fb0a6973a243c7171701c094137272e0570, not elaborated or kernel replayed locally.
+/-! PROOF CANDIDATE (FIXED52-BU R2). R1 (run 50512177473, candidate e582a101) elaborated all
+five roots in the combined closure with only propext, Classical.choice and Quot.sound, but
+failed strict compilation: `linter.unreachableTactic` rejected the two unused `first`
+alternatives in `normalized_native_input_unit`. R2 keeps only the alternative R1 executed.
 
 Combine the qualified BT, AL and G18HBD68E consumers on the same literal normalized
 trial. The only premise left open is the strict literal scalar margin.
@@ -31,10 +33,7 @@ theorem quarter_pos : (0 : ℝ) < 1 / 4 := by norm_num
 theorem normalized_native_input_unit :
     ‖((FCP.BFSSFixed52NativeEnergy.normalizedNativeInput : (T₀).domain) : P₀)‖ = 1 := by
   show ‖FCP.BFSSFixed52DomainAdapter.normalizedPhysicalTrial‖ = 1
-  first
-    | exact FCP.BFSSFixed52WeakPairing.normalized_fixed52_native_unit.2
-    | (rw [← Submodule.coe_norm]; exact FCP.BFSSFixed52WeakPairing.normalized_fixed52_native_unit.2)
-    | simpa using FCP.BFSSFixed52WeakPairing.normalized_fixed52_native_unit.2
+  exact FCP.BFSSFixed52WeakPairing.normalized_fixed52_native_unit.2
 
 /-- AL fixedness, read on the same physical vector that BQ and BS use. -/
 theorem normalized_native_input_haar_fixed :

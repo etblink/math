@@ -66,6 +66,7 @@ This is the sequence the FIXED52 and G18HBD gates followed. Letters (AA, AB, …
 
 - Do analytical work and bounded exact computation locally, under the scoped releases. Pin the exact inputs, keep failed controls next to passing ones, and separate direct computation from derived identities.
 - **Local Lean needs the Mathlib cache.** This workspace has 2 CPUs. The pinned toolchain and the Mathlib cache come from `releases.lean-lang.org` and `lakecache.blob.core.windows.net`, which the December 19 network allowlist rejected. A full Mathlib build from source isn't practical here. Earlier local replays were done in an environment that had the cache. Without it, stage the source as a candidate and say so, or ask the owner to allow those hosts.
+- **Strict-mode Lean pitfall.** `warningAsError` turns every linter warning into an error. In particular, unused alternatives in `first | … | …` fail under `linter.unreachableTactic` (see [FIXED52-BU R1](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R1_FAILURE_R2_UNREACHABLE_TACTIC_REPAIR_2026_12_19.md)). The same goes for unused `have`s and similar leftovers. When a candidate can't be elaborated locally, write exactly one proof path per step.
 - **Dispatching CI needs a valid token.** On December 19 the session's `GH_TOKEN` was invalid. Git push worked through the session proxy and public API reads worked unauthenticated, but `gh workflow run` needs a valid token. Without one, the owner dispatches.
 
 ## 6. Repository rules
