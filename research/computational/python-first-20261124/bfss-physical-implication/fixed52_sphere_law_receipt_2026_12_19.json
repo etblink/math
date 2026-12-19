@@ -1,0 +1,48 @@
+{
+  "baseline": "cdbdf1c93d6883f817d74cffb6b46a524615bc2e",
+  "lean": {
+    "version": "4.34.1",
+    "commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  "scope": "Clean local build and leanchecker per module. Extract is an isolated definition check only. No native CI.",
+  "modules": {
+    "BFSSFixed52ScalarMargin": {
+      "source_blob": "f334657404b35f5dc419dbaec6fb4082655c4a0c",
+      "sha256": "a77fea36b9c342bf3e5df315581d2173a93053b260c0539a9825e9eca3c008c1",
+      "olean_sha256": "2c954dce48f828df2c64c62ad083cdcd4bda8ea57f46ffec753ce0310ec445a3",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": "'FCP.BFSSFixed52ScalarMargin.replay_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.replay_ratio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.replay_ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.replay_quarter_margin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.replay_quarter_margin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.replay_floor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.replay_floor_gt_one_div_225' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.source_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.kernel_floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.aligned_determinant_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.orientation_factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.paired_gaussian_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.gaussian_common_scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.gaussian_endpoint_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52ScalarMargin.orientation_substitution_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "BFSSFixed52OrientationMoment": {
+      "source_blob": "13060f80c757fcd42a262a39efbd2ccff82e58a2",
+      "sha256": "622b0974811f017aab869e60144a47171e282e7eb770ea7f12781c0082c53cc4",
+      "olean_sha256": "0df44ebed1af8d5c35e250340d7a823c37b6e78c9d3046f663e4479bb721b251",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": "'FCP.BFSSFixed52OrientationMoment.orientation_moment_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52OrientationMoment.uniform_orientation_moment_eq_sum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FCP.BFSSFixed52OrientationMoment.paired_orientation_replay_term' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FCP.BFSSFixed52OrientationMoment.paired_orientation_rational_replay' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FCP.BFSSFixed52OrientationMoment.planar_squared_radius_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "BFSSFixed52SphereLaw": {
+      "source_blob": "b87503a17897f52936cfb6cac5021a071ea3c99d",
+      "sha256": "5e21680986a38d5d9d930449d07ecd1723e8803a5768e13757d35c09eb83209d",
+      "olean_sha256": "25d53dad3ed7e9c80785637906c18211348f89730cf4838bdbb5f2733f3e3dbe",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": "'FCP.BFSSFixed52SphereLaw.axis_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52SphereLaw.pair_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52SphereLaw.pair_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FCP.BFSSFixed52SphereLaw.sphere_rational_replay' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Extract": {
+      "source_blob": "09adcf2594384e309a115affd4e8daf5b09c912e",
+      "sha256": "f4d2343cceb5b7dc5b39113159b049995eb3808d2821b808be013c88622f109b",
+      "olean_sha256": "2d40f6fbb0cfbd4f1c6003b3c286832aa3ba5b07f5625961e6c7e1c44e032281",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms": "'FCP.BFSSFixed52.extracted_profile_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  },
+  "isolated_probe": {
+    "profile_blob": "aeeabef7f50128c70aa6c5267de01e3eed099c29",
+    "polynomial_cores_blob": "13807f90e711af6b2d9d807bc3abab3d2ece7f3b",
+    "source": "import BFSSFixed52SphereLaw\nimport Mathlib.MeasureTheory.Measure.ProbabilityMeasure\nset_option warningAsError true\nnamespace FCP.BFSSFixed52\nnoncomputable section\nopen MeasureTheory Metric\nabbrev TrialColor := Fin 3\nabbrev ProfileAxis := EuclideanSpace ℝ TrialColor\nabbrev ProfileSphere := sphere (0 : ProfileAxis) 1\n\nprivate def sphereArea : Measure ProfileSphere :=\n  (volume : Measure ProfileAxis).toSphere\n\ninstance : IsFiniteMeasure sphereArea := by\n  unfold sphereArea\n  infer_instance\n\n/-- Divide the surface measure induced by Euclidean volume by its total mass. -/\ndef profileSphereMeasure : Measure ProfileSphere :=\n  (sphereArea Set.univ)⁻¹ • sphereArea\n\ninstance : IsProbabilityMeasure profileSphereMeasure := by\n  have h : sphereArea Set.univ ≠ 0 := by\n    intro hzero\n    have hnull : sphereArea = 0 := Measure.measure_univ_eq_zero.mp hzero\n    exact Measure.toSphere_ne_zero (volume : Measure ProfileAxis) hnull\n  constructor\n  change (sphereArea Set.univ)⁻¹ * sphereArea Set.univ = 1\n  exact ENNReal.inv_mul_cancel h (measure_ne_top sphereArea _)\n\n\ntheorem extracted_profile_law : profileSphereMeasure = FCP.BFSSFixed52SphereLaw.law := rfl\n#print axioms extracted_profile_law\nend\nend FCP.BFSSFixed52\n\n"
+  }
+}
