@@ -4,7 +4,7 @@ This is the entry point for the independent downstream research program. We are 
 
 **December 11, 2026.** The [qualified research reuse review](maintenance/rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md) and V6 network track FIXED52 through AR R2, including the remaining literal color and weighted-graph premises. See the [knowledge-network maintenance exit](maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
 
-**December 19, 2026.** A new Project Lead took over. See the [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md). FIXED52 AS–BT have superseded the December 11 frontier. The remaining native steps are the strict literal scalar margin and the combined endpoint consumer.
+**December 19, 2026.** A new Project Lead took over. See the [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md). FIXED52 AS–BT have superseded the December 11 frontier. [FIXED52-BU](computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R2_GREEN_COMBINED_ENDPOINT_HANDOFF_2026_12_19.md) qualified the combined endpoint consumer. The only remaining native premise is the strict literal scalar margin.
 
 ## Find existing knowledge before starting research
 
