@@ -228,3 +228,15 @@ The O3 coordinate correspondence is now **L** for both `u` and `Z`. Next, in ord
 2. Schwartz regularity of the native trial.
 3. Prepare one integrated CI gate: BV, the mass bridge, O3/O4, and the `ordinaryChargeField`/`literal*` unfoldings in the BT closure. Give the owner the dispatch SHA.
 
+## 20. Addendum: potential part of H, H split, O5 y check
+
+* `BFSSFixed52PotentialBridge` and `BFSSFixed52NativePotentialBridge` ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_POTENTIAL_BRIDGE_LOCAL_REPLAY_2026_12_19.md)): O5 mass and O5 y imply that the potential part of `native_charge_ibp` for the paired trial equals `N · potLoc`. `family_bridge` is the reusable integration half of the mass bridge. Use it for every scalar, Gram-power-0 family.
+* `BFSSFixed52HSplit`: `HLoc = potLoc + kinLoc` (kernel `cH_eq`, `maxRecDepth 100000`).
+* O5 y native check: 256/256 pairs equal, `N = 1`, at three fixtures. Mind the normalization: `ops.theta` is `t = √2 θ`, so `ops.K` *is* the native `originalTrialK`. A first run that assumed otherwise reported the ratio 2. That factor is now a negative control.
+
+**Kinetic bridge plan** (next). Write `ψ = Σ c_ρ F_ρ P_ρ`, with `F` the Gaussian profile and `P` the row polynomial. Then:
+1. Product rule: `∂_d ψ = Σ c (∂_d F · P + F ∂_d P)`. `gaussianProfile_hasFDerivAt` (local `BFSSFixed52GaussianDerivative`) gives `∂F = ∫ e_n (−A_n X)`.
+2. Expand `½ Σ_d ‖∂_d ψ‖²` into section pairs. There are three groups: `½ Σ_d ∂F_l ∂F_r ⟨P,P'⟩`, which gives the mass `½ BA` via `Σ_{i,a} (X A_n)(X A_m) = tr(A_n A_m G)`; `½ F F' Σ_d ⟨∂P, ∂P'⟩`, which gives `½ τ`; and the two cross terms, which give `−½ tr(A ν(l,r))` and `−½ tr(B ν(r,l))` with `ν_{ab} = Σ_i X_{ib} ⟨P_l, ∂_{ia} P_r⟩`.
+3. Integrate. Generalize `term_integral` and `profile_product` to the kinds `trace/uu/vv/uvt` with Gram power `p` (`conM`, `gaussMat`).
+4. State O5 τ (scalar) and O5 ν (matrix, Gram power 0–2) as hypotheses on the native cores, and check their native normalization before relying on them. Each check needs core derivatives (27 directions), so it is heavy in Python. Consider a C helper or the covariance shortcut of the literal replay.
+

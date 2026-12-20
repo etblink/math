@@ -42,20 +42,26 @@ On normalization: `ops.theta` toggles a Majorana `t = √2 θ` with `t² = 1`, s
 | Fixture `(d₀,d₁,d₂)` | (s, u, v) | Pairs equal | Ratio native/frozen | Controls (row-1 sign flip; factor 2) | Seconds |
 |---|---|---|---|---|---|
 | (0,0,1) | (1, 0, 0) | 256/256 | 1 | 240; 128 | 420 |
-| (2,3,4) | (29, 244, 576) | PENDING_234 | | | |
-| (1,3,5) | (35, 259, 225) | PENDING_135 | | | |
+| **(2,3,4)** (not a canonical fixture) | (29, 244, 576) | 256/256 | 1 | 240; 128 | 1,982 |
+| **(1,3,5)** (not a canonical fixture) | (35, 259, 225) | 256/256 | 1 | 240; 128 | 1,987 |
 
-The Yukawa Gram matrix is symmetric, as expected for a Hermitian `Z`, and opposite-parity entries vanish.
+At every fixture all 256 pairs are equal, with the same `N = 1` as for mass. The 128 frozen-nonzero pairs match, and the other 128 vanish on both sides. Outputs and logs: `out_y_*.json` and `log_y_*.txt` beside the script. The Yukawa Gram matrix is symmetric, as expected for a Hermitian `Z`, and opposite-parity entries vanish.
 
 ## Meaning and limits
 
 * Under O5 mass and O5 y with the same `N`, the potential part of the native H identity is `N · potLoc`. The O5 y check gives the same `N = 1` as the mass check at the points tested.
 * The checks cover diagonal configurations only. Extending them to all `X` needs gauge covariance and polynomial identification. That extension is **A**, as for mass.
 * Still open for H: the kinetic part `½ Σ ‖∂ψ‖²`, which needs the mass `½ BA` (Gram power +1), `τ` and `ν` contributions. It requires the profile derivative (`gaussianProfile_hasFDerivAt` exists locally), the product rule on the trial, and the orientation kinds `trace/uu/vv/uvt` in `Jint`.
-* Also open: the kernel identity `HLoc = potLoc + kinLoc`, the `ordinaryChargeField`/`literal*` unfoldings (CI) and Schwartz regularity of the trial.
+* Also open: the `ordinaryChargeField`/`literal*` unfoldings (CI) and Schwartz regularity of the trial.
 
 ## Replay
 
 `research/maintenance/tools/local_lean_strict.sh research/computational/python-first-20261124/bfss-physical-implication/local-exact OUT BFSSFixed52PotentialBridge` (48 s, olean SHA-256 `e672de6c…`), then `… BFSSFixed52NativePotentialBridge` (29 s, olean SHA-256 `b5f05da4…`). Lean exit 0 and `leanchecker` exit 0 for both. Receipts: [module](fixed52_potential_bridge_module_receipt_2026_12_19.json), [native](fixed52_native_potential_bridge_receipt_2026_12_19.json). Logs: [fixed52_potential_bridge_logs_2026_12_19](fixed52_potential_bridge_logs_2026_12_19/).
 
 Run the y check with `python3 -I $PWD/o5_y_native_check.py ARCHIVE_ROOT BFSSFixed52LiteralFirstJet.lean d0 d1 d2 OUT` (Python 3.13.18). The script path must be absolute so that `ops.py` is found.
+
+## Addendum: H split (L)
+
+[`BFSSFixed52HSplit`](local-exact/BFSSFixed52HSplit.lean) (blob `84a9054e18d3fcbdd94439df0b6701aa1628768f`) proves `HLoc_split : HLoc = potLoc + kinLoc`. `kinLoc` assembles the mass `½ BA` contributions (Gram power +1), the `½ τ` contributions and the two `−½ ν` contributions (kinds `A` and `B`, the latter from the swapped pair). The key step `cH_eq` is decided by the kernel from `pairContribs`; it needs `maxRecDepth 100000`. Strict replay: 202 s, Lean and `leanchecker` exit 0, olean SHA-256 `03c6b0cc…`. Receipt: [fixed52_h_split_receipt_2026_12_19.json](fixed52_h_split_receipt_2026_12_19.json).
+
+So, under O5 mass and O5 y, the H target reduces to one remaining equation: the kinetic part `∫ ½ Σ ‖∂ψ‖² = N · kinLoc`.

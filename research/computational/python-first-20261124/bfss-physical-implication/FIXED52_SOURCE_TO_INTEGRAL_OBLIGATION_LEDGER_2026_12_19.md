@@ -69,3 +69,6 @@ O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.jso
 **O3 native u (L).** [`un_paired`](FIXED52_O3_NATIVE_POTENTIAL_U_LOCAL_REPLAY_2026_12_19.md): for `pairedAlgebraData`, the `u` defined by `Σ B†B = 16u` equals `invariantU ∘ trialCoordinates`. Open on the H side: `Zn = coreZ (originalTrialK)`.
 
 **O3 native Zn (L).** [`Zn_paired`](FIXED52_O3_NATIVE_YUKAWA_ZN_LOCAL_REPLAY_2026_12_19.md): for `pairedAlgebraData`, the `Z` defined by the native divergence term equals `coreZ (originalTrialK) ∘ trialCoordinates` (operator equality). With `un_paired`, O3's coordinate correspondence is closed for both the potential and the Yukawa term. Still open: the `ordinaryChargeField`/`literal*` unfoldings (CI) and trial regularity.
+
+**H potential part (L) and O5 y (C).** [Potential bridge](FIXED52_POTENTIAL_BRIDGE_LOCAL_REPLAY_2026_12_19.md): `native_potential_bridge` proves that O5 mass and O5 y, with one common `N`, give `∫ (un ‖ψ‖² + Re⟨ψ, (1/√2) Zn ψ⟩) = N · potLoc` for the native paired trial. The `u` term needs no new hypothesis (`uPair_eq`, kernel). The O5 y native check finds 256/256 pairs equal with `N = 1` at (0,0,1), (2,3,4) and (1,3,5). `HLoc_split` (**L**) proves `HLoc = potLoc + kinLoc`. Open for H: the kinetic bridge `∫ ½ Σ‖∂ψ‖² = N · kinLoc` (O2/O3 profile and core derivatives, with O5 τ and ν).
+
