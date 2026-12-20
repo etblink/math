@@ -257,3 +257,13 @@ Next, in order:
 3. Schwartz regularity of the native trial, so that `native_charge_ibp` applies. This gives `(1/16) Σ_α ∫‖Q_α ψ‖² = N · HLoc`.
 4. The aux list for the weighted identity, then one integrated CI gate (owner dispatch).
 
+## 22. Addendum (2026-12-20): native H bridge, τ/ν native check
+
+* `BFSSFixed52NativeHBridge` proves `native_H_bridge`: the right side of `native_charge_ibp` equals `N · HLoc` for `originalGaussianTrial pairedAlgebraData v`. Use `open private … in <decl>` to unfold private `PolynomialCores` definitions.
+* `o5_tau_native_check.py` computes exact dual jets. At (0,0,1) τ and sym ν are 256/256 with `N = 1`, and the class symmetries hold. Performance notes: keep every vector integral (Fractions slow the run by about 50×), and cache the x-only `H0 = Σ T K K K v`. A direction takes about 5–7 min at this fixture. Fixtures with u, v ≠ 0 should move to C.
+
+Next, in order:
+1. Schwartz regularity of `originalGaussianTrial`: smooth, with polynomial times Gaussian-average decay. This closes H as `literalH/16 = N · HLoc`.
+2. The aux list from the audit's weighted IBP with W = s. It adds the corrections `−1/16 Re⟨ψ, B2_e ∂_e ψ⟩` and `−√2/16 Re⟨ψ, CV ψ⟩`, with frozen β, t and v as given in FINAL_ANALYTICAL_AUDIT §3. It needs native `B2_e = Σ_{d≠e} X_d A_de` and `CV = i Σ X_d C_d`. Reuse `charge_ibp_weighted`, `kind_Jint` and `rows_integral`.
+3. One integrated CI gate (owner dispatch).
+

@@ -53,6 +53,7 @@ def h3(T):
         inner_v = lin(*[(1, K(lin(*[(t, W[ck]) for t, ck in lst]), b, j)) for (b, j), lst in gg.items()])
         outer.append((1, K(inner_v, a, i)))
     return lin(*outer)
+_H0 = {}
 def jets(i0, a0):
     """Cores and their derivatives along e_(i0,a0), as integer/rational sparse vectors."""
     def Zd(w): return (Zx(w[0]), lin((1, Zx(w[1])), (1, K(w[0], a0, i0))))
@@ -70,9 +71,11 @@ def jets(i0, a0):
     for p in range(0, max(p for f, p in need if f == 'S') + 1):
         if p: w = Zd(w)
         if ('S', p) in need: cores['S', p] = w
+        log('  S', p, len(w[0]), len(w[1]))
     zv = Zd((v, {})); zzz = Zd(Zd(zv)); bz = Bd(zv)
     phi = (lin((160 * s0, zv[0]), (-1, zzz[0]), (-1, bz[0])),
            lin((160 * s0, zv[1]), (160 * s1, zv[0]), (-1, zzz[1]), (-1, bz[1])))
+    log('  phi0', len(phi[0]), len(phi[1]))
     w = phi
     for p in range(0, max(p for f, p in need if f == 'Phi') + 1):
         if p: w = Zd(w)
@@ -83,8 +86,12 @@ def jets(i0, a0):
     keys = set().union(*Ts)
     Tp = {k: (F(-11) * Ts[0].get(k, 0) + 18 * Ts[1].get(k, 0) - 9 * Ts[2].get(k, 0) + 2 * Ts[3].get(k, 0)) / 6
           for k in keys}
-    Tp = {k: q for k, q in Tp.items() if q}
-    w = (h3({k: int(q) for k, q in Ts[0].items()}), h3(Tp))
+    assert all(q.denominator == 1 for q in Tp.values())
+    Tp = {k: int(q) for k, q in Tp.items() if q}   # the derivative of an integer cubic is integral
+    log('  T', len(Ts[0]), len(Tp))
+    if 'H0' not in _H0: _H0['H0'] = h3({k: int(q) for k, q in Ts[0].items()})   # x-only, shared by directions
+    w = (_H0['H0'], h3(Tp))
+    log('  H0', len(w[0]), len(w[1]))
     for p in range(0, max(p for f, p in need if f == 'H3') + 1):
         if p: w = Zd(w)
         if ('H3', p) in need: cores['H3', p] = w
