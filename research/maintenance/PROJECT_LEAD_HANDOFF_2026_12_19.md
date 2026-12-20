@@ -164,3 +164,9 @@ Next steps, in order:
 
 1. **Check O5 mass against the native cores (Python, exact).** The engine's parity divisor `(1+(d mod 2))` and the native `1/√2` factors suggest one common `N`. This is unverified. Rank the cost before running anything in the 2²⁴-dimensional Fock space: the engine uses sparse integer vectors with 19,136 seed entries.
 2. Then the H and aux bridges: O3 (charge action on the trial), O4 (weighted IBP), and O5 for the six other families.
+
+## 14. Addendum: O5 mass checked natively (N = 1)
+
+[Exact check](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_MASS_NATIVE_CHECK_2026_12_19.md): independent Python transcribes the native cores (K, Y, Φ, H3 with the literal ordered tensor, scaled seed). At fixtures (0,0,1), (2,3,4) and (1,3,5) it reproduces all 256 frozen mass pair polynomials exactly, with common factor 1. The controls fail as they should. Runtime is about 18 min per generic fixture on one core; the two runs can go in parallel.
+
+Next: the same harness extends to the other families once O3 gives the charge action on cores. Before that, decide how to state the off-diagonal extension of O5 (covariance plus polynomial identification) so that it is one explicit hypothesis per family, not 256.
