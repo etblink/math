@@ -1,0 +1,111 @@
+name: BFSS FIXED52-BV local margin strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfss-fixed52-bv-local-margin-${{ github.sha }}
+  cancel-in-progress: false
+
+# Contract: research/computational/python-first-20261124/bfss-physical-implication/
+#   FIXED52_BV_LOCAL_MARGIN_CONTRACT_2026_12_19.md
+# Qualifies trial_local_margin and its 83-module closure (Mathlib plus local-exact modules only;
+# no native library, no donor artifacts). Modules are built sequentially: several kernel
+# decisions peak near 8 GB.
+jobs:
+  bv:
+    name: fixed52bv-local-margin
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      Q: research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_local_margin.py
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: BV candidate contract and source preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          BV="$RUNNER_TEMP/bfss-fixed52-bv"
+          mkdir -p "$BV"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$BV/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-bv-local-margin-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$BV/workflow-identity.txt"
+            test "$(cat lean/lean-toolchain)" = "leanprover/lean4:v4.34.1"
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree HEAD -- "$Q" .github/workflows/bfss-fixed52-bv-local-margin-strict.yml > "$BV/bv-tested-blobs.txt"
+            test "$(wc -l < "$BV/bv-tested-blobs.txt")" -eq 2
+            python3 -m py_compile "$Q"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$BV/environment-sha256.txt"
+            python3 -I "$Q" preflight "$BV"
+            df -h | tee "$BV/disk-start.log"
+            free -g | tee "$BV/memory-start.log"
+          } 2>&1 | tee "$BV/preflight.log"
+          grep -qx BFSS_FIXED52_BV_PREFLIGHT_PASS "$BV/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          BV="$RUNNER_TEMP/bfss-fixed52-bv"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$BV/cache.log"
+          lake env lean --version | tee "$BV/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$BV/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$BV/mathlib-pins.log"
+
+      - name: Strict build and leanchecker replay of the local-margin closure
+        shell: bash
+        timeout-minutes: 300
+        run: |
+          set -euo pipefail
+          BV="$RUNNER_TEMP/bfss-fixed52-bv"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" build "$BV" 2>&1 | tee "$BV/build.log"
+          test "$(tail -n1 "$BV/build.log")" = BFSS_FIXED52_BV_BUILD_PASS
+          test "$(grep -c '^MODULE .* PASS ' "$BV/build.log")" -eq 83
+          echo BFSS_FIXED52_BV_LOCAL_MARGIN_STRICT_PASS | tee "$BV/result.txt"
+
+      - name: Preserve BV evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-bv-receipt-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bfss-fixed52-bv/*.log
+            ${{ runner.temp }}/bfss-fixed52-bv/*.txt
+            ${{ runner.temp }}/bfss-fixed52-bv/*.json
+            ${{ runner.temp }}/bfss-fixed52-bv/logs/
+          if-no-files-found: warn
+          retention-days: 90
