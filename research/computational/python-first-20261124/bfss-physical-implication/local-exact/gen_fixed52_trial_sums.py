@@ -68,7 +68,7 @@ end FCP.BFSSFixed52TrialSums
     blocks = []
     for t, rs in by.items():
         qs = ", ".join(q(r["q"]) for r in rs)
-        cases = "\n".join(f"    · exact {t}_{r['j']:02d}" for r in rs)
+        cases = "\n".join(f"  · exact {t}_{r['j']:02d}" for r in rs)
         tot = {"mass": "Mq", "H": "Hq", "aux": "Aq"}[t]
         blocks.append(f"""def qs_{t} : List ℚ := [{qs}]
 

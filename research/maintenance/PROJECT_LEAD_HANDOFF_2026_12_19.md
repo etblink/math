@@ -119,3 +119,22 @@ The owner relayed an independent review that supported the direction, and set si
 - `field_simp` can hit a recursion limit on big real expressions. Restate the term with `gR`/`dltR`-style definitions, `generalize` them to atoms, then use `ring`.
 - With `<;>`, a closing tactic that never runs on any goal is flagged as "does nothing" under the strict linters.
 
+## 10. Addendum, evening: local margin proved in Lean
+
+[`trial_local_margin`](../computational/python-first-20261124/bfss-physical-implication/FIXED52_TRIAL_LOCAL_MARGIN_LOCAL_REPLAY_2026_12_19.md) is proved: 66(auxLoc + HLoc/16) < 25·massLoc. These quantities are sums of double Gaussian–orientation integrals assembled from the frozen rows by the audit's rule. The totals equal the audit's exact Mq, Hq and Aq. The evidence is local replay with kernel decisions (**L**), not CI.
+
+Commits, in order: Gram invariants `5def76d`; request integrals `7c66bde`; certificate `ffb4a5b`; assembly layer `aec6430`; request chunks `cdc9c3f`/`70d097e`; hinted sums `dde8aa4`; slices and margin in the commit that adds this addendum.
+
+**Next, in order:**
+
+1. A CI milestone gate for the local margin. Note that the closure is large: 33 request chunks and 23 slices, with roughly 8 GB peaks per module. Plan the runner memory, or rebuild the modules sequentially in the job.
+2. O1, the native coordinates and measure versus the local `Boson`/`law`, including the 1/2 in the profile exponent.
+3. O2–O4, stating the integrand decomposition as theorems.
+4. O5, as explicit hypotheses on native cores.
+
+**Build tips.**
+
+- Keep kernel-decided modules small: chunks of 25–100 requests, slices of at most 1,000 contributions with index hints.
+- Run modules sequentially, never in parallel, on 15 GB.
+- Commit after each verified batch; the environment restarts.
+
