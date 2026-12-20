@@ -31,3 +31,7 @@ Still open on the H/aux side:
 ## Replay
 
 `research/maintenance/tools/local_lean_strict.sh research/computational/python-first-20261124/bfss-physical-implication/local-exact OUT … BFSSFixed52NativeClifford BFSSFixed52NativePotential`: Lean exit 0, `leanchecker` exit 0, 36 s, olean SHA-256 `1292aea8a81b0edfe0bebb3ab4d2c87cf6311544f76d8650902dd819e2099d0f`. Receipt: [fixed52_native_potential_receipt_2026_12_19.json](fixed52_native_potential_receipt_2026_12_19.json). Logs: [fixed52_native_potential_logs_2026_12_19](fixed52_native_potential_logs_2026_12_19/).
+
+## Addendum: exact check of `Zn = coreZ (originalTrialK)` (C)
+
+[`local-exact/o5_mass_native_check/zn_check.py`](local-exact/o5_mass_native_check/zn_check.py) (blob `6866a480…`) computes `4·Σ_{(k,D)} Σ_α Tn_{α,(k,D)} ∂_{(k,D)} B_α v` exactly, with sparse native-convention Fock operators, on the seed `v` at a random integer configuration. It compares the result with `4·16 i Σ_{j,C} x_{jC} K_{C,j} v`, where `K` is the native `originalTrialK` (`t = √2 θ`). The derivative of the potential is taken analytically and the gamma table is the native signed permutation. The two vectors are **exactly equal**: 390,720 nonzero components each ([output](local-exact/o5_mass_native_check/zn_check_output.txt)). This supports `Zn = coreZ (originalTrialK)` for the paired data. The Lean proof is still to do.
