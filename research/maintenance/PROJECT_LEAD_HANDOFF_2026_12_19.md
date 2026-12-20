@@ -240,3 +240,20 @@ The O3 coordinate correspondence is now **L** for both `u` and `Z`. Next, in ord
 3. Integrate. Generalize `term_integral` and `profile_product` to the kinds `trace/uu/vv/uvt` with Gram power `p` (`conM`, `gaussMat`).
 4. State O5 τ (scalar) and O5 ν (matrix, Gram power 0–2) as hypotheses on the native cores, and check their native normalization before relying on them. Each check needs core derivatives (27 directions), so it is heavy in Python. Consider a C helper or the covariance shortcut of the literal replay.
 
+## 21. Addendum (2026-12-20): kinetic bridge and full H bridge
+
+Seven new local modules ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_KINETIC_AND_H_BRIDGE_LOCAL_REPLAY_2026_12_20.md)), all strict-replayed: ProfileGradient, KindIntegral, GradientKernels, KindFamily, KineticExpand, KineticBridge and HBridge. `H_bridge` holds for any differentiable trial under O5 mass, y, τ and ν. Reusable tools:
+
+* `kind_Jint` handles any request key, of any kind or Gram power, as an iterated integral.
+* `rows_integral` integrates any `rowsContribs` H list.
+* `grad_grad`, `grad_val` and `val_grad` give profile-gradient products in the audit's kinds.
+* `conM_symm`: only symmetric parts matter.
+
+The O5 ν orientation is fixed by an exact Euler-trace test on the frozen records (`nu_trace_check.py`): the derivative falls on the **right** section, and all 256 pairs pass.
+
+Next, in order:
+1. A native τ check (C). Interpolate `t ↦ core(x + t e_d)` exactly at a diagonal fixture: 9 in-plane directions plus 1 transverse direction per color, the latter ×6 by SO(6). Write it in C, because Python is too slow.
+2. Native differentiability of `originalTrialCore` rows (polynomial). Then instantiate `H_bridge` for `pairedAlgebraData` with `Yn`.
+3. Schwartz regularity of the native trial, so that `native_charge_ibp` applies. This gives `(1/16) Σ_α ∫‖Q_α ψ‖² = N · HLoc`.
+4. The aux list for the weighted identity, then one integrated CI gate (owner dispatch).
+
