@@ -299,3 +299,11 @@ Next, in order:
 2. **v/t at (1,3,5) and (2,3,4).** `o5_vt_native_check.py` (modified, uncommitted copy in the tree: streaming plus the `part I M` / `combine` modes) needs about 2.5 GB and 3 or more hours. Never run it alongside native Lean, because the cgroup OOM-kills at about 12.8 GB. Use `/home/claude/lx/chkw.sh` (budget watchdog).
 3. β at a nondegenerate fixture.
 4. One integrated CI gate.
+
+## 25. Addendum (2026-12-20): native_charge_A and the conditional literal margin
+
+Done (**L**): `native_charge_A` and `literal_margin` ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_NATIVE_CHARGE_A_AND_CONDITIONAL_MARGIN_LOCAL_REPLAY_2026_12_20.md)). The memory blocker was elaboration, not mathematics. Generic and handwritten instance paths met on the concrete 2²⁴-dimensional carrier. The fix was to do the generic-to-native glue at symbolic `N`. The memo lists the failed patterns.
+
+Next, in order:
+1. v/t at (1,3,5) and (2,3,4), run one after another with no native Lean running. Use `part I M` shards, keep a receipt per shard, and run `combine`, which asserts complete and nonduplicated coverage.
+2. Draft a reviewed candidate contract for the integrated gate. It needs BV, the local bridge modules, `literal* = lit*` at `originalFixed52Seed` and `literalMass_pos`. Give the owner a dispatch SHA only after a local replay of that assembly.

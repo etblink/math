@@ -94,3 +94,9 @@ The β and v rows have Gram power 0 (`corr_rows_p0`, kernel). Open: identifying 
 - Native β check at (0,0,1): 256/256 pairs, 128 of them nonzero, with ratio exactly 2. This is the Lean O5 β with N = 1.
 
 Open: the native assembly `native_charge_A`, where local elaboration hits slow definitional checks on the 2²⁴-dimensional fermion space; v and t at nondegenerate fixtures; β at further fixtures.
+
+**native charge A and the conditional literal margin (L).** [Memo](FIXED52_NATIVE_CHARGE_A_AND_CONDITIONAL_MARGIN_LOCAL_REPLAY_2026_12_20.md).
+- `native_charge_A`: `(1/16)Σ_α∫‖x‖²‖Q_αψ‖² = N·auxLoc` under the seven O5 identities.
+- `literal_margin`: BT's literal bodies, with one common `N` and `0 < litMass`, give `66(litA + litH/16) < 25·litMass`. `N = 1` is not needed.
+
+Open for the integrated gate: the definitional identification `literal* = lit*` at the seed, and `literalMass_pos`. Open mathematically: the O5 identities themselves (**H**). Native fixture checks are evidence only.
