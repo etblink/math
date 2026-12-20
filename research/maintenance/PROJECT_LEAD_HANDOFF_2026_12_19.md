@@ -149,3 +149,7 @@ Commits, in order: Gram invariants `5def76d`; request integrals `7c66bde`; certi
   4. Conclude `literalMass = N·massLoc` under the O5 mass hypothesis.
 
   H and A additionally need O3 (the charge-action formula) and O4 (the weighted integration by parts). Do mass first, because it exercises the whole O1/O2/O5/O6 interface.
+
+## 12. Addendum: BV GREEN
+
+Run 50566577644 is **GREEN** at `9b9ba8d`: 83/83 modules, 97-minute build. See the [record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BV_LOCAL_MARGIN_GREEN_2026_12_20.md). The artifact expires 2027-03-20 and cannot be downloaded here; the job log is preserved in the repository. Next is the mass bridge (O2 + O5 mass hypotheses + Fubini), following §11.
