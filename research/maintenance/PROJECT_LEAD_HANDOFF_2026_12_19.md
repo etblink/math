@@ -153,3 +153,14 @@ Commits, in order: Gram invariants `5def76d`; request integrals `7c66bde`; certi
 ## 12. Addendum: BV GREEN
 
 Run 50566577644 is **GREEN** at `9b9ba8d`: 83/83 modules, 97-minute build. See the [record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BV_LOCAL_MARGIN_GREEN_2026_12_20.md). The artifact expires 2027-03-20 and cannot be downloaded here; the job log is preserved in the repository. Next is the mass bridge (O2 + O5 mass hypotheses + Fubini), following §11.
+
+## 13. Addendum: mass bridge (O2 mass part, O5 mass as hypothesis)
+
+`BFSSFixed52MassBridge` passes local strict replay ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_MASS_BRIDGE_LOCAL_REPLAY_2026_12_19.md)). For arbitrary cores, if the native row-pair Gram sums equal one common `N` times the frozen mass polynomials on all 256 ordered section pairs, then `∫‖trial‖² = N·massLoc`. `gaussian_mass_bridge` states this for `originalGaussianTrial M v`. `literalMass` is its instance by definition. The unfolding is left for the next CI integration, because `BFSSFixed52WeightedIntegral` needs the BT closure, which is not built locally. `native_s` and `native_u` identify the audit's `s`, `u` with the native invariants.
+
+Lessons: `DecidableEq (List (ℚ × RKey))` needs `set_option synthInstance.maxSize 2000`. Wrap `List.map_congr_left` in `congrArg List.sum`. Private native names such as `gram` are reached by `rfl` restatement.
+
+Next steps, in order:
+
+1. **Check O5 mass against the native cores (Python, exact).** The engine's parity divisor `(1+(d mod 2))` and the native `1/√2` factors suggest one common `N`. This is unverified. Rank the cost before running anything in the 2²⁴-dimensional Fock space: the engine uses sparse integer vectors with 19,136 seed entries.
+2. Then the H and aux bridges: O3 (charge action on the trial), O4 (weighted IBP), and O5 for the six other families.
