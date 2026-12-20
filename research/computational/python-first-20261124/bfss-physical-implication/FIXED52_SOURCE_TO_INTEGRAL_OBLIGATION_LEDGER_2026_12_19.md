@@ -100,3 +100,10 @@ Open: the native assembly `native_charge_A`, where local elaboration hits slow d
 - `literal_margin`: BT's literal bodies, with one common `N` and `0 < litMass`, give `66(litA + litH/16) < 25·litMass`. `N = 1` is not needed.
 
 Open for the integrated gate: the definitional identification `literal* = lit*` at the seed, and `literalMass_pos`. Open mathematically: the O5 identities themselves (**H**). Native fixture checks are evidence only.
+
+**O5 v and t at (1,3,5) (C).** The native check (`o5_vt_native_check.py`) ran as four sequential shards. Each shard has a receipt and a pickle digest, and the combine step asserts complete, nonduplicated coverage of all 12 B keys. Results over 256 pairs:
+- v agrees on all 256 pairs, 128 of them nonzero, with ratio exactly 1. This matches the Lean O5 v (`rowPairY CVn = √2·N·rowsScal`) with N = 1.
+- t agrees on all 256 pairs, both the symmetric part (the Lean O5 t) and the full matrix. 108 pairs have a nonzero diagonal.
+- There are 0 parity violations.
+
+This is fixture evidence for the universal O5 identities, not a proof. Output: `out_vt_135.json`; receipts: `vt_shards_135/`.
