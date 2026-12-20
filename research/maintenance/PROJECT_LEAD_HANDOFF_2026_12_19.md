@@ -206,3 +206,15 @@ Next, in order:
 2. **Regularity of the trial.**
 3. **H and aux expansions.**
 4. **One CI gate** for the integrated chain: BV + mass bridge + O3/O4 + `ordinaryChargeField` and `literalMass` unfoldings in the BT closure.
+
+## 18. Addendum: native `u` equals the trial invariant
+
+`BFSSFixed52NativePotential` ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O3_NATIVE_POTENTIAL_U_LOCAL_REPLAY_2026_12_19.md)) proves `un = invariantU ∘ trialCoordinates` for `pairedAlgebraData`. On the way it proves the 4-gamma trace and the `γ_{ij}` contraction for any `AlgebraData N`.
+
+Lean lessons:
+- `ColorIndex 2` has no `OfNat` instances. Write `(0 : Fin 3)` and rely on defeq.
+- For reordering finite sums, small helpers (`push_in4`, `swap22`) beat ad hoc `Finset.sum_comm` chains.
+- A `show T from Prod.ext …` fixes the unification target.
+- Do not register antisymmetry lemmas as simp lemmas, because they loop.
+
+Next: `Zn = coreZ (originalTrialK)`. The hand derivation is in the memo. It needs `fderiv` of `potentialOperator` (quadratic). Prove `fderiv` coordinatewise, on vectors.
