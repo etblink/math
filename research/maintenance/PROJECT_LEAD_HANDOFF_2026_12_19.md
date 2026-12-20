@@ -267,3 +267,11 @@ Next, in order:
 2. The aux list from the audit's weighted IBP with W = s. It adds the corrections `−1/16 Re⟨ψ, B2_e ∂_e ψ⟩` and `−√2/16 Re⟨ψ, CV ψ⟩`, with frozen β, t and v as given in FINAL_ANALYTICAL_AUDIT §3. It needs native `B2_e = Σ_{d≠e} X_d A_de` and `CV = i Σ X_d C_d`. Reuse `charge_ibp_weighted`, `kind_Jint` and `rows_integral`.
 3. One integrated CI gate (owner dispatch).
 
+## 23. Addendum (2026-12-20): trial Schwartz regularity, native charge H
+
+GaussDecay, ProfileSchwartz and NativeTrialSchwartz are strict-replayed ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_TRIAL_SCHWARTZ_AND_NATIVE_CHARGE_H_LOCAL_REPLAY_2026_12_20.md)). `native_charge_H` gives `(1/16) Σ_α ∫‖Q_α ψ‖² = N · HLoc` for the literal native charge of the paired trial, under O5. The generic `averageSchwartz` (Mathlib only) may be useful elsewhere: smooth compact averages of Gaussian-type functions are Schwartz.
+
+Next, in order:
+1. The A part. Apply `native_charge_ibp_weighted` with W = s (temperate: `S_tg`). Then derive the native weighted integrand: the s-weighted common terms, which follow from the H pieces multiplied by s; and the corrections `−1/16 Re⟨ψ, B2_e ∂_e ψ⟩` and `−√2/16 Re⟨ψ, CV ψ⟩`, which give the frozen β, t and v (FINAL_ANALYTICAL_AUDIT §3). Check the O5 β, t and v hypotheses natively first, with the dual-jet harness.
+2. One integrated CI gate: BV plus all the local bridges, and the identification of BT's `literal*` with the integrals proved here (owner dispatch).
+

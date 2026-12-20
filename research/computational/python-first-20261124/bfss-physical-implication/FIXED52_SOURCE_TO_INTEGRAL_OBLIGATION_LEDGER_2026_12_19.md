@@ -76,3 +76,5 @@ O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.jso
 
 **Native H bridge (L); native τ/ν check (C).** [Native H bridge](FIXED52_NATIVE_H_BRIDGE_LOCAL_REPLAY_2026_12_20.md): `native_H_bridge` proves that the right side of `native_charge_ibp` for the paired trial equals `N · HLoc`, under O5 mass, y, τ and ν. The native cores and rows are proved differentiable. The dual-jet check at (0,0,1) gives 256/256 for τ and 256/256 for sym ν, with `N = 1`; that point tests the u⁰v⁰ part only. Open for H: Schwartz regularity of `originalGaussianTrial`. Open for A: the aux list (t, β, v, B2, CV).
 
+**Trial Schwartz regularity and native charge H (L).** [Memo](FIXED52_TRIAL_SCHWARTZ_AND_NATIVE_CHARGE_H_LOCAL_REPLAY_2026_12_20.md): `trialSchwartz` shows that the native trial is a Schwartz function, for any `AlgebraData 2` and seed. Then `native_charge_H` gives `(1/16) Σ_α ∫‖Q_α ψ‖² = N · HLoc` for the literal native charge of the paired trial, under O5 mass, y, τ and ν. Open: the A (aux) part, and the CI identification of BT's `literalMass` and `literalH` with these integrals.
+
