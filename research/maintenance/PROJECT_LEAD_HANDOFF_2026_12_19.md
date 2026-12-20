@@ -185,3 +185,12 @@ Next steps, in order:
 1. The weighted identity (`W = r² + δ²`) for `literalA`, generalising the same proof. The weight is not Schwartz but has temperate growth, so `bilinLeftCLM` still applies.
 2. Native binding: `ordinaryChargeField = Q` with explicit `T` and `B`, and the four relations from `AlgebraData` axioms. This needs the BT closure, so it is CI work.
 3. The H-family expansion, reusing the mass bridge pattern.
+
+## 16. Addendum: O4 weighted
+
+`BFSSFixed52ChargeIBPWeighted` ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O4_CHARGE_IBP_WEIGHTED_LOCAL_REPLAY_2026_12_19.md)) passes local strict replay. It proves the audit's weighted identity for any temperate real weight. The audit's corrections follow after the diagonal `A_dd = 16` cancels. O4 is now analytically complete in Lean for abstract data.
+
+What remains of the source-to-integral chain, in order of risk:
+1. **O3 native binding, CI-scale.** Show that `ordinaryChargeField = Q` with `T_{α,(i,A)} = Σ_b γ^i_{αb} t^A_b` and the native potential, and derive the four relations from `AlgebraData`. The first relation is a short Clifford/CAR computation. The relations for `B` (`ΣB†B = 16u`, skewness and divergence) are the substantive part. They are audit **C**, abstract Clifford audit `872b58b7`.
+2. **Schwartz regularity of the native trial.** The trial is polynomials times averaged Gaussians. Mathlib's Schwartz API needs an explicit construction, for example via the decay bound `A_n ≥ 29/20`.
+3. **The H and aux family expansions,** in the mass-bridge pattern, with O5 hypotheses for `y, τ, ν, β, v, t`. They can be checked natively with the O5 harness.
