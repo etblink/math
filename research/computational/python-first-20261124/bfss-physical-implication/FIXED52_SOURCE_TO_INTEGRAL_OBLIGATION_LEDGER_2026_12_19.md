@@ -107,3 +107,9 @@ Open for the integrated gate: the definitional identification `literal* = lit*` 
 - There are 0 parity violations.
 
 This is fixture evidence for the universal O5 identities, not a proof. Output: `out_vt_135.json`; receipts: `vt_shards_135/`.
+
+**BT boundary reached (L, against the restored BU closure).** `BFSSFixed52LiteralBoundary` proves three things:
+- BT's `literalMass`, `literalH` and `literalA` equal the literal bodies at `originalFixed52Seed`, by unfolding `ordinaryChargeField`.
+- `fixed52_conditional_quarter_energy`: the seven O5 identities at the seed, with one common `N`, give BT's `‖normalizedWeightedOutput (1/4)‖²/16 < 25/66`.
+
+Sole remaining premises: the O5 identities (**H**). Remaining step: CI qualification of this local assembly. See the [BW scope](FIXED52_BW_INTEGRATED_GATE_SCOPE_2026_12_20.md).

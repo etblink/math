@@ -1,6 +1,6 @@
 # FIXED52-BW integrated gate: scope draft (2026-12-20)
 
-**Status: scope draft. This is not a candidate contract, and nothing is staged or dispatched.** A candidate contract with pins follows only after the full consumer assembly replays locally (owner instruction, 2026-12-20).
+**Status: scope draft. This is not a candidate contract, and nothing is staged or dispatched. The local prerequisite is now satisfied (see below).** A candidate contract with pins follows only after the full consumer assembly replays locally (owner instruction, 2026-12-20).
 
 ## What a GREEN BW would qualify (target)
 
@@ -25,6 +25,13 @@ which is BT's quarter-energy statement. The pieces would be:
 - **Native side.** The 114-module local-exact closure of `BFSSFixed52NativeLiteralMargin` and the consumer `BFSSFixed52LiteralBoundary`. This includes BV's 83 modules. Every module is built sequentially in strict mode and replayed with `leanchecker`.
 - **Memory.** Native modules peak at about 9.2 GB (`BFSSFixed52NativeABridge`, `BFSSFixed52NativeAAssembly`), which fits the 16 GB runner if modules run one at a time.
 
-## Local prerequisite (pending)
+## Local prerequisite (satisfied 2026-12-20, L)
 
-Compile and replay `BFSSFixed52LiteralBoundary` against the restored closure: the extracted artifact on the search path, after the local `out2` and the local OAI build. This runs only after the v/t computations finish, because native Lean is never run alongside them.
+`BFSSFixed52LiteralBoundary` (blob `86be7fbe`) passes strict elaboration and `leanchecker` replay against the restored closure. All four roots use only `propext`, `Classical.choice` and `Quot.sound`. The receipt is `fixed52_bw_literalboundary_receipt_2026_12_20.json`, with logs in `fixed52_bw_boundary_logs_2026_12_20/`.
+
+Facts the candidate contract must carry:
+
+1. **Search path.** Lean resolves the package `OAI` from the first search-path root that contains it. A merged root is therefore needed: the local OAI build, the artifact's OAI tree, and the artifact's diagnostics tree. No module names overlap.
+2. **Missing OAI modules.** Some OAI modules imported by the artifact's `.olean`s are in neither the artifact nor a fresh tree. These were found by scanning the import tables of all 6,182 artifact `.olean`s with `Lean.readModuleData` (`artifact_import_scan.lean`) and compiled from `lean/OAI` sources. CI must compile them too, or restore them from its Mathlib/OAI cache.
+3. **Replay scope.** The replay checks the consumer's own declarations; the imported BT/BU `.olean`s are taken as qualified by their CI runs.
+4. **Cost.** The consumer elaborates in about 18 s with a peak of about 7.5 GB.

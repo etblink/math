@@ -307,3 +307,17 @@ Done (**L**): `native_charge_A` and `literal_margin` ([memo](../computational/py
 Next, in order:
 1. v/t at (1,3,5) and (2,3,4), run one after another with no native Lean running. Use `part I M` shards, keep a receipt per shard, and run `combine`, which asserts complete and nonduplicated coverage.
 2. Draft a reviewed candidate contract for the integrated gate. It needs BV, the local bridge modules, `literal* = lit*` at `originalFixed52Seed` and `literalMass_pos`. Give the owner a dispatch SHA only after a local replay of that assembly.
+
+## 26. Addendum (2026-12-20): BT boundary reached locally; O5 v/t at (1,3,5)
+
+- `BFSSFixed52LiteralBoundary` replays against the restored BU closure 17327040900 (digest-checked). Its `fixed52_conditional_quarter_energy` gives BT's quarter-energy statement under the seven O5 identities at the seed, with one common `N`. The [BW scope](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GATE_SCOPE_2026_12_20.md) records the environment recipe: merged OAI root, locally compiled OAI gap, and replay scope.
+- The O5 v/t check at (1,3,5) passes on 256/256 pairs (v: ratio 1, 128 nonzero; t: symmetric and full). It ran as four sequential shards with receipts.
+
+Local scratch (not in the repo):
+- `/home/claude/bu_art`: the artifact.
+- `/home/claude/btroot`: the merged symlink root.
+- `/home/claude/lx/chk_bt.sh`: a check with the BT environment.
+
+Next:
+1. v/t at (2,3,4).
+2. The BW candidate contract (pins, qualifier, workflow) built from the scope. The owner dispatches.
