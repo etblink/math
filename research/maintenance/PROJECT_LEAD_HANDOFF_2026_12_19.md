@@ -321,3 +321,17 @@ Local scratch (not in the repo):
 Next:
 1. v/t at (2,3,4).
 2. The BW candidate contract (pins, qualifier, workflow) built from the scope. The owner dispatches.
+
+## 27. Addendum (2026-12-20): v/t at (2,3,4); state at session end
+
+v and t pass at (2,3,4): 256/256 pairs, ratio 1 (**C**). Both nondegenerate fixtures now agree for v and t.
+
+Next, in order:
+1. **BW candidate contract.** Build it from the [scope](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GATE_SCOPE_2026_12_20.md). It needs:
+   - module pins for the 114-module native closure and the consumer;
+   - artifact restore with a digest check;
+   - a merged OAI root plus a lake build of the OAI gap;
+   - a strict sequential build with leanchecker.
+
+   Give the owner a SHA only after the qualifier passes locally.
+2. **β, τ, ν at a nondegenerate fixture.** The dual-jet harnesses need 15 directions (no class reduction) on cores about 10× larger than at (0,0,1). Estimate several hours each. Run them sequentially, with no Lean, in the shard/receipt style.
