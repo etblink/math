@@ -87,3 +87,10 @@ O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.jso
 - O5 v: `rowPairY CV = √2 N · rowsScal(v rows)`.
 
 The β and v rows have Gram power 0 (`corr_rows_p0`, kernel). Open: identifying `B_d` and `CV` with the native weighted correction terms of `native_charge_ibp_weighted` at `W = s`, and checking O5 t, β and v natively.
+
+**s-weight identity and native operators (L); O5 β (C).** [Memo](FIXED52_A_SPLIT_CORRECTIONS_AND_BETA_CHECK_2026_12_20.md).
+- `charge_ibp_s` merges the three weighted-IBP corrections at `W = ‖x‖²` into one integral `∫ corrS`.
+- `BFSSFixed52NativeAOps` defines the native `Btn` and `CVn`.
+- Native β check at (0,0,1): 256/256 pairs, 128 of them nonzero, with ratio exactly 2. This is the Lean O5 β with N = 1.
+
+Open: the native assembly `native_charge_A`, where local elaboration hits slow definitional checks on the 2²⁴-dimensional fermion space; v and t at nondegenerate fixtures; β at further fixtures.
