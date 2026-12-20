@@ -138,3 +138,14 @@ Commits, in order: Gram invariants `5def76d`; request integrals `7c66bde`; certi
 - Run modules sequentially, never in parallel, on 15 GB.
 - Commit after each verified batch; the environment restarts.
 
+## 11. Addendum, night: BV dispatched; O1 part 1; plan for O2/O5 (mass first)
+
+- **BV gate.** Candidate `9b9ba8d3457a515b106a89b5e446643228144f9e`, [contract](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BV_LOCAL_MARGIN_CONTRACT_2026_12_19.md). The owner dispatched run **50566577644**. Its identity and source preflight passed in CI, including byte-identical regeneration of the 36 generated modules. The build step was running at the time of writing. Record GREEN or RED in a dated memo; on GREEN, mark O6–O9 and O11 as **Q** *for the local objects* in the ledger.
+- **[O1 part 1](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O1_NATIVE_PROFILE_BINDING_LOCAL_REPLAY_2026_12_19.md)** (`040cde2`, **L**). The native `Boson 2`, `profileSphereMeasure` and `gaussianProfile` are the local `Boson`, `law` and `averaged`, and the product of two profiles is the local pair kernel. Note that native modules build quickly with `lake build OAI.…` in `lean/` (cache), and local-exact modules can then import them.
+- **Plan for the mass bridge:**
+  1. The generic expansion ‖Σ_r c_r F_r v_r‖² = Σ c_r c_r′ F_r F_r′ Re⟨v_r, v_r′⟩ for the native `trial`.
+  2. Read the exact normalization (the common factor 330, the seed norm √8072064, and the (√2)^(D mod 2) factors) from the reconstruction's `designs`/`scope` and the literal-source replay. State the O5 mass hypothesis per section pair: the sum over the pair's rows of c c′ Re⟨rowPoly, rowPoly′⟩ equals the frozen polynomial divided by N.
+  3. Use `profile_product` and Fubini (integrability is available from `kernel_integrable`).
+  4. Conclude `literalMass = N·massLoc` under the O5 mass hypothesis.
+
+  H and A additionally need O3 (the charge-action formula) and O4 (the weighted integration by parts). Do mass first, because it exercises the whole O1/O2/O5/O6 interface.
