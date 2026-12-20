@@ -113,3 +113,7 @@ This is fixture evidence for the universal O5 identities, not a proof. Output: `
 - `fixed52_conditional_quarter_energy`: the seven O5 identities at the seed, with one common `N`, give BT's `‖normalizedWeightedOutput (1/4)‖²/16 < 25/66`.
 
 Sole remaining premises: the O5 identities (**H**). Remaining step: CI qualification of this local assembly. See the [BW scope](FIXED52_BW_INTEGRATED_GATE_SCOPE_2026_12_20.md).
+
+**O5 v and t at (2,3,4) (C).** The run used four sequential shards with receipts, and coverage was complete and nonduplicated. v matches on 256/256 pairs (128 nonzero, ratio 1). t matches on 256/256 pairs, both symmetric and full. There are 0 parity violations.
+
+v and t now agree at both nondegenerate fixtures, (1,3,5) and (2,3,4), with N = 1. Together with mass and y at three fixtures, and τ, ν and β at (0,0,1), every O5 family has native fixture agreement. This is evidence, not proof, of the universal identities.
