@@ -23,6 +23,14 @@ The O5 hypotheses, each with the same `N` as the H hypotheses:
 
 These match the frozen conventions of FINAL_ANALYTICAL_AUDIT §3: β = ½Σ_e Re⟨P_l, B2_e ∂_e P_r⟩, t_ab = ½Σ_i x_ia Re⟨P_l, B2_(i,b) P_r⟩ and v = Re⟨P,CV P⟩/√2.
 
+## Native-form bridges (L)
+
+`BFSSFixed52NativeABridge` (receipt `fixed52_aux_nativeabridge_receipt_2026_12_20.json`) proves two bridges for `originalGaussianTrial pairedAlgebraData v`:
+- `native_commonS_bridge`: `∫ s·(native H integrand) = N·commonS`;
+- `native_corr_bridge`: `∫ (−(1/16)Σ⟨ψ,Btn ∂ψ⟩ − (1/(8√2))⟨ψ,CVn ψ⟩) = N·corrLoc`.
+
+`o5_vt_native_check.py` is now streaming and splittable (`part I M` / `combine`).
+
 ## Open on the A side (U)
 
 `native_charge_A` would prove `(1/16)Σ_α ∫‖x‖²‖Q_αψ‖² = N · auxLoc` for the literal native trial. It would combine `charge_ibp_s` (with `kinetic_eq`), `commonS_bridge`, `corr_bridge` and `auxLoc_split`. The draft is not committed. In local elaboration, two pointwise identifications between the generically instantiated native terms and the bridge statements either timed out (`whnf`, 4M heartbeats) or hit maximum recursion depth:

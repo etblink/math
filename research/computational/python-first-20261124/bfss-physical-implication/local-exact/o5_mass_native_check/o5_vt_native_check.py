@@ -1,5 +1,7 @@
 """O5 v and t check: native-convention exact core vectors vs the frozen v and t records.
 
+(Streaming version: per-B CV and B2 vectors are not retained; optional split over processes.)
+
 Core construction copied verbatim from o5_mass_native_check.py. Native operators in t = sqrt2 theta
 Majoranas (ops.theta): Tn_{alpha,(k,D)} = sum_b gamma^k_{alpha b} t^D_b (gamma^k from ops.perm/sign),
 B_alpha = sum (1/2) f_ABC gammaTwo^{ij}_{alpha b} x_iB x_jC theta^A_b = (1/2) sum eps_ABC gammaTwo x x t^A_b,
@@ -120,28 +122,39 @@ def B2(w, e):  # B2_e = sum_{d != e} x_d A_de, d = (k,k)
             acc(o, Tn(Tn(w, al, e[0], e[1]), al, k, k), d[k])
     return clean(o)
 keys = sorted(cores)
-CVk = {}; B2k = {}
-for B in keys:
-    CVk[B] = CV4(cores[B]); log('CV', B, len(CVk[B]))
-    for a in range(3):
-        if not d[a]: continue
-        for b in range(3):
-            B2k[B, a, b] = B2(cores[B], (a, b))
-    log('B2', B)
+# Streaming over B (no per-B vectors are kept), optionally split across processes:
+#   ... OUT part I M   -> handles keys[I::M], writes OUT.part_I (pickle of vg, tg)
+#   ... OUT combine P1 P2 ...  -> merges parts and evaluates
+import pickle
+mode = sys.argv[7] if len(sys.argv) > 7 else 'all'
 vg = {}; tg = {}
-for A in keys:
-    for B in keys:
+def do_B(B):
+    cvB = CV4(cores[B]); log('CV', B, len(cvB))
+    b2 = {(a, b): B2(cores[B], (a, b)) for a in range(3) if d[a] for b in range(3)}
+    log('B2', B)
+    for A in keys:
         e = esc(*A) + esc(*B)
-        re_, _ = inner(cores[A], CVk[B])
+        re_, _ = inner(cores[A], cvB)
         if (e + 1) % 2: vg[A, B] = ('nonzero' if re_ else 0)
         else: vg[A, B] = F(re_, 4 * 2**((e + 1)//2)) * g(A[0]) * g(B[0]) / N
         for a in range(3):
             for b in range(3):
-                if (a, b) and d[a]:
-                    re2, _ = inner(cores[A], B2k[B, a, b])
+                if d[a]:
+                    re2, _ = inner(cores[A], b2[a, b])
                     if e % 2: tg[A, B, a, b] = ('nonzero' if re2 else 0)
                     else: tg[A, B, a, b] = F(1, 2) * d[a] * F(re2, 2**(e//2)) * g(A[0]) * g(B[0]) / N
                 else: tg[A, B, a, b] = 0
+if mode == 'part':
+    I, M = int(sys.argv[8]), int(sys.argv[9])
+    for B in keys[I::M]:
+        do_B(B); pickle.dump((vg, tg), open(f'{out}.part_{I}', 'wb'))
+    log('part done', I, M); sys.exit(0)
+elif mode == 'combine':
+    for f in sys.argv[8:]:
+        v_, t_ = pickle.load(open(f, 'rb')); vg.update(v_); tg.update(t_)
+    assert len(vg) == len(keys)**2, len(vg)
+else:
+    for B in keys: do_B(B)
 bad = [k for k, x in list(vg.items()) + list(tg.items()) if x == 'nonzero']
 log('parity violations', len(bad))
 vg = {k: (x if x != 'nonzero' else F(0)) for k, x in vg.items()}

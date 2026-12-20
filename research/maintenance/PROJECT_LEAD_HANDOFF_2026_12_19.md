@@ -275,3 +275,27 @@ Next, in order:
 1. The A part. Apply `native_charge_ibp_weighted` with W = s (temperate: `S_tg`). Then derive the native weighted integrand: the s-weighted common terms, which follow from the H pieces multiplied by s; and the corrections `−1/16 Re⟨ψ, B2_e ∂_e ψ⟩` and `−√2/16 Re⟨ψ, CV ψ⟩`, which give the frozen β, t and v (FINAL_ANALYTICAL_AUDIT §3). Check the O5 β, t and v hypotheses natively first, with the dual-jet harness.
 2. One integrated CI gate: BV plus all the local bridges, and the identification of BT's `literal*` with the integrals proved here (owner dispatch).
 
+
+## 24. Addendum (2026-12-20): A part
+
+See the [memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_A_SPLIT_CORRECTIONS_AND_BETA_CHECK_2026_12_20.md).
+
+Strict-replayed (**L**):
+- ASplit, ACommon, CorrExpand, ACorr, WeightAlgebra, ChargeIBPWeightS and NativeAOps.
+- NativeABridge (`native_commonS_bridge`, `native_corr_bridge`). Strict replay takes about 9 GB and 174 s.
+
+Checked (**C**): native O5 β at (0,0,1), 256/256 pairs with ratio 2 and 128 nonzero. The v/t check at (0,0,1) is degenerate.
+
+Next, in order:
+1. **`native_charge_A` assembly.** Combine `kinetic_eq`, `charge_ibp_s` for `trialSchwartz`, `auxLoc_split`, and the two native bridges. Then do two pointwise identifications:
+   - the common part, via `simp only [dpart_apply, trialSchwartz_coe, trialSchwartz_apply]`, `normsq_eq_s` and `rfl`;
+   - the corrections, via `corrS`, `re_inner_corr_t/v`, `Gd_apply`, `inner_Btn/CVn`, `Gop_apply` and `rfl`.
+
+   Even the rewrite chain alone, with both pointwise goals `sorry`, exceeded 11.8 GB. Lessons:
+   - Integrals over `Boson 2` and over `GaussianVolume.Boson` must meet through `rw [← bridge]; integral_congr_ae`. A term-mode `exact` unfolds the volume measures.
+   - Close evals across index types with `with_reducible_and_instances rfl`. `congr 1` and plain `rfl` recurse.
+
+   Try next: state the theorem's LHS as `charge_ibp_s`'s RHS directly, which avoids rewriting inside the big charge expression, and split the `rw` chain into separate `have`s.
+2. **v/t at (1,3,5) and (2,3,4).** `o5_vt_native_check.py` (modified, uncommitted copy in the tree: streaming plus the `part I M` / `combine` modes) needs about 2.5 GB and 3 or more hours. Never run it alongside native Lean, because the cgroup OOM-kills at about 12.8 GB. Use `/home/claude/lx/chkw.sh` (budget watchdog).
+3. β at a nondegenerate fixture.
+4. One integrated CI gate.
