@@ -80,3 +80,10 @@ O5, O6 and O8 all read the frozen reconstruction `reconstruction_13fit_2hold.jso
 
 
 **A split and s-weighted common part (L).** `BFSSFixed52ASplit.cAux_eq` (kernel) splits the audit's aux list into per-pair contributions, and `auxLoc_split` gives `auxLoc = commonS + corrLoc`. Here `commonS` is the s-shifted H contributions and `corrLoc` is the t, β and v corrections. `BFSSFixed52ACommon.commonS_bridge` proves `∫ s·(½Σ‖∂ψ‖² + u‖ψ‖² + ⟨ψ,Yψ⟩) = N · commonS` under the same O5 mass, y, τ and ν hypotheses as H. It needs no new hypothesis, because every aux key of a common calc is its H key with the s exponent raised by one (`SI_aux`). Receipts: `fixed52_aux_asplit_receipt_2026_12_20.json` and `fixed52_aux_acommon_receipt_2026_12_20.json`. Open on the A side: the native t, β and v corrections (O5 t, β, v) and their binding to `native_charge_ibp_weighted` with W = s.
+
+**A corrections (L).** `BFSSFixed52CorrExpand.corr_expand` expands `Σ_d ⟪ψ, B_d ∂_d ψ⟫_ℝ` into ordered section pairs for any real-linear family `B_d(x)`. The pair terms are `tR` (derivative on the right profile) and `betaR` (derivative on the right polynomial). This step is pure algebra. `BFSSFixed52ACorr.corr_bridge` proves `∫ (−(1/16) Σ_d ⟪ψ, B_d ∂_d ψ⟫ − (1/(8√2)) ⟪ψ, CV ψ⟫) = N · corrLoc` from three explicit hypotheses, with one common `N`:
+- O5 t: the symmetric part of `nuOf x tR` is `2N · rowsMat(t rows)`.
+- O5 β: `betaR = 2N · rowsScal(β rows)`.
+- O5 v: `rowPairY CV = √2 N · rowsScal(v rows)`.
+
+The β and v rows have Gram power 0 (`corr_rows_p0`, kernel). Open: identifying `B_d` and `CV` with the native weighted correction terms of `native_charge_ibp_weighted` at `W = s`, and checking O5 t, β and v natively.
