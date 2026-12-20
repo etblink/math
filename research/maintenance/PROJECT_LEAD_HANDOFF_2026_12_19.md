@@ -218,3 +218,13 @@ Lean lessons:
 - Do not register antisymmetry lemmas as simp lemmas, because they loop.
 
 Next: `Zn = coreZ (originalTrialK)`. The hand derivation is in the memo. It needs `fderiv` of `potentialOperator` (quadratic). Prove `fderiv` coordinatewise, on vectors.
+
+## 19. Addendum: native `Zn` equals the trial core
+
+`BFSSFixed52NativeYukawa` ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O3_NATIVE_YUKAWA_ZN_LOCAL_REPLAY_2026_12_19.md)) proves `Zn pairedAlgebraData x = coreZ (originalTrialK pairedAlgebraData) (trialCoordinates x)`. On the way it proves the coordinate derivative of `potentialOperator` and the closed form of the divergence term for any `AlgebraData N`. Local strict replay: 149 s. The earlier exact check (`zn_check.py`, C) agrees.
+
+The O3 coordinate correspondence is now **L** for both `u` and `Z`. Next, in order:
+1. The H and aux family expansions with the O5 hypotheses, using the mass-bridge pattern. Check each with the O5 harness first.
+2. Schwartz regularity of the native trial.
+3. Prepare one integrated CI gate: BV, the mass bridge, O3/O4, and the `ordinaryChargeField`/`literal*` unfoldings in the BT closure. Give the owner the dispatch SHA.
+
