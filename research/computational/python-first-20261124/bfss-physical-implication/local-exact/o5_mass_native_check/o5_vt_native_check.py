@@ -40,43 +40,49 @@ s = sum(t*t for t in d); u = d[0]**2*d[1]**2 + d[0]**2*d[2]**2 + d[1]**2*d[2]**2
 def Z(w): return lin(*[(d[a], K(w, a, a)) for a in range(3) if d[a]])
 need = sorted({(r['fam'], r['power']) for r in rows})
 log('need', need)
-cores = {}
-# S family: Z^p v
-w = v; zp = {0: v}
-for p in range(1, max(p for f, p in need if f == 'S') + 1):
-    w = Z(w); zp[p] = w; log('S', p, len(w))
-for f, p in need:
-    if f == 'S': cores[f, p] = zp[p]
-# Phi: (160 s - Z^2 - B) Z v
-zv = zp[1]
-def D(w, dd, c):  # (E_dc - E_cd) w with E_dc = d_d K_{c,d}
-    return lin((d[dd], K(w, c, dd)), (-d[c], K(w, dd, c)))
-Bzv = lin(*[(1, D(D(zv, dd, c), dd, c)) for dd in range(3) for c in range(dd+1, 3)])
-phi = lin((160*s, zv), (-1, Z(Z(zv))), (-1, Bzv)); log('Phi0', len(phi))
-w = phi
-for p in range(1, max(p for f, p in need if f == 'Phi') + 1):
-    w = Z(w)
-    if ('Phi', p) in need: cores['Phi', p] = w
-    log('Phi', p, len(w))
-# H3: sum T(a,b,c,i,j,k) K_ai K_bj K_ck v
-T = ordered(x); log('T entries', len(T))
-W = {}
-groups = {}
-for ((a, b, c), (i, j, k)), t in T.items():
-    if (c, k) not in W: W[c, k] = K(v, c, k)
-    groups.setdefault((a, i), {}).setdefault((b, j), []).append((int(t), (c, k)))
-log('W', len(W), 'outer', len(groups))
-H = {}
-outer = []
-for (a, i), g in groups.items():
-    inner_v = lin(*[(1, K(lin(*[(t, W[ck]) for t, ck in lst]), b, j)) for (b, j), lst in g.items()])
-    outer.append((1, K(inner_v, a, i)))
-H = lin(*outer); log('H0', len(H))
-w = H
-for p in range(1, max(p for f, p in need if f == 'H3') + 1):
-    w = Z(w)
-    if ('H3', p) in need: cores['H3', p] = w
-    log('H3', p, len(w))
+import pickle, os, hashlib
+_cache = out.rsplit('/', 1)[0] + f'/cores_{d[0]}{d[1]}{d[2]}.pkl'
+if os.path.exists(_cache):
+    cores = pickle.load(open(_cache, 'rb')); log('cores loaded from cache', _cache)
+else:
+    cores = {}
+    # S family: Z^p v
+    w = v; zp = {0: v}
+    for p in range(1, max(p for f, p in need if f == 'S') + 1):
+        w = Z(w); zp[p] = w; log('S', p, len(w))
+    for f, p in need:
+        if f == 'S': cores[f, p] = zp[p]
+    # Phi: (160 s - Z^2 - B) Z v
+    zv = zp[1]
+    def D(w, dd, c):  # (E_dc - E_cd) w with E_dc = d_d K_{c,d}
+        return lin((d[dd], K(w, c, dd)), (-d[c], K(w, dd, c)))
+    Bzv = lin(*[(1, D(D(zv, dd, c), dd, c)) for dd in range(3) for c in range(dd+1, 3)])
+    phi = lin((160*s, zv), (-1, Z(Z(zv))), (-1, Bzv)); log('Phi0', len(phi))
+    w = phi
+    for p in range(1, max(p for f, p in need if f == 'Phi') + 1):
+        w = Z(w)
+        if ('Phi', p) in need: cores['Phi', p] = w
+        log('Phi', p, len(w))
+    # H3: sum T(a,b,c,i,j,k) K_ai K_bj K_ck v
+    T = ordered(x); log('T entries', len(T))
+    W = {}
+    groups = {}
+    for ((a, b, c), (i, j, k)), t in T.items():
+        if (c, k) not in W: W[c, k] = K(v, c, k)
+        groups.setdefault((a, i), {}).setdefault((b, j), []).append((int(t), (c, k)))
+    log('W', len(W), 'outer', len(groups))
+    H = {}
+    outer = []
+    for (a, i), g in groups.items():
+        inner_v = lin(*[(1, K(lin(*[(t, W[ck]) for t, ck in lst]), b, j)) for (b, j), lst in g.items()])
+        outer.append((1, K(inner_v, a, i)))
+    H = lin(*outer); log('H0', len(H))
+    w = H
+    for p in range(1, max(p for f, p in need if f == 'H3') + 1):
+        w = Z(w)
+        if ('H3', p) in need: cores['H3', p] = w
+        log('H3', p, len(w))
+    pickle.dump(cores, open(_cache, 'wb')); log('cores cached', _cache)
 # scale: native core = 2^(-e/2) * g * int / sqrt(N)
 def esc(f, p): return {'S': p, 'Phi': p+1, 'H3': p+3}[f]
 def g(f): return F(1, 330) if f == 'H3' else F(1)
@@ -146,13 +152,26 @@ def do_B(B):
                 else: tg[A, B, a, b] = 0
 if mode == 'part':
     I, M = int(sys.argv[8]), int(sys.argv[9])
-    for B in keys[I::M]:
+    mine = keys[I::M]
+    for B in mine:
         do_B(B); pickle.dump((vg, tg), open(f'{out}.part_{I}', 'wb'))
-    log('part done', I, M); sys.exit(0)
+    rec = {'fixture': d, 'shard': I, 'shards': M, 'B_keys': [list(B) for B in mine],
+           'n_entries_v': len(vg), 'n_entries_t': len(tg),
+           'pickle_sha256': hashlib.sha256(open(f'{out}.part_{I}', 'rb').read()).hexdigest(),
+           'seconds': round(time.time() - t0)}
+    json.dump(rec, open(f'{out}.part_{I}.receipt.json', 'w'), indent=1)
+    log('part done', I, M, json.dumps(rec)); sys.exit(0)
 elif mode == 'combine':
+    seen = []
     for f in sys.argv[8:]:
-        v_, t_ = pickle.load(open(f, 'rb')); vg.update(v_); tg.update(t_)
-    assert len(vg) == len(keys)**2, len(vg)
+        v_, t_ = pickle.load(open(f, 'rb'))
+        Bs = sorted({k[1] for k in v_})
+        assert all(len([k for k in v_ if k[1] == B]) == len(keys) for B in Bs), 'incomplete B column'
+        assert not (set(Bs) & set(seen)), ('duplicated B across shards', set(Bs) & set(seen))
+        seen += Bs; vg.update(v_); tg.update(t_)
+    assert sorted(seen) == keys, ('coverage', sorted(set(keys) - set(seen)))
+    assert len(vg) == len(keys)**2 and len(tg) == 9 * len(keys)**2, (len(vg), len(tg))
+    log('combine: complete, nonduplicated coverage of', len(keys), 'B keys')
 else:
     for B in keys: do_B(B)
 bad = [k for k, x in list(vg.items()) + list(tg.items()) if x == 'nonzero']
