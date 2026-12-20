@@ -194,3 +194,15 @@ What remains of the source-to-integral chain, in order of risk:
 1. **O3 native binding, CI-scale.** Show that `ordinaryChargeField = Q` with `T_{α,(i,A)} = Σ_b γ^i_{αb} t^A_b` and the native potential, and derive the four relations from `AlgebraData`. The first relation is a short Clifford/CAR computation. The relations for `B` (`ΣB†B = 16u`, skewness and divergence) are the substantive part. They are audit **C**, abstract Clifford audit `872b58b7`.
 2. **Schwartz regularity of the native trial.** The trial is polynomials times averaged Gaussians. Mathlib's Schwartz API needs an explicit construction, for example via the decay bound `A_n ≥ 29/20`.
 3. **The H and aux family expansions,** in the mass-bridge pattern, with O5 hypotheses for `y, τ, ν, β, v, t`. They can be checked natively with the O5 harness.
+
+## 17. Addendum: O3 native Clifford relations
+
+`BFSSFixed52NativeClifford` ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O3_NATIVE_CLIFFORD_LOCAL_REPLAY_2026_12_19.md)) passes local strict replay. For every `AlgebraData N`, the literal native charge (kinetic plus `potentialOperator`) satisfies the unit-weight and weighted identities, with `un` and `Zn` explicit.
+
+Lean lesson: in this Mathlib, operator-level smul simp lemmas do not fire on `Fermion N →L[ℂ] Fermion N`. Compute on vectors, and wrap `Matrix` entries in plain functions.
+
+Next, in order:
+1. **`un = invariantU`, `Zn = coreZ (originalTrialK)` for `pairedAlgebraData`.** First find where `pairedAlgebraData` and its structure constants live natively, and whether they build locally. Check numerically with the O5 harness at a fixture before proving.
+2. **Regularity of the trial.**
+3. **H and aux expansions.**
+4. **One CI gate** for the integrated chain: BV + mass bridge + O3/O4 + `ordinaryChargeField` and `literalMass` unfoldings in the BT closure.
