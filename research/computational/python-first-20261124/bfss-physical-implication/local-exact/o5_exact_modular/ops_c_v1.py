@@ -1,0 +1,100 @@
+"""Drop-in exact replacement for ../o5_mass_native_check/ops.py backed by libo5fock.so (o5fock.c): same API and
+certificate rules as ops_modular.py (integer norm bounds beta propagated rigorously; CRT only after asserting
+prod(p) > 2 beta(u) beta(w) + 1; integer coefficients only). Residues uint32 per prime (< 2^31)."""
+import os, sys, math, ctypes, numpy as np
+from fractions import Fraction
+here = os.path.dirname(os.path.abspath(__file__))
+from modular import primes_below, PERM as perm, SIGN as sign
+NP = int(os.environ.get("O5_NPRIMES", "8"))
+PR = primes_below(2**31, NP); MOD = math.prod(PR)
+PRA = np.array(PR, dtype=np.uint32); PR64 = np.array(PR, dtype=np.uint64)[:, None]
+lib = ctypes.CDLL(os.path.join(here, "libo5fock.so"))
+u32p = np.ctypeslib.ndpointer(np.uint32, flags="C_CONTIGUOUS"); u64p = np.ctypeslib.ndpointer(np.uint64, flags="C_CONTIGUOUS")
+i32p = np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
+lib.merge.restype = ctypes.c_int64; lib.merge.argtypes = [ctypes.c_int64, u32p, u32p, ctypes.c_int, u32p, u32p, u32p]
+lib.applyK.restype = ctypes.c_int64; lib.applyK.argtypes = [ctypes.c_int64, u32p, u32p, ctypes.c_int, u32p, ctypes.c_int, i32p, i32p, u32p, u32p]
+lib.applyTheta.restype = None; lib.applyTheta.argtypes = [ctypes.c_int64, u32p, u32p, ctypes.c_int, u32p, ctypes.c_int, ctypes.c_int, u32p, u32p]
+lib.inner.restype = None; lib.inner.argtypes = [ctypes.c_int64, u32p, u32p, ctypes.c_int64, u32p, u32p, ctypes.c_int, u32p, u64p]
+PERMA = [np.array(p, np.int32) for p in perm]; SIGNA = [np.array(s, np.int32) for s in sign]
+STATS = {"backend": "libo5fock", "primes": PR, "modulus_bits": MOD.bit_length(), "max_inner_bound_bits": 0, "inner_calls": 0, "max_beta_bits": 0}
+class MVec:
+    __slots__ = ("m", "V", "beta")
+    def __init__(s, m, V, beta):
+        s.m, s.V, s.beta = m, V, int(beta)
+        STATS["max_beta_bits"] = max(STATS["max_beta_bits"], s.beta.bit_length())
+        assert 2 * s.beta < MOD, "vector norm bound exceeds modulus: raise O5_NPRIMES"
+    def __len__(s): return int(len(s.m))
+def ZERO(beta=0): return MVec(np.zeros(0, np.uint32), np.zeros((2 * NP, 0), np.uint32), beta)
+def _vec(w):
+    if isinstance(w, MVec): return w
+    if isinstance(w, dict):
+        if "__parts__" in w: return clean(w)
+        assert len(w) == 0, "plain dict vectors other than {} are not supported"; return ZERO()
+    raise TypeError(type(w))
+def _int(c):
+    if isinstance(c, Fraction): assert c.denominator == 1, "non-integer coefficient"; return int(c.numerator)
+    assert isinstance(c, (int, np.integer)), ("non-integer coefficient", type(c)); return int(c)
+def _merge_arrays(keys, V, beta):
+    N = len(keys)
+    if N == 0: return ZERO(beta)
+    ok = np.empty(N, np.uint32); ov = np.empty(2 * NP * N, np.uint32)
+    n = lib.merge(N, np.ascontiguousarray(keys), np.ascontiguousarray(V).ravel(), NP, PRA, ok, ov)
+    return MVec(ok[:n].copy(), ov[:2 * NP * n].reshape(2 * NP, n).copy(), beta)
+def _scaled_V(v, cr, ci):
+    """residues of (cr + i ci) * v as uint32 [2P, n]"""
+    R = v.V[0::2].astype(np.uint64); I = v.V[1::2].astype(np.uint64)
+    a = np.array([cr % p for p in PR], np.uint64)[:, None]; b = np.array([ci % p for p in PR], np.uint64)[:, None]
+    nre = (a * R % PR64 + (PR64 - b * I % PR64)) % PR64
+    nim = (a * I % PR64 + b * R % PR64) % PR64
+    out = np.empty_like(v.V); out[0::2] = nre.astype(np.uint32); out[1::2] = nim.astype(np.uint32); return out
+def acc(o, w, c=1, phase=0):
+    v = _vec(w); c = _int(c); o.setdefault("__parts__", [])
+    if c == 0 or len(v) == 0: return
+    cr, ci = (c, 0) if phase == 0 else ((0, c) if phase == 1 else (0, -c))
+    o["__parts__"].append((v.m, _scaled_V(v, cr, ci), abs(c) * v.beta))
+def clean(o):
+    if isinstance(o, MVec): return o
+    parts = o.get("__parts__", []); beta = sum(p[2] for p in parts)
+    if not parts: return ZERO(beta)
+    return _merge_arrays(np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts], axis=1), beta)
+def lin(*parts):
+    o = {}
+    for c, w in parts: acc(o, w, c)
+    return clean(o)
+def theta(w, a, b):
+    v = _vec(w); n = len(v)
+    if n == 0: return ZERO(v.beta)
+    ok = np.empty(n, np.uint32); ov = np.empty(2 * NP * n, np.uint32)
+    lib.applyTheta(n, v.m, np.ascontiguousarray(v.V).ravel(), NP, PRA, a, b, ok, ov)
+    return _merge_arrays(ok, ov.reshape(2 * NP, n), v.beta)
+def K(w, a, i):
+    v = _vec(w); n = len(v)
+    if n == 0: return ZERO(16 * v.beta)
+    N = 16 * n; ok = np.empty(N, np.uint32); ov = np.empty(2 * NP * N, np.uint32)
+    nout = lib.applyK(n, v.m, np.ascontiguousarray(v.V).ravel(), NP, PRA, a, PERMA[i], SIGNA[i], ok, ov)
+    return MVec(ok[:nout].copy(), ov[:2 * NP * nout].reshape(2 * NP, nout).copy(), 16 * v.beta)
+def _crt(res):
+    x, M = 0, 1
+    for r, p in zip(res, PR):
+        t = ((int(r) - x) * pow(M, -1, p)) % p; x += M * t; M *= p
+    return x - MOD if x > MOD // 2 else x
+def inner(u, w):
+    u, w = _vec(u), _vec(w); bound = u.beta * w.beta
+    STATS["inner_calls"] += 1; STATS["max_inner_bound_bits"] = max(STATS["max_inner_bound_bits"], bound.bit_length())
+    if MOD <= 2 * bound + 1: raise ArithmeticError(f"modulus {MOD.bit_length()} bits too small for bound {bound.bit_length()} bits")
+    if len(u) == 0 or len(w) == 0: return 0, 0
+    out = np.zeros(2 * NP, np.uint64)
+    lib.inner(len(u), u.m, np.ascontiguousarray(u.V).ravel(), len(w), w.m, np.ascontiguousarray(w.V).ravel(), NP, PRA, out)
+    return _crt(out[0::2]), _crt(out[1::2])
+def load_seed(path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ops_native", os.path.join(here, "..", "o5_mass_native_check", "ops.py"))
+    nat = importlib.util.module_from_spec(spec); spec.loader.exec_module(nat)
+    d = nat.load_seed(path)                                   # blob-pinned 91c57e1f...
+    if os.environ.get("O5_PERTURB_SEED"):
+        m0 = min(d); d[m0] = (d[m0][0] + 1, d[m0][1])
+    nrm = sum(r * r + i * i for r, i in d.values()); beta = math.isqrt(nrm) + 1
+    ms = np.array(sorted(d), dtype=np.uint32); V = np.empty((2 * NP, len(ms)), np.uint32)
+    for j, p in enumerate(PR):
+        V[2 * j] = [d[m][0] % p for m in ms.tolist()]; V[2 * j + 1] = [d[m][1] % p for m in ms.tolist()]
+    return MVec(ms, V, beta)
