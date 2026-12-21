@@ -125,3 +125,17 @@ def load_seed(path):
     for j, p in enumerate(PR):
         V[2 * j] = [d[m][0] % p for m in ms.tolist()]; V[2 * j + 1] = [d[m][1] % p for m in ms.tolist()]
     return MVec(ms, V, beta)
+i64p = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")
+lib.applyBil.restype = ctypes.c_int64
+lib.applyBil.argtypes = [ctypes.c_int64, u32p, u32p, ctypes.c_int, u32p, ctypes.c_int, i32p, i32p, i32p, i32p, i64p, u32p, u32p]
+def bilin(w, terms):
+    """sum over (coef, (D1, b1), (D2, b2)) of coef * theta(D1, b1) theta(D2, b2) w; exact; beta <= sum |coef| beta(w)."""
+    v = _vec(w); terms = [t for t in terms if t[0] != 0]
+    beta = sum(abs(int(c)) for c, _, _ in terms) * v.beta; n = len(v)
+    if n == 0 or not terms: return ZERO(beta)
+    D1 = np.array([t[1][0] for t in terms], np.int32); B1 = np.array([t[1][1] for t in terms], np.int32)
+    D2 = np.array([t[2][0] for t in terms], np.int32); B2_ = np.array([t[2][1] for t in terms], np.int32)
+    C = np.array([int(t[0]) for t in terms], np.int64)
+    N = len(terms) * n; ok = np.empty(N, np.uint32); ov = np.empty(2 * NP * N, np.uint32)
+    nout = lib.applyBil(n, v.m, np.ascontiguousarray(v.V).ravel(), NP, PRA, len(terms), D1, B1, D2, B2_, C, ok, ov)
+    return MVec(ok[:nout].copy(), ov[:2 * NP * nout].reshape(2 * NP, nout).copy(), beta)

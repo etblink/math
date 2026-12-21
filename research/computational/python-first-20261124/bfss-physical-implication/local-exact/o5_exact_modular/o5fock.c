@@ -98,3 +98,23 @@ void inner(int64_t nu, const uint32_t *ku, const uint32_t *vu, int64_t nw, const
         out[2 * j] = re; out[2 * j + 1] = im;
     }
 }
+/* General bilinear sum: sum_t coef_t theta(D1_t, b1_t) theta(D2_t, b2_t) w (theta(D2,b2) applied first),
+   coef_t arbitrary integers (reduced mod p). Generates nterms * n entries, then merges. */
+int64_t applyBil(int64_t n, const uint32_t *keys, const uint32_t *vals, int P, const uint32_t *primes, int nterms,
+                 const int *D1, const int *b1, const int *D2, const int *b2, const int64_t *coef,
+                 uint32_t *out_keys, uint32_t *out_vals) {
+    int64_t N = (int64_t)nterms * n; uint32_t *gk = malloc(N * 4), *gv = malloc((size_t)N * 2 * P * 4);
+    for (int tt = 0; tt < nterms; tt++) for (int64_t t = 0; t < n; t++) {
+        int e = 0;
+        uint32_t m = theta_mask(keys[t], D2[tt], b2[tt], &e);
+        m = theta_mask(m, D1[tt], b1[tt], &e);
+        int64_t d = (int64_t)tt * n + t; gk[d] = m;
+        for (int j = 0; j < P; j++) {
+            uint32_t r, q; iphase(vals[(size_t)(2 * j) * n + t], vals[(size_t)(2 * j + 1) * n + t], e, primes[j], &r, &q);
+            int64_t c = coef[tt] % (int64_t)primes[j]; if (c < 0) c += primes[j];
+            gv[(size_t)(2 * j) * N + d] = (uint32_t)((uint64_t)r * (uint64_t)c % primes[j]);
+            gv[(size_t)(2 * j + 1) * N + d] = (uint32_t)((uint64_t)q * (uint64_t)c % primes[j]); }
+    }
+    int64_t nout = merge(N, gk, gv, P, primes, out_keys, out_vals);
+    free(gk); free(gv); return nout;
+}
