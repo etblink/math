@@ -1,0 +1,19 @@
+{
+  "purpose": "Measure Lean 4.34.1 kernel cost of sparse Fock-basis toggles (native theta convention of ops.py) to decide whether kernel-checked finite evaluation on the full fermionic carrier is feasible for O5.",
+  "machine": "session container, 2 cores; core Lean only (no Mathlib import); decide +kernel; wall time includes ~0.4 s startup",
+  "encoding_literal_lists": {"Base_250 (elaborate list literal only)": {"secs": 10.1, "peakKB": 521996},
+                             "Base_1000 (elaborate list literal only)": {"secs": 147.4, "peakKB": 563680},
+                             "note": "List literals elaborate super-linearly; data must be packed (one hex Nat literal)."},
+  "encoding_packed_nat": {
+    "toggle+mergesort": {"Pk_125": {"secs": 1.35, "peakKB": 582476}, "Pk_250": {"secs": 1.99, "peakKB": 674588},
+                         "Pk_500": {"secs": 3.53, "peakKB": 878672}, "Pk_1000": "killed by 900 MB watchdog"},
+    "toggle only": {"Tg_250": {"secs": 1.55, "peakKB": 615176}, "Tg_500": {"secs": 2.41, "peakKB": 749660}}
+  },
+  "derived": {"kernel_secs_per_entry_toggle": 0.0034, "kernel_secs_per_entry_toggle_and_sort": 0.0062,
+              "kernel_KB_per_entry": "about 500"},
+  "python_reference": {"mass fixture (0,0,1)": {"core_support_max": 32080, "secs": 179},
+                       "mass fixture (1,3,5)": {"core_support_max": 338822, "secs": 1066},
+                       "mass fixture (2,3,4)": {"core_support_max": 338582, "secs": 1057}},
+  "krylov_float_estimate": {"Z(1,2,3) cyclic span of the seed": {"dim": 24, "support": 676732},
+                            "all K_{a,i} (a,i<3) from the seed": "incomplete (dim >= 10 at support 272000); stopped, see OOM note"}
+}
