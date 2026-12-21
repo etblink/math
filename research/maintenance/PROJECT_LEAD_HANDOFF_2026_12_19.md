@@ -381,3 +381,13 @@ Details are in [memo §8](../computational/python-first-20261124/bfss-physical-i
 
 The scripts are float and stage-C, and no Lean was run. Next: baryon maps, then the binding moments, then the Gram reproduction.
 
+## 32. Addendum (2026-12-21, night): seed bound by symmetry; native mass Gram reproduced
+
+Details are in [memo §9](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_SINGLET_REDUCTION_ANALYSIS_2026_12_20.md).
+
+- **Seed bound.** G₀₃ S = 0 on the 16-dimensional invariant space gives a one-dimensional kernel. That S reproduces the native sector norms exactly and all 567 native moments.
+- **Gram reproduced.** The adapted simulator reproduces all 3 × 144 native mass Gram entries to ≤ 1.2×10⁻¹⁴.
+- **Status.** Float, level C; no Lean was run.
+
+Decision for the owner: which next step comes first, exact multi-prime evaluation (cheap option (a) for all families), the baryon-map reduction (Lean route), or both.
+

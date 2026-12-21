@@ -138,3 +138,41 @@ The H3 cores still lie in the 7,898-dimensional singlet sector, and their values
 2. Choose, by model-only rank tests, the minimal invariant moments that pin down the seed's direction in I_k for k = 2, 3, 4; compute them natively; fit.
 3. Reproduce the native mass core Gram at 001, 135 and 234.
 
+## 9. Addendum (2026-12-21): seed bound by Spin(9) alone; native mass Gram reproduced (C)
+
+**Simulator (`fock_sim.py`).** This is a float, numpy-vectorized simulator of the adapted Fock space Λ(ℂ²⁴), with flavour-major Jordan–Wigner ordering.
+- **Bilinears.** Every Majorana bilinear is converted exactly (θ_x = Σ_p b_px f_p + b̄_px f†_p, b = √2 u) and kept un-normal-ordered.
+- **Embedding.** The Sym⁴ model embeds by the full symmetrizer Φ′(x₁x₂x₃x₄) = (1/24) Σ_{σ∈S₄} f†₀(x_σ0) ⋯ f†₃(x_σ3)|0⟩.
+- **Checks (`test_phi.py`).** Φ′ of every Cartan-component vector is an exact SU(4) singlet (residual 0); non-Cartan vectors are not. ‖Φ′x‖²_Fock = ‖x‖²_model/24 for every k.
+- **Bug found and fixed:** `np.bitwise_count` returns uint8, so a sign expression wrapped around. The SU(4)-singlet test caught it before any result was used.
+
+**Binding by symmetry (`bind_seed.py`).** On the 16-dimensional space Φ′(⊕ I_k), the single Spin(9)-mixing generator G₀₃ has kernel of dimension exactly 1 (eigenvalue 2×10⁻¹⁶, next 2.67). The resulting S, with only the total norm 8,072,064 imposed:
+- is annihilated by all 36 so(9) and 3 color generators (residual 5×10⁻¹¹ against ‖S‖ = 2841);
+- has **sector norms 7056, 95256, 2005920, 3855600, 2005920, 95256, 7056**, which are exactly the frozen seed's native values;
+- reproduces all **567** exact native quadratic moments ⟨K_ai P_k seed, K_bj P_k seed⟩ to relative error ≤ 2.5×10⁻⁸, which is float noise from the SVD and eigen-basis steps (`check_moments.py`).
+
+**Native mass core Gram reproduced (`gram_fock.py`).** The adapted simulator runs the identical core construction of `o5_mass_native_check.py`: all nine spatial K_{a,i}, with the transverse ones as pair operators, and the S, Phi and H3 families.
+
+| Fixture | Gram entries | Max relative error vs exact native | Adapted max support | Wall time (native) |
+|---|---|---|---|---|
+| (0,0,1) | 144/144 | 3.7×10⁻¹⁵ | 39,896 | 10 s (179 s) |
+| (1,3,5) | 144/144 | 6.2×10⁻¹⁵ | 258,994 | 48 s (1066 s) |
+| (2,3,4) | 144/144 | 1.2×10⁻¹⁴ | 258,994 | 48 s (1057 s) |
+
+In every case, entries that are zero natively are also exactly zero in the model.
+
+**What this establishes (C, float).** The whole binding chain agrees numerically with the literal carrier:
+
+> qualified invariances → unique Spin(9) × SU(2) singlet → explicit Spin(6)-adapted construction → seed, with all mass cores and their Grams.
+
+The frozen seed is therefore reconstructed from symmetry alone, up to one normalization.
+
+**What it does not establish.**
+- **Not exact.** The results are float (relative ≤ 10⁻¹⁴), not exact arithmetic, so this does not discharge O5.
+- **Not yet the reduction.** The roughly 22× speed-up is mostly vectorization (adapted supports 259k against native 339k). The 7,898-dimensional reduction is not yet exploited for H3, which needs the baryon maps of §8.
+
+**Next options (decision-relevant).**
+1. **Exact evaluation.** Use modular (multi-prime CRT) vectorized arithmetic with a float magnitude bound, on either the native carrier (no binding needed) or the adapted one (Cartesian color keeps all coefficients Gaussian-dyadic). This would make the A+C discharge of every family cheap: 13 fit fixtures × 7 families. It implements option (a), now inexpensive.
+2. **True reduction for a Lean route.** Add the baryon maps to the Sym⁴ model, derived and validated through Φ′ and the simulator. The model is then at most 7,898-dimensional per Gram, plus the vector sector for the derivative families.
+3. **Lean binding.** Avoid native uniqueness by proving seed = ι(s); ι is now known to spread over 8 Majoranas per mode (§8), so this costs more than the earlier block estimate.
+

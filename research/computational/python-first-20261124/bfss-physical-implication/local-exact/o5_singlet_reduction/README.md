@@ -12,3 +12,14 @@ Exact, Lean-free computations for [the analysis memo](../../FIXED52_O5_SINGLET_R
 | `binding_facts.py` | `binding_facts_result.json` | vector-sector dims, native/adapted pairing cycles, vacuum coefficient |
 
 Run sequentially, never alongside native Lean. Usage: `python3 -I SCRIPT ../o5_mass_native_check [seed.npz]`.
+| `adapted_modes.py` | `adapted_modes_result.json` | adapted weight modes (not block-local) |
+| `howe_model.py` | (library) | Sym⁴(Λᵏℂ⁶) sector model, adapted su(6) matrices, invariants I_k |
+| `native_moments.py` | `native_moments_result.json` | exact native P_k seed norms and 81 quadratic K-moments per sector (193 s) |
+| `model_fit_and_gram.py` | `model_fit_and_gram_result.json` | quadratic-moment fit (rank 2 for k = 2, 3, 4; superseded by `bind_seed.py`) |
+| `fock_sim.py`, `test_phi.py` | (library, test) | vectorized adapted Fock simulator; Φ′ singlet test |
+| `bind_seed.py` | `bind_seed_result.json` | singlet from G₀₃ S = 0; sector norms reproduced |
+| `check_moments.py` | `check_moments_result.json` | 567 native moments reproduced |
+| `gram_fock.py` | `gram_fock_result.json` | native mass core Gram reproduced at 001, 135, 234 |
+
+`bind_seed.py` writes the adapted singlet to `/tmp/S_adapted.npy`, which `gram_fock.py` reads.
+
