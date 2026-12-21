@@ -335,3 +335,20 @@ Next, in order:
 
    Give the owner a SHA only after the qualifier passes locally.
 2. **β, τ, ν at a nondegenerate fixture.** The dual-jet harnesses need 15 directions (no class reduction) on cores about 10× larger than at (0,0,1). Estimate several hours each. Run them sequentially, with no Lean, in the shard/receipt style.
+
+## 28. Addendum (2026-12-20): BW staged; O5 feasibility (mass)
+
+The owner asked for two things on 2026-12-20 at 16:06: proceed with BW without widening its scope, and, if inexpensive, add a theorem composing the result with BU's existence endpoint. Then begin O5 with one representative family.
+
+- **Composition theorem (L).** `fixed52_conditional_nonzero_kernel` is in `BFSSFixed52LiteralBoundary`. It gives the nonzero normalizable zero-energy vector of the original minimal physical normalized Hamiltonian under exactly the seven O5 identities.
+- **BW candidate.** The pieces are `qualify_fixed52_bw.py` (modes preflight, oai, restore and build), the dispatch-only workflow `bfss-fixed52-bw-integrated-strict.yml` and the [contract](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_CONTRACT_2026_12_20.md).
+- **Local replay.** All four modes pass. That covers 115 modules and 300 roots with standard axioms, in 137.8 min of module time.
+- **Search-path check.** Every OAI import of the 6,182 closure `.olean` files resolves either to the closure or to the 697-module source closure of the 57 targets, with no overlap.
+- **Restore modes.** The restore uses `GH_TOKEN` in CI; locally, `BW_LOCAL_ARTIFACT` was used.
+- **O5 feasibility (mass)** ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_MASS_CERTIFICATE_FEASIBILITY_2026_12_20.md)). Covariance, support and uniqueness are cheap and generic. The one missing generic lemma is orbit reduction to diagonal. Kernel evaluation on the full carrier is infeasible: measured at about 3.4 ms and 0.5 MB per entry, against about 10^9 entry operations per generic fixture. Negative knowledge, process: an exploratory Python run during the native build caused an OOM kill. Never run anything alongside native Lean.
+
+Next:
+1. Owner dispatches BW at the SHA given in chat (must be main HEAD), then record GREEN or RED.
+2. Owner's choice on O5: option 2, the A+C discharge of mass at the 12 remaining fit fixtures (about 3 h sequential), and/or option 3, the Spin(6)-singlet reduction. The first analytic step of option 3 needs no Lean.
+3. §27 item 2 (β, τ, ν at nondegenerate fixtures) is withdrawn as confidence-only.
+

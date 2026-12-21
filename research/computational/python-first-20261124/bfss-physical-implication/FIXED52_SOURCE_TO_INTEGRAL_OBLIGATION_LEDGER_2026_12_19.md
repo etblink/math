@@ -117,3 +117,14 @@ Sole remaining premises: the O5 identities (**H**). Remaining step: CI qualifica
 **O5 v and t at (2,3,4) (C).** The run used four sequential shards with receipts, and coverage was complete and nonduplicated. v matches on 256/256 pairs (128 nonzero, ratio 1). t matches on 256/256 pairs, both symmetric and full. There are 0 parity violations.
 
 v and t now agree at both nondegenerate fixtures, (1,3,5) and (2,3,4), with N = 1. Together with mass and y at three fixtures, and τ, ν and β at (0,0,1), every O5 family has native fixture agreement. This is evidence, not proof, of the universal identities.
+
+**BW candidate and conditional existence (L, 2026-12-20).** `fixed52_conditional_nonzero_kernel` composes `literal_margin_seed` with BU's qualified `quarter_margin_nonzero_kernel`. Under exactly the seven O5 identities, with one common `N`, it gives `∃ k, H₀ k = 0 ∧ (k : P₀) ≠ 0`.
+
+The [BW contract](FIXED52_BW_INTEGRATED_CONTRACT_2026_12_20.md) qualifier passes all four modes locally on 115 modules, with 300 standard-axiom roots ([receipt](fixed52_bw_local_full_replay_receipt_2026_12_20.json)). CI dispatch is pending.
+
+**O5 route assessment.** See the [feasibility memo](FIXED52_O5_MASS_CERTIFICATE_FEASIBILITY_2026_12_20.md).
+- Mass reduces to the 78 entries of the 12×12 core Gram.
+- Covariance (BK, AL), polynomial support and the full-rank designs reduce every family to 13 fit-fixture evaluations.
+- Kernel-checked evaluation on the full carrier is infeasible as measured.
+- Fixture runs that discharge no obligation are dropped.
+

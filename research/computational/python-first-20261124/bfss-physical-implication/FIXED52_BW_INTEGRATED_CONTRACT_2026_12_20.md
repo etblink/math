@@ -68,6 +68,12 @@ Other key roots required by the qualifier:
 - **Local-exact build and replay.** BV's 83 modules took 97 minutes in CI; the native chain adds 32 modules, the heaviest peaking around 9.2 GB.
 - **Job timeout.** The job has a 360-minute timeout.
 
-## Local replay before staging
+## Local full-gate replay (L, 2026-12-20)
 
-See the section **Local full-gate replay** below; it is filled in before the dispatch SHA is reported.
+All four modes passed locally with the exact qualifier: `BFSS_FIXED52_BW_PREFLIGHT_PASS`, `…_OAI_PASS`, `…_RESTORE_PASS` and `…_BUILD_PASS`.
+- **Restore.** Restore used a local copy of the same zip (`BW_LOCAL_ARTIFACT`), with the API metadata checks executed. The merged root has 7,576 entries and no overlap.
+- **Build.** All 115 modules compiled strictly and replayed with `leanchecker`. That gives 300 root reports, all using only `propext`, `Classical.choice` and `Quot.sound`, including `fixed52_conditional_nonzero_kernel`. Module wall time was 137.8 min on 2 cores, and `BFSSFixed52RequestValues08` peaked at about 12.2 GB during compile.
+- **Interruption.** The build ran in two parts. A concurrent exploratory Python process caused an OOM kill of `leanchecker` on RequestValues08, so the build resumed from that module.
+- **Receipt.** [`fixed52_bw_local_full_replay_receipt_2026_12_20.json`](fixed52_bw_local_full_replay_receipt_2026_12_20.json) records the source blob, `.olean` sha256 and wall time of every module. It supersedes the earlier consumer-only receipt for blob `86be7fbe`.
+
+CI step bounds: OAI build 160 min, restore 30 min, build 280 min, all within the 360-minute job.
