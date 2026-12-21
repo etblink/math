@@ -466,3 +466,18 @@ Reprioritized: the exact modular model computation for mass is deferred. It woul
 2. Then scope Lean (seed = ι(s); model operators; intertwining).
 
 Keep runs sequential; each fixture takes about 330 s.
+
+## 37. Addendum (2026-12-21, late): native Lean feasibility and the binding pilot
+
+Owner objective (14:52): unconditional native Lean qualification. [Feasibility memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_NATIVE_O5_LEAN_FEASIBILITY_2026_12_21.md).
+
+- **Key negative finding (measured).** Kernel arithmetic costs about 1–8 ms per element-wise multiply-add. Parsing large numerals is quadratic. The reduced model still needs about 10⁸ operations per fixture, which is days per fixture. **So L5 (fixture evaluation) is not kernel-feasible as currently formulated.** It needs smaller certificates, packed structured operators, or symbolic su(6) evaluation.
+- **Smallest consequential binding theorem: B1.**
+  - Statement: CAR for 24 Gaussian-integer adapted modes, plus one diagonal and one transverse commutator identity for `originalTrialK` on `pairedAlgebraData`.
+  - Method: it reduces through `thetaMode_commutator` and `quantizeFrequency` to 48-dimensional identities over ℤ[i].
+  - Plan: formalize it next, with local replay only.
+- **Go/no-go tests before large formalization.**
+  - G-L5: exact measurement of the smallest fixture certificates.
+  - G-L3: the seed-binding route. Direct evaluation is infeasible; uniqueness needs Howe completeness or weight-block ranks.
+- **Seed (owner interest).** Next, make the uniqueness upper bound independent of Howe and Casimir, using direct exact weight-block ranks plus the ring argument.
+- **RI-LEAN-07.** Preserve; do not reopen BV or BW. It does not address O5.
