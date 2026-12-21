@@ -176,3 +176,7 @@ The frozen seed is therefore reconstructed from symmetry alone, up to one normal
 2. **True reduction for a Lean route.** Add the baryon maps to the Sym⁴ model, derived and validated through Φ′ and the simulator. The model is then at most 7,898-dimensional per Gram, plus the vector sector for the derivative families.
 3. **Lean binding.** Avoid native uniqueness by proving seed = ι(s); ι is now known to spread over 8 Majoranas per mode (§8), so this costs more than the earlier block estimate.
 
+
+## 10. Addendum (2026-12-21): mass Gram entirely in the model (C)
+
+The transverse generators enter H3 only through the Spin(6)-invariant quartics Q_bc = Σ_t K_bt K_ct and one commutator combination R. Both are now model operators: baryon creation and annihilation (κ = 24) plus u(6) words and a constant 192 δ_bc. The native mass core Gram is reproduced from the 16-coefficient bound singlet alone, to ≤ 1.2·10⁻¹⁴ relative error at 001, 135 and 234, with no Fock-space step. [Record](FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md). Still open: an exact model computation, the vector and derivative sectors, and Lean.

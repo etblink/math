@@ -23,3 +23,8 @@ Run sequentially, never alongside native Lean. Usage: `python3 -I SCRIPT ../o5_m
 
 `bind_seed.py` writes the adapted singlet to `/tmp/S_adapted.npy`, which `gram_fock.py` reads.
 
+| `exact_uniqueness_certificate.py` | `exact_uniqueness_certificate_result.json`, `exact_uniqueness_control_*.json` | exact F_p seed uniqueness ([memo](../../FIXED52_SEED_EXACT_UNIQUENESS_2026_12_21.md)) |
+| `baryon_test.py` | `baryon_test_result.json` | baryon creation map on the model, κ = 24 (env `O5_KS`) |
+| `transverse_quartic.py` | (library) | exact normal ordering and classification of Q_bc = Σ_t K_bt K_ct |
+| `quartic_model.py` | `quartic_model_result.json` | model Q_bc (baryon maps + u(6) words + constant) validated against Fock |
+| `model_mass_gram.py` | `model_mass_gram_result.json` | native mass core Gram computed entirely in the model at 001, 135, 234 ([memo](../../FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md)) |

@@ -415,3 +415,20 @@ Process notes:
 
 Next, per the owner's ordering: route (b), the true reduction (baryon maps, derivative and vector sectors), and an exact uniqueness certificate for the seed.
 
+
+## 34. Addendum (2026-12-21): route (b), mass Gram entirely in the singlet model
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md). Evidence level C: float validation against exact native data.
+
+- The transverse K enter H3 only via Q_bc = Σ_t K_bt K_ct and R = Σ_t K_at [K_bj, K_ct].
+- Both are now model operators on ⊕_k Sym⁴(Λᵏℂ⁶): baryon maps (κ = 24, validated k = 0..5), u(6) words and the constant 192 δ_bc.
+- The native mass core Gram is reproduced at 001, 135 and 234 to ≤ 1.2·10⁻¹⁴, from the bound singlet alone.
+- Pitfalls:
+  - prune float cancellation noise before extracting the structure;
+  - the weighted-adjoint argument order is W_k⁻¹ M^H W_{k+1};
+  - keep three dimensions distinct: the ambient spanning space (15,229), the Cartan model (7,898) and the invariant subspace (16).
+
+Next:
+1. Make the model computation exact over F_p, and compare with the 13 exact mass certificates.
+2. Model the Spin(6)-vector and derivative sectors for the other six families.
+3. Scope Lean.

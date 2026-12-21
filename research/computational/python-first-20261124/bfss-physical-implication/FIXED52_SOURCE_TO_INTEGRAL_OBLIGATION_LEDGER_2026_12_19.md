@@ -134,3 +134,5 @@ The [BW contract](FIXED52_BW_INTEGRATED_CONTRACT_2026_12_20.md) qualifier passes
 
 The existence milestone therefore holds at the A+C level. The only remaining step to Q is a native Lean proof of the seven identities, which is not yet done.
 
+
+**Route (b) progress (C, 2026-12-21).** The mass family's core Gram is computed entirely in the Spin(6)-singlet Howe model, from the bound seed singlet, and matches the native values at 001, 135 and 234 ([record](FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md)). This changes no obligation status: O5 stays at A+C, and native Lean qualification remains open.
