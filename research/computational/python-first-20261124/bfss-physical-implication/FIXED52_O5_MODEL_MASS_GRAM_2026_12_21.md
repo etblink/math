@@ -1,4 +1,4 @@
-# O5 route (b): the native family Grams computed in the Spin(6)-singlet model (2026-12-21)
+# O5 route (b): all seven native family Grams reproduced through the Spin(6)-singlet model and its vector highest-weight sector (2026-12-21)
 
 Evidence level: **C** (floating-point validation against exact native data). This is not native Lean qualification and not an exact certificate. It does not change the A+C status of O5 ([record](FIXED52_O5_ALL_SEVEN_EXACT_DISCHARGE_AND_EXISTENCE_2026_12_21.md)). No physical claim is made.
 
@@ -105,6 +105,48 @@ Results are below. Errors are measured against Cauchy–Schwarz scales, Σ|c c�
 - The highest-weight combination K_w therefore creates only into flavors (0, 1) and annihilates only from flavors (2, 3). It maps singlet level m into the single flavor pattern (m+1, m+1, m, m), which carries S_(4^m,2)(ℂ⁶), with dimensions 21, 1,134, 7,056, 7,056, 1,134, 21 (total 16,422).
 - By Schur's lemma, the transverse class weight 6 used natively equals 6× the contribution of K_w.
 
+## 3c. τ and β at generic fixtures through the Spin(6)-vector sector
+
+`model_vector_tau_beta.py` adds the transverse directions e_(t,a0), t ≥ 3, to the diagonal-block directions of `model_tau_nu.py`.
+
+**Reduction to one complex direction.** Every jet is linear in the direction, and the cores before the insertion are Spin(6) singlets. By Schur's lemma, the native transverse class (weight 6 times direction 3) equals 6 times the contribution of the unit complex direction u = (e₃ + i e₄)/√2:
+- for τ, Re⟨d₃V, d₃V′⟩ = Re⟨d_uV, d_uV′⟩;
+- for β, Re⟨V, B2₃ d₃V′⟩ = Re⟨V, B2_ū d_uV′⟩.
+
+**The highest-weight generator.** K_{a,u} = (K_{a,3} + i K_{a,4})/√2, the same combination for all three colours. It creates only into flavours (0, 1) and annihilates only from (2, 3), so every d_u core lies in the single flavour pattern (m+1, m+1, m, m) (asserted). That pattern carries S_(4^m,2)(ℂ⁶).
+
+**Hybrid computation.**
+- Everything before the insertion is a model state.
+- K_{a,u} acts in the adapted Fock simulator on Φ′(model state). A vectorized Φ′ is self-tested against `fock_sim.phi`.
+- Operators after the insertion act only on highest-weight states: Z, D, the transverse pairs and B2_ū. These states have at most about 193,000 entries.
+
+**Derivative of the H3 tensor along x_(3,a0), decomposed and asserted.**
+- Terms with one transverse index, equal to 3 (in slot i, j or k), with diagonal partners. The coefficient is carried by K_{·,u}.
+- Terms of the form α n_i δ_jk + β n_j δ_ik + γ n_k δ_ij over transverse indices. The entries (3,t,t), (t,3,t) and (t,t,3) do not depend on t = 4..8, and (3,3,3) = α + β + γ.
+- The coefficients along x_(4,a0) are the same, with index 3 replaced by 4.
+
+The α, β and γ terms become K_{a,u} Q_bc, Σ_t K_{a,t} K_{b,u} K_{c,t} and Q_ab K_{c,u}.
+
+**Results** against the exact native values (`o5_exact_modular/fit_runs/tau_<fx>.json` and `betaF_<fx>.json`; these exist only at fit fixtures):
+
+| fixture | family | max error / scale | max \|transverse part\| / \|native\| |
+|---|---|---|---|
+| 123 | τ | 2.3·10⁻¹⁵ | 1.3 |
+| 123 | β | 3.0·10⁻¹⁶ | 982 |
+| 134 | τ | 1.9·10⁻¹⁵ | 1.3 |
+| 122 | τ | 2.1·10⁻¹⁵ | 2.8 |
+| 122 | β | 4.1·10⁻¹⁶ | 1.9 |
+
+- There is no exact β at 134.
+- All 128 native-nonzero pairs are checked at each fixture.
+- At odd parity, real parts vanish to ≤ 1.3·10⁻¹⁵.
+- The transverse part is not a small correction: at 123 it cancels against the diagonal part by up to a factor of about 10³ in β.
+- **Negative control** (`O5_CTRL=drop_triple` at 123: omit the α, β, γ terms of dT). The errors rise to 1.1·10⁻³ (τ) and 4.8·10⁻³ (β) of scale. That is about twelve orders of magnitude above the real run, so it is detected.
+- **Regression.** The refactored `model_tau_nu.py` reproduces its 001 results exactly.
+- **Run time.** About 330 s per fixture.
+
+**Remaining Fock dependence.** The highest-weight states are still handled in the adapted Fock simulator. They are not yet expressed in a symmetric Howe-type model of S_(4^m,2). That is the remaining step toward a fully representation-theoretic reduction of the vector sector.
+
 ## 4. What this establishes, and what it does not
 
 **Established (C).** The mass family of O5 is computed exactly by a finite Spin(6)-singlet model built from three ingredients:
@@ -118,7 +160,7 @@ This model reproduces the native Gram to rounding at three fixtures, including t
 **Not established.**
 
 - No exact (modular) version of the model computation exists yet.
-- τ and β at generic fixtures need the Spin(6)-vector sector (highest-weight pattern above). It is not modeled yet. All other family-fixture combinations tested here are reproduced in the singlet model.
+- τ and β at generic fixtures go through the Spin(6)-vector highest-weight sector (§3c), which is still simulated in Fock coordinates rather than in a symmetric model of S_(4^m,2).
 - There is no Lean statement.
 
 ## 5. Negative knowledge and pitfalls
@@ -131,5 +173,5 @@ This model reproduces the native Gram to rounding at three fixtures, including t
 ## 6. Next
 
 1. Make the model computation exact over F_p, reusing the moduli and CRT bounds of `o5_exact_modular`. Then compare with the exact mass certificates at all 13 fit fixtures. This gives an independent exact route for mass.
-2. Add the Spin(6)-vector highest-weight sector for the transverse directions of τ and β, and validate at 135 and 234 against `fit_runs/tau_*`, `fit_runs/betaF_*` and `out_vt`.
+2. Replace the Fock simulation of the highest-weight vector states by a symmetric model of S_(4^m,2)(ℂ⁶) (Sym²(Λ^{m+1}) ⊗ Sym²(Λ^m) with highest-weight constraints), analogous to Φ′ for the singlets.
 3. Scope Lean. The model's ingredients are finite-dimensional linear algebra, a much smaller target than the 2^24-dimensional Fock carrier. The seed statement would be "seed = ι(s)", where s is the unique singlet.

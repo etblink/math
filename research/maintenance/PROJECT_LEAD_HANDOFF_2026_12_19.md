@@ -450,3 +450,19 @@ Corrections made today:
 - Errors must be scaled by Cauchy–Schwarz bounds, not by the terms themselves.
 
 Reprioritized: the exact modular model computation for mass is deferred. It would re-establish an identity already discharged exactly natively (confidence-only), so it waits until a Lean target makes the model the object to certify.
+
+## 36. Addendum (2026-12-21, evening): τ and β at generic fixtures via the vector highest-weight sector
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md) §3c. Evidence level C.
+
+- **Results.** τ at 123, 134 and 122, and β at 123 and 122, match the exact native values to ≤ 2.3·10⁻¹⁵ of scale.
+- **Method.** Schur reduces the transverse class to the unit complex direction u = (e₃ + i e₄)/√2. The d_u cores lie in the single pattern (m+1, m+1, m, m) (asserted). The dT tensor has the asserted covariant form (single index plus α, β, γ).
+- **Control.** Dropping the three-transverse-index terms is detected, with errors of order 10⁻³.
+
+**Status.** Every O5 family now reproduces through the reduction at the tested fixtures. The vector states are still Fock-simulated (≤ 193k entries).
+
+**Next.**
+1. A symmetric model of S_(4^m,2).
+2. Then scope Lean (seed = ι(s); model operators; intertwining).
+
+Keep runs sequential; each fixture takes about 330 s.

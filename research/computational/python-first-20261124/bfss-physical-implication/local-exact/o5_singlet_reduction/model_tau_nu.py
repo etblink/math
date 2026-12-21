@@ -104,7 +104,7 @@ bgrams = {}
 odd_worst = [0.0]
 def G(i0, a0):
     cores = jets(i0, a0); ks = sorted(cores); R = {}
-    if do_tau:
+    if do_tau or os.environ.get("O5_BETA"):
         B2 = B2op((i0, a0)); Rb = {}
         for B in ks:
             for ib in (0, 1):
@@ -127,7 +127,8 @@ def G(i0, a0):
                     else: R[A, ia, B, ib] = re_ / 2**(e // 2) * float(mm.g(A[0]) * mm.g(B[0])) / 8072064
     return R
 grams = {}
-for (i0, a0) in dirs: grams[i0, a0] = G(i0, a0); print(round(time.time() - t0), 'dir', (i0, a0), flush=True)
+if __name__ == "__main__":
+    for (i0, a0) in dirs: grams[i0, a0] = G(i0, a0); print(round(time.time() - t0), 'dir', (i0, a0), flush=True)
 def mdual(r, i0, a0):                       # m = s^a u^b and its derivative along e_(i0,a0) (exact, as native)
     def su(xx):
         Gm = [[sum(xx[i][a] * xx[i][b] for i in range(9)) for b in range(3)] for a in range(3)]
@@ -166,81 +167,84 @@ def pairval(l, r_, i0, a0, kind):
                 tt = [mp*dmq*Rg[A, 0, B, 0], mp*mq*Rg[A, 0, B, 1]]; ss = [abs(mp*dmq)*cs(0, 0), abs(mp*mq)*cs(0, 1)]
             terms += [(p['c'] * q['c'] * z, abs(p['c'] * q['c']) * w_) for z, w_ in zip(tt, ss)]
     return sum(z for z, _ in terms), sum(w_ for _, w_ in terms)
-sym_dev = 0.0; offenders = []
-for (A, B) in checks:
-    for l in secs:
-        for r_ in secs:
-            for kind in ('tau', 'nu'):
-                a_, sa = pairval(l, r_, A[0], A[1], kind); b_, sb = pairval(l, r_, B[0], B[1], kind)
-                dv = abs(a_ - b_) / max(sa, sb, 1e-300); sym_dev = max(sym_dev, dv)
-                if dv > 1e-10: offenders.append((A, B, l, r_, kind, a_, sa, b_, sb))
-if os.environ.get("O5_DIAG"):
-    print("class offenders", len(offenders), offenders[:4])
+def _main():
+    sym_dev = 0.0; offenders = []
     for (A, B) in checks:
-        for key in grams[A]:
-            ga, gb = grams[A][key], grams[B][key]
-            (X, ia, Y, ib) = key; sc = np.sqrt(abs(grams[A][X, ia, X, ia] * grams[A][Y, ib, Y, ib]))
-            if abs(ga - gb) > 1e-12 * sc: print("gram differs", A, B, key, ga, gb, sc)
-rec = json.load(open(f'{root}/replay/reconstruction_13fit_2hold.json'))['records']
-def recmap(fam):
-    M = {}
-    for Rr in rec[fam]:
-        a, b = (tuple(int(t) for t in z.split(',')) for z in Rr['pair']); M[a, b] = Rr.get('coefficients', [])
-    return M
-nuR = recmap('nu')
-Gd = [[F(d[a] ** 2) if a == b else F(0) for b in range(3)] for a in range(3)]
-def Gp(p, j, k):
-    M = [[F(int(a == b)) for b in range(3)] for a in range(3)]
-    for _ in range(p): M = [[sum(M[a][c] * Gd[c][b] for c in range(3)) for b in range(3)] for a in range(3)]
-    return M[j][k]
-def polyval(cs, j, k):
-    tot = F(0)
-    for c in cs:
-        i, l, n = c['exponents']; tot += F(c['coefficient']) * F(s0)**i * F(u0)**l * F(v0)**n * Gp(c['G_power'], j, k)
-    return float(tot)
-nat = {(tuple(P['l']), tuple(P['r'])): float(F(P['tau_native'])) for P in json.load(open(os.path.join(here, '..', 'o5_exact_modular', 'fit_runs', f'tau_{fx}.json')))['pairs']} if do_tau else {}
-tw = tz = nw = nz_w = 0.0; ntau = 0
-for l in secs:
-    for r_ in secs:
-        if do_tau:
-            vals = [(wt, pairval(l, r_, i, a, 'tau')) for (i, a), wt in weights.items()]
-            tm = sum(wt * vv[0] for wt, vv in vals); sc = sum(wt * vv[1] for wt, vv in vals) or 1.0; tn = nat[tuple(l), tuple(r_)]
-            if tn: ntau += 1; tw = max(tw, abs(tm - tn) / sc)
-            else: tz = max(tz, abs(tm) / sc)
-        for j in range(3):
-            for k in range(3):
-                a1 = pairval(l, r_, k, j, 'nu') if x[k][k] else (0.0, 0.0); a2 = pairval(l, r_, j, k, 'nu') if x[j][j] else (0.0, 0.0)
-                mv = (x[k][k] * a1[0] + x[j][j] * a2[0]) / 2; sc2 = (abs(x[k][k]) * a1[1] + abs(x[j][j]) * a2[1]) / 2 or 1.0
-                fv = polyval(nuR[tuple(l), tuple(r_)], j, k)
-                if fv: nw = max(nw, abs(mv - fv) / sc2)
-                else: nz_w = max(nz_w, abs(mv) / sc2)
-bw_ = bz_ = 0.0; nb_ = 0; bsym = 0.0
-if do_tau:
-    def bpair(l, r_, i0, a0):
-        Rb = bgrams[i0, a0]; tot = sc = 0.0
-        for p in rows:
-            if sec(p) != l: continue
-            mp, dmp = mdual(p, i0, a0)
-            for q in rows:
-                if sec(q) != r_: continue
-                mq, dmq = mdual(q, i0, a0); A = (p['fam'], p['power']); B = (q['fam'], q['power'])
-                for coef, ib in ((mp * dmq, 0), (mp * mq, 1)):
-                    tot += p['c'] * q['c'] * coef * Rb[A, B, ib][0]; sc += abs(p['c'] * q['c'] * coef) * Rb[A, B, ib][1]
-        return tot, sc
-    for (A_, B_) in checks:
         for l in secs:
             for r_ in secs:
-                a_, sa = bpair(l, r_, *A_); b_, sb = bpair(l, r_, *B_); bsym = max(bsym, abs(a_ - b_) / max(sa, sb, 1e-300))
-    natb = {(tuple(P['l']), tuple(P['r'])): float(F(P['beta_native_sum'])) for P in json.load(open(os.path.join(here, '..', 'o5_exact_modular', 'fit_runs', f'betaF_{fx}.json')))['pairs']}
+                for kind in ('tau', 'nu'):
+                    a_, sa = pairval(l, r_, A[0], A[1], kind); b_, sb = pairval(l, r_, B[0], B[1], kind)
+                    dv = abs(a_ - b_) / max(sa, sb, 1e-300); sym_dev = max(sym_dev, dv)
+                    if dv > 1e-10: offenders.append((A, B, l, r_, kind, a_, sa, b_, sb))
+    if os.environ.get("O5_DIAG"):
+        print("class offenders", len(offenders), offenders[:4])
+        for (A, B) in checks:
+            for key in grams[A]:
+                ga, gb = grams[A][key], grams[B][key]
+                (X, ia, Y, ib) = key; sc = np.sqrt(abs(grams[A][X, ia, X, ia] * grams[A][Y, ib, Y, ib]))
+                if abs(ga - gb) > 1e-12 * sc: print("gram differs", A, B, key, ga, gb, sc)
+    rec = json.load(open(f'{root}/replay/reconstruction_13fit_2hold.json'))['records']
+    def recmap(fam):
+        M = {}
+        for Rr in rec[fam]:
+            a, b = (tuple(int(t) for t in z.split(',')) for z in Rr['pair']); M[a, b] = Rr.get('coefficients', [])
+        return M
+    nuR = recmap('nu')
+    Gd = [[F(d[a] ** 2) if a == b else F(0) for b in range(3)] for a in range(3)]
+    def Gp(p, j, k):
+        M = [[F(int(a == b)) for b in range(3)] for a in range(3)]
+        for _ in range(p): M = [[sum(M[a][c] * Gd[c][b] for c in range(3)) for b in range(3)] for a in range(3)]
+        return M[j][k]
+    def polyval(cs, j, k):
+        tot = F(0)
+        for c in cs:
+            i, l, n = c['exponents']; tot += F(c['coefficient']) * F(s0)**i * F(u0)**l * F(v0)**n * Gp(c['G_power'], j, k)
+        return float(tot)
+    nat = {(tuple(P['l']), tuple(P['r'])): float(F(P['tau_native'])) for P in json.load(open(os.path.join(here, '..', 'o5_exact_modular', 'fit_runs', f'tau_{fx}.json')))['pairs']} if do_tau else {}
+    tw = tz = nw = nz_w = 0.0; ntau = 0
     for l in secs:
         for r_ in secs:
-            vals = [(wt, bpair(l, r_, i, a)) for (i, a), wt in weights.items()]
-            bm = sum(wt * vv[0] for wt, vv in vals); sc = sum(wt * vv[1] for wt, vv in vals) or 1.0; bn = natb[tuple(l), tuple(r_)]
-            if bn: nb_ += 1; bw_ = max(bw_, abs(bm - bn) / sc)
-            else: bz_ = max(bz_, abs(bm) / sc)
-res = {"fixture": fx, "directions": [list(z) for z in dirs], "tau_checked": do_tau,
-       "beta_native_nonzero_pairs": nb_, "beta_max_err_over_scale": bw_, "beta_max_where_native_zero": bz_, "beta_class_symmetry_max_dev": bsym, "tau_native_nonzero_pairs": ntau, "tau_max_err_over_term_scale": tw,
-       "tau_max_where_native_zero": tz, "nu_max_err_over_term_scale": nw, "nu_max_where_frozen_zero": nz_w,
-       "class_symmetry_max_dev": sym_dev, "odd_e_max_Re_over_norms": odd_worst[0], "seconds": round(time.time() - t0)}
-print(res, flush=True)
-json.dump(res, open(os.path.join(here, f"model_tau_nu_{fx}_result.json"), "w"), indent=1)
+            if do_tau:
+                vals = [(wt, pairval(l, r_, i, a, 'tau')) for (i, a), wt in weights.items()]
+                tm = sum(wt * vv[0] for wt, vv in vals); sc = sum(wt * vv[1] for wt, vv in vals) or 1.0; tn = nat[tuple(l), tuple(r_)]
+                if tn: ntau += 1; tw = max(tw, abs(tm - tn) / sc)
+                else: tz = max(tz, abs(tm) / sc)
+            for j in range(3):
+                for k in range(3):
+                    a1 = pairval(l, r_, k, j, 'nu') if x[k][k] else (0.0, 0.0); a2 = pairval(l, r_, j, k, 'nu') if x[j][j] else (0.0, 0.0)
+                    mv = (x[k][k] * a1[0] + x[j][j] * a2[0]) / 2; sc2 = (abs(x[k][k]) * a1[1] + abs(x[j][j]) * a2[1]) / 2 or 1.0
+                    fv = polyval(nuR[tuple(l), tuple(r_)], j, k)
+                    if fv: nw = max(nw, abs(mv - fv) / sc2)
+                    else: nz_w = max(nz_w, abs(mv) / sc2)
+    bw_ = bz_ = 0.0; nb_ = 0; bsym = 0.0
+    if do_tau:
+        def bpair(l, r_, i0, a0):
+            Rb = bgrams[i0, a0]; tot = sc = 0.0
+            for p in rows:
+                if sec(p) != l: continue
+                mp, dmp = mdual(p, i0, a0)
+                for q in rows:
+                    if sec(q) != r_: continue
+                    mq, dmq = mdual(q, i0, a0); A = (p['fam'], p['power']); B = (q['fam'], q['power'])
+                    for coef, ib in ((mp * dmq, 0), (mp * mq, 1)):
+                        tot += p['c'] * q['c'] * coef * Rb[A, B, ib][0]; sc += abs(p['c'] * q['c'] * coef) * Rb[A, B, ib][1]
+            return tot, sc
+        for (A_, B_) in checks:
+            for l in secs:
+                for r_ in secs:
+                    a_, sa = bpair(l, r_, *A_); b_, sb = bpair(l, r_, *B_); bsym = max(bsym, abs(a_ - b_) / max(sa, sb, 1e-300))
+        natb = {(tuple(P['l']), tuple(P['r'])): float(F(P['beta_native_sum'])) for P in json.load(open(os.path.join(here, '..', 'o5_exact_modular', 'fit_runs', f'betaF_{fx}.json')))['pairs']}
+        for l in secs:
+            for r_ in secs:
+                vals = [(wt, bpair(l, r_, i, a)) for (i, a), wt in weights.items()]
+                bm = sum(wt * vv[0] for wt, vv in vals); sc = sum(wt * vv[1] for wt, vv in vals) or 1.0; bn = natb[tuple(l), tuple(r_)]
+                if bn: nb_ += 1; bw_ = max(bw_, abs(bm - bn) / sc)
+                else: bz_ = max(bz_, abs(bm) / sc)
+    res = {"fixture": fx, "directions": [list(z) for z in dirs], "tau_checked": do_tau,
+           "beta_native_nonzero_pairs": nb_, "beta_max_err_over_scale": bw_, "beta_max_where_native_zero": bz_, "beta_class_symmetry_max_dev": bsym, "tau_native_nonzero_pairs": ntau, "tau_max_err_over_term_scale": tw,
+           "tau_max_where_native_zero": tz, "nu_max_err_over_term_scale": nw, "nu_max_where_frozen_zero": nz_w,
+           "class_symmetry_max_dev": sym_dev, "odd_e_max_Re_over_norms": odd_worst[0], "seconds": round(time.time() - t0)}
+    print(res, flush=True)
+    json.dump(res, open(os.path.join(here, f"model_tau_nu_{fx}_result.json"), "w"), indent=1)
+
+if __name__ == "__main__": _main()

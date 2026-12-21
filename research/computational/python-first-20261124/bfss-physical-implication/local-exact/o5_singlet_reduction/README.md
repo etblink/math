@@ -31,3 +31,4 @@ Run sequentially, never alongside native Lean. Usage: `python3 -I SCRIPT ../o5_m
 | `model_y_pairs.py` | `model_y_pairs_result.json` | O5 y: model Re⟨core, Z core′⟩ assembled into the 256 Lean-row pairs, against native `out_y_*.json` |
 | `model_tau_nu.py` | `model_tau_nu_<fx>_result.json` | first-order jets in the model: τ and β at 001 (native direction classes avoid transverse directions), ν at 001, 135, 234 |
 | `model_vt.py` | `model_vt_<fx>_result.json` | v and t: CV and B2 as u(6) elements plus constants, at 001 (identically zero), 135, 234 |
+| `model_vector_tau_beta.py` | `model_vector_tau_beta_<fx>_result.json`, `..._123_control_drop_triple_result.json` | τ and β at generic fit fixtures: transverse directions through the Spin(6)-vector highest-weight sector (u = (e₃ + i e₄)/√2) |
