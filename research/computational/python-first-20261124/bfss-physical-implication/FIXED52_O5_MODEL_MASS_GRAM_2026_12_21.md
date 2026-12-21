@@ -1,4 +1,4 @@
-# O5 route (b): the native mass core Gram computed entirely in the Spin(6)-singlet model (2026-12-21)
+# O5 route (b): the native family Grams computed in the Spin(6)-singlet model (2026-12-21)
 
 Evidence level: **C** (floating-point validation against exact native data). This is not native Lean qualification and not an exact certificate. It does not change the A+C status of O5 ([record](FIXED52_O5_ALL_SEVEN_EXACT_DISCHARGE_AND_EXISTENCE_2026_12_21.md)). No physical claim is made.
 
@@ -74,6 +74,37 @@ The model is the Cartan component of ⊕_k Sym⁴(Λᵏℂ⁶), with dimension 1
 
 The other 128 pairs vanish by parity: every term has odd e, and those terms are covered by the odd-e check.
 
+## 3b. τ, ν, β, v and t in the model
+
+**Which operators appear.**
+- **Jets.** For a direction e_(i0,a0) with i0 < 3, the first-order jets of `o5_tau_native_check.py` insert one K_{a0,i0}, an su(6) element.
+- **H3 tensor.** The derivative of the ordered H3 tensor along such a direction keeps transverse indices in equal pairs, with coefficients independent of the transverse value (asserted per group). So it uses the same model Q_bc and R operators.
+- **v, t, β operators.** CV, B2_e (e in the diagonal block) are Majorana bilinears built from γ-matrices of the first three space directions. The converter asserts that each is pair-free and flavour-diagonal: a u(6) element plus a constant. The constant of 4·CV is 192·d₀d₁d₂ at 135 and 234; the B2 constants vanish.
+
+**Where each family needs only these operators.**
+- **ν** needs only directions (k, j) with x_kk ≠ 0, so it is entirely in the singlet model at every diagonal fixture.
+- **v and t** are entirely in the singlet model at every diagonal fixture.
+- **τ and β** need the transverse directions (3, a) at generic fixtures. At 001 the native direction classes (SO(8)×SO(2) stabilizer) avoid them.
+
+Results are below. Errors are measured against Cauchy–Schwarz scales, Σ|c c′ m m′|·√(R_AA R_BB). An entry that vanishes exactly carries float noise of about 10⁻²⁰, so a scale built from the terms themselves is meaningless there; a first run that used that scale flagged false failures.
+
+| family | fixtures | reference | max error / scale |
+|---|---|---|---|
+| τ | 001 | exact native (`fit_runs/tau_001.json`) | 3.7·10⁻¹⁵ |
+| β | 001 | exact native (`fit_runs/betaF_001.json`) | 8.1·10⁻¹⁶ |
+| ν | 001, 135, 234 | frozen records, as natively | 3.4·10⁻¹⁵ |
+| v | 135, 234 | frozen records and native `out_vt` | 2.0·10⁻¹⁵ |
+| t (full matrix) | 135, 234 | frozen records | 4.3·10⁻¹⁶ |
+
+- v and t vanish identically at 001, which tests nothing.
+- The class-symmetry checks (τ, ν, β at 001) hold to ≤ 6.5·10⁻¹⁶.
+- At odd parity, real parts vanish to ≤ 3.8·10⁻¹⁵.
+
+**Structure of the transverse generators (exact up to rounding, all 18).**
+- The creation part of each K_{a,t} (t ≥ 3) has rank 1: an antisymmetric 4×4 flavor tensor M^t (Λ²ℂ⁴, the Spin(6) vector) times a symmetric 6×6 colour tensor N^a.
+- The highest-weight combination K_w therefore creates only into flavors (0, 1) and annihilates only from flavors (2, 3). It maps singlet level m into the single flavor pattern (m+1, m+1, m, m), which carries S_(4^m,2)(ℂ⁶), with dimensions 21, 1,134, 7,056, 7,056, 1,134, 21 (total 16,422).
+- By Schur's lemma, the transverse class weight 6 used natively equals 6× the contribution of K_w.
+
 ## 4. What this establishes, and what it does not
 
 **Established (C).** The mass family of O5 is computed exactly by a finite Spin(6)-singlet model built from three ingredients:
@@ -87,7 +118,7 @@ This model reproduces the native Gram to rounding at three fixtures, including t
 **Not established.**
 
 - No exact (modular) version of the model computation exists yet.
-- The remaining families (τ, ν, β, t, v) need the derivative and Spin(6)-vector sectors (16,422-dimensional). Those are not modeled yet.
+- τ and β at generic fixtures need the Spin(6)-vector sector (highest-weight pattern above). It is not modeled yet. All other family-fixture combinations tested here are reproduced in the singlet model.
 - There is no Lean statement.
 
 ## 5. Negative knowledge and pitfalls
@@ -100,5 +131,5 @@ This model reproduces the native Gram to rounding at three fixtures, including t
 ## 6. Next
 
 1. Make the model computation exact over F_p, reusing the moduli and CRT bounds of `o5_exact_modular`. Then compare with the exact mass certificates at all 13 fit fixtures. This gives an independent exact route for mass.
-2. Add the Spin(6)-vector sector (16,422) and a derivative operator for τ, ν, β, t and v.
+2. Add the Spin(6)-vector highest-weight sector for the transverse directions of τ and β, and validate at 135 and 234 against `fit_runs/tau_*`, `fit_runs/betaF_*` and `out_vt`.
 3. Scope Lean. The model's ingredients are finite-dimensional linear algebra, a much smaller target than the 2^24-dimensional Fock carrier. The seed statement would be "seed = ι(s)", where s is the unique singlet.

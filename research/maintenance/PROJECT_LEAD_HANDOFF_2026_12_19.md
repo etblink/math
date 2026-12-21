@@ -432,3 +432,21 @@ Next:
 1. Make the model computation exact over F_p, and compare with the 13 exact mass certificates.
 2. Model the Spin(6)-vector and derivative sectors for the other six families.
 3. Scope Lean.
+
+## 35. Addendum (2026-12-21, afternoon): all seven families touched by the singlet model
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md) §§3a–3b. Evidence level C.
+
+**Reproduced in the model:**
+- y at 001, 135 and 234;
+- ν at 001, 135 and 234;
+- v and t at 135 and 234 (identically zero at 001);
+- τ and β at 001.
+
+Open: τ and β at generic fixtures need the transverse directions. Those need the Spin(6)-vector highest-weight sector, pattern (m+1, m+1, m, m). The plan is in §3b.
+
+Corrections made today:
+- The first mass comparison copied the native zeros at odd escalation instead of computing them (fixed, `ad2de4acc`).
+- Errors must be scaled by Cauchy–Schwarz bounds, not by the terms themselves.
+
+Reprioritized: the exact modular model computation for mass is deferred. It would re-establish an identity already discharged exactly natively (confidence-only), so it waits until a Lean target makes the model the object to certify.
