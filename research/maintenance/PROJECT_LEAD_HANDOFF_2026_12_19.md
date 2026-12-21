@@ -352,3 +352,16 @@ Next:
 2. Owner's choice on O5: option 2, the A+C discharge of mass at the 12 remaining fit fixtures (about 3 h sequential), and/or option 3, the Spin(6)-singlet reduction. The first analytic step of option 3 needs no Lean.
 3. §27 item 2 (β, τ, ν at nondegenerate fixtures) is withdrawn as confidence-only.
 
+## 29. Addendum (2026-12-20 evening): option (b) investigation
+
+The owner authorized option (b) first, with (a) as the fallback. BW run 50716249847 was dispatched at `bd69da1b6`; it passed preflight, the OAI build and the restore, and was in the strict build at the time of writing. Record its conclusion.
+
+[Analysis memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_SINGLET_REDUCTION_ANALYSIS_2026_12_20.md); exact scripts in `local-exact/o5_singlet_reduction/`, all seconds-scale with no enumeration of the full carrier.
+
+- **Seed.** The seed is the unique Spin(9)×SU(2) singlet times one scalar (native vacuum coefficient −84). The singlet count is 1 (**C**), and the invariances are **Q**. Literature: 0809.5270, 1004.3397.
+- **Algebras.** The diagonal algebra is su(3) (dimension 8); the active algebra is su(6)⊗1₄ (dimension 35), the commutant of Spin(6) on ℂ⁶ = ℂ²⊗ℂ³. This is a mathematical correspondence only.
+- **Counts.** 7,898, 142 and 16 are reproduced per sector; 2,066 is reproduced from 2611.09837 App. D. The seed's sector norms are exact: 7056, 95256, 2005920, 3855600, …; U(su(6))·seed has dimension 7,897.
+- **Binding.** The intertwiner splits into 12 two-mode blocks, and the derivative families need the 16,422-dimensional Spin(6)-vector sector.
+
+Next: build the explicit small model (App. D basis), bind the seed, and reproduce the native mass Gram at 001, 135 and 234. Scope Lean only after that agreement. Uniqueness in Lean is the hard step; avoid it with the seed = ι(s) single-pass route.
+
