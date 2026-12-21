@@ -128,3 +128,4 @@ The [BW contract](FIXED52_BW_INTEGRATED_CONTRACT_2026_12_20.md) qualifier passes
 - Kernel-checked evaluation on the full carrier is infeasible as measured.
 - Fixture runs that discharge no obligation are dropped.
 
+**BW GREEN (Q, 2026-12-21).** Run 50716249847 at `bd69da1b6` qualifies `fixed52_conditional_nonzero_kernel` ([record](FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md)). The only remaining obligations for unconditional existence at this seed are the seven O5 identities (H).

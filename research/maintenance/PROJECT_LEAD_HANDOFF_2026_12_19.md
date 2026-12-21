@@ -365,3 +365,9 @@ The owner authorized option (b) first, with (a) as the fallback. BW run 50716249
 
 Next: build the explicit small model (App. D basis), bind the seed, and reproduce the native mass Gram at 001, 135 and 234. Scope Lean only after that agreement. Uniqueness in Lean is the hard step; avoid it with the seed = ι(s) single-pass route.
 
+## 30. Addendum (2026-12-21): BW GREEN
+
+Run 50716249847 at `bd69da1b6` succeeded. The owner reported it, and the public API confirms it, including every step of job 156497992364. [Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md).
+
+`fixed52_conditional_nonzero_kernel` is now **Q**: existence holds conditional on exactly the seven O5 identities. The contents of receipt artifact 17409877169 were not inspected, because its storage host is not allowed in this session; the provider digest is recorded. Its `.olean` hashes are still to be compared with the local replay receipt.
+

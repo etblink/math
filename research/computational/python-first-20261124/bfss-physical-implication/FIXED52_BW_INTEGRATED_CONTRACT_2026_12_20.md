@@ -1,6 +1,6 @@
 # FIXED52-BW candidate contract: integrated conditional existence (2026-12-20)
 
-**Status: candidate contract. The owner dispatches manually; nothing here is qualified until a GREEN run is recorded.** This contract supersedes the [scope draft](FIXED52_BW_INTEGRATED_GATE_SCOPE_2026_12_20.md) and keeps its scope. The only addition is the composition with BU's qualified endpoint, which the owner asked for on 2026-12-20 at 16:06.
+**Status: GREEN (run 50716249847 at `bd69da1b6`, 2026-12-21). See [FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md](FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md).** The original candidate-contract text below is preserved unchanged. This contract supersedes the [scope draft](FIXED52_BW_INTEGRATED_GATE_SCOPE_2026_12_20.md) and keeps its scope. The only addition is the composition with BU's qualified endpoint, which the owner asked for on 2026-12-20 at 16:06.
 
 ## Target
 
