@@ -129,3 +129,8 @@ The [BW contract](FIXED52_BW_INTEGRATED_CONTRACT_2026_12_20.md) qualifier passes
 - Fixture runs that discharge no obligation are dropped.
 
 **BW GREEN (Q, 2026-12-21).** Run 50716249847 at `bd69da1b6` qualifies `fixed52_conditional_nonzero_kernel` ([record](FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md)). The only remaining obligations for unconditional existence at this seed are the seven O5 identities (H).
+
+**O5 (A+C, 2026-12-21).** All seven identities (mass, y, v, t, τ, ν, β) hold with N = 1 at `originalFixed52Seed`. The evidence is exact computation with rigorous bounds, plus the Dec 18 class and rank argument ([record](FIXED52_O5_ALL_SEVEN_EXACT_DISCHARGE_AND_EXISTENCE_2026_12_21.md)).
+
+The existence milestone therefore holds at the A+C level. The only remaining step to Q is a native Lean proof of the seven identities, which is not yet done.
+

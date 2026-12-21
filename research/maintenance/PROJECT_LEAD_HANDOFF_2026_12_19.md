@@ -391,3 +391,27 @@ Details are in [memo §9](../computational/python-first-20261124/bfss-physical-i
 
 Decision for the owner: which next step comes first, exact multi-prime evaluation (cheap option (a) for all families), the baryon-map reduction (Lean route), or both.
 
+## 33. Addendum (2026-12-21): O5 exact discharge and A+C existence
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_ALL_SEVEN_EXACT_DISCHARGE_AND_EXISTENCE_2026_12_21.md); scripts and certificates in `local-exact/o5_exact_modular/`.
+
+- **Method.** The unchanged native checkers ran on an exact multi-prime C backend (`ops_c.py`, `o5fock.c`). CRT is certified by integer norm bounds, with no floating point.
+- **Results.** All seven families are 256/256 exact at every design fixture.
+  - **β.** β uses a fused `B2` copy, validated bit-identical, on a 10-fixture full-rank subset.
+  - **Designs.** All designs have full rank over ℚ.
+  - **Lean data.** The TrialRows data are identical to the reconstruction.
+  - **Controls.** Perturbed-seed controls are detected for every family. Note that t vanishes identically at fixtures with equal entries.
+
+**Milestones, kept distinct:**
+- O5 at A+C;
+- existence at A+C (Q implication plus the A+C identities);
+- **not** native Lean qualification.
+
+Process notes:
+- Background jobs survived three worker restarts.
+- Commit `fit_runs` with autostash, because the queue writes logs.
+- Delete `cores_*.pkl` caches; they are prime-set specific and must never be reused across prime sets.
+- The β queue was stopped after the 10-fixture subset.
+
+Next, per the owner's ordering: route (b), the true reduction (baryon maps, derivative and vector sectors), and an exact uniqueness certificate for the seed.
+

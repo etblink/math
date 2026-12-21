@@ -18,10 +18,15 @@ raw = open(f'{root}/replay/reconstruction_13fit_2hold.json', 'rb').read()
 assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == "aef623abeed41d60c3c5ce1462c26a4582364964"
 recs = json.loads(raw)['records']
 CHECK = {"y": ("y", [("equal", 256)]), "vt": ("v t", [("v_equal", 256), ("t_sym_equal", 256), ("t_full_equal", 256), ("parity_violations", 0)]),
-         "tau": ("tau nu", [("tau_equal", 256), ("nu_equal", 256)]), "beta": ("beta", [("beta_equal_2x", 256), ("parity_violations", 0)])}
+         "tau": ("tau nu", [("tau_equal", 256), ("nu_equal", 256)]), "betaF": ("beta", [("beta_equal_2x", 256), ("parity_violations", 0)])}
+# beta uses the fused checker (B2 as one exact bilinear kernel, validated bit-identical at 001) on a 10-fixture subset
+# of the Dec 18 fit set; full column rank over Q of every beta design on this subset is re-verified below.
+BETA_FIT = ["001", "011", "012", "013", "023", "111", "112", "113", "122", "123"]
+FITSET = {"y": FIT, "vt": FIT, "tau": FIT, "betaF": BETA_FIT}
+FAMFIT = {"y": FIT, "v": FIT, "t": FIT, "tau": FIT, "nu": FIT, "beta": BETA_FIT}
 runs = {}; blobs = set()
 for chk, (fams, reqs) in CHECK.items():
-    for fx in FIT:
+    for fx in FITSET[chk]:
         p = os.path.join(here, 'fit_runs', f'{chk}_{fx}.json')
         s = json.load(open(p))["summary"]; st = json.load(open(p + '.modular_stats.json'))
         for k, want in reqs: assert s[k] == want, (chk, fx, k, s[k])
@@ -65,16 +70,17 @@ for fam in ["y", "v", "tau", "beta", "nu", "t"]:
     for D in sorted(degs):
         if D % 2: continue
         cols = monos(D // 2, tensor); rows = []
-        for fx in FIT:
+        for fx in FAMFIT[fam]:
             g, (s, u, v) = suv(fx)
             for comp in (range(3) if tensor else [None]):
                 rows.append([s**a * u**b * v**c * (g[comp]**j if tensor else 1) for (a, b, c, j) in cols])
         rk = rank(rows); kind = f"{D}:{'tensor' if tensor else 'scalar'}"
         d18 = next((x["dimension"] for x in dec18["designs"] if x["kind"] == kind), None)
+        designs_fixtures = FAMFIT[fam]
         assert rk == len(cols), (fam, D, rk, len(cols)); assert d18 is None or d18 == len(cols), (fam, kind, d18, len(cols))
-        designs[kind] = {"dimension": len(cols), "rank_over_Q": rk, "dec18_dimension": d18}
+        designs[kind] = {"dimension": len(cols), "rank_over_Q": rk, "dec18_dimension": d18, "fixtures": designs_fixtures}
     report[fam] = {"degree_counts": {str(k): v for k, v in sorted(degs.items())}, "designs": designs}
 out = {"scope": "A+C discharge of O5 y, v, tau, nu, beta, t at originalFixed52Seed (with mass: all seven). Not a Lean qualification.",
-       "fit_fixtures": FIT, "runs": {f"{k[0]}_{k[1]}": v for k, v in runs.items()}, "checker_backend_blobs": sorted(blobs), "families": report}
+       "fit_fixtures": FIT, "beta_fit_fixtures": BETA_FIT, "runs": {f"{k[0]}_{k[1]}": v for k, v in runs.items()}, "checker_backend_blobs": sorted(blobs), "families": report}
 json.dump(out, open(os.path.join(here, 'families_uniqueness_assembly_result.json'), 'w'), indent=1)
 print(json.dumps({f: {k: (v["dimension"], v["rank_over_Q"]) for k, v in r["designs"].items()} for f, r in report.items()}, indent=1))
