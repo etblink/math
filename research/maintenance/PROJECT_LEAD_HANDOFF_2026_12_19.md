@@ -371,3 +371,13 @@ Run 50716249847 at `bd69da1b6` succeeded. The owner reported it, and the public 
 
 `fixed52_conditional_nonzero_kernel` is now **Q**: existence holds conditional on exactly the seven O5 identities. The contents of receipt artifact 17409877169 were not inspected, because its storage host is not allowed in this session; the provider digest is recorded. Its `.olean` hashes are still to be compared with the local replay receipt.
 
+## 31. Addendum (2026-12-21): Howe model checkpoint
+
+Details are in [memo §8](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_SINGLET_REDUCTION_ANALYSIS_2026_12_20.md).
+
+- **Model built.** The Howe model (Sym⁴(Λᵏℂ⁶)) is built and validated: K = h⊗1₄ exactly, invariant dims (1, 1, 4, 4, 4, 1, 1), and the native quadratic moments are reproduced. The exact native moments are stored.
+- **Open: binding.** The seed's direction in I_k for k = 2, 3, 4 is not yet bound, because quadratic moments have rank 2.
+- **Correction.** The H3 core contains transverse Σ_j K K (baryon operators), so the model needs baryon maps even for mass.
+
+The scripts are float and stage-C, and no Lean was run. Next: baryon maps, then the binding moments, then the Gram reproduction.
+

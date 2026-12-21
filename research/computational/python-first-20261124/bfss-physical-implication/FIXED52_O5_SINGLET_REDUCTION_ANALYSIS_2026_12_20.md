@@ -65,7 +65,7 @@ These reproduce the independent investigation's 7,898, 142 and 16, and the paper
 |---|---|---|
 | Krylov(Z(d), seed), Z = Σ d_a K_aa | 24 at d = (1,2,3) (float, earlier memo) | S-family powers at one fixture only; d-dependent; not a module |
 | U(su(3)_diag)·seed | ≤ 7,897, not yet determined | common to all diagonal fixtures for the S family |
-| U(su(6))·seed | **7,897** (A + C) | all words in K_{a,i}, i < 3 (S, Phi, H3 at diagonal X) |
+| U(su(6))·seed | **7,897** (A + C) | all words in K_{a,i}, i < 3 (S and Phi at diagonal X). **Corrected 2026-12-21:** not H3; see §8 |
 | 𝓕_* = K₄ × SO(6)-fixed | 2,066 | contains every core *value* at D(x) (stabilizer invariance plus covariance), so contains every mass/y Gram input |
 | Spin(6)-vector sectors, n = 4k+2 | multiplicity spaces S_(4ᵏ,2)ℂ⁶: 21, 1134, 7056, 7056, 1134, 21 (16,422 in total) | intermediate states of the derivative directions j ≥ 3 |
 
@@ -104,3 +104,37 @@ Only after step 3 agrees should Lean formalization be scoped. The scope would co
 - The K_aa do not commute, so a "24-point joint spectrum" explanation is false. The 24 is the dimension of a single-operator Krylov space.
 - The cyclic su(6) module of the seed is 7,897-dimensional, not tiny. The small dimension (16) appears only for invariant vectors, not for the states that cores reach.
 - A first run of the graded count used a Weyl vector ρ at the wrong scale (×2 instead of ×4) and produced inconsistent totals. It was caught by comparing the graded totals with the ungraded count of 7,898 and fixed; the corrected script is the one committed.
+
+## 8. Addendum (2026-12-21): explicit Howe model, binding attempt and H3 correction
+
+**BW** was qualified meanwhile ([GREEN record](FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md)).
+
+**Howe model (C, float; `howe_model.py`).** Sector k is modelled as the Cartan component of Sym⁴(Λᵏℂ⁶), dims ≤ 8,855.
+- **Adapted modes.** u_(A,ρ,m) = e_m ⊗ v_(A,ρ), with:
+  - v the J = +i Spin(6)/Spin(3) torus weight vectors;
+  - flavours related by Spin(6) Weyl elements γ₃γ₅, γ₃γ₇, γ₅γ₇;
+  - v_(A,−) = γ₀γ₂ v_(A,+);
+  - spherical color e_m.
+- **The K's in this basis.** All nine K_{a,i} come out exactly h⊗1₄, with h ∈ su(6) Hermitian and traceless and no constant or pair terms. The derivation action on Sym⁴(Λᵏℂ⁶) and the U(6)-invariant metric ‖x^α‖² = α! complete the model.
+- **Not block-local.** The adapted weight modes are not block-local: each spreads over all 8 even (or all 8 odd) Majoranas of a color, with coefficients ±1/(2√2). This is negative knowledge for any route that transforms the seed into the adapted occupation basis.
+- **Invariant check.** The SU(2) × SO(3) invariants in the Cartan component (selected by the gl(6) Casimir eigenvalues 0, 36, 64, 84, 96, 100) have dims **(1, 1, 4, 4, 4, 1, 1)**, independently reproducing the character count.
+
+**Exact native moments (`native_moments.py`, 193 s).**
+- **Projections.** P_k seed is obtained by exact Lagrange projection in B, where B = i(4N − 48) and N is the adapted number operator. Its norms are exactly 7056, 95256, 2005920, 3855600, 2005920, 95256, 7056.
+- **Moments.** For each k, all 81 Gram entries ⟨K_ai P_k seed, K_bj P_k seed⟩ are recorded as exact Gaussian rationals (`native_moments_result.json`).
+
+**Model ↔ native validation (`model_fit_and_gram.py`).**
+- **k = 1, 5.** The model reproduces all 81 native quadratic moments from the sector norm alone, with relative residual about 10⁻¹⁵.
+- **k = 2, 3, 4.** The 81 moments are consistent with the model to about 10⁻¹⁶. However, K⊗K has only two SU(2) × SO(3) invariants (δ_ab δ_ij and δ_ai δ_bj), so the system has rank 2. The quadratic moments therefore **do not determine** the seed's direction in the 4-dimensional I_k; the fitted X is not rank 1.
+
+  Binding needs cubic and quartic invariant words, or the Spin(9)-mixing conditions. A model-only rank test should choose the minimal set before any further native computation.
+
+**Correction: H3 is not an su(6) word (negative knowledge).** `orderedH3Tensor` applies `traceInsertion` over all **nine** spatial directions. So at diagonal X the H3 core contains Σ_{j=3}^{8} K_{bj} K_{cj}. Each transverse K_{a,j} is a Δn = ±2 pair operator in the Spin(6) vector, and their contraction is a Spin(6)-invariant quartic. That quartic contains baryon terms ε^{ABCD} f†f†f†f† (Δn = ±4) and number-conserving terms.
+
+The H3 cores still lie in the 7,898-dimensional singlet sector, and their values at D(x) lie in 𝓕_*. The model must, however, include the baryon maps Sym⁴(Λᵏ) → Sym⁴(Λᵏ⁺¹) (one extra mode per flavour slot, symmetrized) together with the pair coefficients of K_{a,j}. There is no obstruction: the sector stays at 7,898 dimensions. **Even the mass family needs the transverse operators**, which supersedes the plan of §5 that confined them to the derivative families.
+
+**Next (Lean-free, in order):**
+1. Add the baryon maps and the transverse pair coefficients to the model. Validate them against exact native ⟨P_k seed, Σ_j K_bj K_cj P_{k'} seed⟩ moments. These cross-sector moments also add binding equations.
+2. Choose, by model-only rank tests, the minimal invariant moments that pin down the seed's direction in I_k for k = 2, 3, 4; compute them natively; fit.
+3. Reproduce the native mass core Gram at 001, 135 and 234.
+
