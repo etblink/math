@@ -62,6 +62,18 @@ Run times: about 60 s, 80 s and under 1 s (operators cached).
 
 The model is the Cartan component of ⊕_k Sym⁴(Λᵏℂ⁶), with dimension 1 + 126 + 1,764 + 4,116 + 1,764 + 126 + 1 = 7,898 (hook-content formula). It is carried in the ambient spanning space of dimension 15,229 (the `ambient_Sym4_Lambda_k_spanning_dimension` field). The native computation runs on the full fermionic Fock carrier of 24 adapted modes (dimension 2^24). The relevant invariant subspace has dimension 16.
 
+## 3a. The y family in the model
+
+`model_y_pairs.py` computes Re⟨core_A, Z core_B⟩ from the same model cores, with Z = Σ_a d_a K_{a,a}. It assembles them into the 256 section pairs with the 52 Lean rows, exactly as `o5_y_native_check.py` does. It then compares them with the exact native pair values (`out_y_<fixture>.json`). The pair sums cancel, so each error is measured against the sum of the absolute values of that pair's terms.
+
+| fixture | native nonzero pairs | max error / term scale | odd-e: max \|Re\| / norms |
+|---|---|---|---|
+| 001 | 128 | 4.0·10⁻¹⁵ | 0 |
+| 135 | 128 | 2.2·10⁻¹⁵ | 1.8·10⁻¹⁵ |
+| 234 | 128 | 2.3·10⁻¹⁵ | 2.6·10⁻¹⁵ |
+
+The other 128 pairs vanish by parity: every term has odd e, and those terms are covered by the odd-e check.
+
 ## 4. What this establishes, and what it does not
 
 **Established (C).** The mass family of O5 is computed exactly by a finite Spin(6)-singlet model built from three ingredients:
@@ -75,7 +87,7 @@ This model reproduces the native Gram to rounding at three fixtures, including t
 **Not established.**
 
 - No exact (modular) version of the model computation exists yet.
-- The four non-mass scalar families and the vector families (τ, ν, β, t, v) need the derivative and Spin(6)-vector sectors (16,422-dimensional). Those are not modeled yet.
+- The remaining families (τ, ν, β, t, v) need the derivative and Spin(6)-vector sectors (16,422-dimensional). Those are not modeled yet.
 - There is no Lean statement.
 
 ## 5. Negative knowledge and pitfalls

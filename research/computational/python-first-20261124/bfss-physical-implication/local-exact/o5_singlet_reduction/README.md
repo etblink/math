@@ -28,3 +28,4 @@ Run sequentially, never alongside native Lean. Usage: `python3 -I SCRIPT ../o5_m
 | `transverse_quartic.py` | (library) | exact normal ordering and classification of Q_bc = Σ_t K_bt K_ct |
 | `quartic_model.py` | `quartic_model_result.json` | model Q_bc (baryon maps + u(6) words + constant) validated against Fock |
 | `model_mass_gram.py` | `model_mass_gram_result.json` | native mass core Gram computed entirely in the model at 001, 135, 234 ([memo](../../FIXED52_O5_MODEL_MASS_GRAM_2026_12_21.md)) |
+| `model_y_pairs.py` | `model_y_pairs_result.json` | O5 y: model Re⟨core, Z core′⟩ assembled into the 256 Lean-row pairs, against native `out_y_*.json` |

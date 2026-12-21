@@ -73,22 +73,23 @@ def cores_at(d):
     return cores
 def esc(f, p): return {'S': p, 'Phi': p+1, 'H3': p+3}[f]
 def g(f): return 1/330 if f == 'H3' else 1.0
-report = {}
-for d in [tuple(int(t) for t in fx) for fx in (sys.argv_fix if hasattr(sys, 'argv_fix') else ["001", "135", "234"])]:
-    t0 = time.time(); nat = json.load(open(f"../o5_mass_native_check/out_{''.join(map(str, d))}.json"))["core_gram"]
-    cores = cores_at(d); worst = 0.0; worst0 = 0.0; worst_odd = 0.0; n_odd = 0
-    for key, val in nat.items():
-        A_, B_ = key.split('|'); fa, pa = A_[:-1], int(A_[-1]); fb, pb = B_[:-1], int(B_[-1])
-        re_, _ = inner(cores[fa, pa], cores[fb, pb]); e = esc(fa, pa) + esc(fb, pb); nv = float(F(val))
-        if e % 2:                                   # native asserts Re<core, core'> = 0 exactly here; check it in the model
-            assert nv == 0; n_odd += 1
-            scale = np.sqrt(inner(cores[fa, pa], cores[fa, pa])[0] * inner(cores[fb, pb], cores[fb, pb])[0])
-            worst_odd = max(worst_odd, abs(re_) / scale); continue
-        mv = re_ / 2**(e//2) * g(fa) * g(fb) / 8072064
-        if nv: worst = max(worst, abs(mv - nv) / abs(nv))
-        else: worst0 = max(worst0, abs(mv))
-    report[''.join(map(str, d))] = {"entries": len(nat), "max_rel_err": worst, "max_abs_where_native_zero_even_e": worst0,
-                                   "odd_e_entries": n_odd, "max_odd_e_Re_over_norms": worst_odd,
-                                   "ambient_Sym4_Lambda_k_spanning_dimension": int(sum(s.I.shape[0] for s in sectors)), "seconds": round(time.time() - t0)}
-    print(report[''.join(map(str, d))], flush=True)
-json.dump(report, open(os.path.join(here, "model_mass_gram_result.json"), "w"), indent=1)
+if __name__ == "__main__":
+    report = {}
+    for d in [tuple(int(t) for t in fx) for fx in (sys.argv_fix if hasattr(sys, 'argv_fix') else ["001", "135", "234"])]:
+        t0 = time.time(); nat = json.load(open(f"../o5_mass_native_check/out_{''.join(map(str, d))}.json"))["core_gram"]
+        cores = cores_at(d); worst = 0.0; worst0 = 0.0; worst_odd = 0.0; n_odd = 0
+        for key, val in nat.items():
+            A_, B_ = key.split('|'); fa, pa = A_[:-1], int(A_[-1]); fb, pb = B_[:-1], int(B_[-1])
+            re_, _ = inner(cores[fa, pa], cores[fb, pb]); e = esc(fa, pa) + esc(fb, pb); nv = float(F(val))
+            if e % 2:                                   # native asserts Re<core, core'> = 0 exactly here; check it in the model
+                assert nv == 0; n_odd += 1
+                scale = np.sqrt(inner(cores[fa, pa], cores[fa, pa])[0] * inner(cores[fb, pb], cores[fb, pb])[0])
+                worst_odd = max(worst_odd, abs(re_) / scale); continue
+            mv = re_ / 2**(e//2) * g(fa) * g(fb) / 8072064
+            if nv: worst = max(worst, abs(mv - nv) / abs(nv))
+            else: worst0 = max(worst0, abs(mv))
+        report[''.join(map(str, d))] = {"entries": len(nat), "max_rel_err": worst, "max_abs_where_native_zero_even_e": worst0,
+                                       "odd_e_entries": n_odd, "max_odd_e_Re_over_norms": worst_odd,
+                                       "ambient_Sym4_Lambda_k_spanning_dimension": int(sum(s.I.shape[0] for s in sectors)), "seconds": round(time.time() - t0)}
+        print(report[''.join(map(str, d))], flush=True)
+    json.dump(report, open(os.path.join(here, "model_mass_gram_result.json"), "w"), indent=1)
