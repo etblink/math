@@ -620,3 +620,14 @@ Owner request of 00:49 (complete native seed characterization; full independent 
 - **Replay.** Stock `leanchecker`: 343/343 modules passed (all 309 segments included); 309 segments checked in 8,812 s, peak 7.2 GB.
 - **Not done.** No CI candidate staged; no dispatch. Native O5 untouched. BX artifact cross-check still blocked by host allowlist.
 - **Next.** If the owner wants qualification: a strict contract importing AJ/BE directly, with the 309 segments regenerated in CI (about 2.5–3 h of kernel time on two cores; can be sharded).
+
+## 46. Addendum (2026-12-22, day): FIXED52-BY and W0C2B3 qualification packages
+
+Owner request of 09:03 (strict qualification of the native seed characterization with direct consumption of AJ/BE R3 and
+nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after qualification).
+
+- **BY candidate (prepared, not dispatched).** [Contract](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_NATIVE_SEED_CHARACTERIZATION_CONTRACT_2026_12_22.md). `FCP.NativeSeedCharacterization.invariantSubspace_eq_span`: the common kernel of the eight star-plane generators and colour generators 1, 2 on `Fermion 2` equals `ℂ ∙ originalFixed52Seed`; `finrank_invariantSubspace = 1`; group form `groupInv_iff_mem_span` (actual gauge action and plane unitaries). AJ `original_fixed52_nonzero_annihilation`, BC `frozenFiber_two_generators_zero`, BE R3 `originalSeed_eq_scaled_frozen` and AK are imported from the BU closure, not assumed. Workflow: 8 segment shards plus a final job (BW `oai`/`restore` reused unchanged).
+- **W0C2B3 candidate (prepared, not dispatched).** [Contract and audit](../computational/python-first-20261124/bfss-physical-implication/W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md). The bracket proof resolves W0C2B2 entirely (all four frozen roots) and proves the prospective W0C2B3 bracket directly, with only `A` skew. Separate one-job workflow; local qualifier passed all modes.
+- **Local evidence (L).** BY: full rehearsal with the exact qualifier, every mode, all 8 shards (1,264–1,395 s each, peak ≤ 12.2 GB) and the final job (35 modules, 2,286 s, peak 12.6 GB); segment dependencies byte-identical across jobs; [receipt](../computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/by_local_rehearsal_receipt.json). W0C2B3: all three modes passed locally.
+- **Preserved.** F_p route (commit `86fc00be1`), exact route, `NativeUniquenessFinal` (hypothesis form, superseded), failed designs (uniqueness record §§4–5).
+- **Reassessment.** Pending a BY GREEN, as the owner asked; a preliminary scoping is in the BY contract's last section.

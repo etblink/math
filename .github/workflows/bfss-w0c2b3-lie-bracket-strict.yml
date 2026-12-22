@@ -1,0 +1,119 @@
+name: BFSS W0C2B3 original skew-K Lie bracket strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: bfss-w0c2b3-lie-bracket-${{ github.sha }}
+  cancel-in-progress: false
+
+# Contract: research/computational/python-first-20261124/bfss-physical-implication/
+#   W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md
+# Qualifies [K(A), K(B)] = K(AB - BA) for the original Source48 bivector operators on Fermion 2 (A transpose-skew,
+# B arbitrary), W0C2A's defect = 0 and the four frozen W0C2B2 roots. Donors LB1C1, W0C2B0N, W0C2A, W0C2B1 R2 are
+# built from source. Separate from FIXED52-BY and from O5.
+jobs:
+  w0c2b3:
+    name: w0c2b3-lie-bracket
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      Q: research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_w0c2b3_lie_bracket.py
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: W0C2B3 candidate contract and source preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          WD="$RUNNER_TEMP/bfss-w0c2b3"
+          mkdir -p "$WD"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$WD/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-w0c2b3-lie-bracket-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$WD/workflow-identity.txt"
+            test "$(cat lean/lean-toolchain)" = "leanprover/lean4:v4.34.1"
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree HEAD -- "$Q" .github/workflows/bfss-w0c2b3-lie-bracket-strict.yml > "$WD/w0c2b3-tested-blobs.txt"
+            test "$(wc -l < "$WD/w0c2b3-tested-blobs.txt")" -eq 2
+            python3 -m py_compile "$Q"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$WD/environment-sha256.txt"
+            python3 -I "$Q" preflight "$WD"
+          } 2>&1 | tee "$WD/preflight.log"
+          grep -qx BFSS_W0C2B3_PREFLIGHT_PASS "$WD/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          WD="$RUNNER_TEMP/bfss-w0c2b3"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tail -n 20 | tee "$WD/cache.log"
+          lake env lean --version | tee "$WD/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$WD/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+
+      - name: Build the four donors from source
+        shell: bash
+        timeout-minutes: 130
+        run: |
+          set -euo pipefail
+          WD="$RUNNER_TEMP/bfss-w0c2b3"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" oai "$WD" 2>&1 | tee "$WD/oai.log"
+          test "$(tail -n1 "$WD/oai.log")" = BFSS_W0C2B3_OAI_PASS
+
+      - name: Strict build and leanchecker replay
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          WD="$RUNNER_TEMP/bfss-w0c2b3"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" build "$WD" 2>&1 | tee "$WD/build.log"
+          test "$(tail -n1 "$WD/build.log")" = BFSS_W0C2B3_BUILD_PASS
+          test "$(grep -c '^MODULE .* PASS ' "$WD/build.log")" -eq 3
+          echo BFSS_W0C2B3_LIE_BRACKET_STRICT_PASS | tee "$WD/result.txt"
+
+      - name: Preserve W0C2B3 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-w0c2b3-receipt-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bfss-w0c2b3/*.log
+            ${{ runner.temp }}/bfss-w0c2b3/*.txt
+            ${{ runner.temp }}/bfss-w0c2b3/*.json
+            ${{ runner.temp }}/bfss-w0c2b3/logs/
+          if-no-files-found: warn
+          retention-days: 90

@@ -108,6 +108,26 @@ symptom (recursion depth, heartbeat timeouts) appears in the historical W0C2B2 R
 * Kernel cost model (measured): ~5 µs per kernel step; integer arithmetic and uncached tree lookups dominate; test cheap
   conditions before forcing values; keep each `decide` over at most ~512 cases.
 
+## T8. Direct consumption of closure results, group form by derivatives, sharded kernel certificates (prepared; added 2026-12-22)
+
+* A consumer can import qualified modules from the custody-checked BU closure (artifact 17327040900) beside new local
+  modules, using BW's `oai` and `restore` modes unchanged: AJ (`diagnostics.BFSSFixed52GlobalAudit`), BC and BE
+  (`diagnostics.Fixed52ExchangeChunks.SeedKBinding`) and AK (`diagnostics.BFSSFixed52ExponentialFixed`) are all in it.
+  Importing it costs about 11.6 GB peak and 55 s per module (measured). Check first that every OAI import lies in the
+  source closure of BW's 57 targets, so the merged root stays overlap-free.
+* Group-level invariance from Lie-algebra invariance and back: forward by AK/BD (exponential of an annihilating
+  generator; ZYZ factorisation of the gauge group with colours 2, 1, 2); converse by uniqueness of derivatives of a
+  constant curve, with HBD62's `planeUnitary_hasDerivAt_zero` and G6Z's colour-flow derivative. `NativeGroupForm`.
+* Kernel certificates sharded across CI jobs: compile with fixed `-R` and flags (then `.olean` bytes are deterministic,
+  checked locally) so the consuming job can require byte identity of the shared dependencies, a custody link between jobs.
+* Contract: `FIXED52_BY_NATIVE_SEED_CHARACTERIZATION_CONTRACT_2026_12_22.md`. Not qualified until a GREEN.
+
+## T9. Unconditional skew-K Lie bracket as a separate gate (prepared; added 2026-12-22)
+
+The bracket of T6 closes the historical W0C2B2 obligation and the prospective W0C2B3 target: W0C2A's exact defect is
+zero for skew `A` (any `B`), and the four frozen W0C2B2 roots follow, root 3 by rewriting the defect to `0` rather than
+expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`. Not qualified until a GREEN.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
@@ -116,6 +136,7 @@ symptom (recursion depth, heartbeat timeouts) appears in the historical W0C2B2 R
 - **Generator sets.** Two-term elimination with only the 10 Lean generators stalls in the native basis (T4).
 - **Monolithic kernel certificates.** Every single-module or sequential design for the 79,712-unknown certificate exceeded 4 GB (T5).
 - **Typeclass-generic operator algebra.** See T6.
+- **Centrality-first bracket route.** W0C2B2 R1/R2 stopped at root 3 (kernel timeout in an expanded `abel`; recursion depth on the actual defect). The bracket-first route of T9 avoids both.
 - **Monolithic completeness decisions.** A 4,096-case decision and a `4^8` tuple filter each exceeded 7 GB (T7).
 - **Witness support.** No witness with fewer than 16 sections, or with lower maximal degree, certifies the margin. No family form is negative semidefinite.
 

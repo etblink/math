@@ -1,0 +1,229 @@
+name: BFSS FIXED52-BY native seed characterization strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: bfss-fixed52-by-native-seed-${{ github.sha }}
+  cancel-in-progress: false
+
+# Contract: research/computational/python-first-20261124/bfss-physical-implication/
+#   FIXED52_BY_NATIVE_SEED_CHARACTERIZATION_CONTRACT_2026_12_22.md
+# Qualifies FCP.NativeSeedCharacterization: on the original Fock space, the common kernel of the eight star-plane
+# generators and colour generators 1, 2 equals the complex line spanned by originalFixed52Seed (dimension one);
+# group form for the actual gauge action and plane unitaries. AJ, BC and BE are consumed inside Lean from the
+# custody-checked BU closure 17327040900 (BW's restore). 309 kernel segments in 8 shards, then one final job.
+jobs:
+  segments:
+    name: fixed52by-segments-${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      SHARD: ${{ matrix.shard }}
+      Q: research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_by_native_seed.py
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: BY candidate contract and source preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          mkdir -p "$BY"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-by-native-seed-characterization-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            test "$(cat lean/lean-toolchain)" = "leanprover/lean4:v4.34.1"
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            python3 -m py_compile "$Q"
+            python3 -I "$Q" preflight "$BY"
+            free -g
+          } 2>&1 | tee "$BY/preflight.log"
+          grep -qx BFSS_FIXED52_BY_PREFLIGHT_PASS "$BY/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tail -n 20 | tee "$BY/cache.log"
+          lake env lean --version | tee "$BY/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$BY/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+
+      - name: Strict segment checks and leanchecker replay
+        shell: bash
+        timeout-minutes: 180
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" segments "$BY" "$SHARD" 8 2>&1 | tee "$BY/segments.log"
+          test "$(tail -n1 "$BY/segments.log")" = BFSS_FIXED52_BY_SEGMENTS_PASS
+          grep -qx "BFSS_FIXED52_BY_SEGMENTS_${SHARD}_PASS" "$BY/segments.log"
+
+      - name: Upload shard oleans and summary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-by-shard-${{ github.sha }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/bfss-fixed52-by/by-shard-*.json
+            ${{ runner.temp }}/bfss-fixed52-by/shard-olean/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve shard logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-by-shard-logs-${{ github.sha }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/bfss-fixed52-by/*.log
+            ${{ runner.temp }}/bfss-fixed52-by/*.json
+            ${{ runner.temp }}/bfss-fixed52-by/logs/
+          if-no-files-found: warn
+          retention-days: 90
+
+  final:
+    name: fixed52by-final
+    needs: segments
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      Q: research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_by_native_seed.py
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: BY candidate contract and source preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          mkdir -p "$BY"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$BY/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-by-native-seed-characterization-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$BY/workflow-identity.txt"
+            git ls-tree HEAD -- "$Q" research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_bw.py .github/workflows/bfss-fixed52-by-native-seed-characterization-strict.yml > "$BY/by-tested-blobs.txt"
+            test "$(wc -l < "$BY/by-tested-blobs.txt")" -eq 3
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$BY/environment-sha256.txt"
+            python3 -I "$Q" preflight "$BY"
+            df -h
+            free -g
+          } 2>&1 | tee "$BY/preflight.log"
+          grep -qx BFSS_FIXED52_BY_PREFLIGHT_PASS "$BY/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tail -n 20 | tee "$BY/cache.log"
+          lake env lean --version | tee "$BY/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$BY/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$BY/mathlib-pins.log"
+
+      - name: Build OAI source targets
+        shell: bash
+        timeout-minutes: 160
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" oai "$BY" 2>&1 | tee "$BY/oai.log"
+          test "$(tail -n1 "$BY/oai.log")" = BFSS_FIXED52_BY_OAI_PASS
+
+      - name: Restore custody-checked BU closure
+        shell: bash
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          python3 -I "$Q" restore "$BY" 2>&1 | tee "$BY/restore.log"
+          test "$(tail -n1 "$BY/restore.log")" = BFSS_FIXED52_BY_RESTORE_PASS
+
+      - name: Download shard oleans
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: bfss-fixed52-by-shard-${{ github.sha }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/bfss-fixed52-by-segments
+
+      - name: Strict build and leanchecker replay of the chain and the consumer
+        shell: bash
+        timeout-minutes: 150
+        run: |
+          set -euo pipefail
+          BY="$RUNNER_TEMP/bfss-fixed52-by"
+          source "$HOME/.elan/env"
+          test "$(ls "$RUNNER_TEMP/bfss-fixed52-by-segments" | wc -l)" -eq 8
+          python3 -I "$Q" final "$BY" "$RUNNER_TEMP/bfss-fixed52-by-segments" 2>&1 | tee "$BY/final.log"
+          test "$(tail -n1 "$BY/final.log")" = BFSS_FIXED52_BY_FINAL_PASS
+          test "$(grep -c '^MODULE .* PASS ' "$BY/final.log")" -eq 35
+          echo BFSS_FIXED52_BY_NATIVE_SEED_CHARACTERIZATION_STRICT_PASS | tee "$BY/result.txt"
+
+      - name: Preserve BY evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-by-receipt-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bfss-fixed52-by/*.log
+            ${{ runner.temp }}/bfss-fixed52-by/*.txt
+            ${{ runner.temp }}/bfss-fixed52-by/*.json
+            ${{ runner.temp }}/bfss-fixed52-by/logs/
+          if-no-files-found: warn
+          retention-days: 90

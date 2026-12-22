@@ -112,3 +112,8 @@ certificate SHA-256, and the generator scripts (`native_uniqueness/exact/`). Sum
   certificate and generators. Not staged.
 * The combination with existence uses qualified results by content (hypotheses), not by import; a CI consumer should
   import AJ/BE directly.
+
+**Update (2026-12-22, day):** the qualification candidate is
+[FIXED52-BY](FIXED52_BY_NATIVE_SEED_CHARACTERIZATION_CONTRACT_2026_12_22.md) (`NativeSeedCharacterization`, AJ/BC/BE imported
+directly; group form added). The bracket lemma has its own candidate,
+[W0C2B3](W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md). `NativeUniquenessFinal` above is unchanged and superseded.
