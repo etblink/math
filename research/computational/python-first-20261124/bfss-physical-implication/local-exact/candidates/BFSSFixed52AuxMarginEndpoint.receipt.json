@@ -1,0 +1,60 @@
+{
+ "schema": "fixed52-local-lean-replay-v1",
+ "date": "2026-12-21 Pacific",
+ "evidence": "L (local strict elaboration plus stock leanchecker replay; not staged, not CI-qualified)",
+ "baseline": "debd6cfba",
+ "lean": "4.34.1",
+ "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "source": {
+  "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/candidates/BFSSFixed52AuxMarginEndpoint.lean",
+  "blob": "5a40b5984d2125b625c14a6051db6985641d62eb"
+ },
+ "imports_from": {
+  "closure": "restored BU qualification closure (run 50520343201, artifact 17327040900, zip sha256 be88ab591dcae427270ee570f88312e7a6c5bda02ed1d45e3f3439d94efccafc) at /home/claude/bwq/root",
+  "diagnostics/BFSSFixed52CombinedEndpoint.olean sha256": "a5fca79ce12956ac91ec4cdd2df2cfee9f0faba8f68817f8f1ad04296b1e0147"
+ },
+ "command": "lake env bash -c 'LEAN_PATH=<closure>:$LEAN_PATH lean -R <candidates> -DElab.async=false -DautoImplicit=false -DwarningAsError=true -o OUT/BFSSFixed52AuxMarginEndpoint.olean <src>'; then 'LEAN_PATH=<closure>:$LEAN_PATH:OUT leanchecker -v BFSSFixed52AuxMarginEndpoint'",
+ "lean_exit": 0,
+ "leanchecker_exit": 0,
+ "elaboration_seconds": 27,
+ "replay_seconds": 36,
+ "olean_sha256": "357632fed4ae0fb1e6d492d4d054923af1ecf52e8931ae5ed6c19529d64f388d",
+ "roots": {
+  "literal_kernel_at": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "small_regulator_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "aux_margin_nonzero_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "aux_rational_margin_nonzero_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quarter_margin_implies_aux": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "history": [
+  "first attempt: `set ... with` on literal integrals hit the 200000-heartbeat whnf limit; replaced by a pure real lemma small_regulator_step",
+  "le_or_lt renamed le_or_gt in this Mathlib"
+ ],
+ "donors": {
+  "G18HBD68E": "original_kernel_of_fixed_weighted_trial (any eps > 0)",
+  "BS": "normalized_weighted_graph (any eps > 0)",
+  "BT": "normalized_weighted_energy_integral (any eps > 0), literalMass_pos",
+  "G18HBD35": "regulatedHardyConstant_nonneg, regulatedHardyConstant_lt_rational",
+  "BU": "normalized_native_input_unit, normalized_native_input_haar_fixed"
+ }
+}

@@ -527,3 +527,24 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
   - Weyl-multiplicity count = 1, independently computed.
   - The spectral bound of 151 is exact. The cyclic dimension at (1,2,3) is now **exactly 151**, by F_p Hankel rank.
 - Pilot Lean sources are regenerable; hashes are in the receipt.
+
+## 41. Addendum (2026-12-21, night): enclosure-route scoping
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_ENCLOSURE_ROUTE_SCOPING_2026_12_21.md). No new substantial kernel experiment was run; the owner did not authorize the 100–1,000 kernel-hours.
+
+- **Weakest statement (L).** The endpoint holds at every ε > 0 with one constant, so `C_H·literalA < literalMass` suffices, with no condition on H. `BFSSFixed52AuxMarginEndpoint.lean` was elaborated strictly against the restored BU closure and replayed with leanchecker (root axioms only). Slack 1.135% (66/25) against 0.445%. No O5 family is removed.
+- **Enclosure verdict (C, A).**
+  - The margin is a heavy cancellation: family contributions reach 874·A, κ_family ≈ 2,031 and κ_pair ≈ 35,720.
+  - Enclosures need about 1e-7 relative precision per datum (about 23 bits). Precision is not the obstacle; the number of contractions is. Exact small-integer data make enclosures no cheaper in the kernel.
+- **Negative results kept.**
+  - Seed truncation fails: invariance forces orbit-equal magnitudes, and keeping 1 − 10⁻⁴ of the norm needs 18,935 of 19,136 states.
+  - Section dropping fails: the best Minkowski floor is −4.76.
+  - Family dropping fails: t is 13% of A.
+  - Positive-form reorganization gives no saving.
+- **Rank-lifting audit.**
+  - Ring map sound (p prime, ≡ 1 mod 8); CAR exact mod p; Lie homomorphism verified on all 741 generator pairs; union-find sound.
+  - The Hankel bound holds without Hermiticity (H = AᴴWB). The docstring's "Krylov Gram" rationale is corrected in the memo; the script is unchanged.
+  - Remaining A gap: the generators must match Lean's Haar and gauge action.
+- **Next (owner decision).** A ≤ 15 min packed-GMP kernel micro-benchmark with a ≥ 100× decision rule, and degenerate-fixture designs.
+- **Data note.** `reconstruction_13fit_2hold.json` is not in the working tree; `family_breakdown.py` takes its directory as an argument and checks the blob pin.
+
