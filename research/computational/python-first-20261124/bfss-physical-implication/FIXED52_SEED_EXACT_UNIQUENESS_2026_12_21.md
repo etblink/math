@@ -46,3 +46,13 @@ Every generator then has an exactly flavor-diagonal form h ⊗ 1₄ with no pair
 **Use for route (b).** It supplies the seed-binding step: seed = c·S, with S constructible from symmetry alone.
 
 **Relevance beyond BFSS.** The result is a purely relational characterization. The frozen numeric table (19,136 records) is fixed, up to one scalar, by its invariance relationships under Spin(9) × SU(2).
+
+## Addendum (2026-12-21, evening): upper bound without Howe duality or Casimir separation (C, exact)
+
+[Scoping record](FIXED52_SEED_UNIQUENESS_SCOPING_AND_CLOSURE_2026_12_21.md) §2.
+
+The method is exact elimination over F_p of the annihilation equations on the native zero-weight space.
+- The equations come from all ad(torus)-weight components of the 39 generators, on the 14,288 zero-weight adapted basis states.
+- The elimination leaves one free coefficient, using equations totalling 30,895 nonzeros.
+
+The result is dim ≤ 1 by rank lifting. The two standard facts listed under "Scope" above are no longer needed.

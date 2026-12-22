@@ -37,3 +37,5 @@ Run sequentially, never alongside native Lean. Usage: `python3 -I SCRIPT ../o5_m
 | `invariant_class_mass.py` | `invariant_class_mass_result.json` | exact: every mass Gram entry is a polynomial in (s, u, v) with ≤ 10 coefficients; 706 exact checks |
 | `spectral_masses.py` | `spectral_masses_result.json` | spectral measure of Z(d) on the seed by rotation: 9, 15, 151, 151 atoms at 001, 011, 123, 135 |
 | `spectral_atoms.py` | `spectral_atoms_result.json` | float Lanczos attempt, **unreliable** (loses orthogonality); kept as negative knowledge |
+| `uniqueness_exact_fp.py` | `uniqueness_exact_fp_result.json` | **exact** seed uniqueness upper bound without Howe/Casimir: F_p elimination on the 14,288 zero-weight states, one free coefficient |
+| `uniqueness_propagation.py` | `uniqueness_propagation_result.json` | float version; strict raw peeling reaches only 920 (negative knowledge) |

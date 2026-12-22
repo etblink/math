@@ -495,3 +495,15 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
 - **Correction.** The Dec 20 "Krylov dimension 24" is wrong; the true value is 151.
 - **Seed uniqueness.** A direct native rank certificate is infeasible (about 10⁹–10¹² operations). Formalize one standard theorem instead: Howe completeness, or the multiplicity formula with a packed character count. Scope which one first.
 - **Process note.** The Lie-closure Python job overlapped the end of the B1 replay. The replay completed (exit 0), but keep heavy jobs strictly sequential.
+
+## 39. Addendum (2026-12-21, night): seed-uniqueness scoping; closure notions
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_SEED_UNIQUENESS_SCOPING_AND_CLOSURE_2026_12_21.md).
+
+- **Mathlib** has no Weyl character formula, Casimir theory or Howe/FFT invariant theory, so both standard routes are large.
+- **New exact route (C).** Invariance implies annihilation by every weight component of the generators on the 14,288-dimensional zero-weight space. Exact F_p elimination leaves one free coefficient. The certificate uses only 30,895 nonzeros; rank lifting then gives dim ≤ 1 over ℂ.
+- **Recommendation.** Formalize this route. Its theory is elementary plus a reusable adapted-Fock-basis library, which seed binding also needs.
+- **Closure.**
+  - so(48) is the Lie closure.
+  - The bounded-degree expressions collapse to six moment sequences.
+  - Modulo seed-expectation identities, the required words span at most 236 coefficients. The seed itself is fully determined (relational determination), but access is computational.
