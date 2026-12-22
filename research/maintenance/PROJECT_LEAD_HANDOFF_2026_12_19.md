@@ -548,3 +548,23 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
 - **Next (owner decision).** A ≤ 15 min packed-GMP kernel micro-benchmark with a ≥ 100× decision rule, and degenerate-fixture designs.
 - **Data note.** `reconstruction_13fit_2hold.json` is not in the working tree; `family_breakdown.py` takes its directory as an argument and checks the blob pin.
 
+## 42. Addendum (2026-12-21, late night): BX package, packed benchmark, structural inquiries
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_PACKED_BENCHMARK_AND_STRUCTURAL_INQUIRIES_2026_12_21.md). Owner request of 20:32, items A–F.
+
+- **A, BX (prepared, not dispatched).** The [contract](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_CONTRACT_2026_12_21.md), qualifier and workflow reuse BW's pinned `oai` and `restore` modes for one module. Local `preflight` and `build` pass, and the `.olean` is byte-identical. Dispatch commit: the `main` SHA reported to the owner.
+- **B, benchmark (authorized: 15 min, 4 GB, 100×).** 626 s used; peak 1.66 GB.
+  - The 100× threshold was not met. Kronecker packing gains 1× including packing. Lanes gain 18.9×/66.1× unreduced and 14.2×/43.6× reduced (K = 16/64).
+  - Front-end elaboration costs 1–2 ms per input element.
+  - Signed split arithmetic is exact, and the negative control was rejected.
+  - Not expanded. Generated sources are regenerable; their hashes are in `results/expected_full.json`.
+- **C, cancellation.** The cancellations are coefficient-contingent, not structural:
+  - per-pair ρ median 0.93;
+  - family forms of full rank 7 and 4;
+  - random coefficients give A/M median 340 and κ_family median 1.65;
+  - the frozen trial is the generalized minimizer, with λ_min = 0.374488 and second eigenvalue 45.5;
+  - the margin survives perturbations of 10⁻³ but not 10⁻².
+- **D, degenerate fixtures.** Exact ranks: 18s, 14t, 16t and 18t are not identifiable from degenerate fixtures. With every cheap fixture used, families need 3–6 expensive fixtures instead of 7. The cyclic dimension is 9–25 at cheap fixtures and 139–151 otherwise.
+- **E, correspondence.** Uniqueness holds with only the 8 star planes (i,8) plus colour, exactly Lean's `planeK` set: 32,911 certificate nonzeros, one free coefficient. Six finite obligations remain (memo §5). Unconfirmed: which declaration gives colour annihilation of the seed.
+- **Process.** Heavy jobs ran sequentially; the data elaboration cost for the full sector-2 operator was found during calibration and the benchmark was rescaled to a 400-row block.
+
