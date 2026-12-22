@@ -609,3 +609,14 @@ Owner request of 2026-12-21 23:05 (A–E). Records: [native seed characterizatio
 - **C. BX.** The artifact cross-check is still blocked by the host allowlist. The qualified endpoint is distinct from the unqualified antecedent and is not reopened.
 - **D. Checkpoint.** Written. Atlas T4–T5 added; N1 extended.
 - **E.** Native O5 remains unauthorized; none was done. No CI dispatch is needed for this commit.
+
+## 45. Addendum (2026-12-22, morning): native seed uniqueness proved in Lean (local), exact route
+
+Owner request of 00:49 (complete native seed characterization; full independent replay). [Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md) · [receipt](../computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/native_uniqueness_exact_receipt.json).
+
+- **Result (L).** `FCP.NativeUniquenessFinal.native_invariant_line`: on Lean's `Fermion 2`, a nonzero vector annihilated by the eight star-plane `planeK` and colour generators 1, 2 spans all such vectors; `native_seed_characterization` specialises to the frozen seed with the qualified AJ/BE annihilation and nonvanishing as hypotheses. Hence the invariant space is exactly the seed line: existence **Q**, uniqueness **L**. Standard axioms only.
+- **Route.** Bracket lemma `[K(A),K(B)] = K(AB−BA)` from qualified LB1C1 (the historical W0C2B2 statement, proved locally by a different route; W0C2B2 stays unqualified); packed equations; prefix-parity phases; term-list correspondence by kernel `decide`; torus support; bucket completeness; exact `ℚ(i)` static certificate with derived rows (309 segments); assembly. Rank lifting not needed; the F_p certificate and lifting lemma are retained as superseded **L** evidence.
+- **Measurements.** In the record §4 and the receipt (kernel profile, failed designs, segment times and memory).
+- **Replay.** Stock `leanchecker`: 343/343 modules passed (all 309 segments included); 309 segments checked in 8,812 s, peak 7.2 GB.
+- **Not done.** No CI candidate staged; no dispatch. Native O5 untouched. BX artifact cross-check still blocked by host allowlist.
+- **Next.** If the owner wants qualification: a strict contract importing AJ/BE directly, with the 309 segments regenerated in CI (about 2.5–3 h of kernel time on two cores; can be sharded).

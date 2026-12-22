@@ -88,6 +88,26 @@ These are techniques and negative results from the FIXED52 native-O5 scoping tha
 
 **Source:** `NativeStaticChecker.lean`, `gen_static.py`, `run_static_all.sh`, `native_uniqueness_receipt.json`.
 
+## T6. Bivector bracket on the original Fock space, and the scalar-instance pitfall (L; added 2026-12-22)
+
+`NativeBracket.bivectorK_bracket`: `[K(A), K(B)] = K(AB − BA)` for skew `A`, from the qualified covariance
+`[K(A), γ_k] = Σ_p A_pk γ_p` (LB1C1) by the Leibniz rule, proved once for an arbitrary ring. Reuse: any commutator of
+quadratic Majorana generators (e.g. torus and commutator planes as consequences of the star planes).
+**Pitfall (measured):** instantiating a lemma stated with `[Module S R]` on `Fermion 2 →L[ℂ] Fermion 2` made the
+elaborator unfold the Majorana operators (timeouts at 4M heartbeats). Fix: pass scalars as a plain function
+`ψ c = c • 1` with explicit laws, and specialise with all operator data abstract before substituting. The same
+symptom (recursion depth, heartbeat timeouts) appears in the historical W0C2B2 REDs.
+
+## T7. Exact certificates with derived rows; completeness without `2^24` enumeration (L; added 2026-12-22)
+
+* Static union-find certificates over exact Gaussian rationals (`NativeExactChecker`): records carry generator and
+  output state, not coefficients; `derive` recomputes each row from Lean's own term lists and checks every column's
+  state. Conclusion directly over `ℂ`; no modular rank lifting. Small ratios (height ≤ 26 here) make this cheap.
+* Generator correspondence by kernel `decide` of literal term lists against Lean's label and sign definitions.
+* Support from diagonal (torus) generators and completeness by a two-table bucket decomposition of the zero-weight test.
+* Kernel cost model (measured): ~5 µs per kernel step; integer arithmetic and uncached tree lookups dominate; test cheap
+  conditions before forcing values; keep each `decide` over at most ~512 cases.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
@@ -95,6 +115,8 @@ These are techniques and negative results from the FIXED52 native-O5 scoping tha
 - **Cancellation.** The cancellations are contingent on the coefficients: the frozen trial is the Rayleigh minimizer.
 - **Generator sets.** Two-term elimination with only the 10 Lean generators stalls in the native basis (T4).
 - **Monolithic kernel certificates.** Every single-module or sequential design for the 79,712-unknown certificate exceeded 4 GB (T5).
+- **Typeclass-generic operator algebra.** See T6.
+- **Monolithic completeness decisions.** A 4,096-case decision and a `4^8` tuple filter each exceeded 7 GB (T7).
 - **Witness support.** No witness with fewer than 16 sections, or with lower maximal degree, certifies the margin. No family form is negative semidefinite.
 
 **Sources:** memos `FIXED52_ENCLOSURE_ROUTE_SCOPING_2026_12_21.md`, `FIXED52_PACKED_BENCHMARK_AND_STRUCTURAL_INQUIRIES_2026_12_21.md` and `FIXED52_SEED_PILOT_VARIATIONAL_AND_DECISION_SUFFICIENCY_2026_12_21.md`.

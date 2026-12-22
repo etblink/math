@@ -105,3 +105,5 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 
 - Native O5 remains unauthorized; nothing here computed it.
 - Lean was used where it adds verification value: checker soundness, endpoint implications and rank lifting. Analysis and inexpensive Python decided the questions about routes.
+
+**Update (2026-12-22, later):** seed characterization is now a local Lean theorem (uniqueness **L**, existence **Q**); see [FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md](FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md). Native O5 is unchanged and still deferred.

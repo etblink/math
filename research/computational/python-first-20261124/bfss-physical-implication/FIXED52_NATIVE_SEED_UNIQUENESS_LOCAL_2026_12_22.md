@@ -93,7 +93,15 @@ the earlier rows up to a constant per generator (`+1` star, `−1` commutator, `
 
 See the receipt for every compile and replay run (time, peak RSS, exit), source and olean SHA-256, the exact
 certificate SHA-256, and the generator scripts (`native_uniqueness/exact/`). Summary filled in at the end of the run:
-**Interim (commit in progress):** the 309-segment exact certificate check and the stock replay were still running when this file was first committed; the final summary is added in the same session.
+* **Kernel check:** all 309 exact-certificate segments passed strict elaboration (`decide +kernel`): 8,812 s in total,
+  peak 7.23 GB (a 500-record segment; 250-record segments 3.0–4.6 GB). Gluing `ExactLine.all_checks` (`propext`,
+  `Quot.sound`), then `NativeUniquenessFinal` (standard axioms).
+* **Stock `leanchecker` replay: 343 of 343 modules passed** (every new semantic, data and check module, all 309 segments,
+  `ExactLine`, `NativeUniquenessFinal`); 11,327 s in total, peak 7.30 GB. One segment (`ExactSeg9`) first exceeded a 6 GB
+  watchdog during replay and passed at 9 GB (62 s, 6.97 GB); the overrun is recorded.
+* The gluing module first used a single 309-way `omega` case split, which ran for over 9 minutes without finishing;
+  it was replaced by a chain of range-cover steps (15 s).
+* Compute: about 2.4 h of segment checks and 3.1 h of replay, partly on two cores in parallel; all measured.
 
 ## 7. Scope and what remains
 

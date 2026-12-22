@@ -20,12 +20,22 @@ theorem seg : checkRange cert n genRow inZ T r0 {a} {c} = true := by decide +ker
 end FCP.ExactSeg{k}
 ''')
 imports = '\n'.join(f'import ExactSeg{k}' for k in range(len(segs)))
-cases = '\n'.join(f'  · exact checkRange_spec cert n genRow inZ T r0 {a} {c} FCP.ExactSeg{k}.seg j (by omega) (by omega)'
-                  for k, (a, c) in enumerate(segs))
-conds = ' ∨ '.join(f'j < {a + c}' for a, c in segs)
+steps = []
+for k in reversed(range(len(segs))):
+    a, c = segs[k]
+    nxt = f'h{k + 1}' if k + 1 < len(segs) else None
+    if nxt is None:
+        steps.append(f'  have h{k} : ∀ j, {a} ≤ j → j < n → P j := fun j ha hb =>\n'
+                     f'    checkRange_spec cert n genRow inZ T r0 {a} {c} FCP.ExactSeg{k}.seg j ha (by rw [hn] at hb; omega)')
+    else:
+        steps.append(f'  have h{k} : ∀ j, {a} ≤ j → j < n → P j := fun j ha hb =>\n'
+                     f'    if h : j < {a + c} then checkRange_spec cert n genRow inZ T r0 {a} {c} FCP.ExactSeg{k}.seg j ha h\n'
+                     f'    else {nxt} j (by omega) hb')
+body = '\n'.join(steps)
 open(os.path.join(D, 'ExactLine.lean'), 'w').write(f'''{imports}
 
-/-! GENERATED (not staged, not qualified). Gluing of the {len(segs)} exact certificate segments. -/
+/-! GENERATED (not staged, not qualified). Gluing of the {len(segs)} exact certificate segments, by a chain of
+range-cover steps (a single {len(segs)}-way case split was too slow for `omega`). -/
 set_option autoImplicit false
 set_option maxRecDepth 100000
 
@@ -33,11 +43,10 @@ namespace FCP.ExactLine
 open FCP.NativeExact FCP.NativeCertData FCP.NativeTermData FCP.NativeCompute
 
 theorem all_checks : ∀ j < n, checkEntry cert n genRow inZ j = true ∧ finalEntry cert n T r0 j = true := by
-  intro j hj
+  let P : ℕ → Prop := fun j => checkEntry cert n genRow inZ j = true ∧ finalEntry cert n T r0 j = true
   have hn : n = {n} := rfl
-  rw [hn] at hj
-  rcases (by omega : {conds}) with {' | '.join('h' for _ in segs)}
-{cases}
+{body}
+  exact fun j hj => h0 j (Nat.zero_le j) hj
 
 #print axioms all_checks
 

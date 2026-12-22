@@ -1,5 +1,9 @@
 # FIXED52: native seed characterization (2026-12-22)
 
+> **Update, same day:** the open obligations of §5–§6 are discharged by a different, exact route; see
+> [FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md](FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md). This record is
+> kept unchanged below as the F_p stage.
+
 December 22, 2026 Pacific. Owner request of 2026-12-21 23:05, items A–C. Evidence labels: **Q** CI-qualified, **L** local strict Lean replay or strict elaboration with kernel `decide`, **A** analytical, **C** computation (exact unless marked float), **H** hypothesis.
 
 **Nothing in this record is qualified.** Native O5 remains unauthorized, and none was done.
