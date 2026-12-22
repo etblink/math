@@ -481,3 +481,17 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
   - G-L3: the seed-binding route. Direct evaluation is infeasible; uniqueness needs Howe completeness or weight-block ranks.
 - **Seed (owner interest).** Next, make the uniqueness upper bound independent of Howe and Casimir, using direct exact weight-block ranks plus the ring argument.
 - **RI-LEAN-07.** Preserve; do not reopen BV or BW. It does not address O5.
+
+## 38. Addendum (2026-12-21, evening): B1 passes local strict replay; algebraic-expectation pilot
+
+- **B1 (L).** `BFSSFixed52AdaptedModeBinding.lean` (blob `1b543f46`, [receipt](../computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52AdaptedModeBinding.receipt.json)) proves CAR plus the diagonal and transverse commutators on `pairedAlgebraData`. Root axioms only. Lean pitfalls are recorded in the pilot memo §0.
+- **Algebraic route for mass** ([memo](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_ALGEBRAIC_EXPECTATION_PILOT_2026_12_21.md)).
+  - The K generate all of so(48), so there is no finite closure.
+  - Adjointness and invariance reduce the number of quantities: six moment sequences; 236 coefficients, exact, with 706 checks.
+  - They do not reduce the cost of computing any one of them.
+  - The spectral measure of Z has 151 atoms at generic fixtures.
+  - **Verdict: no 2–3 order reduction.**
+  - A single entry (S3|S3, about 3·10⁶ multiply-adds) is a feasible kernel pilot.
+- **Correction.** The Dec 20 "Krylov dimension 24" is wrong; the true value is 151.
+- **Seed uniqueness.** A direct native rank certificate is infeasible (about 10⁹–10¹² operations). Formalize one standard theorem instead: Howe completeness, or the multiplicity formula with a packed character count. Scope which one first.
+- **Process note.** The Lie-closure Python job overlapped the end of the B1 replay. The replay completed (exit 0), but keep heavy jobs strictly sequential.

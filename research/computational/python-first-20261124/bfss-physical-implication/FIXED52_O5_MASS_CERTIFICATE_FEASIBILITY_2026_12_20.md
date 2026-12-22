@@ -57,7 +57,7 @@ The seed `originalFixed52Seed` is a frozen numeric table (19,136 integer records
 
 ## 4. A structural lead (C, float estimate only)
 
-Starting from the seed, the cyclic span of Z(1,2,3) = Σ_a d_a K_aa was estimated in floating point (`krylov.py`): **dimension 24**, spread over 676,732 Fock masks. The relevant subspace is therefore tiny, but it is dense in the Fock basis.
+Starting from the seed, the cyclic span of Z(1,2,3) = Σ_a d_a K_aa was estimated in floating point (`krylov.py`): **dimension 24**, spread over 676,732 Fock masks. **Correction (2026-12-21):** this estimate is wrong (floating-point power basis). The spectral computation gives dimension 151 at (1,2,3) ([pilot memo](FIXED52_O5_ALGEBRAIC_EXPECTATION_PILOT_2026_12_21.md) §3). The relevant subspace is therefore tiny, but it is dense in the Fock basis.
 
 A native route would need a *symbolic* certificate that the seed lies in a small K-invariant subspace with known matrix elements. Examples are a symmetry characterization of the seed from its qualified gauge and plane invariances together with representation theory, or commuting K_aa with a 24-point joint spectrum. Any certificate that enumerates Fock entries is again ≥ support × operations.
 
