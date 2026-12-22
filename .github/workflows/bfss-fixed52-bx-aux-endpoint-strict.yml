@@ -1,0 +1,133 @@
+name: BFSS FIXED52-BX weakest-statement endpoint strict
+
+'on':
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved full main candidate SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: bfss-fixed52-bx-aux-endpoint-${{ github.sha }}
+  cancel-in-progress: false
+
+# Contract: research/computational/python-first-20261124/bfss-physical-implication/
+#   FIXED52_BX_AUX_ENDPOINT_CONTRACT_2026_12_21.md
+# Qualifies aux_margin_nonzero_kernel: regulatedHardyConstant * literalA < literalMass (no hypothesis
+# on literalH) gives a nonzero normalizable zero-energy vector. One candidate module on the restored,
+# custody-checked BU closure 17327040900, reusing BW's pinned oai and restore modes. Independent of O5.
+jobs:
+  bx:
+    name: fixed52bx-aux-endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      Q: research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_bx_aux_endpoint.py
+    steps:
+      - name: Checkout exact approved candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: BX candidate contract and source preflight
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          BW="$RUNNER_TEMP/bfss-fixed52-bx"
+          mkdir -p "$BW"
+          {
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$APPROVED_SHA" = "$GITHUB_SHA"
+            git rev-parse HEAD | tee "$BW/tested-sha.txt"
+            test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+            test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-fixed52-bx-aux-endpoint-strict.yml@refs/heads/main"
+            test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+            printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$BW/workflow-identity.txt"
+            test "$(cat lean/lean-toolchain)" = "leanprover/lean4:v4.34.1"
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          packages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          PY
+            git ls-tree HEAD -- "$Q" research/computational/python-first-20261124/bfss-physical-implication/local-exact/qualify_fixed52_bw.py research/computational/python-first-20261124/bfss-physical-implication/local-exact/candidates/BFSSFixed52AuxMarginEndpoint.lean .github/workflows/bfss-fixed52-bx-aux-endpoint-strict.yml > "$BW/bx-tested-blobs.txt"
+            test "$(wc -l < "$BW/bx-tested-blobs.txt")" -eq 4
+            python3 -m py_compile "$Q"
+            sha256sum lean/lean-toolchain lean/lake-manifest.json > "$BW/environment-sha256.txt"
+            python3 -I "$Q" preflight "$BW"
+            df -h | tee "$BW/disk-start.log"
+            free -g | tee "$BW/memory-start.log"
+          } 2>&1 | tee "$BW/preflight.log"
+          grep -qx BFSS_FIXED52_BX_PREFLIGHT_PASS "$BW/preflight.log"
+
+      - name: Restore pinned Lean and Mathlib
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          BW="$RUNNER_TEMP/bfss-fixed52-bx"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none
+          source "$HOME/.elan/env"
+          cd lean
+          timeout 1800s lake exe cache get 2>&1 | tee "$BW/cache.log"
+          lake env lean --version | tee "$BW/lean-version.txt"
+          test "$(grep -oF '4.34.1' "$BW/lean-version.txt")" = 4.34.1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$BW/mathlib-pins.log"
+
+      - name: Build OAI source targets
+        shell: bash
+        timeout-minutes: 160
+        run: |
+          set -euo pipefail
+          BW="$RUNNER_TEMP/bfss-fixed52-bx"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" oai "$BW" 2>&1 | tee "$BW/oai.log"
+          test "$(tail -n1 "$BW/oai.log")" = BFSS_FIXED52_BX_OAI_PASS
+
+      - name: Restore custody-checked BU closure
+        shell: bash
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BW="$RUNNER_TEMP/bfss-fixed52-bx"
+          python3 -I "$Q" restore "$BW" 2>&1 | tee "$BW/restore.log"
+          test "$(tail -n1 "$BW/restore.log")" = BFSS_FIXED52_BX_RESTORE_PASS
+
+      - name: Strict build and leanchecker replay of the candidate
+        shell: bash
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          BW="$RUNNER_TEMP/bfss-fixed52-bx"
+          source "$HOME/.elan/env"
+          python3 -I "$Q" build "$BW" 2>&1 | tee "$BW/build.log"
+          test "$(tail -n1 "$BW/build.log")" = BFSS_FIXED52_BX_BUILD_PASS
+          test "$(grep -c '^MODULE .* PASS ' "$BW/build.log")" -eq 1
+          echo BFSS_FIXED52_BX_AUX_ENDPOINT_STRICT_PASS | tee "$BW/result.txt"
+
+      - name: Preserve BX evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bfss-fixed52-bx-receipt-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bfss-fixed52-bx/*.log
+            ${{ runner.temp }}/bfss-fixed52-bx/*.txt
+            ${{ runner.temp }}/bfss-fixed52-bx/*.json
+            ${{ runner.temp }}/bfss-fixed52-bx/logs/
+          if-no-files-found: warn
+          retention-days: 90
