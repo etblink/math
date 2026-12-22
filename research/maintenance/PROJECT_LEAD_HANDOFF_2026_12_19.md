@@ -568,3 +568,18 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
 - **E, correspondence.** Uniqueness holds with only the 8 star planes (i,8) plus colour, exactly Lean's `planeK` set: 32,911 certificate nonzeros, one free coefficient. Six finite obligations remain (memo §5). Unconfirmed: which declaration gives colour annihilation of the seed.
 - **Process.** Heavy jobs ran sequentially; the data elaboration cost for the full sector-2 operator was found during calibration and the benchmark was rescaled to a 400-row block.
 
+## 43. Addendum (2026-12-21, night): BX GREEN, seed pilot, variational inquiry
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_SEED_PILOT_VARIATIONAL_AND_DECISION_SUFFICIENCY_2026_12_21.md). Owner request of 22:30.
+
+- **BX GREEN.** Run 50978201610 at `af57257bb`, confirmed through the API; the job log is preserved. [Record and review packet](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md). The artifact host is blocked, so the `.olean` cross-check is pending.
+- **Colour invariance.** `FCP.BFSSFixed52SeedKBinding.originalSeed_actualGauge_fixed` (BE R3, run 49907672429). It comes from `frozenFiber_two_generators_zero` (c = 2, 1), the flows and the ZYZ factorization. The source blobs are unchanged since BE. The AM gauge-scalar audit is bosonic and conditional only.
+- **Uniqueness with exactly the Lean generator set.** The 8 star planes plus colour 1 and 2 leave one free coefficient. The system is a single connected block, and all zero-weight states are even.
+- **Pilot (authorized: 15 min, 4 GB).** Reflective checker `SeedElimChecker.lean`, whose `check_sound` uses only `propext` and `Quot.sound`. Prefixes of 4k and 8k facts: replays of 55 s and 80 s, about 8 ms per fact, peak 1.72 GB, 569 s used. The certificate has 250,227 facts, 236k of them path compressions; union-by-size is the next optimization.
+- **Variational.**
+  - Exact inertia: 66A − 25M has exactly one negative direction, and 45 < λ₂ < 45.5.
+  - The frozen ratio equals λ₁ to about 10⁻¹¹.
+  - No witness with fewer than 16 sections or lower degree works; the best 15-section witness gives 0.38013 against 0.37879.
+  - No family form is negative semidefinite.
+- **Open correspondence obligations:** (i) generator lemmas, (iii) adapted vacuum and basis, (iv) equations in Lean, (v) the F_p → ℂ determinant lift.
+

@@ -65,3 +65,14 @@ Extend declaration-level index from actual acceptance receipt bodies in all trac
 ## FPQ cross-track supplement (RSKA V5)
 
 The [unified network extension](../rska-pilot/network-extension.json) now indexes 21 FPQ records: six scoped analytical/source/computational records plus 15 standalone strict gates and eight RED attempts, including every one of the 69 named roots. [FPQ-1T qualified boundary](../../formal-papers-qualification/FPQ1T_R1_GREEN_QUALIFICATION_2026_12_06.md) · [FPQ evidence catalogue](../../formal-papers-qualification/FPQ_RELEASE_EVIDENCE_INDEX_20261207.json). These are distinct from the original BFSS native-integrated qualification records; reuse toward Hopf persistence is conditional.
+
+## FIXED52 reusable techniques and obstructions (2026-12-21)
+
+[Technique record](FIXED52_REUSABLE_TECHNIQUES_2026_12_21.md) covers:
+- T1: lane-packed kernel arithmetic, measured at 14–66× when many vectors share one operator;
+- T2: exact rank obstructions for degenerate evaluation fixtures (Δ, v, Δ·v and the tensor collapse);
+- T3: reflective elimination certificates over ZMod p (L pilot, about 8 ms per fact);
+- N1: the negative results that go with them.
+
+These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.
+

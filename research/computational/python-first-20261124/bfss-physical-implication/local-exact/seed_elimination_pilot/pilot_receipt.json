@@ -1,0 +1,137 @@
+{
+ "schema": "fixed52-seed-elimination-pilot-v1",
+ "date": "2026-12-21 Pacific",
+ "evidence": "L (local strict elaboration plus stock leanchecker replay; not staged, not qualified)",
+ "authorization": "owner 2026-12-21 22:30: one bounded Lean pilot, 15 min, 4 GB",
+ "lean": "4.34.1",
+ "mathlib": "d13f23b7",
+ "checker": {
+  "path": "SeedElimChecker.lean",
+  "blob": "934799b61159eb84af94ddd758bcc92a48ea0892",
+  "olean_sha256": "d838922a99d0974710ab9a6d3398ab7ecc1ad3c31ae0a9b37a22660d0485d2e9",
+  "compile_seconds": 219,
+  "replay_seconds_incl_env_load": 16.3,
+  "root_axioms_check_sound": [
+   "propext",
+   "Quot.sound"
+  ]
+ },
+ "certificate_source": {
+  "exporter": "export_certificate.py",
+  "exporter_blob": "8d47e3b99c460c66ed0e32ea6b0c40f4b05f9cb5",
+  "certificate_json_sha256": "bb35655d5c677373fc4e99017c8f481062a4b5540bb602f04abaadf9131349fd",
+  "summary": {
+   "generators": "8 star planes (i,8) + colour c = 1, 2 (exactly the Lean qualified-annihilation set)",
+   "prime": 2147483497,
+   "zero_weight_states": 14288,
+   "equations": 272144,
+   "blocks": 1,
+   "block_sizes_unknowns_rows": [
+    [
+     14288,
+     272144
+    ]
+   ],
+   "block_parities": [
+    [
+     0
+    ]
+   ],
+   "full_elimination": {
+    "rounds": 5,
+    "row_steps": 14287,
+    "facts": 250227,
+    "fact_terms": 500436,
+    "use_terms": 487812,
+    "free_root_groups": 1,
+    "python_checker_ok": true,
+    "seconds": 12
+   },
+   "pilot_block": {
+    "rank": 0,
+    "unknowns": 14288,
+    "rows": 272144,
+    "parity": [
+     0
+    ],
+    "facts": 250227,
+    "row_facts": 14287,
+    "free_root_groups": 1,
+    "python_checker_ok": true,
+    "max_uses": 7,
+    "max_row_len": 8
+   }
+  }
+ },
+ "pilot_runs": [
+  {
+   "label": "elab_L4000",
+   "seconds": 62.8,
+   "peak_rss_mb": 1718,
+   "exit": 0,
+   "killed": null
+  },
+  {
+   "label": "replay_L4000",
+   "seconds": 55.4,
+   "peak_rss_mb": 1718,
+   "exit": 0,
+   "killed": null
+  },
+  {
+   "label": "replay_checker",
+   "seconds": 16.3,
+   "peak_rss_mb": 1718,
+   "exit": 0,
+   "killed": null
+  },
+  {
+   "label": "elab_L8000",
+   "seconds": 135.4,
+   "peak_rss_mb": 1718,
+   "exit": 0,
+   "killed": null
+  },
+  {
+   "label": "replay_L8000",
+   "seconds": 80.4,
+   "peak_rss_mb": 1718,
+   "exit": 0,
+   "killed": null
+  }
+ ],
+ "pilots": {
+  "L4000": {
+   "data_sha256": "0b8e8ee5ed12c3999ef63eced131f27490086fb04d5ad1dad481b634ac08f76c",
+   "facts": 4000,
+   "row_facts": 3954,
+   "use_terms": 772,
+   "fact_terms": 8000,
+   "row_terms": 7908,
+   "olean_sha256": "ba1df910a311c44397dbac2daed3a0955bb501b44095163808208f4269bc67ea"
+  },
+  "L8000": {
+   "data_sha256": "6b6790715b164e064b2f503cde9e6c3b76efb87fc87211dbc587dae5da142aae",
+   "facts": 8000,
+   "row_facts": 6810,
+   "use_terms": 4910,
+   "fact_terms": 16000,
+   "row_terms": 13620,
+   "olean_sha256": "d8e98f49b6d28c947360d56ae1a29ccc8a49389c4bab9e68ee7c10e37550502d"
+  }
+ },
+ "root_axioms_pilot": {
+  "pilot_check": [
+   "propext",
+   "Quot.sound"
+  ],
+  "pilot_facts": [
+   "propext",
+   "Quot.sound"
+  ]
+ },
+ "budget_seconds_used": 569.3,
+ "budget_seconds": 900,
+ "peak_rss_mb": 1718,
+ "regenerate": "python3 export_certificate.py OUT 0; python3 -I gen_pilot_lean.py OUT/pilot_certificate.json L OUTDIR/SeedElimPilot.lean"
+}
