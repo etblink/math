@@ -2,7 +2,7 @@
 Usage: watch_run.py LOG_JSON LABEL TIMEOUT_S CWD -- cmd..."""
 import sys, os, json, time, subprocess, signal
 log, label, tmax, cwd = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]; cmd = sys.argv[6:]
-LIMIT = 4 * 1024 ** 3
+LIMIT = int(float(os.environ.get("WATCH_GB", "4")) * 1024 ** 3)
 def tree_rss(pid):
     """Sum RSS over every process in the child's session (start_new_session=True). Correction 2026-12-21:
     the earlier version followed /proc/<pid>/task/<pid>/children from the launcher, which missed the lean process
