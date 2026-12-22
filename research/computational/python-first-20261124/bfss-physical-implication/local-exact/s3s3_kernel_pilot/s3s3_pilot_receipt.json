@@ -1,0 +1,61 @@
+{
+ "pilot": "S3|S3 at fixture (1,2,3), model level, mod p = 2147483497",
+ "date": "2026-12-21",
+ "evidence_label": "local Lean kernel check (plain `lean`, decide +kernel, no native_decide, no Mathlib); not leanchecker-replayed; not native binding",
+ "toolchain": "leanprover/lean4 v4.34.1",
+ "budget": {
+  "engineering_hours": 2,
+  "kernel_wall_minutes": 75,
+  "memory_GB": 10,
+  "processes": "sequential"
+ },
+ "precheck": "precheck_s3s3.py: B(sbar, Z^6 s) == 8 * core_gram['S3|S3'] * B(sbar, s) mod p (exact), with native exact value from mass_exact_123.json",
+ "sectors": {
+  "1": {
+   "rc": 0,
+   "seconds": 4.0,
+   "peak_MB": 480,
+   "theorems": 32
+  },
+  "2": {
+   "rc": 0,
+   "seconds": 235.0,
+   "peak_MB": 1064,
+   "theorems": 200
+  },
+  "4": {
+   "rc": 0,
+   "seconds": 235.0,
+   "peak_MB": 1050,
+   "theorems": 194
+  },
+  "5": {
+   "rc": 0,
+   "seconds": 2.0,
+   "peak_MB": 6,
+   "theorems": 32
+  },
+  "3": {
+   "rc": 0,
+   "seconds": 1030.7,
+   "peak_MB": 1866,
+   "theorems": 368
+  }
+ },
+ "generated_sources_sha256": {
+  "1": "7c1b858ad3ac3af84015057290822f9e88f43d3dfadc598145aa725adcb5e78a",
+  "2": "fdd9c99e1e1fbb3d163c2b96bb33b4d41fbf33c4f407db74e7cbb55ed872869e",
+  "3": "b9c2a1f2f2a906c7da09a15a057038f2aa7e1ccf8eb8ba4154663b08891f154c",
+  "4": "6cf72a4f4663afe84256dafed1b622a7b171a9bc4f05552f30de045690853c26",
+  "5": "cc3b6e56f44881c20d06d8ae877a0fe6db74f4be99083e3dee7382b387ffbc67"
+ },
+ "total_kernel_seconds_v5": 1506.7,
+ "sectors_0_and_6": "one-dimensional, Z = 0: V = 0, N = 24 (precheck); not separately stated in Lean",
+ "design_history": [
+  "v1 single declaration per sector: sectors 1,2,4,5 pass (2.4 s, 41.6 s, 46.3 s, 1.4 s); sector 3 killed (memory: whole-vector shifts)",
+  "v2 tree vectors: sector 3 killed at 13.3 GB (nested lazy z(z(...)))",
+  "v3 checkpoints: killed at 11 GB (tree rebuilt per lookup; deep brecOn recursion)",
+  "v4 shallow recursion: pairing fixed (1.05 GB) but one 185k-nnz step as one declaration > 10 GB",
+  "v5 one declaration per row group per step: all sectors pass (memory accumulates within a declaration)"
+ ]
+}

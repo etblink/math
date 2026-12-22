@@ -37,6 +37,10 @@ The finite parts are decided with `decide +kernel` over `GaussianInt`, taking ab
 
 So the operator words required by FIXED52 act on each half-spin Fock module as the full spinor representation of so(48). There is no intermediate Lie algebra whose representation theory could close a finite set of expectation values. **Negative knowledge.**
 
+**Correction (same night, after independent review 27e5b357).**
+- The dimension 1,128 is now exact: the review's F₁₀₀₉ Pauli-block closure, lifted to characteristic 0.
+- The conclusion above is too strong as worded. Full Lie generation rules out only a *Lie-algebraic* closure. It does not rule out a smaller expectation-value computation; see the [scoping record](FIXED52_SEED_UNIQUENESS_SCOPING_AND_CLOSURE_2026_12_21.md) §4.
+
 ## 2. What invariance and adjointness do give (exact)
 
 **Adjoint moving.** Z(x) is self-adjoint, and every mass core is Z^p applied to one of three vectors: s, Φ₀ = (160 s − Z² − B) Z s, or H₀ = Σ T K K K s. So all 144 mass Gram entries reduce to six moment sequences ⟨X, Zⁿ Y⟩ with X, Y ∈ {s, Φ₀, H₀}.
@@ -56,6 +60,11 @@ So the operator words required by FIXED52 act on each half-spin Fock module as t
 | explicit fixture evaluation, model | Z³ s at the N(6) = 3 fixtures the invariant class needs (Z has 3.1·10⁵ model nonzeros) | ≈ 3·10⁶ in total (≈ 1–7 h at the measured kernel rates) |
 | invariant characters | 3 coefficients. Each is the scalar of an invariant contraction of six K's; up to 15 × 15 space/colour pairing patterns, not factorizable into Casimir scalars (reordering produces so(48) commutators outside the K's) | at least the explicit cost, typically much more |
 | spectral measure of Z(d) on s | atoms are closed-form weight sums μ·λ(d). Masses: 9 atoms at 001, 15 at 011, **151 at 123 and 135** (all weight values occur; moments checked against direct application) | 151 unknown masses per generic fixture, against 7 needed moments: no reduction |
+
+Status of the 151, updated after review:
+- The upper bound 151 at (1, 2, 3) and (1, 3, 5) is exact (review: the characteristic polynomial is a squared cubic).
+- The cyclic dimension at (1, 2, 3) is now exactly 151, by an F_p Hankel rank ([S3|S3 pilot](FIXED52_S3S3_KERNEL_PILOT_2026_12_21.md) §4).
+- The counts at 001, 011 and 135 remain floating-point.
 
 **Verdict for the mass family.**
 - **Genuine but modest gain.** Adjointness and invariance reduce the *number* of independent quantities: six moment sequences, 236 coefficients, and at most 10 fixtures per entry instead of 13.

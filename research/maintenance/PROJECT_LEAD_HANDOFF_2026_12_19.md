@@ -507,3 +507,23 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
   - so(48) is the Lie closure.
   - The bounded-degree expressions collapse to six moment sequences.
   - Modulo seed-expectation identities, the required words span at most 236 coefficients. The seed itself is fully determined (relational determination), but access is computational.
+
+## 40. Addendum (2026-12-21, late night): S3|S3 kernel pilot; review 27e5b357 integrated
+
+[Record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_S3S3_KERNEL_PILOT_2026_12_21.md).
+
+- **Exact precheck (C).** The model reproduces the native exact S3|S3 at (1,2,3) mod p.
+- **Kernel check.** The entry was verified in 826 local kernel theorems: about 25 min and 1.9 GB. Kernel rules learned:
+  - literal input trees;
+  - recursion depth at most about 150;
+  - one declaration per row group, since memory accumulates within a declaration;
+  - checkpoints between steps.
+- **Verdict.** Not scalable as is: roughly 10²–10³ kernel-hours for all families. The pilot was **not** extended to three fixtures.
+  - Levers to measure: kernel engineering, degenerate-fixture designs, characteristic-0 cost.
+  - Owner-level alternative: an enclosure proof of the margin (error-budget memo) instead of exact O5.
+- **Review (ChatGPT).**
+  - B1 finite data reproduced independently.
+  - so(48) exact; wording corrected.
+  - Weyl-multiplicity count = 1, independently computed.
+  - The spectral bound of 151 is exact. The cyclic dimension at (1,2,3) is now **exactly 151**, by F_p Hankel rank.
+- Pilot Lean sources are regenerable; hashes are in the receipt.

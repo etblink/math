@@ -37,6 +37,8 @@
 3. Arithmetic on packed literals (one GMP product) is cheap. Dot products and vector sums can be amortized this way.
 4. Sparse structured operators do not reduce to packed products in any way identified yet. These are derivations on Sym⁴(Λᵏℂ⁶), baryon maps and pair operators.
 
+**Update (same night).** The [S3|S3 pilot](FIXED52_S3S3_KERNEL_PILOT_2026_12_21.md) measured structured certificates at about 0.13–0.9 ms per multiply-add. The toy benchmarks above measured literal decoding and are **not** a lower bound on kernel cost. One full mass entry at one fixture took about 25 kernel-minutes.
+
 **Consequence for L5 (negative knowledge).** Evaluating one fixture of the current reduced model takes about 10⁸ exact multiply-adds over ℚ(i, √2). That is about 130 operator applications with about 6·10⁵ nonzeros each; the mass S-chain alone is about 10⁷. At the measured rates this is **days of kernel time per fixture**, times 13 fixtures, times the families, plus the vector sector (≈ 193k states) for τ and β.
 
 The Spin(6) reduction is necessary but **not sufficient** for kernel evaluation. It was already measured infeasible on the native 2²⁴ carrier (Dec 20), and it remains so after the reduction by 2–3 orders of magnitude. A native discharge needs one of the following:
