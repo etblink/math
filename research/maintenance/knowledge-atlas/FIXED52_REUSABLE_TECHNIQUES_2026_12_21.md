@@ -57,17 +57,44 @@ These are techniques and negative results from the FIXED52 native-O5 scoping tha
 
 **Idea.** Record a union-find elimination as *facts*: sparse forms f = α·row + Σ μ_i·f_i over earlier facts. Prove one general soundness theorem (`check_sound`: if every row vanishes, every fact vanishes). Then check each concrete certificate by `decide +kernel`, without `native_decide`.
 
-**Measured:** about 8 ms per fact, near-linear, at a peak of 1.7 GB, for prefixes of 4,000 and 8,000 facts.
+**Measured:** about 8 ms per fact, near-linear, for prefixes of 4,000 and 8,000 facts. (The 1.7 GB peak reported on 2026-12-21 is **unreliable**: the watchdog missed `lean` under `lake env`; see T5.)
 
 **Reuse:** any exact rank or dimension upper bound over a finite field, such as invariant counting or identifiability certificates. Lifting to characteristic 0 needs a separate determinant (minor) argument.
 
 **Source:** `.../local-exact/seed_elimination_pilot/` (`SeedElimChecker.lean`, `pilot_receipt.json`).
+
+## T4. Native-basis invariant counting with commutator equations (C exact, L for the F_p layer; added 2026-12-22)
+
+**Idea.** In a basis where a maximal torus acts diagonally (here, Lean's own `Fermion 2` coordinates, whose gamma tables are xor permutations), restrict to the zero-weight states. Write the coefficients of G·v as equations over ℤ[i], using the Lean generators **and their commutators**. The commutator equations make almost every row two-term, so union-by-size elimination reaches the minimum n − 1 steps.
+
+- With the Lean set alone, two-term elimination stalls (18,016 roots): a heuristic limit, not a rank fact.
+- Validate the construction by checking the known invariant vector exactly over ℤ[i].
+- Lift to characteristic 0 by a square-minor determinant argument: `complex_kernel_trivial_of_mod` (L, generic over any square Gaussian-integer matrix and p = 2147483497).
+
+**Reuse:** any "the invariant space is exactly this line" statement where an adapted basis would otherwise be needed.
+
+**Source:** `.../local-exact/native_uniqueness/` (`native_system.py`, `native_elimination.py`, `NativeRankLifting.lean`).
+
+## T5. Static time-stamped elimination certificates and kernel memory budgeting (L, measured; added 2026-12-22)
+
+**Idea.** Replace a sequential union-find replay by the *final* map. Each unknown carries a record (time, parent, ratio, row, inverse) checked independently against `find_at t`, which follows only earlier records. Soundness follows by induction on time (`all_valid`). Independence lets the check be split into any number of modules, each under a memory ceiling.
+
+**Measured:**
+- 79,712 records in 114 segments of 700: 12.5–24 s and at most 3.27 GB each.
+- Kernel memory runs about 0.5 MB per sequential step and 1.1–1.5 MB per static entry, because the kernel caches intermediate values.
+- Front-end literal elaboration grows per literal; fixed-width bit slots in a few large natural-number literals keep it bounded.
+
+**Measurement rule.** Measure peak RSS over the whole process session (`watch_run.py`), never just the direct child: `lake env` hides `lean` from a child-only watchdog.
+
+**Source:** `NativeStaticChecker.lean`, `gen_static.py`, `run_static_all.sh`, `native_uniqueness_receipt.json`.
 
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
 - **Truncation and dropping.** Seed truncation, section dropping and family dropping all fail.
 - **Cancellation.** The cancellations are contingent on the coefficients: the frozen trial is the Rayleigh minimizer.
+- **Generator sets.** Two-term elimination with only the 10 Lean generators stalls in the native basis (T4).
+- **Monolithic kernel certificates.** Every single-module or sequential design for the 79,712-unknown certificate exceeded 4 GB (T5).
 - **Witness support.** No witness with fewer than 16 sections, or with lower maximal degree, certifies the margin. No family form is negative semidefinite.
 
 **Sources:** memos `FIXED52_ENCLOSURE_ROUTE_SCOPING_2026_12_21.md`, `FIXED52_PACKED_BENCHMARK_AND_STRUCTURAL_INQUIRIES_2026_12_21.md` and `FIXED52_SEED_PILOT_VARIATIONAL_AND_DECISION_SUFFICIENCY_2026_12_21.md`.

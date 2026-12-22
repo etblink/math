@@ -575,7 +575,7 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
 - **BX GREEN.** Run 50978201610 at `af57257bb`, confirmed through the API; the job log is preserved. [Record and review packet](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md). The artifact host is blocked, so the `.olean` cross-check is pending.
 - **Colour invariance.** `FCP.BFSSFixed52SeedKBinding.originalSeed_actualGauge_fixed` (BE R3, run 49907672429). It comes from `frozenFiber_two_generators_zero` (c = 2, 1), the flows and the ZYZ factorization. The source blobs are unchanged since BE. The AM gauge-scalar audit is bosonic and conditional only.
 - **Uniqueness with exactly the Lean generator set.** The 8 star planes plus colour 1 and 2 leave one free coefficient. The system is a single connected block, and all zero-weight states are even.
-- **Pilot (authorized: 15 min, 4 GB).** Reflective checker `SeedElimChecker.lean`, whose `check_sound` uses only `propext` and `Quot.sound`. Prefixes of 4k and 8k facts: replays of 55 s and 80 s, about 8 ms per fact, peak 1.72 GB, 569 s used. The certificate has 250,227 facts, 236k of them path compressions; union-by-size is the next optimization.
+- **Pilot (authorized: 15 min, 4 GB).** Reflective checker `SeedElimChecker.lean`, whose `check_sound` uses only `propext` and `Quot.sound`. Prefixes of 4k and 8k facts: replays of 55 s and 80 s, about 8 ms per fact, peak 1.72 GB (**unreliable**, corrected in §44), 569 s used. The certificate has 250,227 facts, 236k of them path compressions; union-by-size is the next optimization.
 - **Variational.**
   - Exact inertia: 66A − 25M has exactly one negative direction, and 45 < λ₂ < 45.5.
   - The frozen ratio equals λ₁ to about 10⁻¹¹.
@@ -583,3 +583,29 @@ Owner objective (14:52): unconditional native Lean qualification. [Feasibility m
   - No family form is negative semidefinite.
 - **Open correspondence obligations:** (i) generator lemmas, (iii) adapted vacuum and basis, (iv) equations in Lean, (v) the F_p → ℂ determinant lift.
 
+
+## 44. Addendum (2026-12-22): native seed characterization, full F_p kernel check, research checkpoint
+
+Owner request of 2026-12-21 23:05 (A–E). Records: [native seed characterization](../computational/python-first-20261124/bfss-physical-implication/FIXED52_NATIVE_SEED_CHARACTERIZATION_2026_12_22.md) · [FIXED52 O5 research checkpoint](../computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) · [receipt](../computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/native_uniqueness_receipt.json).
+
+- **Strategy change (A).** I used Lean's native `Fermion 2` basis instead of building an adapted vacuum and basis; open item (iii) of §43 is no longer needed.
+  - The torus is diagonal.
+  - There are 79,712 zero-weight states and 5,516,160 equations over ℤ[i], from the 36 planes and 3 colours (the Lean set and its commutators).
+  - The seed satisfies every equation exactly (**C**).
+  - With the Lean set alone, two-term elimination stalls at 18,016 roots: a heuristic limit, not a rank fact.
+- **Full certificate (B; 60 min, 4 GB).**
+  - Union-by-size uses 79,711 steps, the minimum.
+  - Static time-stamped checker with a soundness proof (**L**).
+  - `native_line` is kernel-checked in 114 segments of 700 unknowns: at most 3.27 GB, 1,913 s for the full run, about 2,844 s recorded including all calibration and failures. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+  - Sampled `leanchecker` replay passed; a full replay has not been run.
+  - Failed designs, with time and memory, are in the record (§4).
+- **Rank lifting (A item 3).** `complex_kernel_trivial_of_mod` (**L**, generic). It applies to the actual ring ℤ[i]. Instantiation for the 79,711-square system is open.
+- **Measurement correction.** The 2026-12-21 seed-pilot peak (1.72 GB) is **unreliable**: the watchdog missed `lean` under `lake env`. Annotated in the pilot receipt, the 2026-12-21 memo, §43 and atlas T3; the values are kept for provenance. The packed-benchmark figures stand (lean ran directly).
+- **Open for the native uniqueness theorem**, so it is not yet ready for strict qualification:
+  - (a) basis action of Majoranas on coordinate vectors;
+  - (b) the coordinate formula for G·v, including commutator generators;
+  - (c) zero-weight support completeness, the main new obstacle (proposed per-colour 256-state convolution argument, H);
+  - (d) assembly through §5 of the record.
+- **C. BX.** The artifact cross-check is still blocked by the host allowlist. The qualified endpoint is distinct from the unqualified antecedent and is not reopened.
+- **D. Checkpoint.** Written. Atlas T4–T5 added; N1 extended.
+- **E.** Native O5 remains unauthorized; none was done. No CI dispatch is needed for this commit.

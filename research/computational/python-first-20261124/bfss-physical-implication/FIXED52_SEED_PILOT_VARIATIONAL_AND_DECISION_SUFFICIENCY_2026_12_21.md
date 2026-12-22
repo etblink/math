@@ -102,7 +102,7 @@ Files: [`SeedElimChecker.lean`](local-exact/seed_elimination_pilot/SeedElimCheck
 | L8000 | 8,000 | 6,810 | 4,910 | 34.5k | 135.4 s | 80.4 s |
 
 - Compiling the checker took 219 s. Replaying the checker alone took 16.3 s, mostly loading the environment.
-- Peak RSS was 1.72 GB throughout. Total time used was 569 s of 900 s. A first 2,000-fact prefix was generated but not run: it contained only two-term rows, so it was not representative.
+- Peak RSS was 1.72 GB throughout. **Correction (2026-12-22): this figure is unreliable.** The watchdog missed the `lean` process launched under `lake env` and measured only lake itself; the true peak is unknown and may have exceeded 4 GB ([details](FIXED52_NATIVE_SEED_CHARACTERIZATION_2026_12_22.md#4-one-full-kernel-certificate-check-authorized-60-min-4-gb)). Times are unaffected. Total time used was 569 s of 900 s. A first 2,000-fact prefix was generated but not run: it contained only two-term rows, so it was not representative.
 - **Kernel time.** About 39 s for L4000 and 64 s for L8000, after subtracting the environment load: about 8 ms per fact, near-linear.
 
 **Extrapolation (H).** The full certificate has 250k facts (14,287 row facts and 235,940 compression facts), about 1.0M fact and use terms.

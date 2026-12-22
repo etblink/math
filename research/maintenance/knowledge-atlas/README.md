@@ -72,6 +72,8 @@ The [unified network extension](../rska-pilot/network-extension.json) now indexe
 - T1: lane-packed kernel arithmetic, measured at 14–66× when many vectors share one operator;
 - T2: exact rank obstructions for degenerate evaluation fixtures (Δ, v, Δ·v and the tensor collapse);
 - T3: reflective elimination certificates over ZMod p (L pilot, about 8 ms per fact);
+- T4 (2026-12-22): native-basis invariant counting with commutator equations, plus modular → complex rank lifting;
+- T5 (2026-12-22): static time-stamped certificates split under a kernel memory ceiling, and session-wide RSS measurement;
 - N1: the negative results that go with them.
 
 These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.
