@@ -25,7 +25,9 @@ build passed in BW on the same runner type. **No change to the candidate is warr
 
 ## Next step
 
-Dispatch the same workflow again on the same candidate `7fdca37…` (a fresh dispatch, not "re-run failed jobs": the
+Dispatch the same workflow again, freshly, on the current main head (a dispatch always runs the head of `main`, and the
+workflow requires `candidate_sha` to equal it). The workflow, qualifiers, modules, data and BW files are byte-identical to
+`7fdca37`; only records changed. Use a fresh dispatch, not "re-run failed jobs": the
 final job downloads shard artifacts named with the run attempt, so a re-run of the final job alone would find no shard
 artifacts and fail by design). If the final job is terminated again in the OAI step, the next candidate will lower
 the OAI build's parallelism; that would be a recorded change.

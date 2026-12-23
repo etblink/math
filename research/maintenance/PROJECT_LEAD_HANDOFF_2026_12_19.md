@@ -639,6 +639,6 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **FIXED52-BY R1 RED**, run 51170827078 on `7fdca37`: shards GREEN (309 segments), final job killed by a runner shutdown
   (exit 143) during BW's unchanged OAI step, no assertion failed
   ([record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_R1_RED_RUNNER_SHUTDOWN_2026_12_22.md)).
-  Recommended: fresh dispatch of the same candidate (not "re-run failed jobs", which cannot find attempt-1 shard
+  Recommended: fresh dispatch on the current main head, whose candidate files are byte-identical to `7fdca37` (not "re-run failed jobs", which cannot find attempt-1 shard
   artifacts). If it recurs, lower OAI build parallelism in a new candidate.
 - Job logs stored in `fixed52_by_run_51170827078/` and `w0c2b3_run_51220489437/`. Reassessment still waits for a BY GREEN.
