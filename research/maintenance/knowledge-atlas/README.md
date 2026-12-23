@@ -76,8 +76,9 @@ The [unified network extension](../rska-pilot/network-extension.json) now indexe
 - T5 (2026-12-22): static time-stamped certificates split under a kernel memory ceiling, and session-wide RSS measurement;
 - T6 (2026-12-22): the bivector bracket on the original Fock space, and the scalar-instance pitfall;
 - T7 (2026-12-22): exact certificates with derived rows, generator correspondence by `decide`, bucket completeness;
-- T8 (2026-12-22): direct consumption of closure results, group form by derivatives, sharded kernel certificates (FIXED52-BY, prepared);
+- T8 (2026-12-22): direct consumption of closure results, group form by derivatives, sharded kernel certificates (qualified, FIXED52-BY GREEN run 51232966025);
 - T9 (2026-12-22): the unconditional skew-K bracket closing W0C2B2/W0C2B3 (qualified, W0C2B3 GREEN run 51220489437);
+- T10 (2026-12-23): rotation sectors by λ₂ + λ₃, mixed anticommutators by polarisation (RWE crosswalk);
 - N1: the negative results that go with them.
 
 These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.

@@ -108,7 +108,7 @@ symptom (recursion depth, heartbeat timeouts) appears in the historical W0C2B2 R
 * Kernel cost model (measured): ~5 µs per kernel step; integer arithmetic and uncached tree lookups dominate; test cheap
   conditions before forcing values; keep each `decide` over at most ~512 cases.
 
-## T8. Direct consumption of closure results, group form by derivatives, sharded kernel certificates (prepared; added 2026-12-22)
+## T8. Direct consumption of closure results, group form by derivatives, sharded kernel certificates (qualified: FIXED52-BY GREEN, run 51232966025; added 2026-12-22)
 
 * A consumer can import qualified modules from the custody-checked BU closure (artifact 17327040900) beside new local
   modules, using BW's `oai` and `restore` modes unchanged: AJ (`diagnostics.BFSSFixed52GlobalAudit`), BC and BE
@@ -128,6 +128,15 @@ The bracket of T6 closes the historical W0C2B2 obligation and the prospective W0
 zero for skew `A` (any `B`), and the four frozen W0C2B2 roots follow, root 3 by rewriting the defect to `0` rather than
 expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; record `W0C2B3_GREEN_2026_12_22.md`.
 
+## T10. Rotation sectors by λ₂ + λ₃; polarising a qualified weighted square (added 2026-12-23)
+
+* **Label sectors by λ₂ + λ₃.** Classical bound, channel condition and global form bound all depend on it. Keep half of the Yukawa
+  term inside the colour-direction average: the bracket is then the frozen operator, so supersymmetric cancellation survives (A).
+  `research/rwe-crosswalk-20261223/SECTOR_BOUND_LAMBDA2_PLUS_LAMBDA3_2026_12_23.md`.
+* **Mixed anticommutators from equal-norm squares.** `Q_w² = Q_z²` at `w, z = e_a ± e_b` (CSQ-E0b0). `MixedAnticommutators.lean` (L).
+* **Skew-form lower bounds without eigenvalues.** Use a partial complex structure `J³ = −J` with one plane removed as the test
+  operator. `RotationalEnergyBound.lean` (L).
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
@@ -136,6 +145,7 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 - **Generator sets.** Two-term elimination with only the 10 Lean generators stalls in the native basis (T4).
 - **Monolithic kernel certificates.** Every single-module or sequential design for the 79,712-unknown certificate exceeded 4 GB (T5).
 - **Typeclass-generic operator algebra.** See T6.
+- **`SourceEnd` against bare linear maps.** Mixing `Module.End` and `→ₗ` instances on the smooth core exhausts the kernel; prove for abstract maps and instantiate (T10).
 - **Centrality-first bracket route.** W0C2B2 R1/R2 stopped at root 3 (kernel timeout in an expanded `abel`; recursion depth on the actual defect). The bracket-first route of T9 avoids both.
 - **Monolithic completeness decisions.** A 4,096-case decision and a `4^8` tuple filter each exceeded 7 GB (T7).
 - **Witness support.** No witness with fewer than 16 sections, or with lower maximal degree, certifies the margin. No family form is negative semidefinite.

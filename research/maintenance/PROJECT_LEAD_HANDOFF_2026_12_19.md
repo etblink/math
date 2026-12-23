@@ -642,3 +642,12 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
   Recommended: fresh dispatch on the current main head, whose candidate files are byte-identical to `7fdca37` (not "re-run failed jobs", which cannot find attempt-1 shard
   artifacts). If it recurs, lower OAI build parallelism in a new candidate.
 - Job logs stored in `fixed52_by_run_51170827078/` and `w0c2b3_run_51220489437/`. Reassessment still waits for a BY GREEN.
+
+## 48. Addendum (2026-12-23): FIXED52-BY GREEN; RWE crosswalk
+
+- **FIXED52-BY GREEN**, run 51232966025 on `e4942e4` ([record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md)). The native seed characterization is qualified.
+- **RWE crosswalk** (owner request 2026-12-23 11:41): [assessment](../rwe-crosswalk-20261223/RWE_CROSSWALK_ASSESSMENT_2026_12_23.md), [note for the RWE Lead](../rwe-crosswalk-20261223/RETURN_TO_RWE_LEAD_2026_12_23.md) (for the owner to route; RWE repository read only, pins recorded).
+- **New L:** four modules in `research/rwe-crosswalk-20261223/lean/`, exact qualifier passed locally with replay. **RWEX1 prepared, not dispatched** ([contract](../rwe-crosswalk-20261223/RWEX1_CONTRACT_2026_12_23.md)).
+- **New A, unreviewed:** [sector bound](../rwe-crosswalk-20261223/SECTOR_BOUND_LAMBDA2_PLUS_LAMBDA3_2026_12_23.md), λ₂ + λ₃ ≥ 8 confines, ≤ 2 scatters, 58 types open. It should get an independent review before anyone relies on it.
+- **Reassessment after BY:** no simplification of O5; a gain for the sector theorem (explicit seed states, qualified fermion rotation action).
+- **Next:** RWEX1 dispatch; review of the sector bound; near-valley estimate for R = 128, 84; `S ⊗ R` on eigenvectors.
