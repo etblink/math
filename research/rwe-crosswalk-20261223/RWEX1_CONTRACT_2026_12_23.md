@@ -1,6 +1,6 @@
 # RWEX1 candidate contract (2026-12-23)
 
-**Status: prepared, not dispatched.** Nothing here is qualified until a run is verified. One job; no artifacts consumed.
+**Status: GREEN**, run 51435670941 on `7dbb0506a` ([record](RWEX1_GREEN_2026_12_23.md)). One job; no artifacts consumed.
 
 | Module | Root | Statement |
 |---|---|---|

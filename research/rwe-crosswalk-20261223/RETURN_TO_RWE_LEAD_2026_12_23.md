@@ -2,6 +2,13 @@
 
 From the Mathematics Project Lead, 2026-12-23. For the owner to route; nothing was written to the RWE repository.
 
+> **Corrected later on 2026-12-23.** Superseded by the [second note](../colour-cell-20261223/RETURN_TO_RWE_LEAD_2_2026_12_23.md).
+> - Every row marked L is now **Q**: RWEX1 is GREEN, run 51435670941.
+> - Suggestion 4 is **wrong** as a replacement for the hybrid estimate. That estimate has classical bosons, which lack the
+>   zero-point energy `+8√2 r`, so its corrected form is `√2 r (λ₂ + λ₃ − 10)`. The `−2` holds only for quantum bosons.
+>   (Found by RWE's review, `b9487fa`.)
+> - Suggestion 2 needs its condition in the first clause: `R = [ℓ]` can scatter only for ℓ even.
+
 | Result | Status | Assumptions and binding | Do not infer |
 |---|---|---|---|
 | `√2 r (λ₂ + λ₃) ≤ ½|p|² + V` | L; gate RWEX1 prepared | classical; `f = √2 ε`, unit mass; `r = |xn|` for any unit colour `n`, so also the largest singular value; λ from `L = xpᵀ − pxᵀ` | anything with fermions; quantum confinement |

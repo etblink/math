@@ -651,3 +651,12 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **New A, unreviewed:** [sector bound](../rwe-crosswalk-20261223/SECTOR_BOUND_LAMBDA2_PLUS_LAMBDA3_2026_12_23.md), λ₂ + λ₃ ≥ 8 confines, ≤ 2 scatters, 58 types open. It should get an independent review before anyone relies on it.
 - **Reassessment after BY:** no simplification of O5; a gain for the sector theorem (explicit seed states, qualified fermion rotation action).
 - **Next:** RWEX1 dispatch; review of the sector bound; near-valley estimate for R = 128, 84; `S ⊗ R` on eigenvectors.
+
+## 49. Addendum (2026-12-23, later): RWEX1 GREEN; colour-cell confinement assessed; CELL1 prepared
+
+- **RWEX1 GREEN**, run 51435670941 on `7dbb0506a` ([record](../rwe-crosswalk-20261223/RWEX1_GREEN_2026_12_23.md)); job log stored. The artifact ZIP is not downloadable from this session and expires 2027-03-23.
+- **Assessment** (owner request 14:21): [colour-cell assessment](../colour-cell-20261223/COLOUR_CELL_ASSESSMENT_2026_12_23.md) with the obligation table; [second note for the RWE Lead](../colour-cell-20261223/RETURN_TO_RWE_LEAD_2_2026_12_23.md), for the owner to route.
+- **Independent findings.** Claim A sound. Claim B's type set is right (Gemini's correction concerns the proof only); half-turn sign computed, +. [Zero modes are rotation invariant](../colour-cell-20261223/ZERO_MODES_ARE_ROTATION_INVARIANT_2026_12_23.md) (A, unreviewed).
+- **New L:** `CliffordDimension`, `ClosedMultiplet`, `LinearMomentCompactness`; exact qualifier passed in all modes. **CELL1 prepared, not dispatched** ([contract](../colour-cell-20261223/CELL1_CONTRACT_2026_12_23.md)).
+- **Corrected:** suggestion 4 of the first RWE note (−10, not −2, for classical bosons).
+- **Next:** CELL1 dispatch; independent review of the zero-mode argument; core identity in Lean; frozen spectrum of `B`.

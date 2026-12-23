@@ -1,5 +1,8 @@
 # RWE findings against the mathematics programme
 
+> **Update, later on 2026-12-23.** RWEX1 is GREEN ([record](RWEX1_GREEN_2026_12_23.md)): results marked L through that gate are now Q.
+> The sector question continues in the [colour-cell assessment](../colour-cell-20261223/COLOUR_CELL_ASSESSMENT_2026_12_23.md).
+
 2026-12-23, Mathematics Project Lead. Labels: **Q** qualified in CI, **L** local strict Lean with replay, **A** analytical,
 **C** computation, **H** hypothesis.
 

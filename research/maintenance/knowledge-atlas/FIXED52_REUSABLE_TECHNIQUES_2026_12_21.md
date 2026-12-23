@@ -137,6 +137,15 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **Skew-form lower bounds without eigenvalues.** Use a partial complex structure `J³ = −J` with one plane removed as the test
   operator. `RotationalEnergyBound.lean` (L).
 
+## T11. Closed-operator relations, confining weights, and generators as anticommutators (added 2026-12-23)
+
+* **Core relation to closed operators.** Polarise, pass to the joint closed graph in both arguments, then use symmetry and density.
+  Avoids products of unbounded operators and functional calculus. `ClosedMultiplet.lean` (L).
+* **Compactness from any weight tending to infinity.** One bump cut-off per ε; local Rellich reused. `LinearMomentCompactness.lean` (L).
+* **Finitely many fixed colour directions replace a moving frame** when cut-offs are homogeneous of degree 0 (A; RWE, `cell-argument.md`).
+* **A generator written as `Σ{Q, Λ}` with Λ of linear growth kills `L²` zero modes** with one radial cut-off and no decay input (A).
+* **Overlay root.** Lean resolves a package from the first root that contains it: merge olean trees by symlink (`cp -rs`), not by path order.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
@@ -146,6 +155,7 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 - **Monolithic kernel certificates.** Every single-module or sequential design for the 79,712-unknown certificate exceeded 4 GB (T5).
 - **Typeclass-generic operator algebra.** See T6.
 - **`SourceEnd` against bare linear maps.** Mixing `Module.End` and `→ₗ` instances on the smooth core exhausts the kernel; prove for abstract maps and instantiate (T10).
+- **Orbital against superspin labels.** `128 ⊗ [ℓ odd]` and `128 ⊗ [ℓ even]` have the same Spin(9) types; 44 + 84 has no such symmetry. A mismatch of labels is not a mismatch of types (T11).
 - **Centrality-first bracket route.** W0C2B2 R1/R2 stopped at root 3 (kernel timeout in an expanded `abel`; recursion depth on the actual defect). The bracket-first route of T9 avoids both.
 - **Monolithic completeness decisions.** A 4,096-case decision and a `4^8` tuple filter each exceeded 7 GB (T7).
 - **Witness support.** No witness with fewer than 16 sections, or with lower maximal degree, certifies the margin. No family form is negative semidefinite.

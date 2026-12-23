@@ -1,5 +1,9 @@
 # Which rotation sectors confine: λ₂ + λ₃ replaces λ₂
 
+> **Update, later on 2026-12-23.** RWE's review (`b9487fa`) found no gap in this bound. RWE's colour-cell argument lowers the
+> threshold to the sharp `λ₂ + λ₃ ≥ 3` and settles the 58 types left open below, at status A and with the premises listed in the
+> [assessment](../colour-cell-20261223/COLOUR_CELL_ASSESSMENT_2026_12_23.md). The text below is unchanged.
+
 2026-12-23. Status: **A** (analytical, written by the Project Lead, no independent review), with finite checks **C**.
 Not Lean, not qualified, no CI. It sharpens the sector argument of the October 5 preprint and of the
 [E audit](../../contributions/bfss-kotler/BFSS_SPECTRAL_CONFINEMENT_E_GLOBAL_AVERAGING_2026_11_06.md); it inherits their setup.
