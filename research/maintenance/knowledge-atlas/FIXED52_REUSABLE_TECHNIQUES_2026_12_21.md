@@ -122,11 +122,11 @@ symptom (recursion depth, heartbeat timeouts) appears in the historical W0C2B2 R
   checked locally) so the consuming job can require byte identity of the shared dependencies, a custody link between jobs.
 * Contract: `FIXED52_BY_NATIVE_SEED_CHARACTERIZATION_CONTRACT_2026_12_22.md`. Not qualified until a GREEN.
 
-## T9. Unconditional skew-K Lie bracket as a separate gate (prepared; added 2026-12-22)
+## T9. Unconditional skew-K Lie bracket (qualified: W0C2B3 GREEN, run 51220489437; added 2026-12-22)
 
 The bracket of T6 closes the historical W0C2B2 obligation and the prospective W0C2B3 target: W0C2A's exact defect is
 zero for skew `A` (any `B`), and the four frozen W0C2B2 roots follow, root 3 by rewriting the defect to `0` rather than
-expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`. Not qualified until a GREEN.
+expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; record `W0C2B3_GREEN_2026_12_22.md`.
 
 ## N1. Negative results recorded with these techniques
 

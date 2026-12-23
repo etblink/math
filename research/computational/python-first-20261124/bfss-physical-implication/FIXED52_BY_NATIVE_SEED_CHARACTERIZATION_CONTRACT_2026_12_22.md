@@ -2,8 +2,9 @@
 
 Project Lead record, prepared at the owner's request of 2026-12-22 09:03 ("strict qualification of the native seed
 characterization … the theorem imports and directly consumes the qualified AJ and BE R3 results and the appropriate
-nonvanishing theorem"). **Status: prepared, not dispatched.** Nothing in this record is qualified until a run is
-verified. The owner dispatches manually after review.
+nonvanishing theorem"). **Status: R1 RED** (run 51170827078: runner shutdown during the final job's
+OAI build; all 309 segments passed; [record](FIXED52_BY_R1_RED_RUNNER_SHUTDOWN_2026_12_22.md)). Not qualified;
+redispatch of the same candidate recommended.
 
 ## Target
 

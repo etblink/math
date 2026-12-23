@@ -2,8 +2,7 @@
 
 Project Lead record, prepared at the owner's request of 2026-12-22 09:03 ("investigate whether the new generator
 commutator proof derived from LB1C1 resolves the original W0C2B2 obligation in its entirety. If appropriate, prepare it
-for separate qualification as a reusable mathematical result"). **Status: prepared, not dispatched.** Nothing here is
-qualified until a run is verified.
+for separate qualification as a reusable mathematical result"). **Status: GREEN in run 51220489437 ([record](W0C2B3_GREEN_2026_12_22.md)).**
 
 ## 1. Audit: does the bracket proof resolve W0C2B2 in its entirety?
 

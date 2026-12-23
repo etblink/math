@@ -631,3 +631,14 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **Local evidence (L).** BY: full rehearsal with the exact qualifier, every mode, all 8 shards (1,264–1,395 s each, peak ≤ 12.2 GB) and the final job (35 modules, 2,286 s, peak 12.6 GB); segment dependencies byte-identical across jobs; [receipt](../computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/by_local_rehearsal_receipt.json). W0C2B3: all three modes passed locally.
 - **Preserved.** F_p route (commit `86fc00be1`), exact route, `NativeUniquenessFinal` (hypothesis form, superseded), failed designs (uniqueness record §§4–5).
 - **Reassessment.** Pending a BY GREEN, as the owner asked; a preliminary scoping is in the BY contract's last section.
+
+## 47. Addendum (2026-12-22, evening): W0C2B3 GREEN, BY R1 RED
+
+- **W0C2B3 GREEN**, run 51220489437 on `7fdca37`: bracket, defect zero and the four frozen W0C2B2 roots qualified
+  ([record](../computational/python-first-20261124/bfss-physical-implication/W0C2B3_GREEN_2026_12_22.md)).
+- **FIXED52-BY R1 RED**, run 51170827078 on `7fdca37`: shards GREEN (309 segments), final job killed by a runner shutdown
+  (exit 143) during BW's unchanged OAI step, no assertion failed
+  ([record](../computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_R1_RED_RUNNER_SHUTDOWN_2026_12_22.md)).
+  Recommended: fresh dispatch of the same candidate (not "re-run failed jobs", which cannot find attempt-1 shard
+  artifacts). If it recurs, lower OAI build parallelism in a new candidate.
+- Job logs stored in `fixed52_by_run_51170827078/` and `w0c2b3_run_51220489437/`. Reassessment still waits for a BY GREEN.
