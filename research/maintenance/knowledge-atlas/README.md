@@ -80,6 +80,7 @@ The [unified network extension](../rska-pilot/network-extension.json) now indexe
 - T9 (2026-12-22): the unconditional skew-K bracket closing W0C2B2/W0C2B3 (qualified, W0C2B3 GREEN run 51220489437);
 - T10 (2026-12-23): rotation sectors by λ₂ + λ₃, mixed anticommutators by polarisation (RWE crosswalk);
 - T11 (2026-12-23): closed-operator relations, confining-weight compactness, generators as anticommutators (colour-cell assessment);
+- T12 (2026-12-23): covariance by one commuting matrix, opaque core operators, test-function estimates (zero-mode audit);
 - N1: the negative results that go with them.
 
 These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.

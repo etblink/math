@@ -2,6 +2,9 @@
 
 Mathematics Project Lead, 2026-12-23. Labels: **Q** CI-qualified, **L** local Lean and replay, **A** analytical, **C** computation.
 
+> **Update, later on 2026-12-23.** CELL1 is GREEN ([record](CELL1_GREEN_2026_12_23.md)): items marked L below are now Q. The zero-mode argument has been
+> reviewed and is prior art ([audit](../zero-modes-20261223/ZERO_MODE_AUDIT_AND_ESTIMATE_2026_12_23.md)).
+
 ## Verdict
 
 | Claim | Verdict | Status |

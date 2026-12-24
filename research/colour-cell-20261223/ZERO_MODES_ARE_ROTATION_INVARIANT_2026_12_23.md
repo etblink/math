@@ -1,5 +1,14 @@
 # Every normalizable zero mode is Spin(9) invariant
 
+> **Corrected later on 2026-12-23**, after RWE's review (`12fac40f`), which confirms the proof. See the
+> [audit](../zero-modes-20261223/ZERO_MODE_AUDIT_AND_ESTIMATE_2026_12_23.md).
+> - **Provenance.** The operator Λ is Hasler and Hoppe's (hep-th/0211226), and our own September 24 preprint already has operator and theorem for
+>   every SU(N). "Derived here" below is withdrawn.
+> - **Regularity step.** The weak equation must hold against all test functions, not only invariant ones. It does: `(ψ, 0)` lies in the full closed
+>   graph, and `fullClosedGraph_pairing` applies.
+> - **Group step.** From `J_ijψ = 0`: `d/dt A_tψ = A_t(iJψ) = 0`, so `ψ` is fixed by each plane rotation, and the planes through one axis generate Spin(9).
+> - **Script.** It checks covariance only for the part of the charge linear in `p`. The full statement is now in Lean (gate ZMR1).
+
 2026-12-23. Status: **A** (Project Lead, no independent review), with the finite algebra checked exactly (**C**). Not Lean, not qualified.
 The statement is that of Sethi and Stern's invariance theorem for these models, cited in the October 5 preprint. The short proof
 below was derived here; I did not compare it with theirs, and claim no novelty.

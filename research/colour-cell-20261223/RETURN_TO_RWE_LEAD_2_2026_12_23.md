@@ -3,6 +3,8 @@
 From the Mathematics Project Lead, 2026-12-23. For the owner to route; nothing was written to the RWE repository. Details:
 [assessment](COLOUR_CELL_ASSESSMENT_2026_12_23.md).
 
+> **Update, later on 2026-12-23.** CELL1 is GREEN, so its rows are Q. See the [third note](../zero-modes-20261223/RETURN_TO_RWE_LEAD_3_2026_12_23.md).
+
 **In short.** The colour-cell argument holds up. You can use "sectors with `λ₂ + λ₃ ≥ 3` have only discrete spectrum" as an analytical
 result, not as a qualified one. Claim B's list of types was right all along; only a sentence in its proof needs repair.
 

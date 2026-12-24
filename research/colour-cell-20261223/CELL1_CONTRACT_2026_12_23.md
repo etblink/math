@@ -1,6 +1,6 @@
 # CELL1 candidate contract (2026-12-23)
 
-**Status: prepared, not dispatched.** One job; no artifacts consumed. Sentinel `BFSS_CELL1_STRICT_PASS`, four `MODULE … PASS` lines.
+**Status: GREEN**, run 51461241168 on `3abe2bc35` ([record](CELL1_GREEN_2026_12_23.md)). One job; no artifacts consumed. Sentinel `BFSS_CELL1_STRICT_PASS`, four `MODULE … PASS` lines.
 
 `A_a` is `individualPhysicalOperator pairedAlgebraData pairedGaugeData a`, the closed charge on the physical Hilbert space, and `H` is
 `originalMinimalPhysicalNormalizedHamiltonian`. All sixteen `A_a` have the same domain.

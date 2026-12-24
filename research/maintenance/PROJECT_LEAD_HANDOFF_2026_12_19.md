@@ -660,3 +660,13 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **New L:** `CliffordDimension`, `ClosedMultiplet`, `LinearMomentCompactness`; exact qualifier passed in all modes. **CELL1 prepared, not dispatched** ([contract](../colour-cell-20261223/CELL1_CONTRACT_2026_12_23.md)).
 - **Corrected:** suggestion 4 of the first RWE note (−10, not −2, for classical bosons).
 - **Next:** CELL1 dispatch; independent review of the zero-mode argument; core identity in Lean; frozen spectrum of `B`.
+
+## 50. Addendum (2026-12-23, evening): CELL1 GREEN; zero-mode audit; ZMR1 prepared
+
+- **CELL1 GREEN**, run 51461241168 on `3abe2bc35` ([record](../colour-cell-20261223/CELL1_GREEN_2026_12_23.md)); log stored. Artifact 17718698467 expires 2027-03-23 and is not downloadable from this session.
+- **RWEX1 artifact preserved** and verified ([record](../rwe-crosswalk-20261223/RWEX1_GREEN_2026_12_23.md)).
+- **Zero modes** (owner request 15:39): [audit](../zero-modes-20261223/ZERO_MODE_AUDIT_AND_ESTIMATE_2026_12_23.md); RWE's review copied by blob; [third note for the RWE Lead](../zero-modes-20261223/RETURN_TO_RWE_LEAD_3_2026_12_23.md), for the owner to route.
+- **Lesson.** The operator was already in our September 24 preprint. Search `preprints/` before deriving, not only the research records.
+- **New L:** `RotationMultiplier`, `RotationAlgebra`, `CoreRotation`, `CutoffIdentity`; exact qualifier passed in all modes. **ZMR1 prepared after CELL1 was assessed, not dispatched** ([contract](../zero-modes-20261223/ZMR1_CONTRACT_2026_12_23.md)).
+- **Boundary (owner):** no uniform gap, ground-state existence or uniqueness conclusion.
+- **Next:** ZMR1 dispatch; the estimate on the core; then `H u = 0` implies the Haar projection fixes `u`.

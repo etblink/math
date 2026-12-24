@@ -146,6 +146,15 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **A generator written as `Σ{Q, Λ}` with Λ of linear growth kills `L²` zero modes** with one radial cut-off and no decay input (A).
 * **Overlay root.** Lean resolves a package from the first root that contains it: merge olean trees by symlink (`cp -rs`), not by path order.
 
+## T12. Covariance by one commuting matrix; opaque core operators (added 2026-12-23)
+
+* **Covariance.** `J` acts correctly on a field built from gamma matrices exactly when its matrix commutes with `K = J − (i/2)γ^iγ^j`. Products, sums and
+  `γ^iγ^j` itself then need no index computation. `RotationAlgebra.lean` (L).
+* **Traces by a missing direction.** A product of five gammas is traceless because some ninth matrix anticommutes with all of them. `RotationMultiplier.lean` (L).
+* **Concrete smooth core.** Prove in an abstract algebra, rename the concrete operators, make them `local irreducible`, and only then evaluate on a function.
+  Unfolding them inside an application exhausts the elaborator. `CoreRotation.lean` (L).
+* **Test-function estimates replace regularity** for statements about vectors in a closed graph (A; RWE `12fac40f`).
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
