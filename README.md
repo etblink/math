@@ -6,7 +6,7 @@
 
 Does an explicitly constructed normalizable trial have positive squared overlap with the zero-energy subspace of the original paired SU(2) Hamiltonian? At positive regulator `epsilon = 1/4` (weight squared `r² + 1/16`), an audited computer-assisted argument yields a conditional lower bound of approximately `0.0044495397` for the normalized trial's squared kernel projection. The integrated native existence theorem and independent executable arithmetic certification remain open. [Analytical audit](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FINAL_ANALYTICAL_AUDIT.md)
 
-The original closed charge square, individual regulated Hardy estimates and conditional weighted kernel bound are qualified. The normalized 52-term trial is spatially Haar-fixed. FIXED52 gates AS–BT (December 12–18) qualify the frozen color binding, physical membership, native domain, energy, weighted output and exact weighted integrals of the literal trial. [FIXED52-BU](research/computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R2_GREEN_COMBINED_ENDPOINT_HANDOFF_2026_12_19.md) (December 19) compiles the BT, AL and G18HBD68E consumers together. It proves natively that the strict literal scalar margin `66(A + H/16) < 25M` implies a nonzero normalizable zero-energy physical vector. That margin is the one remaining native premise. So far it rests only on exact computation outside Lean. [Active roadmap](BFSS_ACTIVE_ROADMAP.md) · [Project Lead handoff](research/maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [Qualified research reuse review](research/maintenance/rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md)
+The original closed charge square, individual regulated Hardy estimates and conditional weighted kernel bound are qualified. The normalized 52-term trial is spatially Haar-fixed. FIXED52 gates AS–BT (December 12–18) qualify the frozen color binding, physical membership, native domain, energy, weighted output and exact weighted integrals of the literal trial. [FIXED52-BU](research/computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R2_GREEN_COMBINED_ENDPOINT_HANDOFF_2026_12_19.md) (December 19) compiles the BT, AL and G18HBD68E consumers together. It proves natively that the strict literal scalar margin `66(A + H/16) < 25M` implies a nonzero normalizable zero-energy physical vector. [FIXED52-BW](research/computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) (December 21) reduces that margin to seven finite contraction identities. They are the one remaining native premise, and so far they rest on exact computation outside Lean. Separately, every zero mode of the original SU(2) Hamiltonian is [proved rotation invariant](research/zero-modes-20261223/ZMI1_GREEN_2026_12_23.md) (December 23), which says nothing about whether one exists. [Current state, one page](research/CURRENT_STATE.md) · [Active roadmap](BFSS_ACTIVE_ROADMAP.md) · [Project Lead handoff](research/maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [Qualified research reuse review](research/maintenance/rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md)
 
 ## Research tracks
 
@@ -23,12 +23,13 @@ The Hopf track includes all four classical fibrations (real, complex, quaternion
 
 ## Search the research as a network
 
-The Relational Scientific Knowledge Architecture (RSKA) connects results, evidence, failed attempts and outstanding obligations. V6 indexes 401 records with 4,862 lookup keys. Use `reuse` for dependents, `negative` for past failures and `evidence` for literal matches in the wider research and contributions archive.
+The Relational Scientific Knowledge Architecture (RSKA) connects results, evidence, failed attempts and outstanding obligations. V7 indexes 451 records with 5,989 lookup keys, and `find` searches 8,907 declarations from CI axiom reports by part of a name. Use `reuse` for dependents, `negative` for past failures and `evidence` for literal matches in the wider research and contributions archive.
 
 Run these from a Git checkout with Node.js.
 
 ```sh
 node research/maintenance/rska-pilot/network.mjs frontier
+node research/maintenance/rska-pilot/network.mjs find "linear moment"
 node research/maintenance/rska-pilot/network.mjs reuse HOPF-ART-L0B3B
 node research/maintenance/rska-pilot/network.mjs lookup canonical_sector_global_criterion
 node research/maintenance/rska-pilot/network.mjs evidence "original_source_zyz_exists"
@@ -42,6 +43,7 @@ The graph uses pinned Git snapshots. The evidence search reads current Markdown 
 
 | Resource | What you'll find |
 | --- | --- |
+| [Current state](research/CURRENT_STATE.md) | One page: qualified, open, active, next |
 | [Research library](research/README.md) | Tracks, evidence and source locations |
 | [Scientific knowledge atlas](research/maintenance/knowledge-atlas/README.md) | Historical scoped results and exact declaration index |
 | [Physical-existence supplement](research/maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json) | Source qualifications and negative evidence |

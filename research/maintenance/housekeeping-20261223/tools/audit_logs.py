@@ -79,15 +79,27 @@ for x in rows:
     tot["runs with nonstandard axioms"] += bool(bad)
     tot["runs with sorry warning"] += r["sorry_warning"]
 (data / "LOG_AUDIT.json").write_text(json.dumps({"scope": __doc__.split("Usage")[0].strip(), "totals": dict(tot), "rows": out}, indent=0) + "\n")
+matched = set(first)
+queue = json.loads((data / "SUCCESS_RUNS_WITHOUT_ACCEPTANCE_RECORD.json").read_text())["rows"]
+for x in sorted(queue, key=lambda x: x["run"]):
+    t = "".join(ANSI.sub("", STAMP.sub("", (scratch / f"{x['run']}-{j['job']}.log").read_text(errors="replace").replace("\r", "")))
+                for j in jobs.get(str(x["run"]), None) or [] if j["log"])
+    found = [(n, {a.strip() for a in ax.split(",") if a.strip()}) for n, ax in DEP.findall(t)] + [(n, set()) for n in FREE.findall(t)]
+    if any(s - OK for _, s in found) or not found:
+        continue
+    for n, _ in found:
+        if n not in first and not re.search(r"[\\+\"\s]", n):
+            first[n] = (x["run"], x["cited_by"][0] if x["cited_by"] else "-")
 idx = sorted({v[1] for v in first.values()})
-num = {p: i for i, p in enumerate(idx)}
 with open(data / "QUALIFIED_DECLARATION_INDEX.tsv", "w") as f:
-    f.write("# Every declaration whose standard-axiom report appears in an accepted run's own evidence, with the EARLIEST such run.\n"
+    f.write("# Every declaration whose standard-axiom report appears in a successful run's own evidence, with the EARLIEST such run.\n"
             "# Discovery index, not a status: read the receipt for hypotheses and scope. Regenerate with tools/audit_logs.py.\n"
-            "declaration\tfirst_run\treceipt\n")
+            "# record = accepted: that run has a matched acceptance record. record = cited: the run succeeded, but only a memo that\n"
+            "# cites it was matched, or none (-); establish its acceptance before relying on it.\n"
+            "declaration\tfirst_run\treceipt\trecord\n")
     for n, (run, p) in sorted(first.items()):
-        f.write(f"{n}\t{run}\t{p}\n")
-print("distinct declarations", len(first), "receipts", len(idx))
+        f.write(f"{n}\t{run}\t{p}\t{'accepted' if n in matched else 'cited'}\n")
+print("distinct declarations", len(first), "from accepted runs", len(matched), "receipts", len(idx))
 print(dict(tot))
 for r in out:
     if r["nonstandard_axioms"] or r["sorry_warning"] or not r["commit_in_log"]:

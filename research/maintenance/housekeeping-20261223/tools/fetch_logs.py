@@ -12,6 +12,9 @@ from pathlib import Path
 data, scratch = Path(sys.argv[1]), Path(sys.argv[2])
 scratch.mkdir(parents=True, exist_ok=True)
 runs = [(x["run"], x["attempt"]) for x in json.loads((data / "QUALIFICATION_LEDGER.json").read_text())["rows"]]
+# Successful runs without an acceptance record of their own, except runs nobody has assessed yet.
+UNASSESSED = {51503355189}  # CLA1, pending with the Project Lead
+runs += [(x["run"], 1) for x in json.loads((data / "SUCCESS_RUNS_WITHOUT_ACCEPTANCE_RECORD.json").read_text())["rows"] if x["run"] not in UNASSESSED]
 
 
 def gh(*a):

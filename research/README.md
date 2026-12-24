@@ -2,11 +2,15 @@
 
 This is the entry point for the independent downstream research program. We are seeking truth, not validating a particular framework. Mathematical theorems, finite calculations, conditional arguments and empirical claims have different evidence standards.
 
+**Start with [current state](CURRENT_STATE.md)**, one page as of December 23, 2026. The dated paragraphs below are history.
+
 **December 11, 2026.** The [qualified research reuse review](maintenance/rska-pilot/QUALIFIED_REUSE_REVIEW_2026_12_11.md) and V6 network track FIXED52 through AR R2, including the remaining literal color and weighted-graph premises. See the [knowledge-network maintenance exit](maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md); native gates and CI remain separately gated. Start with the [current roadmap](../BFSS_ACTIVE_ROADMAP.md) and [maintenance register](maintenance/README.md). The [truth-first charter](methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) governs all tracks.
 
-**December 19, 2026.** A new Project Lead took over. See the [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md). FIXED52 AS–BT have superseded the December 11 frontier. [FIXED52-BU](computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R2_GREEN_COMBINED_ENDPOINT_HANDOFF_2026_12_19.md) qualified the combined endpoint consumer. The only remaining native premise is the strict literal scalar margin.
+**December 19, 2026.** A new Project Lead took over. See the [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md). FIXED52 AS–BT have superseded the December 11 frontier. [FIXED52-BU](computational/python-first-20261124/bfss-physical-implication/FIXED52_BU_R2_GREEN_COMBINED_ENDPOINT_HANDOFF_2026_12_19.md) qualified the combined endpoint consumer. At that date the only remaining native premise was the strict literal scalar margin; [FIXED52-BW](computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) has since reduced it to seven finite identities.
 
 ## Find existing knowledge before starting research
+
+- [Qualification ledger and declaration index](maintenance/housekeeping-20261223/README.md): 755 accepted runs joined to receipts, tested commits, sources and axiom reports; 8,907 declarations searchable by part of a name.
 
 - [Unified knowledge-network guide](maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md): current frontier, exact declaration and alias search, reverse reuse, alternate routes, negative knowledge, and scoped exotic Hopf records.
 
@@ -36,6 +40,7 @@ This is the entry point for the independent downstream research program. We are 
 | Methodology | 20 | [methodology](methodology/) |
 | Incidence Before Identity | 18 | [incidence-before-identity](incidence-before-identity/) |
 | Theory bridges | 1 | [theory-bridges](theory-bridges/) |
+| Foundations (restored December 23) | 76 | [foundations](foundations/README.md) |
 
 Counts include evidence and code; they are not theorem counts. These are historical counts, not current working-tree totals. Provenance-preserving cleanup removed duplicate archival payloads; the scientific sources and active computational data remain in place. The original [BFSS Lean source](../lean/OAI/MathematicalPhysics/BFSS/) and [contributions](../contributions/) remain at their existing paths.
 

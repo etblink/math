@@ -21,8 +21,8 @@ tree = {l.split("\t")[1]: l.split()[2] for l in subprocess.check_output(["git", 
 PI = "research/computational/python-first-20261124/bfss-physical-implication/"
 first = {}
 for line in open(data / "QUALIFIED_DECLARATION_INDEX.tsv"):
-    if not line.startswith("#") and line.count("\t") == 2:
-        n, r, _ = line.rstrip("\n").split("\t")
+    if not line.startswith("#") and line.count("\t") == 3:
+        n, r, _, _ = line.rstrip("\n").split("\t")
         if r.isdigit():
             first.setdefault(int(r), []).append(n)
 

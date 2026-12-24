@@ -225,9 +225,9 @@ function find(term, records) {
   const rows = readFileSync(resolve(here, "../housekeeping-20261223/data/QUALIFIED_DECLARATION_INDEX.tsv"), "utf8")
     .split("\n").filter(l => l && !l.startsWith("#")).slice(1).map(l => l.split("\t"));
   const found = rows.filter(([name]) => hit(name.toLowerCase()));
-  return {scope: "Discovery only. first_run is the earliest accepted run whose evidence reports the declaration. Read the receipt.",
+  return {scope: "Discovery only. first_run is the earliest run whose evidence reports the declaration. record \"cited\" means no acceptance record was matched. Read the receipt.",
     declarations_found: found.length,
-    declarations: found.slice(0, 60).map(([declaration, first_run, receipt]) => ({declaration, first_run, receipt})),
+    declarations: found.slice(0, 60).map(([declaration, first_run, receipt, record]) => ({declaration, first_run, receipt, record})),
     records: records.filter(r => hit(JSON.stringify(r).toLowerCase())).map(r => ({id: r.id, status: r.status, title: r.title}))};
 }
 
