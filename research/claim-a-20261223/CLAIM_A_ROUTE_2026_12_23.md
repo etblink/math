@@ -9,7 +9,7 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 >
 > **Second update, same day.** The bound for a whole rotation type at one slice is proved in Lean (**L**): `frozenEnergy_type_bound` in [SliceField](lean/SliceField.lean). See "Whole rotation type in Lean".
 >
-> **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector" and "Cut-offs for the cells", which are later and still **L**.
+> **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector", "Cut-offs for the cells" and "Integrated over the valley", which are later and still **L**.
 
 ## The step
 
@@ -90,6 +90,26 @@ The housekeeping audit pointed out that our commutation lemma covered radial cut
 
 The cells themselves, their covering property and their gradient bound are not constructed yet.
 
+## Integrated over the valley, for the original form (L, 2026-12-24)
+
+Fix a unit colour vector `n` and write `x = u(x) ⊗ n + y(x)`, with `u(x) = Σ_b n_b x_b` and `y` orthogonal to `n` in colour. For every `f ∈ W`, with `q = coreForm`:
+
+    √2 (N − 2) ∫ |u| |f|²  +  ∫ ⟨f, (B(x) − B(u ⊗ n)) f⟩  ≤  q(f).
+
+This is `valley_bound` in [ValleyBound](lean/ValleyBound.lean). It has the full kinetic energy, the original potential and the original field.
+
+**In one cone** (`cell_bound`, [CellBound](lean/CellBound.lean)): if `f` vanishes outside `|y| ≤ η|u|`, then
+
+    ( √2 (N − 2) − K η ) ∫ |u| |f|²  ≤  q(f),
+
+with `K` the growth constant of the original field (upstream `deformedFermionField_inner_lower`). For `N ≥ 3` the bracket is at least `√2 − Kη`, so one `η` serves every type.
+
+- **Order of the argument.** For each `u` take the frame turned towards `u`; compare on that slice; return to one fixed chart, which preserves Lebesgue measure ([ValleyChart](lean/ValleyChart.lean)); integrate once.
+- **Simpler than the audit's sketch.** No small part of `T` has to be kept back: the whole of `T` and `V` is used on the slice, and the field difference is linear in `y`.
+- **Hypotheses** are collected in the structure `HighestWeight`. By `cut_class` they pass to `χf` for smooth `χ` of `xᵀx`.
+
+[Receipt](lean/LOCAL_RECEIPT_VALLEY_2026_12_24.json). Not staged for CI.
+
 ## What is left for Claim A
 
 | Step | Status | Needs |
@@ -100,16 +120,17 @@ The cells themselves, their covering property and their gradient bound are not c
 | frozen bound for a whole type at one slice, with the original fermion field | **Q** (CLA1) | |
 | a core function of type `λ` lies in such a `W` (highest-weight vectors exist and generate) | A | standard for finite-dimensional modules of `so(9)`; Lie's theorem or weights |
 | other directions of `u`, other frozen colour vectors | **L** | |
-| `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | donors `slice_kinetic_le` (upstream), `potential_ge` (**Q**, RWEX1); Fubini |
-| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|` | A | upstream `coreForm_ims`; explicit functions |
+| `T ≥ T_n`, `V ≥ V_n`, integration over `u` | **L** | `valley_bound` |
+| the bound in one colour cone | **L** | `cell_bound` |
+| finite partition into cones and an outer region, functions of `xᵀx`, gradient `≤ C/\|x\|` | A | upstream `coreForm_ims`; explicit functions |
 | cut pieces stay in the class of the frozen bound | **L** | `cut_class` |
 | linear bound `B(x) ≥ −K\|x\|`, any `K` | **Q** (P2-C2, 43174015946) | replaces the sharp rank-two constant ([why](../maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)) |
 | region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
 | **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
 
-The frozen bound is finished on every slice. What remains is mostly analysis.
+The estimate inside a cone is finished. What remains is the partition, the outer region and the existence of highest-weight vectors.
 
-**Next:** `T ≥ T_n`, `V ≥ V_n` and integration over `u`, for one fixed colour vector.
+**Next:** the outer region, then the partition.
 
 **Not concluded:** Claim A itself, a gap, discreteness, or existence or uniqueness of any state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.

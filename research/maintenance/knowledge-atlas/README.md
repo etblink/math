@@ -87,6 +87,7 @@ The [unified network extension](../rska-pilot/network-extension.json) now indexe
 - T16 (2026-12-23): sharp quadratic fermion bounds without spectra, slices as a linear map (Claim A route);
 - T17 (2026-12-23): from one irreducible copy to a whole type, descent to a slice without injectivity (CLA1);
 - T18 (2026-12-23): change the frame instead of the function, turning weights by one exponential (Claim A route);
+- T19 (2026-12-24): integrating slice bounds with a frame per slice; keeping the kernel away from the Fock space (Claim A route);
 - N1: the negative results that go with them.
 
 These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.

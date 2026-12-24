@@ -200,6 +200,13 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **Turning weights.** On a finite-dimensional module, conjugation by one exponential turns generators and highest-weight vectors; a constant-derivative argument in a Banach algebra is enough. `FrameExp.lean`, `FrameWeights.lean` (L).
 * **Instance copies.** Definitions with values in linear maps of the smooth core abstract their instance proofs. Prefer the generic operator applied inline. `FrameField.lean`.
 
+## T19. Integrating slice bounds; keeping the kernel away from the Fock space (added 2026-12-24)
+
+* **Choose the frame after fixing the slice.** The frame may depend on the frozen vector in any way, even discontinuously, because the comparison is made slice by slice and only then written in one fixed chart. No measurable
+  choice of frames is needed. `ValleyForm.lean`, `ValleyBound.lean` (L).
+* **Kernel memory.** `Complex.re t` is a projection, so the kernel evaluates `t`. If `t` contains an operator on the Fock space, wrap the real part in a definition, prove inner-product identities for a general index type, and
+  let the kernel compare arguments. `ValleyForm.lean`.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.
