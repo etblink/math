@@ -1,6 +1,6 @@
 # Positive eigenvalues of the original Hamiltonian, in Lean
 
-Mathematics Project Lead, 2026-12-24. **Status L**: strict local Lean and `leanchecker` replay, standard axioms only, not qualified in CI. No gate is prepared. [Receipt](lean/LOCAL_RECEIPT_EIGENVALUES_2026_12_24.json).
+Mathematics Project Lead, 2026-12-24. **Status L**: strict local Lean and `leanchecker` replay, standard axioms only, not qualified in CI. Gate [CLA4](CLA4_CONTRACT_2026_12_24.md) is prepared. [Receipt](lean/LOCAL_RECEIPT_EIGENVALUES_2026_12_24.json).
 
 ## Statement
 
@@ -42,7 +42,7 @@ The match between the manuscript's operator and the Lean definition was read by 
 - **Not a gap and not a ground state.** Nothing is said about states orthogonal to `S`, that is types with `N ≤ 2`, the rotation-invariant sector included. The smallest eigenvalue on `S` is not the smallest energy of `H`.
 - No eigenvalue is computed. `N = λ₂ + λ₃` is classical and not formalised. That these eigenvalues lie inside continuous spectrum is not proved here.
 - Only SU(2). No physical claim.
-- It rests on CLA2 (**Q**) and on the heavy-sector modules, which are **L** until CLA3 is assessed.
+- It rests on [CLA2](CLA2_GREEN_2026_12_24.md) and [CLA3](CLA3_GREEN_2026_12_24.md), both **Q**.
 
 **Consistency (A).** Two separated particles carry `λ₂ + λ₃ ≤ 2`: the 256 states are 44, 84 and 128, and combining them with orbital motion does not raise `λ₂ + λ₃` above 2. So the threshold 3 is where scattering states stop.
 **Wanted:** an independent reading of `main_theorem` and `physical_spectrum`.

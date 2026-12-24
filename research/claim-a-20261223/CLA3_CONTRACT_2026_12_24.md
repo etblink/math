@@ -1,6 +1,6 @@
 # CLA3 candidate contract (2026-12-24)
 
-**Status: prepared, not dispatched.** All earlier gates are GREEN and assessed (last: [CLA2](CLA2_GREEN_2026_12_24.md)). One job, no artifacts consumed. Sentinel `BFSS_CLA3_STRICT_PASS`,
+**Status: GREEN** ([record](CLA3_GREEN_2026_12_24.md)). All earlier gates are GREEN and assessed (last: [CLA2](CLA2_GREEN_2026_12_24.md)). One job, no artifacts consumed. Sentinel `BFSS_CLA3_STRICT_PASS`,
 44 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines. All 37 CLA2 modules are rebuilt from the same blobs; seven modules are new.
 
 **Setting.** Original paired SU(2) model, `q(f) = (1/16) Σ_α ‖Q_α f‖²` on the smooth core, `J_jk` the full rotation generators, distinct axes `o, i, a, b, a', b'`.

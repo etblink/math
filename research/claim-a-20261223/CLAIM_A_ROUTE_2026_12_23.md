@@ -12,7 +12,7 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 > **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector", "Cut-offs for the cells" and "Integrated over the valley", which are later and still **L**.
 
 > **Fourth update, 2026-12-24.** The inequality itself is proved in Lean (**L**) on finite-dimensional rotation-stable spaces of core functions: `claim_a` in [ClaimA](lean/ClaimA.lean).
-> See "The whole inequality". **Q** since [CLA2](CLA2_GREEN_2026_12_24.md). The closed form on the heavy sector follows at the end (**L**, gate [CLA3](CLA3_CONTRACT_2026_12_24.md)).
+> See "The whole inequality". **Q** since [CLA2](CLA2_GREEN_2026_12_24.md). The closed form on the heavy sector follows at the end (**Q** since [CLA3](CLA3_GREEN_2026_12_24.md)), then the eigenvectors of the original Hamiltonian (**L**).
 
 ## The step
 
@@ -160,7 +160,7 @@ goes wrong. Its results are provisional and are used here only to choose tests, 
 **The statement is not empty (A).** Let `P` be the 3×3 minor times the leading 2×2 minor of `z_k = x_{2k−1} + i x_{2k}`, `k = 1, 2, 3`. Exact computation: weight `(2,2,1,0)`, all raising conditions hold. Let `ω` span the top
 eigenspace of the spin part of `J_oi` in the fermion space. That space is a line, so rotations of the other seven axes act on it trivially, and its weight is `(6,0,0,0)`. Then `φ(|x|) P ω` is a highest-weight vector with `N = 3`.
 
-## The heavy sector (L, 2026-12-24, after CLA2)
+## The heavy sector (Q since CLA3)
 
 CLA2 treats one `N` at a time and single core functions. For a closed form one needs sums of different types.
 
@@ -186,8 +186,8 @@ eigenvalues tending to infinity. This is the main theorem of the October 5 manus
 | Step | Status | Needs |
 |---|---|---|
 | Claim A inequality, compactness, positivity for one `N` at a time | **Q** ([CLA2](CLA2_GREEN_2026_12_24.md)) | |
-| the same on the whole heavy space `D`; discrete spectrum of the form closed from `D`; `D ≠ 0` | **L** | gate CLA3 |
-| on the gauge-invariant space, eigenvectors of that form are eigenvectors of the full closed Hamiltonian | **L** ([record](POSITIVE_EIGENVALUES_2026_12_24.md)) | a gate, after CLA3 is assessed |
+| the same on the whole heavy space `D`; discrete spectrum of the form closed from `D`; `D ≠ 0` | **Q** ([CLA3](CLA3_GREEN_2026_12_24.md)) | |
+| on the gauge-invariant space, eigenvectors of that form are eigenvectors of the full closed Hamiltonian | **L** ([record](POSITIVE_EIGENVALUES_2026_12_24.md)) | gate CLA4 |
 | `N = λ₂ + λ₃` for a type `λ`, and `D` dense in the sum of those sectors | A | classical weight theory, averaging |
 | the remaining non-trivial types, `λ₂ + λ₃ ≤ 2` | open | the valley bound `√2 r (N − 2)` gives nothing there |
 
