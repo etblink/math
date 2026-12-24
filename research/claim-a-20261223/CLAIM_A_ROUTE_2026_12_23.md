@@ -58,8 +58,8 @@ Modules: [FrozenInequality](lean/FrozenInequality.lean), [FrozenForm](lean/Froze
 | frozen bound for a whole type at one slice | A | the two rows above joined through `form_bound` |
 | other directions of `u`, other frozen colour vectors | A | rotation and gauge actions on the core (donors HBD20 to HBD32, **Q**) |
 | `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | Fubini |
-| cells: finite partition in `xᵀx`, gradient `≤ C/|x|`, `B(y) ≥ −8√2|y|` for rank ≤ 2 | A | upstream `coreForm_ims`; explicit functions |
-| region away from the valley | A | `V ≥ e₀|x|⁴` there |
+| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|`, `B(y) ≥ −8√2\|y\|` for rank ≤ 2 | A | upstream `coreForm_ims`; explicit functions |
+| region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
 | **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
 
 Representation theory, which I had listed as the main cost, is reduced to the first four rows. The analytical work in the middle rows is now the larger part.
