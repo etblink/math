@@ -83,6 +83,7 @@ The [unified network extension](../rska-pilot/network-extension.json) now indexe
 - T12 (2026-12-23): covariance by one commuting matrix, opaque core operators, test-function estimates (zero-mode audit);
 - T13 (2026-12-23): generalize-then-apply, dominating core functions, weak annihilation to group invariance (zero-mode theorem);
 - T14 (2026-12-23): estimates that close themselves, logarithmic cut-offs, uniformity over types from compactness (review assessment);
+- T15 (2026-12-23): restriction of rotation types without branching, bounds by compression (Claim A route);
 - N1: the negative results that go with them.
 
 These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.

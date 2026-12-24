@@ -691,3 +691,10 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **Plan changed.** The 36-plane constants and the Casimir bound are not formalized now. **Claim A** is the only missing analytical input for positivity when `λ₂ + λ₃ ≥ 3`. First step: the frozen bound for fixed colour directions on states of one rotation type.
 - **For the owner:** [fifth RWE note](../zero-modes-20261223/RETURN_TO_RWE_LEAD_5_2026_12_23.md) is being routed. No gate is prepared or awaiting dispatch.
 - **Boundary (owner, still in force):** no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 53. Addendum (2026-12-23, night): Claim A started; shorter route to the frozen bound
+
+- **ZMI1 evidence complete:** ZIP verified and stored. The owner is routing the fifth RWE note.
+- **New route** ([note](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md)) to `h ≥ √2 r (λ₂ + λ₃ − 2)`: no branching theorem, oscillator spectrum or level count. **L:** `WeightRestriction` (rotations fixing one axis generate a type from its highest-weight vector) and `CompressionBound` (a bound on weight-`N` vectors extends to the type). **C:** the fermion inequality is exact at −10.
+- **Claim A itself is still A.** The note lists the remaining steps. **Next:** the operator inequality `h ≥ √2 r (J₃₄ + J₅₆ − 2)` in Lean, bosonic and fermionic parts separately.
+- No gate is prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
