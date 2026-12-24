@@ -101,7 +101,7 @@ for rid, (run, title, scope, pre, hand) in G.items():
            "run_id": run, "tested_commit": x["tested_commit"], "aliases": [rid.removeprefix("PE-").removeprefix("QIT-")],
            "named_roots": hand or (new if len(new) <= 60 else [n for n in new if not re.search(r"\d{2}", n.split(".")[-1])][:60])}
     if hand:
-        rec["axiom_evidence"] = "Asserted by the CI qualifier. The per-root report is in the run artifact, not in the job log."
+        rec["axiom_evidence"] = "The per-root reports are in the preserved run artifact, not in the job log. Read on 2026-12-23: standard axioms only."
     if hist:
         rec["red_history"] = hist
     records.append(rec)

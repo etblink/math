@@ -25,3 +25,7 @@ Evidence: the [gate receipt](fixed52_bv_gate_receipt_2026_12_20.json) and the [j
 - Native existence and any physical statement.
 
 The native conditional margin needs only `literal = N · local` for all three integrals, with one shared N > 0, because the margin is homogeneous in a common positive factor.
+
+## Addendum (2026-12-23): artifact read
+
+The owner supplied the ZIP; it is preserved as [bfss-fixed52-bv-receipt-9b9ba8d3457a515b106a89b5e446643228144f9e-1.zip](fixed52_bv_run_50566577644/bfss-fixed52-bv-receipt-9b9ba8d3457a515b106a89b5e446643228144f9e-1.zip). Its SHA-256 equals the provider digest. I read all 188 `#print axioms` reports of the 83 modules. Every report lists only `propext`, `Classical.choice`, `Quot.sound` or a subset. All 17 key roots are reported, no log has an error or `sorry`, and every module has a `leanchecker` replay log. The pinned sources equal the blobs at the tested commit and are unchanged today. All 83 `.olean` hashes equal those of BW and of the local full replay. Check: [script](../../../maintenance/housekeeping-20261223/checks/axiom_reports_check.py). This replaces the statements above that the artifact was not inspected. Scope and limits are unchanged.

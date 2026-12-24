@@ -43,3 +43,7 @@ All of them use only `propext`, `Classical.choice` and `Quot.sound`.
 - **Physical validity.** Nothing here implies physical validity.
 
 **O5 work.** The current route is option (b); see the [singlet reduction analysis](FIXED52_O5_SINGLET_REDUCTION_ANALYSIS_2026_12_20.md).
+
+## Addendum (2026-12-23): artifact read
+
+The owner supplied the ZIP; it is preserved as [bfss-fixed52-bw-receipt-bd69da1b6e01fe180f7f810aaefd73b320cbdc8e-1.zip](fixed52_bw_run_50716249847/bfss-fixed52-bw-receipt-bd69da1b6e01fe180f7f810aaefd73b320cbdc8e-1.zip). Its SHA-256 equals the provider digest. I read all 300 `#print axioms` reports of the 115 modules. Every report lists only `propext`, `Classical.choice`, `Quot.sound` or a subset. All 13 key roots are reported, no log has an error or `sorry`, and every module has a `leanchecker` replay log. The pinned sources equal the blobs at the tested commit and are unchanged today. All 115 `.olean` hashes equal the local full replay, which closes the comparison left open above. Check: [script](../../../maintenance/housekeeping-20261223/checks/axiom_reports_check.py). This replaces the statements above that the artifact was not inspected. Scope and limits are unchanged.

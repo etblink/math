@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Save the original run ZIPs that exist only at GitHub, and check each SHA-256. Needs Python 3 and a signed-in GitHub CLI (`gh auth status`).
 
-Usage, from a checkout:  python3 research/maintenance/housekeeping-20261223/tools/download_zips.py [--large] [OUT_DIR]
+Usage, from a checkout (on Windows write `python` for `python3`):  python3 research/maintenance/housekeeping-20261223/tools/download_zips.py [--large] [OUT_DIR]
 Without --large: the 222 small ZIPs (22 MB). With --large: the other 39 (6.8 GB, mostly compiled donor archives). Default OUT_DIR is ~/bfss-run-zips.
 Soonest expiry first. Safe to interrupt and run again: verified files are skipped. It only reads from GitHub.
 """

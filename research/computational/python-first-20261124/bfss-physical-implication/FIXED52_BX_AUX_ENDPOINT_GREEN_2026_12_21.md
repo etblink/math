@@ -70,3 +70,7 @@ A reviewer can check this result without trusting the Project Lead's account:
 4. Replay locally: `python3 -I local-exact/qualify_fixed52_bx_aux_endpoint.py preflight OUT`, then `build OUT`, with `OUT/root` holding the restored BU closure. Expected `.olean` SHA-256: `357632fed4ae0fb1e6d492d4d054923af1ecf52e8931ae5ed6c19529d64f388d`.
 
 **Mathematical content in one line.** The qualified endpoint holds at every regulator ε > 0 with one constant. As ε → 0, the floor 1 − C·(A + ε²H)/M tends to 1 − C·A/M for any real H, so `literalH` drops out.
+
+## Addendum (2026-12-23): artifact read
+
+The owner supplied the ZIP; it is preserved as [bfss-fixed52-bx-receipt-af57257bb5a36b81c4631aebd149c21b0c83b64d-1.zip](fixed52_bx_run_50978201610/bfss-fixed52-bx-receipt-af57257bb5a36b81c4631aebd149c21b0c83b64d-1.zip). Its SHA-256 equals the provider digest. I read its 5 `#print axioms` reports. Every report lists only `propext`, `Classical.choice`, `Quot.sound` or a subset. All 5 key roots are reported, no log has an error or `sorry`, and every module has a `leanchecker` replay log. The pinned sources equal the blobs at the tested commit and are unchanged today. The `.olean` hash equals the local value `357632fe…`, which closes the comparison left open above. Check: [script](../../../maintenance/housekeeping-20261223/checks/axiom_reports_check.py). This replaces the statements above that the artifact was not inspected. Scope and limits are unchanged.

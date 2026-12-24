@@ -63,7 +63,18 @@ December 28 and later expiries. Custodian: the owner, outside this repository. F
 - By their names they are mostly assembled or compiled donor archives. The job log of each of the 26 runs is in Git, and so are the tested sources. Losing them would cost rebuild time and the original bytes, not the record of what was proved.
 - `download_zips.py --large` saves them with the same check. Status: **open, owner's choice**.
 
-**Axiom reports still unread:** FIXED52-BV, BW, BX, BY and W0C2B3. The ZIPs are saved; reading them waits for the owner to attach them.
+**Axiom reports: read, all clean (2026-12-23, late).** The audit's finding "five receipts rest on unread axiom reports" is closed. The owner supplied the five ZIPs below; all match the provider digests and are now stored beside their run logs.
+
+| Gate | Modules | Reports read | Key roots | `.olean` hashes equal to local runs |
+|---|---|---|---|---|
+| FIXED52-BV | 83 | 188 | 17 of 17 | 83 of 83 |
+| FIXED52-BW | 115 | 300 | 13 of 13 | 115 of 115 |
+| FIXED52-BX | 1 | 5 | 5 of 5 | 1 of 1 |
+| FIXED52-BY | 35, plus 309 segments | 51, plus 309 in summary form | 10 of 10 | 344 of 344 |
+| W0C2B3 | 3 | 15 | 13 of 13 | 3 of 3 |
+
+Only `propext`, `Classical.choice` and `Quot.sound` occur. No log has an error or `sorry`; every module has a replay log; pinned sources equal the tested commits and today's files. Each record has an addendum. Reproduce with
+[`axiom_reports_check.py`](housekeeping-20261223/checks/axiom_reports_check.py) ([output](housekeeping-20261223/checks/axiom_reports_check_output.txt)). **No qualification status or scope changed.** BW is still conditional on O5, BX on its margin.
 
 | Receipt | File | Bytes | SHA-256 |
 |---|---|---|---|
