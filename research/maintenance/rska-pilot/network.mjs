@@ -79,7 +79,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const base = resolve(here, "../../..");
 const read = name => JSON.parse(readFileSync(resolve(here, name), "utf8"));
 const legacy = read("network-extension.json");
-const current = read("network-current.json");
+const v6 = read("network-current.json");
+const v7 = read("network-v7.json");
 const [cmd = "report", arg, alt] = process.argv.slice(2);
 const drift = [];
 
@@ -215,9 +216,23 @@ function evidence(term) {
   return matches.sort((a, b) => a.path.localeCompare(b.path));
 }
 
-function verifyReceipts(files) {
-  const runs = new Set();
-  for (const r of current.records) {
+// Case-insensitive substring search over every declaration whose standard-axiom report was seen in an accepted run's own
+// evidence, plus the curated records. `lookup` needs an exact name; this finds a result whose name you do not know.
+function find(term, records) {
+  if (!term?.trim()) throw Error("supply part of a declaration name or phrase");
+  const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = s => words.every(w => s.includes(w));
+  const rows = readFileSync(resolve(here, "../housekeeping-20261223/data/QUALIFIED_DECLARATION_INDEX.tsv"), "utf8")
+    .split("\n").filter(l => l && !l.startsWith("#")).slice(1).map(l => l.split("\t"));
+  const found = rows.filter(([name]) => hit(name.toLowerCase()));
+  return {scope: "Discovery only. first_run is the earliest run whose evidence reports the declaration. record \"cited\" means no acceptance record was matched. Read the receipt.",
+    declarations_found: found.length,
+    declarations: found.slice(0, 60).map(([declaration, first_run, receipt, record]) => ({declaration, first_run, receipt, record})),
+    records: records.filter(r => hit(JSON.stringify(r).toLowerCase())).map(r => ({id: r.id, status: r.status, title: r.title}))};
+}
+
+function verifyReceipts(files, layer, runs) {
+  for (const r of layer.records) {
     const attempts = r.status === "INTEGRATED_STRICT" ? [r] : [];
     for (const item of [...attempts, ...(r.red_history || [])]) {
       const doc = files.get(item.evidence_record)?.toString("utf8");
@@ -228,36 +243,45 @@ function verifyReceipts(files) {
       runs.add(item.run_id);
     }
   }
+  return runs;
+}
+
+// Each layer adds records, relations and alternatives. Only the newest layer supplies the frontier.
+function merge(below, layer) {
+  for (const path of Object.keys(layer.pins)) {
+    if (below.pins[path] && layer.pins[path] !== below.pins[path]) throw Error("conflicting pin " + path);
+  }
+  return {
+    ...layer, pins: {...below.pins, ...layer.pins},
+    records: [...below.records, ...layer.records],
+    relations: [...below.relations, ...layer.relations],
+    alternatives: [...below.alternatives, ...layer.alternatives]
+  };
 }
 
 function run() {
   if (cmd === "census") return census(arg);
   if (cmd === "evidence") return {view: "working tree, discovery only", result: evidence(arg)};
   const history = snapshot(legacy);
-  const added = snapshot(current);
-  const meta = {baseline: current.baseline, historical_baseline: legacy.baseline,
+  const added = snapshot(v6);
+  const newest = snapshot(v7);
+  const meta = {baseline: v7.baseline, previous_baseline: v6.baseline, historical_baseline: legacy.baseline,
     view: "pinned snapshots", working_tree_drift: drift};
   if (cmd === "drift") return meta;
   if (drift.some(x => !x.mutable)) throw Error("immutable pin drift, inspect drift and rebind explicitly");
   const data = legacy.inputs.map(p => JSON.parse(history.get(p).toString("utf8")));
-  verifyReceipts(added);
-  for (const path of Object.keys(current.pins)) {
-    if (legacy.pins[path] && current.pins[path] !== legacy.pins[path]) throw Error("conflicting pin " + path);
-  }
-  const combined = {
-    ...current, pins: {...legacy.pins, ...current.pins},
-    records: [...legacy.records, ...current.records],
-    relations: [...legacy.relations, ...current.relations],
-    alternatives: [...legacy.alternatives, ...current.alternatives]
-  };
+  verifyReceipts(newest, v7, verifyReceipts(added, v6, new Set()));
+  const combined6 = merge(legacy, v6);
+  const combined = merge(combined6, v7);
   const g = network(...data, combined);
   const queries = {
     lookup: () => g.lookup(arg), search: () => g.search(arg), reuse: () => g.reuse(arg),
+    find: () => find(arg, [...g.map.values()]),
     route: () => g.route(arg, alt), negative: () => g.negative(arg), show: () => g.show(arg),
     frontier: () => g.frontier(),
     report: () => ({
-      ...suite(...data, legacy), schema: "rska-network-pilot-report-v6",
-      baseline: current.baseline, counts: g.stats, frontier: current.frontier,
+      ...suite(...data, legacy), schema: "rska-network-pilot-report-v7",
+      baseline: v7.baseline, counts: g.stats, frontier: v7.frontier,
       validation_baseline: legacy.baseline,
       limits: [
         "Tests, witness incidence, ablation and negative controls describe the historical validation baseline.",
@@ -275,21 +299,44 @@ function run() {
     for (const [key, ids] of previous.keys) {
       for (const id of ids) if (!g.keys.get(key)?.has(id)) throw Error("lost association " + key);
     }
-    const route = g.closure("PE-EXIST", current.alternatives.find(a => a.id === "fixed52-range-duality-dec11"));
+    // V6 invariants are checked on the V6 graph, exactly as before.
+    const g6 = network(...data, combined6);
+    for (const [key, ids] of g6.keys) {
+      for (const id of ids) if (!g.keys.get(key)?.has(id)) throw Error("lost association " + key);
+    }
+    const route = g6.closure("PE-EXIST", v6.alternatives.find(a => a.id === "fixed52-range-duality-dec11"));
     for (const id of ["PE-G18HBD68E", "PE-FIXED52-AL", "PE-FIXED52-AO", "PE-FIXED52-AR", "KN-WEIGHTED52"]) {
       if (!route.includes(id)) throw Error("missing donor or premise " + id);
     }
     if (route.includes("HOPF-ART-L0B3B") || route.includes("KN-INDEPENDENT-ARITH")
-        || g.frontier().find(x => x.role === "next gate")?.id !== "KN-COLOR-BIND"
+        || g6.frontier().find(x => x.role === "next gate")?.id !== "KN-COLOR-BIND"
         || !g.lookup("canonical_sector_global_criterion").some(x => x.record.id === "PE-FIXED52-AR")
         || !g.negative("PE-FIXED52-AR").red_history.some(x => x.run_id === 48903874362)
         || !g.reuse("HOPF-ART-L0B3B").related.some(x => x.kind === "applicable_to" && x.to === "KN-COLOR-CORES")) {
-      throw Error("current route, evidence or scope regression");
+      throw Error("V6 route, evidence or scope regression");
+    }
+    // V7: closed obligations carry a closing receipt, and nothing unassessed or analytical is presented as strict.
+    const closedBy = id => g.reuse(id).related.filter(x => x.to === id && x.kind === "scope_update").map(x => x.from);
+    for (const id of ["KN-COLOR-BIND", "KN-COLOR-FIX", "KN-COLOR-CORES", "KN-COLOR-PROFILE", "KN-PHYSICAL52", "KN-WEIGHTED52", "KN-ENERGY52", "KN-APPLY68E", "O-02"]) {
+      if (!closedBy(id).some(x => g.map.get(x).status === "INTEGRATED_STRICT")) throw Error("no closing receipt for " + id);
+      if (g.frontier().some(x => x.id === id)) throw Error("closed obligation on the frontier " + id);
+    }
+    const route7 = g.closure("PE-EXIST", v7.alternatives.find(a => a.id === "fixed52-o5-dec23"));
+    for (const id of ["PE-FIXED52-BW", "PE-FIXED52-BB", "PE-FIXED52-AL", "PE-G18HBD68E", "KN-O5-NATIVE"]) {
+      if (!route7.includes(id)) throw Error("missing donor or premise " + id);
+    }
+    const status = id => g.map.get(id).status;
+    if (route7.includes("AN-CONFINE-NOV23") || route7.includes("KN-CLAIMA")
+        || status("AN-CONFINE-NOV23") !== "ANALYTICAL_DERIVATION" || status("LOC-ESCAPE") !== "LOCAL_LEAN_REPLAY"
+        || status("PE-EXIST") !== "OPEN_PROOF_OBLIGATION"
+        || !g.negative("PE-FIXED52-BY").red_history.some(x => x.run_id === 51170827078)
+        || !find("linear_moment", []).declarations.some(x => x.first_run === "42318037096")) {
+      throw Error("V7 route, evidence or scope regression");
     }
     return {...meta, result: "PASS", counts: g.stats, previous_keys: previous.keys.size,
-      pins: {historical: history.size, current: added.size}, route_records: route.length};
+      v6_keys: g6.keys.size, pins: {historical: history.size, v6: added.size, v7: newest.size}, route_records: {v6: route.length, v7: route7.length}};
   }
-  if (!Object.hasOwn(queries, cmd)) throw Error("usage: network.mjs [check|drift|report|history|frontier|lookup TERM|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID|evidence TERM|census [RUN|all]]");
+  if (!Object.hasOwn(queries, cmd)) throw Error("usage: network.mjs [check|drift|report|history|frontier|lookup NAME|find PART|search TERMS|reuse ID|route ID [ALT]|negative ID|show ID|evidence TERM|census [RUN|all]]");
   return {...meta, result: queries[cmd]()};
 }
 console.log(JSON.stringify(run(), null, 2));
