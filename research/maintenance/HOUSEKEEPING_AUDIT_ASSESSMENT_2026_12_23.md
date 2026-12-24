@@ -40,7 +40,7 @@ It would not be a gap of the Hamiltonian: the singlet and all types with `λ₂ 
 
 | # | Decision |
 |---|---|
-| 1 | Owner action: this session cannot reach the artifact host. [`download_zips.py`](housekeeping-20261223/tools/download_zips.py) saves and verifies all 222 listed ZIPs (22 MB), including the five with unread axiom reports. The first expires **2026-12-29 00:34 UTC, December 28 at 4:34 pm Pacific**. |
+| 1 | **Done by the owner on December 23, 222 of 222, see section 4.** This session cannot reach the artifact host. [`download_zips.py`](housekeeping-20261223/tools/download_zips.py) saves and verifies all 222 listed ZIPs (22 MB), including the five with unread axiom reports. The first expires **2026-12-29 00:34 UTC, December 28 at 4:34 pm Pacific**. |
 | 2 | Done, section 2. An independent reader is still welcome. |
 | 3 | Merged, with the restored folder. |
 | 4 | Agreed: side branches are never deleted. **No tags pushed.** The branches already hold the commits, and a tag push can start old workflows found at the tagged commit. |
@@ -49,3 +49,26 @@ It would not be a gap of the Hamiltonian: the singlet and all types with `λ₂ 
 | 7 | [Ledger](../counterfactual-gut/README.md) restored, since it is negative evidence. The other files stay on their branch. |
 
 **Corrected in place, with the old wording noted or in Git history:** BX contract header, compactness row of the colour-cell assessment, uniformity remark in the zero-mode audit. **Left as they are:** the massless source gate header and the order of the roadmap's December 22 entries.
+
+## 4. Artifact custody (2026-12-23, evening)
+
+**Outcome.** The owner cloned the repository, ran `download_zips.py` with an authenticated GitHub CLI, and reported **222 of 222 saved and verified, no failed downloads**. The script counts a file only if its SHA-256 equals the provider digest in
+[ARTIFACTS_TO_DOWNLOAD.tsv](housekeeping-20261223/data/ARTIFACTS_TO_DOWNLOAD.tsv) (SHA-256 of that list: `2f87bf7bc96c0fde1cf4863fa1538dbd2e610374225a4a5fcfedcb289b3ef0c1`). Everything on the list, 22,085,238 bytes, is therefore safe from the
+December 28 and later expiries. Custodian: the owner, outside this repository. Files are named `<run>-<artifact>.zip`. This is the owner's report; I have not seen the files.
+
+**Correction: that list was not everything.** It holds ZIPs under 2 MB, from 144 of the 150 runs. I had described the script as saving all the ZIPs at risk. Another **39 larger ZIPs from 26 runs, 6.8 GB**, FIXED52-AJ to BU, still exist only at GitHub:
+[LARGE_ARTIFACTS_TO_DOWNLOAD.tsv](housekeeping-20261223/data/LARGE_ARTIFACTS_TO_DOWNLOAD.tsv).
+
+- First expiry **2027-01-09 21:32 UTC**, most by January 17; the two from FIXED52-BU on 2027-03-19.
+- By their names they are mostly assembled or compiled donor archives. The job log of each of the 26 runs is in Git, and so are the tested sources. Losing them would cost rebuild time and the original bytes, not the record of what was proved.
+- `download_zips.py --large` saves them with the same check. Status: **open, owner's choice**.
+
+**Axiom reports still unread:** FIXED52-BV, BW, BX, BY and W0C2B3. The ZIPs are saved; reading them waits for the owner to attach them.
+
+| Receipt | File | Bytes | SHA-256 |
+|---|---|---|---|
+| FIXED52-BV | `50566577644-17345556426.zip` | 92,042 | `5925a6898725aace427e45ec381ba4a39b508d40b8a8af04b95c1fc2650beb73` |
+| FIXED52-BW | `50716249847-17409877169.zip` | 198,132 | `7db5b8025dbe67da90ee083d1963a4e9f1631cb98a0debb5dc149a2e03c00ae9` |
+| FIXED52-BX | `50978201610-17518488460.zip` | 79,648 | `d4a462be175f232e7a03c78d6cbfa551e8fcf08d5704f8e4cfe0c1955af36323` |
+| FIXED52-BY | `51232966025-17629089786.zip` | 137,152 | `a8f1aeda8542da3cd81bc9c0b00c0f93002189b3c0992d40df4935f7960b44b6` |
+| W0C2B3 | `51220489437-17616853581.zip` | 26,477 | `b30262511428d25795b7fda106efca3eedae2145f5cfa0044ede61aabfaf127e` |

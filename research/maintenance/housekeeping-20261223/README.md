@@ -9,6 +9,7 @@ Generated on 2026-12-23 against `f0c341a2682f5d9784f10e8c6e14e7a6826fd451`. Desc
 | [SOURCE_BINDINGS.json](data/SOURCE_BINDINGS.json) | Which sources did the workflow test, and are they still the same bytes? |
 | [LOG_AUDIT.json](data/LOG_AUDIT.json) | What did CI print: axiom reports, commit, sentinels, and the SHA-256 of each job log? |
 | [ARTIFACTS_TO_DOWNLOAD.tsv](data/ARTIFACTS_TO_DOWNLOAD.tsv) | Which small original ZIPs exist only at the provider, by expiry date, with links? |
+| [LARGE_ARTIFACTS_TO_DOWNLOAD.tsv](data/LARGE_ARTIFACTS_TO_DOWNLOAD.tsv) | Which larger original ZIPs exist only at the provider? Added after the audit. |
 | [ARTIFACT_CUSTODY.json](data/ARTIFACT_CUSTODY.json) | Where does the original ZIP survive, and when does the provider copy expire? |
 | [SUCCESS_RUNS_WITHOUT_ACCEPTANCE_RECORD.json](data/SUCCESS_RUNS_WITHOUT_ACCEPTANCE_RECORD.json) | Which successes have no acceptance record of their own? A review queue |
 | [REUSE_GRAPH.json](data/REUSE_GRAPH.json), [DUPLICATE_STATEMENTS.json](data/DUPLICATE_STATEMENTS.json) | Which modules does no proof import? Which statements appear twice? |
