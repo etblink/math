@@ -1,6 +1,6 @@
 # CLA2 candidate contract (2026-12-24)
 
-**Status: prepared, not dispatched.** All earlier gates are GREEN and assessed (last: [CLA1](CLA1_GREEN_2026_12_23.md)). One job, no artifacts consumed. Sentinel `BFSS_CLA2_STRICT_PASS`,
+**Status: GREEN, run 51553660709, [receipt](CLA2_GREEN_2026_12_24.md).** Text below as approved. All earlier gates are GREEN and assessed (last: [CLA1](CLA1_GREEN_2026_12_23.md)). One job, no artifacts consumed. Sentinel `BFSS_CLA2_STRICT_PASS`,
 37 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines. The CLA1, ZMR1, ZMI1 and RWEX1 modules are rebuilt from the same blobs.
 
 **Main statement** (`ClaimA.claim_a`), original paired SU(2) model, smooth compactly supported core, `q = coreForm`, `J_jk` the full rotation generators.

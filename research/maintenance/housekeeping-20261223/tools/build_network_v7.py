@@ -136,31 +136,36 @@ rec("PE-CLA1", "CLA1: frozen bound for whole rotation types at one slice", "INTE
     "Slices x_c = r e_o of the original paired SU(2) core: frozen energy at least sqrt2 r (lambda2 + lambda3 - 2) on finite-dimensional highest-weight spaces. Not Claim A, not the charge form.", ["PE-ZMR1"],
     CA + "CLA1_GREEN_2026_12_23.md", ["CLA1", "KN-CLA1", "51503355189"], ["FCP.SliceField.frozenEnergy_type_bound", "FCP.SliceBound.slice_frozen_bound", "FCP.TypeBound.type_bound"],
     [CA + "lean/SliceField.lean", CA + "lean/SliceTypeBound.lean", CONTRACT], run_id=51503355189, tested_commit="f0c341a2682f5d9784f10e8c6e14e7a6826fd451")
-rec("LOC-DIRECTIONS", "Frozen bound in every direction and for every colour vector", "LOCAL_LEAN_REPLAY",
-    "direction_bound: the CLA1 bound in rotated frames of the canonical relations. Local replay only; not in any gate.", ["PE-CLA1"], ROUTE, ["direction_bound", "KN-CLAIMA-DIRECTIONS"],
-    ["FCP.FrameField.direction_bound"], [CA + "lean/FrameField.lean"])
-rec("LOC-CONE", "Original charge form in one colour cone", "LOCAL_LEAN_REPLAY",
-    "cell_bound and valley_bound: q(f) >= (sqrt2 (N - 2) - K eta) int |u||f|^2 for f supported where |y| <= eta |u|. Local replay only; not in any gate. Not Claim A.", ["LOC-DIRECTIONS", "PE-RWEX1"], ROUTE,
-    ["cell_bound", "valley_bound", "KN-CLAIMA-FUBINI"], ["FCP.CellBound.cell_bound", "FCP.ValleyBound.valley_bound"], [CA + "lean/CellBound.lean", CA + "lean/ValleyBound.lean"])
+RUN2 = {"run_id": 51553660709, "tested_commit": "a7972d56112b879e3c466bb52747e71ccaca4b15"}
+C2 = CA + "CLA2_GREEN_2026_12_24.md"
+rec("LOC-DIRECTIONS", "Frozen bound in every direction and for every colour vector", "INTEGRATED_STRICT",
+    "direction_bound: the CLA1 bound in rotated frames of the canonical relations. Checked in CLA2.", ["PE-CLA1"], C2, ["direction_bound", "KN-CLAIMA-DIRECTIONS"],
+    ["FCP.FrameField.direction_bound"], [CA + "lean/FrameField.lean"], **RUN2)
+rec("LOC-CONE", "Original charge form in one colour cone", "INTEGRATED_STRICT",
+    "cell_bound and valley_bound: q(f) >= (sqrt2 (N - 2) - K eta) int |u||f|^2 for f supported where |y| <= eta |u|. Checked in CLA2.", ["LOC-DIRECTIONS", "PE-RWEX1"], ROUTE,
+    ["cell_bound", "valley_bound", "KN-CLAIMA-FUBINI"], ["FCP.CellBound.cell_bound", "FCP.ValleyBound.valley_bound"], [CA + "lean/CellBound.lean", CA + "lean/ValleyBound.lean"], **RUN2)
 for i, t, s, deps, decls, files in [
     ("KN-CLAIMA-WEIGHTS", "Highest-weight vectors exist and generate", "Every nonzero finite-dimensional rotation-stable space of core functions contains a highest-weight vector, and such vectors generate it. The identification N = lambda2 + lambda3 is classical and not formalised.",
      [], ["FCP.TypeStates.exists_highest_core", "FCP.TypeStates.level_bound"], ["TypeStates"]),
     ("KN-CLAIMA-CELLS", "Finite partition into colour cones and an outer region", "Smooth square partition by functions of x^T x with bounded gradients. Fixed-colour cones are not gauge invariant, so upstream coreForm_ims on the full core is used, not PE-GM5E7.",
      ["LOC-CONE"], ["FCP.ColourPartition.exists_partition", "FCP.AngularCutoff.cut_class"], ["ColourPartition", "AngularCutoff"]),
     ("KN-CLAIMA-FAR", "Region away from the valley", "V >= e0 |x|^4 off finitely many colour cones, by a Gram identity and a finite net.", [], ["FCP.ColourNet.V_ge_net"], ["ColourNet"])]:
-    rec(i, t, "LOCAL_LEAN_REPLAY", s + " Local replay only; gate CLA2 prepared.", deps, ROUTE, [], decls, [CA + f"lean/{f}.lean" for f in files])
-rec("KN-CLAIMA", "Claim A inequality for lambda2 + lambda3 >= 3 on the smooth core", "LOCAL_LEAN_REPLAY", "c int |x||f|^2 <= q(f) + C int |f|^2 on finite-dimensional rotation-stable core spaces with N >= 3, constants uniform. Local replay only; gate CLA2 prepared. Same estimate as atlas obligation O-04, on the core. Not a gap of the full Hamiltonian.",
-    ["KN-CLAIMA-WEIGHTS", "LOC-CONE", "KN-CLAIMA-CELLS", "KN-CLAIMA-FAR"], CA + "CLA2_CONTRACT_2026_12_24.md", ["Claim A", "CLA2", "claim_a", "class_bound"], ["FCP.ClaimA.claim_a", "FCP.ClassBound.class_bound"], [CA + "lean/ClaimA.lean", CA + "lean/ClassBound.lean"])
-rec("KN-SECTOR-POSITIVE", "Compactness and positivity for heavy core states", "LOCAL_LEAN_REPLAY", "Core states with lambda2 + lambda3 >= 3, all types together: totally bounded at bounded energy and norm, and q(f) >= eps |f|^2 with one eps > 0. Local replay only; gate CLA2 prepared. Not a gap of the full Hamiltonian; types with lambda2 + lambda3 <= 2 are untouched.",
-    ["KN-CLAIMA", "LOC-ESCAPE"], CA + "CLA2_CONTRACT_2026_12_24.md", ["heavy_positive", "heavy_totallyBounded", "no_orthonormal_sequence"], ["FCP.HeavyPositivity.heavy_positive", "FCP.LowEnergy.heavy_totallyBounded", "FCP.LowEnergy.no_orthonormal_sequence"], [CA + "lean/HeavyPositivity.lean", CA + "lean/LowEnergy.lean"])
-rec("KN-CLAIMA-CLOSED", "From the core inequality to the closed form on a sector", "OPEN_PROOF_OBLIGATION", "Density in the form norm of functions lying in finite-dimensional rotation-stable core spaces, closure of the inequality, then compact resolvent of the sector operator.", ["KN-CLAIMA", "KN-SECTOR-POSITIVE"], ROUTE)
+    rec(i, t, "INTEGRATED_STRICT", s + " Checked in CLA2.", deps, C2, [], decls, [CA + f"lean/{f}.lean" for f in files], **RUN2)
+rec("KN-CLAIMA", "Claim A inequality for lambda2 + lambda3 >= 3 on the smooth core", "INTEGRATED_STRICT", "c int |x||f|^2 <= q(f) + C int |f|^2 on finite-dimensional rotation-stable core spaces with N >= 3, constants uniform. Checked in CLA2. Same estimate as atlas obligation O-04, on the core. Not a gap of the full Hamiltonian.",
+    ["KN-CLAIMA-WEIGHTS", "LOC-CONE", "KN-CLAIMA-CELLS", "KN-CLAIMA-FAR"], C2, ["Claim A", "CLA2", "claim_a", "class_bound"], ["FCP.ClaimA.claim_a", "FCP.ClassBound.class_bound"], [CA + "lean/ClaimA.lean", CA + "lean/ClassBound.lean"], **RUN2)
+rec("KN-SECTOR-POSITIVE", "Compactness and positivity for heavy core states", "INTEGRATED_STRICT", "Core states with lambda2 + lambda3 >= 3, all types together: totally bounded at bounded energy and norm, and q(f) >= eps |f|^2 with one eps > 0. Checked in CLA2. Not a gap of the full Hamiltonian; types with lambda2 + lambda3 <= 2 are untouched.",
+    ["KN-CLAIMA", "LOC-ESCAPE"], C2, ["heavy_positive", "heavy_totallyBounded", "no_orthonormal_sequence"], ["FCP.HeavyPositivity.heavy_positive", "FCP.LowEnergy.heavy_totallyBounded", "FCP.LowEnergy.no_orthonormal_sequence"], [CA + "lean/HeavyPositivity.lean", CA + "lean/LowEnergy.lean"], **RUN2)
+rec("LOC-HEAVY", "Heavy sector: discrete spectrum of the charge form closed from the heavy core functions", "LOCAL_LEAN_REPLAY", "All types with lambda2 + lambda3 >= 3 together: the heavy core functions form a nonzero linear space; the form closed from it has a smallest eigenvalue l0 > 0, finite multiplicities, finitely many eigenvalues below any bound, complete eigenvectors. Local replay only; gate CLA3 prepared. Not a gap or ground state of the Hamiltonian.",
+    ["KN-CLAIMA", "KN-SECTOR-POSITIVE"], CA + "CLA3_CONTRACT_2026_12_24.md", ["heavy sector", "CLA3", "heavy_sector", "mixed types"], ["FCP.HeavySector.heavy_sector", "FCP.HeavySpace.heavy_bound", "FCP.FormSpectrum.eig_complete", "FCP.HeavyNonzero.heavy_ne_bot"],
+    [CA + f"lean/{f}.lean" for f in ("HeavySector", "HeavySpace", "FormSpectrum", "HeavyNonzero", "MixedTypes", "HeavySpectrum", "HeavyRaise")])
+rec("KN-CLAIMA-CLOSED", "The heavy sector reduces the full closed Hamiltonian", "OPEN_PROOF_OBLIGATION", "Eigenvectors of the form closed from the heavy core functions are eigenvectors of the full closed Hamiltonian. Needs Haar averaging, or density of (1 + H) D in the closure of D.", ["LOC-HEAVY"], ROUTE)
 rec("KN-O5-NATIVE", "Native proof of the seven O5 family identities", "OPEN_PROOF_OBLIGATION", "The only hypotheses left in FIXED52-BW. Exact at A+C level with N = 1. Native Lean route deferred by the owner for kernel cost.", ["PE-FIXED52-BW"], O5, ["O5", "family identities"])
 
 REL = [("PE-FIXED52-BB", "KN-COLOR-BIND"), ("PE-FIXED52-BD", "KN-COLOR-FIX"), ("PE-FIXED52-BI", "KN-COLOR-CORES"), ("PE-FIXED52-BJ", "KN-COLOR-PROFILE"),
        ("PE-FIXED52-BK", "KN-PHYSICAL52"), ("PE-FIXED52-BS", "KN-WEIGHTED52"), ("PE-FIXED52-BW", "KN-ENERGY52"), ("PE-FIXED52-BU", "KN-APPLY68E"), ("QIT-W0C2B3", "QIT-W0C2B2-E1"),
        ("PE-P2C2", "O-02"), ("KN-CLAIMA", "O-04")]
 NOTE = {"PE-FIXED52-BW": "Reduces the literal energy obligation to the seven O5 identities. The numerical step is not native.", "PE-P2C2": "Discharges the growth inequality with a non-sharp constant.",
-        "KN-CLAIMA": "The same estimate with the sharp sector threshold, on finite-dimensional rotation-stable core spaces. Local Lean, not qualified.", "QIT-W0C2B3": "The parent W0C2B2 bracket obligation is closed by this gate."}
+        "KN-CLAIMA": "The same estimate with the sharp sector threshold, on finite-dimensional rotation-stable core spaces. Qualified in CLA2.", "QIT-W0C2B3": "The parent W0C2B2 bracket obligation is closed by this gate."}
 relations = [{"from": a, "to": b, "kind": "scope_update", "scope": NOTE.get(a, "Discharges this obligation in the receipt's exact scope."), "evidence": next(r["evidence_record"] for r in records if r["id"] == a)} for a, b in REL]
 relations += [{"from": a, "to": b, "kind": k, "scope": s, "evidence": e} for a, b, k, s, e in [
     ("A-03", "PE-CELL1", "donor_for", "core_linear_moment_totallyBounded (run 42318037096, November 6) already proved the linear-moment case that CELL1 proves again.", by_run[51461241168]["receipt"]),
@@ -172,8 +177,9 @@ relations += [{"from": a, "to": b, "kind": k, "scope": s, "evidence": e} for a, 
     ("AN-CONFINE-NOV23", "KN-CLAIMA", "applicable_to", "Independent earlier route to the same estimate, with one constant for all these types. A derivation, conditional on its interfaces; the Lean proof does not use it.", REVIEW),
     ("PE-GM5E7", "KN-CLAIMA-CELLS", "limits", "Its partition must be gauge invariant. Fixed-colour cells are not.", ROUTE)]]
 frontier = [{"id": i, "classification": c, "role": r, "note": n} for i, c, r, n in [
-    ("KN-CLAIMA", "INTEGRATION_REQUIRED", "next gate", "Local Lean. Gate CLA2 prepared, awaiting dispatch and assessment."),
-    ("KN-CLAIMA-CLOSED", "INTEGRATION_REQUIRED", "next step", "Donors: PE-CELL1 closed compactness, HBD33 Haar projection."),
+    ("KN-CLAIMA", "ESTABLISHED", "active donor", "CLA2 GREEN, on the smooth core."),
+    ("LOC-HEAVY", "INTEGRATION_REQUIRED", "next gate", "Local Lean. Gate CLA3 prepared, awaiting dispatch and assessment."),
+    ("KN-CLAIMA-CLOSED", "INTEGRATION_REQUIRED", "next step", "Donors: HBD33 Haar projection, NAG4 self-adjoint core closure."),
     ("KN-O5-NATIVE", "INTEGRATION_REQUIRED", "deferred", "Only open premise of the conditional existence theorem."),
     ("PE-EXIST", "SCIENTIFICALLY_OPEN", "endpoint", "Audited computer-assisted argument. No integrated native theorem."),
     ("PE-FIXED52-BW", "ESTABLISHED", "active donor", "Existence given the seven O5 identities."),

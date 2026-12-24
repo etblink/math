@@ -37,3 +37,13 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Still A:** `N = λ₂ + λ₃` for a named type, the closed form on a sector, compact resolvent. **Wanted:** an independent reading of `claim_a`.
 - **CLA2 awaits the owner's dispatch.** No successor gate before it is assessed. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
 - **Receipts.** `cla2_local_receipt.json` supersedes the `AngularCutoff` entry of the frames receipt: that module was generalised, so its blob changed. The network frontier is updated; the next open item is `KN-CLAIMA-CLOSED`.
+
+## 5. CLA2 GREEN; the heavy sector; gate CLA3 prepared (2026-12-24, second session)
+
+- **CLA2 is GREEN and assessed** from the job log ([receipt](../claim-a-20261223/CLA2_GREEN_2026_12_24.md)). The ZIP is still to be preserved (expires 2027-03-24).
+- **Custody closed:** the owner saved all 437 remaining small ZIPs before the first expiry. 699 ZIPs in total. The 187 large ones of failed or unmatched runs stay optional.
+- **New L:** `heavy_sector`. The charge form closed from the heavy core functions (all types with `N ≥ 3` together) has discrete spectrum, a smallest eigenvalue `l₀ > 0`, finite multiplicities and complete eigenvectors, and
+  the sector is not zero. Seven new modules, `MixedTypes` to `HeavySector`; no qualified module was changed. [Contract](../claim-a-20261223/CLA3_CONTRACT_2026_12_24.md), [route note](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+- **Simplification:** mixed types need no orthogonality between types. A negative direction of an invariant form gives a stable subspace, hence a highest-weight vector that violates CLA2.
+- **Lean note:** `def`s of operators on `SmoothCore 2` exhaust the kernel. State the algebra for a general module, and hand the concrete operator over as an existential with the properties needed (`exists_hamiltonian`, `exists_coord`).
+- **CLA3 awaits the owner's dispatch.** No successor gate before it is assessed. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion for the Hamiltonian.

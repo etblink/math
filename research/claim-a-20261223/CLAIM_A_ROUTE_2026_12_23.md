@@ -12,7 +12,7 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 > **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector", "Cut-offs for the cells" and "Integrated over the valley", which are later and still **L**.
 
 > **Fourth update, 2026-12-24.** The inequality itself is proved in Lean (**L**) on finite-dimensional rotation-stable spaces of core functions: `claim_a` in [ClaimA](lean/ClaimA.lean).
-> See "The whole inequality" at the end. Prepared as gate [CLA2](CLA2_CONTRACT_2026_12_24.md).
+> See "The whole inequality". **Q** since [CLA2](CLA2_GREEN_2026_12_24.md). The closed form on the heavy sector follows at the end (**L**, gate [CLA3](CLA3_CONTRACT_2026_12_24.md)).
 
 ## The step
 
@@ -113,7 +113,7 @@ with `K` the growth constant of the original field (upstream `deformedFermionFie
 
 [Receipt](lean/LOCAL_RECEIPT_VALLEY_2026_12_24.json). Not staged for CI.
 
-## The whole inequality (L, 2026-12-24)
+## The whole inequality (Q since CLA2, 2026-12-24)
 
     c ∫ |x| |f|²  ≤  q(f) + C ∫ |f|²       for f in W, all constituents with N ≥ 3; c > 0 and C independent of W and N.
 
@@ -160,20 +160,31 @@ goes wrong. Its results are provisional and are used here only to choose tests, 
 **The statement is not empty (A).** Let `P` be the 3×3 minor times the leading 2×2 minor of `z_k = x_{2k−1} + i x_{2k}`, `k = 1, 2, 3`. Exact computation: weight `(2,2,1,0)`, all raising conditions hold. Let `ω` span the top
 eigenspace of the spin part of `J_oi` in the fermion space. That space is a line, so rotations of the other seven axes act on it trivially, and its weight is `(6,0,0,0)`. Then `φ(|x|) P ω` is a highest-weight vector with `N = 3`.
 
+## The heavy sector (L, 2026-12-24, after CLA2)
+
+CLA2 treats one `N` at a time and single core functions. For a closed form one needs sums of different types.
+
+- **Mixed types without orthogonality.** Let `W` be stable, with every nonzero stable subspace containing a highest-weight vector with some `N ≥ 3`. The operator `B = H + C − c⟨x⟩`, `⟨x⟩ = √(1 + |x|²)`, commutes with the
+  rotations. If `⟨B f, f⟩ < 0` for some `f ∈ W`, the compression of `B` to `W` has a negative eigenspace. It is stable, so it contains a highest-weight vector, and that vector violates the CLA2 inequality. So the inequality
+  holds on `W`, with the same constants up to `C → C + c` ([MixedTypes](lean/MixedTypes.lean), [HeavySpace](lean/HeavySpace.lean)).
+- **Sums of good spaces are good,** so all heavy functions together form a linear space `D`. Compactness and positivity follow on `D` as before.
+- **Closed form.** The closure of `{(f, Q_α f) : f ∈ D}` embeds compactly in `L²`. The rest is standard: `ι ι*` is a compact self-adjoint operator whose nonzero eigenvectors are the eigenvectors of the form
+  ([FormSpectrum](lean/FormSpectrum.lean), [HeavySpectrum](lean/HeavySpectrum.lean)).
+- **`D` is not zero.** The functions `φ(|x|) ω` contain a highest-weight vector with some unknown `N₀`. The minor `Z_0 Y_1 − Z_1 Y_0`, with `Z = x_o + i x_i` and `Y = x_a + i x_b`, raises `N` by one and keeps the highest-weight
+  equations. Repeat until `N ≥ 3` ([HeavyRaise](lean/HeavyRaise.lean), [HeavyNonzero](lean/HeavyNonzero.lean)). This replaces the paper argument for non-emptiness above.
+
+**Result** ([HeavySector](lean/HeavySector.lean)): the charge form closed from `D` has a smallest eigenvalue `l₀ > 0`, finite-dimensional eigenspaces, finitely many eigenvalues below any bound, and complete eigenvectors. Gate
+[CLA3](CLA3_CONTRACT_2026_12_24.md).
+
 ## What is left for Claim A
 
 | Step | Status | Needs |
 |---|---|---|
-| frozen bound at one slice | **Q** (CLA1) | |
-| linear bound `B(x) ≥ −K\|x\|`, any `K` | **Q** (P2-C2, 43174015946) | replaces the sharp rank-two constant ([why](../maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)) |
-| directions, colour vectors, valley, cones, partition, outer region, highest-weight vectors, inequality on `W` | **L** | gate CLA2 |
-| `N = λ₂ + λ₃` for a type `λ` | A | classical weight theory; or define the sector by `N` |
-| low-energy heavy core states are precompact, all types together | **L** | gate CLA2 |
-| from finite-dimensional `W` to the closed form on the whole sector | A | density of such functions in the sector; closure |
-| compact resolvent in the sector | A | the two previous rows |
-| positivity on heavy core states, one constant | **L** | gate CLA2; for the closed form, density as above |
+| Claim A inequality, compactness, positivity for one `N` at a time | **Q** ([CLA2](CLA2_GREEN_2026_12_24.md)) | |
+| the same on the whole heavy space `D`; discrete spectrum of the form closed from `D`; `D ≠ 0` | **L** | gate CLA3 |
+| eigenvectors of that form are eigenvectors of the full closed Hamiltonian | A | the heavy sector reduces the closed Hamiltonian; Haar averaging, or density of `(1 + H) D` |
+| `N = λ₂ + λ₃` for a type `λ`, and `D` dense in the sum of those sectors | A | classical weight theory, averaging |
+| the remaining non-trivial types, `λ₂ + λ₃ ≤ 2` | open | the valley bound `√2 r (N − 2)` gives nothing there |
 
-**Next:** the passage to the closed form. For CLA2, an independent reading of the statement.
-
-**Not concluded:** compact resolvent, a gap, discreteness, or existence or uniqueness of any state. The restriction argument looks standard (it is the fact that
+**Not concluded:** a gap of the Hamiltonian, or existence or uniqueness of a ground state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.

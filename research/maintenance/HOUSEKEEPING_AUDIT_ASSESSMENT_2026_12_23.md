@@ -71,8 +71,10 @@ the archive branch, and **37 were nowhere else: 15 accepted runs (twelve MSY gat
 
 | List | ZIPs | Size | First expiry | Status |
 |---|---|---|---|---|
-| [REMAINING](housekeeping-20261223/data/REMAINING_ARTIFACTS_TO_DOWNLOAD.tsv), `--remaining` | 437 | 68 MB | **2026-12-25 04:22 UTC, December 24 at 8:22 pm Pacific** | **owner action, urgent** |
+| [REMAINING](housekeeping-20261223/data/REMAINING_ARTIFACTS_TO_DOWNLOAD.tsv), `--remaining` | 437 | 68 MB | **2026-12-25 04:22 UTC, December 24 at 8:22 pm Pacific** | **done:** 437 of 437 saved and verified, reported by the owner on 2026-12-24, before the first expiry |
 | [REMAINING_LARGE](housekeeping-20261223/data/REMAINING_LARGE_ARTIFACTS.tsv), `--remaining-large` | 187 | 10.4 GB | 2027-01-08 21:10 UTC | open, optional: failed runs and unmatched successes, mostly build products by size |
+
+With these the owner's folder holds **699 ZIPs** (222 + 39 + 1 + 437). I have the script's report, not the files.
 
 **Logs saved now.** I fetched the job logs of all 135 runs in these two lists that had none in Git under their run number: 227 of 228 jobs, [index](housekeeping-20261223/job-logs/UNMATCHED_RUN_LOGS.tsv). The one missing is job 144837342943 of the failed run 47272229441, for which GitHub returned
 nothing. ZIPs that Git holds only on an archive branch depend on that branch, which must never be deleted.
