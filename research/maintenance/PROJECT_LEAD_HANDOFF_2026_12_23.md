@@ -82,3 +82,11 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Lean notes:** subtraction on `SmoothCore 2` in a `let` breaks unification; wrap it in a definition for a general module (`diff`). Hand `n ↦ w n` to later steps as an opaque sequence with a named predicate (`Witness`). To compile against the seed chain, merge the BU tree and the `lake` tree in one root; Lean takes the first directory that contains the package name.
 - **CLA5 awaits the owner's dispatch** ([contract](../claim-a-20261223/CLA5_CONTRACT_2026_12_24.md)). No successor gate before it is assessed.
 - Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 9. CLA5 GREEN on attempt 2 (2026-12-24, sixth session)
+
+- **CLA5 is GREEN and assessed** from the job log ([receipt](../claim-a-20261223/CLA5_GREEN_2026_12_24.md), run 51672156549, attempt 2). Its ZIP is still to be preserved (expires 2027-03-24). The rotation-invariant bound states are **Q**.
+- **Attempt 1 was RED by a runner shutdown** in the source build, as in FIXED52-BY R1. New measurement: one module of that build, `BFSSFixed52SeedRecords`, needs 10.3 GB, and six others above 4 GB can run beside it. Memory is the likely cause, not proved. The next qualifier that builds the BW targets should
+  build that module alone first.
+- No gate is prepared or awaiting dispatch. **Next:** what can be stated for the multiplets with `R = (ℓ,0,0,0)`.
+- Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

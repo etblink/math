@@ -9,8 +9,8 @@ The valley estimate says nothing about light types. Supersymmetry does. Each cha
 
 1. **(A)** On all multiplets with `R ≠ (ℓ,0,0,0)` together, `H` has purely discrete spectrum, with no eigenvalue below the lowest heavy one, finite multiplicities and complete eigenvectors.
 2. **(A)** So two parts of the spectrum are left open: multiplets with `R = (ℓ,0,0,0)`, and zero energy.
-3. **(L, same day)** There are infinitely many **rotation-invariant** eigenvectors with positive energies tending to infinity. No ground state is assumed. [Record](ROTATION_INVARIANT_2026_12_24.md). The proof there is shorter than section 3 below and replaces it.
-4. **(L)** The transfer principle behind 1 and 3: `partner`, `partner_light`, `partner_singlet` in [Partners](lean/Partners.lean). They are implications; the record under 3 supplies the function they need.
+3. **(Q, [CLA5](CLA5_GREEN_2026_12_24.md))** There are infinitely many **rotation-invariant** eigenvectors with positive energies tending to infinity. No ground state is assumed. [Record](ROTATION_INVARIANT_2026_12_24.md). The proof there is shorter than section 3 below and replaces it.
+4. **(Q, [CLA5](CLA5_GREEN_2026_12_24.md))** The transfer principle behind 1 and 3: `partner`, `partner_light`, `partner_singlet` in [Partners](lean/Partners.lean). They are implications; the record under 3 supplies the function they need.
 
 **Prior work.** The multiplet form, and scattering only for `R = (ℓ,0,0,0)`, are in [arXiv:2611.14512](https://arxiv.org/abs/2611.14512) and arXiv:2611.17325, argued from asymptotic states. The first also argues for 3, starting from the ground state and its
 tail. Our [November 23 receipt 006](../foundations/PHASE_III_PARTNER_CONFINEMENT_006_RECEIPT_2026_11_23.md), section M4, has the transfer for `R = 84, 128` under stated hypotheses. New here: 1 rests on the CLA2 inequality instead of asymptotics, 3 needs no

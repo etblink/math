@@ -1,0 +1,1348 @@
+﻿2026-12-24T22:18:27.4562272Z ##[debug]Starting: cla5
+2026-12-24T22:18:27.4577945Z ##[debug]Cleaning runner temp folder: /home/runner/work/_temp
+2026-12-24T22:18:27.4692707Z ##[debug]Starting: Set up job
+2026-12-24T22:18:27.4693422Z Current runner version: '2.338.2'
+2026-12-24T22:18:27.4709415Z ##[group]Runner Image Provisioner
+2026-12-24T22:18:27.4709972Z Hosted Compute Agent
+2026-12-24T22:18:27.4710489Z Version: 20261207.648
+2026-12-24T22:18:27.4710949Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T22:18:27.4711785Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T22:18:27.4712287Z Worker ID: {735dc0a6-8845-4257-860c-a693ba382dab}
+2026-12-24T22:18:27.4712780Z Region: us-west-2
+2026-12-24T22:18:27.4713257Z Cloud: AWS
+2026-12-24T22:18:27.4713650Z ##[endgroup]
+2026-12-24T22:18:27.4714608Z ##[group]Operating System
+2026-12-24T22:18:27.4715058Z Ubuntu
+2026-12-24T22:18:27.4715430Z 26.04.1
+2026-12-24T22:18:27.4716055Z LTS
+2026-12-24T22:18:27.4716439Z ##[endgroup]
+2026-12-24T22:18:27.4716862Z ##[group]Runner Image
+2026-12-24T22:18:27.4717457Z Image: ubuntu-26.04
+2026-12-24T22:18:27.4717883Z Version: 20261214.36.1
+2026-12-24T22:18:27.4718721Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T22:18:27.4719785Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T22:18:27.4720468Z ##[endgroup]
+2026-12-24T22:18:27.4721287Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T22:18:27.4723121Z Actions: read
+2026-12-24T22:18:27.4723583Z Contents: read
+2026-12-24T22:18:27.4723992Z Metadata: read
+2026-12-24T22:18:27.4724373Z ##[endgroup]
+2026-12-24T22:18:27.4725819Z Secret source: Actions
+2026-12-24T22:18:27.4726703Z Cache mode: write
+2026-12-24T22:18:27.4727193Z ##[debug]Primary repository: etblink/math
+2026-12-24T22:18:27.4727752Z Prepare workflow directory
+2026-12-24T22:18:27.4779677Z ##[debug]Creating pipeline directory: '/home/runner/work/math'
+2026-12-24T22:18:27.4782212Z ##[debug]Creating workspace directory: '/home/runner/work/math/math'
+2026-12-24T22:18:27.4783220Z ##[debug]Update context data
+2026-12-24T22:18:27.4785713Z ##[debug]Evaluating job-level environment variables
+2026-12-24T22:18:27.4973102Z ##[debug]Evaluating job container
+2026-12-24T22:18:27.4975085Z ##[debug]Evaluating job service containers
+2026-12-24T22:18:27.4976706Z ##[debug]Evaluating job defaults
+2026-12-24T22:18:27.4998221Z Prepare all required actions
+2026-12-24T22:18:27.5049967Z Getting action download info
+2026-12-24T22:18:27.9547111Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T22:18:28.0836844Z ##[debug]Copied action archive '/opt/actionarchivecache/actions_checkout/11d5960a326750d5838078e36cf38b85af677262.tar.gz' to '/home/runner/work/_actions/_temp_0894c403-afdb-4b63-ab49-15e7277ce10f/df004b34-168f-4218-8c63-0739b77dc23d.tar.gz'
+2026-12-24T22:18:28.8450540Z ##[debug]Unwrap 'actions-checkout-11d5960' to '/home/runner/work/_actions/actions/checkout/11d5960a326750d5838078e36cf38b85af677262'
+2026-12-24T22:18:28.8509793Z ##[debug]Archive '/home/runner/work/_actions/_temp_0894c403-afdb-4b63-ab49-15e7277ce10f/df004b34-168f-4218-8c63-0739b77dc23d.tar.gz' has been unzipped into '/home/runner/work/_actions/actions/checkout/11d5960a326750d5838078e36cf38b85af677262'.
+2026-12-24T22:18:28.8574725Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-24T22:18:29.0227491Z ##[debug]Copied action archive '/opt/actionarchivecache/actions_upload-artifact/ea165f8d65b6e75b540449e92b4886f43607fa02.tar.gz' to '/home/runner/work/_actions/_temp_7ae6a20d-8cf7-4b18-a280-8d0d5005dd7e/b4a694e0-3712-4fe9-b007-be91b2d3a159.tar.gz'
+2026-12-24T22:18:29.0546856Z ##[debug]Unwrap 'actions-upload-artifact-ea165f8' to '/home/runner/work/_actions/actions/upload-artifact/ea165f8d65b6e75b540449e92b4886f43607fa02'
+2026-12-24T22:18:29.0710175Z ##[debug]Archive '/home/runner/work/_actions/_temp_7ae6a20d-8cf7-4b18-a280-8d0d5005dd7e/b4a694e0-3712-4fe9-b007-be91b2d3a159.tar.gz' has been unzipped into '/home/runner/work/_actions/actions/upload-artifact/ea165f8d65b6e75b540449e92b4886f43607fa02'.
+2026-12-24T22:18:29.0753175Z ##[debug]action.yml for action: '/home/runner/work/_actions/actions/checkout/11d5960a326750d5838078e36cf38b85af677262/action.yml'.
+2026-12-24T22:18:29.1623252Z ##[debug]action.yml for action: '/home/runner/work/_actions/actions/upload-artifact/ea165f8d65b6e75b540449e92b4886f43607fa02/action.yml'.
+2026-12-24T22:18:29.1754077Z ##[debug]Set step '__actions_checkout' display name to: 'Checkout exact approved candidate'
+2026-12-24T22:18:29.1757646Z ##[debug]Set step '__run' display name to: 'CLA5 candidate contract and source preflight'
+2026-12-24T22:18:29.1759893Z ##[debug]Set step '__run_2' display name to: 'Restore pinned Lean and Mathlib'
+2026-12-24T22:18:29.1762295Z ##[debug]Set step '__run_3' display name to: 'Build the donors from source'
+2026-12-24T22:18:29.1764602Z ##[debug]Set step '__run_4' display name to: 'Restore custody-checked BU closure'
+2026-12-24T22:18:29.1767073Z ##[debug]Set step '__run_5' display name to: 'Strict build, leanchecker replay and controls'
+2026-12-24T22:18:29.1769414Z ##[debug]Set step '__actions_upload-artifact' display name to: 'Preserve CLA5 evidence'
+2026-12-24T22:18:29.1770221Z Complete job name: cla5
+2026-12-24T22:18:29.1802070Z ##[debug]Collect running processes for tracking orphan processes.
+2026-12-24T22:18:29.2008535Z ##[debug]Finishing: Set up job
+2026-12-24T22:18:29.2115485Z ##[debug]Evaluating condition for step: 'Checkout exact approved candidate'
+2026-12-24T22:18:29.2141011Z ##[debug]Evaluating: success()
+2026-12-24T22:18:29.2145188Z ##[debug]Evaluating success:
+2026-12-24T22:18:29.2155893Z ##[debug]=> true
+2026-12-24T22:18:29.2160096Z ##[debug]Result: true
+2026-12-24T22:18:29.2180410Z ##[debug]Starting: Checkout exact approved candidate
+2026-12-24T22:18:29.2243673Z ##[debug]Register post job cleanup for action: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-24T22:18:29.2320355Z ##[debug]Loading inputs
+2026-12-24T22:18:29.2327592Z ##[debug]Evaluating: github.sha
+2026-12-24T22:18:29.2328481Z ##[debug]Evaluating Index:
+2026-12-24T22:18:29.2329960Z ##[debug]..Evaluating github:
+2026-12-24T22:18:29.2330851Z ##[debug]..=> Object
+2026-12-24T22:18:29.2335480Z ##[debug]..Evaluating String:
+2026-12-24T22:18:29.2336281Z ##[debug]..=> 'sha'
+2026-12-24T22:18:29.2339041Z ##[debug]=> 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T22:18:29.2340398Z ##[debug]Result: 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T22:18:29.2348256Z ##[debug]Evaluating: github.repository
+2026-12-24T22:18:29.2348847Z ##[debug]Evaluating Index:
+2026-12-24T22:18:29.2349330Z ##[debug]..Evaluating github:
+2026-12-24T22:18:29.2349886Z ##[debug]..=> Object
+2026-12-24T22:18:29.2350351Z ##[debug]..Evaluating String:
+2026-12-24T22:18:29.2350860Z ##[debug]..=> 'repository'
+2026-12-24T22:18:29.2351797Z ##[debug]=> 'etblink/math'
+2026-12-24T22:18:29.2352310Z ##[debug]Result: 'etblink/math'
+2026-12-24T22:18:29.2354812Z ##[debug]Evaluating: github.token
+2026-12-24T22:18:29.2355355Z ##[debug]Evaluating Index:
+2026-12-24T22:18:29.2355852Z ##[debug]..Evaluating github:
+2026-12-24T22:18:29.2356339Z ##[debug]..=> Object
+2026-12-24T22:18:29.2356796Z ##[debug]..Evaluating String:
+2026-12-24T22:18:29.2357267Z ##[debug]..=> 'token'
+2026-12-24T22:18:29.2360441Z ##[debug]=> '***'
+2026-12-24T22:18:29.2363763Z ##[debug]Result: '***'
+2026-12-24T22:18:29.2383228Z ##[debug]Loading env
+2026-12-24T22:18:29.2433771Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-24T22:18:29.2434539Z with:
+2026-12-24T22:18:29.2435065Z   ref: b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:18:29.2435707Z   persist-credentials: false
+2026-12-24T22:18:29.2436217Z   fetch-depth: 0
+2026-12-24T22:18:29.2436698Z   repository: etblink/math
+2026-12-24T22:18:29.2439820Z   token: ***
+2026-12-24T22:18:29.2440257Z   ssh-strict: true
+2026-12-24T22:18:29.2440672Z   ssh-user: git
+2026-12-24T22:18:29.2441345Z   clean: true
+2026-12-24T22:18:29.2441992Z   sparse-checkout-cone-mode: true
+2026-12-24T22:18:29.2442486Z   fetch-tags: false
+2026-12-24T22:18:29.2442935Z   show-progress: true
+2026-12-24T22:18:29.2443382Z   lfs: false
+2026-12-24T22:18:29.2443788Z   submodules: false
+2026-12-24T22:18:29.2444225Z   set-safe-directory: true
+2026-12-24T22:18:29.2444704Z   allow-unsafe-pr-checkout: false
+2026-12-24T22:18:29.2445358Z env:
+2026-12-24T22:18:29.2446004Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T22:18:29.2446571Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T22:18:29.2447174Z ##[endgroup]
+2026-12-24T22:18:29.3135018Z ##[debug]GITHUB_WORKSPACE = '/home/runner/work/math/math'
+2026-12-24T22:18:29.3137954Z ##[debug]qualified repository = 'etblink/math'
+2026-12-24T22:18:29.3140242Z ##[debug]ref = ''
+2026-12-24T22:18:29.3142559Z ##[debug]commit = 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T22:18:29.3143873Z ##[debug]clean = true
+2026-12-24T22:18:29.3144858Z ##[debug]filter = undefined
+2026-12-24T22:18:29.3146024Z ##[debug]fetch depth = 0
+2026-12-24T22:18:29.3146993Z ##[debug]fetch tags = false
+2026-12-24T22:18:29.3148073Z ##[debug]show progress = true
+2026-12-24T22:18:29.3149158Z ##[debug]lfs = false
+2026-12-24T22:18:29.3150093Z ##[debug]submodules = false
+2026-12-24T22:18:29.3151190Z ##[debug]recursive submodules = false
+2026-12-24T22:18:29.3152627Z ##[debug]GitHub Host URL = 
+2026-12-24T22:18:29.3153682Z ##[debug]allow unsafe PR checkout = false
+2026-12-24T22:18:29.3156282Z ::add-matcher::/home/runner/work/_actions/actions/checkout/11d5960a326750d5838078e36cf38b85af677262/dist/problem-matcher.json
+2026-12-24T22:18:29.3246064Z ##[debug]Added matchers: 'checkout-git'. Problem matchers scan action output for known warning or error strings and report these inline.
+2026-12-24T22:18:29.3252673Z Syncing repository: etblink/math
+2026-12-24T22:18:29.3254337Z ::group::Getting Git version info
+2026-12-24T22:18:29.3255954Z ##[group]Getting Git version info
+2026-12-24T22:18:29.3256859Z Working directory is '/home/runner/work/math/math'
+2026-12-24T22:18:29.3258277Z ##[debug]Getting git version
+2026-12-24T22:18:29.3259014Z [command]/usr/bin/git version
+2026-12-24T22:18:29.3259700Z git version 2.56.1
+2026-12-24T22:18:29.3260738Z ##[debug]0
+2026-12-24T22:18:29.3262362Z ##[debug]git version 2.56.1
+2026-12-24T22:18:29.3263034Z ##[debug]
+2026-12-24T22:18:29.3264242Z ##[debug]Set git useragent to: git/2.56.1 (github-actions-checkout)
+2026-12-24T22:18:29.3265591Z ::endgroup::
+2026-12-24T22:18:29.3266246Z ##[endgroup]
+2026-12-24T22:18:29.3270226Z ::add-mask::***
+2026-12-24T22:18:29.3272664Z Temporarily overriding HOME='/home/runner/work/_temp/bf87dd47-203f-4078-8aa9-f08955073e5a' before making global git config changes
+2026-12-24T22:18:29.3274363Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T22:18:29.3275722Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-24T22:18:29.3679387Z ##[debug]0
+2026-12-24T22:18:29.3680314Z ##[debug]
+2026-12-24T22:18:29.3686312Z Deleting the contents of '/home/runner/work/math/math'
+2026-12-24T22:18:29.3696953Z ::group::Initializing the repository
+2026-12-24T22:18:29.3697552Z ##[group]Initializing the repository
+2026-12-24T22:18:29.3702992Z [command]/usr/bin/git init /home/runner/work/math/math
+2026-12-24T22:18:29.4242453Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T22:18:29.4243748Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T22:18:29.4244574Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T22:18:29.4245277Z hint: call:
+2026-12-24T22:18:29.4245813Z hint:
+2026-12-24T22:18:29.4246386Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T22:18:29.4246967Z hint:
+2026-12-24T22:18:29.4247512Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T22:18:29.4248410Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T22:18:29.4249344Z hint:
+2026-12-24T22:18:29.4249739Z hint: 	git branch -m <name>
+2026-12-24T22:18:29.4250188Z hint:
+2026-12-24T22:18:29.4250758Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T22:18:29.4263520Z Initialized empty Git repository in /home/runner/work/math/math/.git/
+2026-12-24T22:18:29.4269808Z ##[debug]0
+2026-12-24T22:18:29.4271238Z ##[debug]Initialized empty Git repository in /home/runner/work/math/math/.git/
+2026-12-24T22:18:29.4272388Z ##[debug]
+2026-12-24T22:18:29.4274501Z [command]/usr/bin/git remote add origin https://github.com/etblink/math
+2026-12-24T22:18:29.4333118Z ##[debug]0
+2026-12-24T22:18:29.4334290Z ##[debug]
+2026-12-24T22:18:29.4335412Z ::endgroup::
+2026-12-24T22:18:29.4336036Z ##[endgroup]
+2026-12-24T22:18:29.4337038Z ::group::Disabling automatic garbage collection
+2026-12-24T22:18:29.4337932Z ##[group]Disabling automatic garbage collection
+2026-12-24T22:18:29.4338841Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T22:18:29.4357841Z ##[debug]0
+2026-12-24T22:18:29.4358829Z ##[debug]
+2026-12-24T22:18:29.4359770Z ::endgroup::
+2026-12-24T22:18:29.4360337Z ##[endgroup]
+2026-12-24T22:18:29.4361639Z ::group::Setting up auth
+2026-12-24T22:18:29.4362315Z ##[group]Setting up auth
+2026-12-24T22:18:29.4364520Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T22:18:29.4382417Z ##[debug]1
+2026-12-24T22:18:29.4383593Z ##[debug]
+2026-12-24T22:18:29.4386504Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T22:18:29.6611088Z ##[debug]0
+2026-12-24T22:18:29.6612746Z ##[debug]
+2026-12-24T22:18:29.6617429Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T22:18:29.6637510Z ##[debug]1
+2026-12-24T22:18:29.6638584Z ##[debug]
+2026-12-24T22:18:29.6640837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T22:18:29.6814767Z ##[debug]0
+2026-12-24T22:18:29.6815822Z ##[debug]
+2026-12-24T22:18:29.6820030Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T22:18:29.6839297Z ##[debug]1
+2026-12-24T22:18:29.6840442Z ##[debug]
+2026-12-24T22:18:29.6843570Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T22:18:29.7010911Z ##[debug]0
+2026-12-24T22:18:29.7012137Z ##[debug]
+2026-12-24T22:18:29.7017860Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T22:18:29.7037239Z ##[debug]0
+2026-12-24T22:18:29.7038067Z ##[debug]
+2026-12-24T22:18:29.7042972Z ::endgroup::
+2026-12-24T22:18:29.7043426Z ##[endgroup]
+2026-12-24T22:18:29.7044155Z ::group::Fetching the repository
+2026-12-24T22:18:29.7044730Z ##[group]Fetching the repository
+2026-12-24T22:18:29.7049248Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-24T22:19:16.5421048Z From https://github.com/etblink/math
+2026-12-24T22:19:16.5422225Z  * [new branch]          archive/pre-consolidation-main-20261128 -> origin/archive/pre-consolidation-main-20261128
+2026-12-24T22:19:16.5423437Z  * [new branch]          archive/pre-consolidation-research-20261128 -> origin/archive/pre-consolidation-research-20261128
+2026-12-24T22:19:16.5424275Z  * [new branch]          archive/pre-gc-evidence-20261128 -> origin/archive/pre-gc-evidence-20261128
+2026-12-24T22:19:16.5425036Z  * [new branch]          consolidation/fpq-1t-20261207 -> origin/consolidation/fpq-1t-20261207
+2026-12-24T22:19:16.5426018Z  * [new branch]          contrib/kotler-bfss-consolidated-prep -> origin/contrib/kotler-bfss-consolidated-prep
+2026-12-24T22:19:16.5427551Z  * [new branch]          contrib/kotler-bfss-spin-plane-covariance -> origin/contrib/kotler-bfss-spin-plane-covariance
+2026-12-24T22:19:16.5428471Z  * [new branch]          contribution/bfss-lean-v040-20261105 -> origin/contribution/bfss-lean-v040-20261105
+2026-12-24T22:19:16.5429346Z  * [new branch]          contribution/bfss-v040-follow-up-20261105 -> origin/contribution/bfss-v040-follow-up-20261105
+2026-12-24T22:19:16.5430278Z  * [new branch]          docs/bfss-internal-research-monograph-20261111 -> origin/docs/bfss-internal-research-monograph-20261111
+2026-12-24T22:19:16.5431248Z  * [new branch]          housekeeping/research-audit-20261223 -> origin/housekeeping/research-audit-20261223
+2026-12-24T22:19:16.5434205Z  * [new branch]          integration/bfss-ibi-qualified-candidate-20261115 -> origin/integration/bfss-ibi-qualified-candidate-20261115
+2026-12-24T22:19:16.5435214Z  * [new branch]          integration/bfss-unified-massless14-candidate-20261122 -> origin/integration/bfss-unified-massless14-candidate-20261122
+2026-12-24T22:19:16.5436371Z  * [new branch]          integration/bfss-unified-r3-target-strict-guard-20261122 -> origin/integration/bfss-unified-r3-target-strict-guard-20261122
+2026-12-24T22:19:16.5437494Z  * [new branch]          integration/bfss-unified-research-20261108 -> origin/integration/bfss-unified-research-20261108
+2026-12-24T22:19:16.5438563Z  * [new branch]          integration/community-20261027-bfss -> origin/integration/community-20261027-bfss
+2026-12-24T22:19:16.5439194Z  * [new branch]          integration/fcp-k1d2-pbw-20261027 -> origin/integration/fcp-k1d2-pbw-20261027
+2026-12-24T22:19:16.5439681Z  * [new branch]          main       -> origin/main
+2026-12-24T22:19:16.5440254Z  * [new branch]          research/bfss-hopfion-gut-counterfactuals-20261121 -> origin/research/bfss-hopfion-gut-counterfactuals-20261121
+2026-12-24T22:19:16.5441017Z  * [new branch]          research/bfss-ibi-p3-potential-consumer-20261115 -> origin/research/bfss-ibi-p3-potential-consumer-20261115
+2026-12-24T22:19:16.5442040Z  * [new branch]          research/bfss-incidence-before-identity-20261111 -> origin/research/bfss-incidence-before-identity-20261111
+2026-12-24T22:19:16.5442980Z  * [new branch]          research/bfss-incidence-unified-20261114 -> origin/research/bfss-incidence-unified-20261114
+2026-12-24T22:19:16.5443960Z  * [new branch]          research/bfss-massless-gauge-domain-boundary-20261122 -> origin/research/bfss-massless-gauge-domain-boundary-20261122
+2026-12-24T22:19:16.5444980Z  * [new branch]          research/bfss-norm0d-d0-continuity-20261111 -> origin/research/bfss-norm0d-d0-continuity-20261111
+2026-12-24T22:19:16.5445808Z  * [new branch]          research/bfss-original-gamma-faithfulness-20261107 -> origin/research/bfss-original-gamma-faithfulness-20261107
+2026-12-24T22:19:16.5446539Z  * [new branch]          research/bfss-p2-original-field-20261111 -> origin/research/bfss-p2-original-field-20261111
+2026-12-24T22:19:16.5447278Z  * [new branch]          research/bfss-spectral-confinement-roadmap-20261106 -> origin/research/bfss-spectral-confinement-roadmap-20261106
+2026-12-24T22:19:16.5448214Z  * [new branch]          research/bfss-spin9-structural-outline-20261115 -> origin/research/bfss-spin9-structural-outline-20261115
+2026-12-24T22:19:16.5448930Z  * [new branch]          research/evidence-led-unification-20261123 -> origin/research/evidence-led-unification-20261123
+2026-12-24T22:19:16.5449725Z  * [new branch]          research/exotic-hopf-persistence-20261205 -> origin/research/exotic-hopf-persistence-20261205
+2026-12-24T22:19:16.5450507Z  * [new branch]          research/fcp-k1d10-negative-action-20261027 -> origin/research/fcp-k1d10-negative-action-20261027
+2026-12-24T22:19:16.5451250Z  * [new branch]          research/fcp-k1d11-exact-kernel-20261027 -> origin/research/fcp-k1d11-exact-kernel-20261027
+2026-12-24T22:19:16.5452261Z  * [new branch]          research/fcp-k1d12-action-laws-20261027 -> origin/research/fcp-k1d12-action-laws-20261027
+2026-12-24T22:19:16.5453393Z  * [new branch]          research/fcp-k1d13-linear-representation-20261027 -> origin/research/fcp-k1d13-linear-representation-20261027
+2026-12-24T22:19:16.5454373Z  * [new branch]          research/fcp-k1d14-gl-kernel-20261027 -> origin/research/fcp-k1d14-gl-kernel-20261027
+2026-12-24T22:19:16.5455298Z  * [new branch]          research/fcp-k1d15-source-quadratic-20261027 -> origin/research/fcp-k1d15-source-quadratic-20261027
+2026-12-24T22:19:16.5456269Z  * [new branch]          research/fcp-k1d16-source-isometry-20261027 -> origin/research/fcp-k1d16-source-isometry-20261027
+2026-12-24T22:19:16.5457299Z  * [new branch]          research/fcp-k1d17-ancestor-cache-pilot-20261028 -> origin/research/fcp-k1d17-ancestor-cache-pilot-20261028
+2026-12-24T22:19:16.5458322Z  * [new branch]          research/fcp-k1d17-isometry-laws-20261028 -> origin/research/fcp-k1d17-isometry-laws-20261028
+2026-12-24T22:19:16.5459334Z  * [new branch]          research/fcp-k1d18-spin48-orientation-20261028 -> origin/research/fcp-k1d18-spin48-orientation-20261028
+2026-12-24T22:19:16.5460348Z  * [new branch]          research/fcp-k1d3-scalar-kernel-20261027 -> origin/research/fcp-k1d3-scalar-kernel-20261027
+2026-12-24T22:19:16.5461202Z  * [new branch]          research/fcp-k1d5-clifford-scalar-20261027 -> origin/research/fcp-k1d5-clifford-scalar-20261027
+2026-12-24T22:19:16.5462333Z  * [new branch]          research/fcp-k1d6-spin48-scalar-norm-20261027 -> origin/research/fcp-k1d6-spin48-scalar-norm-20261027
+2026-12-24T22:19:16.5463339Z  * [new branch]          research/fcp-k1d7-scalar-coeff-20261027 -> origin/research/fcp-k1d7-scalar-coeff-20261027
+2026-12-24T22:19:16.5464102Z  * [new branch]          research/fcp-k1d8-two-sign-upper-bound-20261027 -> origin/research/fcp-k1d8-two-sign-upper-bound-20261027
+2026-12-24T22:19:16.5464829Z  * [new branch]          research/fcp-k1d9-negative-spin-20261027 -> origin/research/fcp-k1d9-negative-spin-20261027
+2026-12-24T22:19:16.5465518Z  * [new branch]          research/fixed52-h-structural-repair-20261207 -> origin/research/fixed52-h-structural-repair-20261207
+2026-12-24T22:19:16.5466280Z  * [new branch]          research/formal-papers-qualification-20261206 -> origin/research/formal-papers-qualification-20261206
+2026-12-24T22:19:16.5467010Z  * [new branch]          research/hopf-persistence-conjecture-20261203 -> origin/research/hopf-persistence-conjecture-20261203
+2026-12-24T22:19:16.5467695Z  * [new branch]          research/provenance-gc-pilot-20261128 -> origin/research/provenance-gc-pilot-20261128
+2026-12-24T22:19:16.5468398Z  * [new branch]          research/rska-pilot-20261128 -> origin/research/rska-pilot-20261128
+2026-12-24T22:19:16.5469866Z ##[debug]0
+2026-12-24T22:19:16.5470318Z ##[debug]
+2026-12-24T22:19:16.5470752Z [command]/usr/bin/git rev-parse --verify --quiet b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04^{object}
+2026-12-24T22:19:16.5471321Z b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:16.5472043Z ##[debug]0
+2026-12-24T22:19:16.5472549Z ##[debug]b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:16.5472875Z ##[debug]
+2026-12-24T22:19:16.5473307Z ::endgroup::
+2026-12-24T22:19:16.5473574Z ##[endgroup]
+2026-12-24T22:19:16.5474023Z ::group::Determining the checkout info
+2026-12-24T22:19:16.5474352Z ##[group]Determining the checkout info
+2026-12-24T22:19:16.5474820Z ::endgroup::
+2026-12-24T22:19:16.5475061Z ##[endgroup]
+2026-12-24T22:19:16.5475374Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T22:19:16.5509782Z ##[debug]0
+2026-12-24T22:19:16.5510499Z ##[debug]
+2026-12-24T22:19:16.5521123Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T22:19:16.5541370Z ##[debug]0
+2026-12-24T22:19:16.5542093Z ##[debug]
+2026-12-24T22:19:16.5542608Z ::group::Checking out the ref
+2026-12-24T22:19:16.5542906Z ##[group]Checking out the ref
+2026-12-24T22:19:16.5545469Z [command]/usr/bin/git checkout --progress --force b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:17.7308861Z Updating files:  17% (31888/184872)
+2026-12-24T22:19:17.7996272Z Updating files:  18% (33277/184872)
+2026-12-24T22:19:17.8634597Z Updating files:  19% (35126/184872)
+2026-12-24T22:19:17.9172931Z Updating files:  20% (36975/184872)
+2026-12-24T22:19:17.9827806Z Updating files:  21% (38824/184872)
+2026-12-24T22:19:18.0516198Z Updating files:  22% (40672/184872)
+2026-12-24T22:19:18.1194946Z Updating files:  23% (42521/184872)
+2026-12-24T22:19:18.1769050Z Updating files:  24% (44370/184872)
+2026-12-24T22:19:18.2305460Z Updating files:  25% (46218/184872)
+2026-12-24T22:19:18.3025228Z Updating files:  26% (48067/184872)
+2026-12-24T22:19:18.3617901Z Updating files:  27% (49916/184872)
+2026-12-24T22:19:18.4437761Z Updating files:  28% (51765/184872)
+2026-12-24T22:19:18.6600979Z Updating files:  29% (53613/184872)
+2026-12-24T22:19:18.7676131Z Updating files:  29% (54232/184872)
+2026-12-24T22:19:18.8715614Z Updating files:  30% (55462/184872)
+2026-12-24T22:19:19.2419588Z Updating files:  31% (57311/184872)
+2026-12-24T22:19:19.3739278Z Updating files:  32% (59160/184872)
+2026-12-24T22:19:19.4726937Z Updating files:  33% (61008/184872)
+2026-12-24T22:19:19.5454185Z Updating files:  34% (62857/184872)
+2026-12-24T22:19:19.6086761Z Updating files:  35% (64706/184872)
+2026-12-24T22:19:19.6599339Z Updating files:  36% (66554/184872)
+2026-12-24T22:19:19.6774357Z Updating files:  36% (67959/184872)
+2026-12-24T22:19:19.7654652Z Updating files:  37% (68403/184872)
+2026-12-24T22:19:19.8429979Z Updating files:  38% (70252/184872)
+2026-12-24T22:19:19.9334379Z Updating files:  39% (72101/184872)
+2026-12-24T22:19:20.0151809Z Updating files:  40% (73949/184872)
+2026-12-24T22:19:20.4680536Z Updating files:  41% (75798/184872)
+2026-12-24T22:19:20.5482188Z Updating files:  42% (77647/184872)
+2026-12-24T22:19:20.6284527Z Updating files:  43% (79495/184872)
+2026-12-24T22:19:20.6599806Z Updating files:  44% (81344/184872)
+2026-12-24T22:19:20.7345439Z Updating files:  44% (82121/184872)
+2026-12-24T22:19:20.8223995Z Updating files:  45% (83193/184872)
+2026-12-24T22:19:20.9335505Z Updating files:  46% (85042/184872)
+2026-12-24T22:19:21.0287698Z Updating files:  47% (86890/184872)
+2026-12-24T22:19:21.1078560Z Updating files:  48% (88739/184872)
+2026-12-24T22:19:21.1893310Z Updating files:  49% (90588/184872)
+2026-12-24T22:19:21.2648939Z Updating files:  50% (92436/184872)
+2026-12-24T22:19:21.3194612Z Updating files:  51% (94285/184872)
+2026-12-24T22:19:21.3854805Z Updating files:  52% (96134/184872)
+2026-12-24T22:19:21.4415546Z Updating files:  53% (97983/184872)
+2026-12-24T22:19:21.5202309Z Updating files:  54% (99831/184872)
+2026-12-24T22:19:21.5798186Z Updating files:  55% (101680/184872)
+2026-12-24T22:19:21.6526908Z Updating files:  56% (103529/184872)
+2026-12-24T22:19:21.6598347Z Updating files:  57% (105378/184872)
+2026-12-24T22:19:21.7438641Z Updating files:  57% (105602/184872)
+2026-12-24T22:19:21.8174819Z Updating files:  58% (107226/184872)
+2026-12-24T22:19:21.8716387Z Updating files:  59% (109075/184872)
+2026-12-24T22:19:21.9233215Z Updating files:  60% (110924/184872)
+2026-12-24T22:19:22.0680565Z Updating files:  61% (112772/184872)
+2026-12-24T22:19:22.2672602Z Updating files:  62% (114621/184872)
+2026-12-24T22:19:22.3265314Z Updating files:  63% (116470/184872)
+2026-12-24T22:19:22.4035959Z Updating files:  64% (118319/184872)
+2026-12-24T22:19:22.4569820Z Updating files:  65% (120167/184872)
+2026-12-24T22:19:22.5147802Z Updating files:  66% (122016/184872)
+2026-12-24T22:19:22.5905453Z Updating files:  67% (123865/184872)
+2026-12-24T22:19:22.6597864Z Updating files:  68% (125713/184872)
+2026-12-24T22:19:22.6602520Z Updating files:  68% (127551/184872)
+2026-12-24T22:19:22.7326595Z Updating files:  69% (127562/184872)
+2026-12-24T22:19:22.7856505Z Updating files:  70% (129411/184872)
+2026-12-24T22:19:22.8386925Z Updating files:  71% (131260/184872)
+2026-12-24T22:19:22.8896456Z Updating files:  72% (133108/184872)
+2026-12-24T22:19:22.9409685Z Updating files:  73% (134957/184872)
+2026-12-24T22:19:22.9893777Z Updating files:  74% (136806/184872)
+2026-12-24T22:19:23.0366642Z Updating files:  75% (138654/184872)
+2026-12-24T22:19:23.0860410Z Updating files:  76% (140503/184872)
+2026-12-24T22:19:23.1553960Z Updating files:  77% (142352/184872)
+2026-12-24T22:19:23.2211518Z Updating files:  78% (144201/184872)
+2026-12-24T22:19:23.2817760Z Updating files:  79% (146049/184872)
+2026-12-24T22:19:23.3469755Z Updating files:  80% (147898/184872)
+2026-12-24T22:19:23.4169781Z Updating files:  81% (149747/184872)
+2026-12-24T22:19:23.4686729Z Updating files:  82% (151596/184872)
+2026-12-24T22:19:23.5513720Z Updating files:  83% (153444/184872)
+2026-12-24T22:19:23.6265371Z Updating files:  84% (155293/184872)
+2026-12-24T22:19:23.6597725Z Updating files:  85% (157142/184872)
+2026-12-24T22:19:23.7000314Z Updating files:  85% (158079/184872)
+2026-12-24T22:19:23.7902493Z Updating files:  86% (158990/184872)
+2026-12-24T22:19:23.8577654Z Updating files:  87% (160839/184872)
+2026-12-24T22:19:23.9455740Z Updating files:  88% (162688/184872)
+2026-12-24T22:19:24.0122358Z Updating files:  89% (164537/184872)
+2026-12-24T22:19:24.2041935Z Updating files:  90% (166385/184872)
+2026-12-24T22:19:24.5889833Z Updating files:  91% (168234/184872)
+2026-12-24T22:19:24.7671576Z Updating files:  92% (170083/184872)
+2026-12-24T22:19:25.1922188Z Updating files:  92% (170373/184872)
+2026-12-24T22:19:25.5802136Z Updating files:  93% (171931/184872)
+2026-12-24T22:19:25.6598156Z Updating files:  94% (173780/184872)
+2026-12-24T22:19:25.9933604Z Updating files:  94% (174160/184872)
+2026-12-24T22:19:26.8274608Z Updating files:  95% (175629/184872)
+2026-12-24T22:19:26.8513420Z Updating files:  95% (177307/184872)
+2026-12-24T22:19:27.1930158Z Updating files:  96% (177478/184872)
+2026-12-24T22:19:27.4140519Z Updating files:  97% (179326/184872)
+2026-12-24T22:19:27.5722301Z Updating files:  98% (181175/184872)
+2026-12-24T22:19:27.6598616Z Updating files:  99% (183024/184872)
+2026-12-24T22:19:27.7059713Z Updating files:  99% (183872/184872)
+2026-12-24T22:19:27.7061129Z Updating files: 100% (184872/184872)
+2026-12-24T22:19:27.7062307Z Updating files: 100% (184872/184872), done.
+2026-12-24T22:19:27.8562754Z Note: switching to 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'.
+2026-12-24T22:19:27.8563045Z 
+2026-12-24T22:19:27.8563249Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T22:19:27.8563656Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T22:19:27.8564071Z state without impacting any branches by switching back to a branch.
+2026-12-24T22:19:27.8564307Z 
+2026-12-24T22:19:27.8564653Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T22:19:27.8565122Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T22:19:27.8565329Z 
+2026-12-24T22:19:27.8565459Z   git switch -c <new-branch-name>
+2026-12-24T22:19:27.8565603Z 
+2026-12-24T22:19:27.8565729Z Or undo this operation with:
+2026-12-24T22:19:27.8565894Z 
+2026-12-24T22:19:27.8565987Z   git switch -
+2026-12-24T22:19:27.8566121Z 
+2026-12-24T22:19:27.8566289Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T22:19:27.8566578Z 
+2026-12-24T22:19:27.8567083Z HEAD is now at b6e03af87 Regenerate network V7
+2026-12-24T22:19:27.8712423Z ##[debug]0
+2026-12-24T22:19:27.8713082Z ##[debug]
+2026-12-24T22:19:27.8713566Z ::endgroup::
+2026-12-24T22:19:27.8713943Z ##[endgroup]
+2026-12-24T22:19:27.8746880Z ##[debug]0
+2026-12-24T22:19:27.8747866Z ##[debug]commit b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:27.8748378Z ##[debug]Author: Evan Kotler <etblink@users.noreply.github.com>
+2026-12-24T22:19:27.8748848Z ##[debug]Date:   Thu Dec 24 12:37:11 2026 -0800
+2026-12-24T22:19:27.8749227Z ##[debug]
+2026-12-24T22:19:27.8749513Z ##[debug]    Regenerate network V7
+2026-12-24T22:19:27.8749855Z ##[debug]    
+2026-12-24T22:19:27.8750201Z ##[debug]    Drafted by Claude (Opus 5.6) acting as Project Lead.
+2026-12-24T22:19:27.8750589Z ##[debug]
+2026-12-24T22:19:27.8751155Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T22:19:27.8770626Z b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:27.8773421Z ##[debug]0
+2026-12-24T22:19:27.8774092Z ##[debug]b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:27.8774407Z ##[debug]
+2026-12-24T22:19:27.8779385Z ::group::Removing auth
+2026-12-24T22:19:27.8779882Z ##[group]Removing auth
+2026-12-24T22:19:27.8785801Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T22:19:27.8804597Z ##[debug]1
+2026-12-24T22:19:27.8805029Z ##[debug]
+2026-12-24T22:19:27.8810798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T22:19:27.9217253Z ##[debug]0
+2026-12-24T22:19:27.9217751Z ##[debug]
+2026-12-24T22:19:27.9220586Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T22:19:27.9235677Z http.https://github.com/.extraheader
+2026-12-24T22:19:27.9240547Z ##[debug]0
+2026-12-24T22:19:27.9241352Z ##[debug]http.https://github.com/.extraheader
+2026-12-24T22:19:27.9241948Z ##[debug]
+2026-12-24T22:19:27.9243208Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T22:19:27.9279986Z ##[debug]0
+2026-12-24T22:19:27.9280641Z ##[debug]
+2026-12-24T22:19:27.9283835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T22:19:27.9666622Z ##[debug]0
+2026-12-24T22:19:27.9667956Z ##[debug]
+2026-12-24T22:19:27.9668832Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T22:19:27.9684962Z ##[debug]1
+2026-12-24T22:19:27.9685467Z ##[debug]
+2026-12-24T22:19:27.9687498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T22:19:28.0079530Z ##[debug]0
+2026-12-24T22:19:28.0080038Z ##[debug]
+2026-12-24T22:19:28.0080505Z ::endgroup::
+2026-12-24T22:19:28.0080753Z ##[endgroup]
+2026-12-24T22:19:28.0081123Z ##[debug]Unsetting HOME override
+2026-12-24T22:19:28.0086069Z ::remove-matcher owner=checkout-git::
+2026-12-24T22:19:28.0096251Z ##[debug]Removed matchers: 'checkout-git'
+2026-12-24T22:19:28.0143936Z ##[debug]Node Action run completed with exit code 0
+2026-12-24T22:19:28.0172185Z ##[debug]Save intra-action state isPost = true
+2026-12-24T22:19:28.0172706Z ##[debug]Save intra-action state setSafeDirectory = true
+2026-12-24T22:19:28.0173095Z ##[debug]Save intra-action state repositoryPath = /home/runner/work/math/math
+2026-12-24T22:19:28.0176406Z ##[debug]Set output commit = b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:28.0176915Z ##[debug]Set output ref = 
+2026-12-24T22:19:28.0192593Z ##[debug]Finishing: Checkout exact approved candidate
+2026-12-24T22:19:28.0207954Z ##[debug]Evaluating: inputs.candidate_sha
+2026-12-24T22:19:28.0208547Z ##[debug]Evaluating Index:
+2026-12-24T22:19:28.0208950Z ##[debug]..Evaluating inputs:
+2026-12-24T22:19:28.0209409Z ##[debug]..=> Object
+2026-12-24T22:19:28.0209778Z ##[debug]..Evaluating String:
+2026-12-24T22:19:28.0210053Z ##[debug]..=> 'candidate_sha'
+2026-12-24T22:19:28.0210489Z ##[debug]=> 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T22:19:28.0210940Z ##[debug]Result: 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T22:19:28.0212528Z ##[debug]Evaluating condition for step: 'CLA5 candidate contract and source preflight'
+2026-12-24T22:19:28.0215169Z ##[debug]Evaluating: success()
+2026-12-24T22:19:28.0215586Z ##[debug]Evaluating success:
+2026-12-24T22:19:28.0216036Z ##[debug]=> true
+2026-12-24T22:19:28.0216401Z ##[debug]Result: true
+2026-12-24T22:19:28.0217195Z ##[debug]Starting: CLA5 candidate contract and source preflight
+2026-12-24T22:19:28.0248406Z ##[debug]Loading inputs
+2026-12-24T22:19:28.0250753Z ##[debug]Loading env
+2026-12-24T22:19:28.0264720Z ##[group]Run set -euo pipefail
+2026-12-24T22:19:28.0265098Z [36;1mset -euo pipefail[0m
+2026-12-24T22:19:28.0265573Z [36;1mWD="$RUNNER_TEMP/bfss-cla5"[0m
+2026-12-24T22:19:28.0265847Z [36;1mmkdir -p "$WD"[0m
+2026-12-24T22:19:28.0266087Z [36;1m{[0m
+2026-12-24T22:19:28.0266352Z [36;1m  test "$GITHUB_REF" = refs/heads/main[0m
+2026-12-24T22:19:28.0266664Z [36;1m  [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-24T22:19:28.0266954Z [36;1m  test "$APPROVED_SHA" = "$GITHUB_SHA"[0m
+2026-12-24T22:19:28.0267280Z [36;1m  git rev-parse HEAD | tee "$WD/tested-sha.txt"[0m
+2026-12-24T22:19:28.0267653Z [36;1m  test "$(git rev-parse HEAD)" = "$APPROVED_SHA"[0m
+2026-12-24T22:19:28.0268198Z [36;1m  test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-cla5-rotation-invariant-strict.yml@refs/heads/main"[0m
+2026-12-24T22:19:28.0268715Z [36;1m  test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"[0m
+2026-12-24T22:19:28.0269188Z [36;1m  printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$WD/workflow-identity.txt"[0m
+2026-12-24T22:19:28.0269716Z [36;1m  test "$(cat lean/lean-toolchain)" = "leanprover/lean4:v4.34.1"[0m
+2026-12-24T22:19:28.0270071Z [36;1m  python3 - <<'PY'[0m
+2026-12-24T22:19:28.0270349Z [36;1mimport json[0m
+2026-12-24T22:19:28.0270593Z [36;1mfrom pathlib import Path[0m
+2026-12-24T22:19:28.0270950Z [36;1mpackages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"][0m
+2026-12-24T22:19:28.0271686Z [36;1massert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"[0m
+2026-12-24T22:19:28.0272112Z [36;1mPY[0m
+2026-12-24T22:19:28.0272545Z [36;1m  git ls-tree HEAD -- "$Q" .github/workflows/bfss-cla5-rotation-invariant-strict.yml > "$WD/cla5-tested-blobs.txt"[0m
+2026-12-24T22:19:28.0273047Z [36;1m  test "$(wc -l < "$WD/cla5-tested-blobs.txt")" -eq 2[0m
+2026-12-24T22:19:28.0273387Z [36;1m  python3 -m py_compile "$Q"[0m
+2026-12-24T22:19:28.0273783Z [36;1m  sha256sum lean/lean-toolchain lean/lake-manifest.json > "$WD/environment-sha256.txt"[0m
+2026-12-24T22:19:28.0274209Z [36;1m  python3 -I "$Q" preflight "$WD"[0m
+2026-12-24T22:19:28.0274496Z [36;1m} 2>&1 | tee "$WD/preflight.log"[0m
+2026-12-24T22:19:28.0274811Z [36;1mgrep -qx BFSS_CLA5_PREFLIGHT_PASS "$WD/preflight.log"[0m
+2026-12-24T22:19:28.1197470Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T22:19:28.1197843Z env:
+2026-12-24T22:19:28.1198316Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T22:19:28.1198629Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T22:19:28.1198968Z   APPROVED_SHA: b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:28.1199272Z ##[endgroup]
+2026-12-24T22:19:28.1269981Z ##[debug]/usr/bin/bash --noprofile --norc -e -o pipefail /home/runner/work/_temp/207240bf-a153-4b56-90d2-23a8d7cee944.sh
+2026-12-24T22:19:28.1336548Z b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04
+2026-12-24T22:19:28.2578950Z BFSS_CLA5_PREFLIGHT_PASS
+2026-12-24T22:19:28.2660628Z ##[debug]Finishing: CLA5 candidate contract and source preflight
+2026-12-24T22:19:28.2667276Z ##[debug]Evaluating condition for step: 'Restore pinned Lean and Mathlib'
+2026-12-24T22:19:28.2669303Z ##[debug]Evaluating: success()
+2026-12-24T22:19:28.2669711Z ##[debug]Evaluating success:
+2026-12-24T22:19:28.2670228Z ##[debug]=> true
+2026-12-24T22:19:28.2670658Z ##[debug]Result: true
+2026-12-24T22:19:28.2671339Z ##[debug]Starting: Restore pinned Lean and Mathlib
+2026-12-24T22:19:28.2769164Z ##[debug]Loading inputs
+2026-12-24T22:19:28.2770735Z ##[debug]Loading env
+2026-12-24T22:19:28.2775206Z ##[group]Run set -euo pipefail
+2026-12-24T22:19:28.2775514Z [36;1mset -euo pipefail[0m
+2026-12-24T22:19:28.2775793Z [36;1mWD="$RUNNER_TEMP/bfss-cla5"[0m
+2026-12-24T22:19:28.2776476Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+2026-12-24T22:19:28.2777141Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-24T22:19:28.2777402Z [36;1mcd lean[0m
+2026-12-24T22:19:28.2777810Z [36;1mtimeout 1800s lake exe cache get 2>&1 | tail -n 20 | tee "$WD/cache.log"[0m
+2026-12-24T22:19:28.2778309Z [36;1mlake env lean --version | tee "$WD/lean-version.txt"[0m
+2026-12-24T22:19:28.2778660Z [36;1mtest "$(grep -oF '4.34.1' "$WD/lean-version.txt")" = 4.34.1[0m
+2026-12-24T22:19:28.2779136Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612[0m
+2026-12-24T22:19:28.2808159Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T22:19:28.2808499Z env:
+2026-12-24T22:19:28.2808725Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T22:19:28.2809057Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T22:19:28.2809367Z ##[endgroup]
+2026-12-24T22:19:28.2860933Z ##[debug]/usr/bin/bash --noprofile --norc -e -o pipefail /home/runner/work/_temp/6ea3e46b-b1d1-4452-9255-cd56bf51ea80.sh
+2026-12-24T22:19:28.4250831Z info: downloading installer
+2026-12-24T22:22:37.1248215Z ✔ [29/42] Built Cache.Requests:c.o (2.4s)
+2026-12-24T22:22:37.1249092Z ✔ [30/42] Built Cache.Warning (868ms)
+2026-12-24T22:22:37.1249533Z ✔ [31/42] Built Cache.Upload.Azure (697ms)
+2026-12-24T22:22:37.1249973Z ✔ [32/42] Built Cache.Warning:c.o (263ms)
+2026-12-24T22:22:37.1250389Z ✔ [33/42] Built Cache.Upload.S3 (767ms)
+2026-12-24T22:22:37.1252074Z ✔ [34/42] Built Cache.Upload.Azure:c.o (119ms)
+2026-12-24T22:22:37.1252512Z ✔ [35/42] Built Cache.Upload.S3:c.o (254ms)
+2026-12-24T22:22:37.1252905Z ✔ [36/42] Built Cache.Upload.Defs (569ms)
+2026-12-24T22:22:37.1253325Z ✔ [37/42] Built Cache.Upload.Defs:c.o (124ms)
+2026-12-24T22:22:37.1253722Z ✔ [38/42] Built Cache.Upload (498ms)
+2026-12-24T22:22:37.1254136Z ✔ [39/42] Built Cache.Upload:c.o (106ms)
+2026-12-24T22:22:37.1254587Z ✔ [40/42] Built Cache.Main (934ms)
+2026-12-24T22:22:37.1254938Z ✔ [41/42] Built Cache.Main:c.o (670ms)
+2026-12-24T22:22:37.1255258Z ✔ [42/42] Built cache:exe (606ms)
+2026-12-24T22:22:37.1255521Z Current branch: HEAD
+2026-12-24T22:22:37.1255869Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-24T22:22:37.1256428Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-24T22:22:37.1256828Z 
+2026-12-24T22:22:37.1257011Z Downloaded: 5 file(s) [attempted 5/8908 = 0%, 95 KB/s], Decompressed: 2
+2026-12-24T22:22:37.1257419Z Downloaded: 211 file(s) [attempted 211/8908 = 2%, 8163 KB/s], Decompressed: 5
+2026-12-24T22:22:37.1257813Z Downloaded: 352 file(s) [attempted 352/8908 = 3%, 193 KB/s], Decompressed: 55
+2026-12-24T22:22:37.1258227Z Downloaded: 556 file(s) [attempted 556/8908 = 6%, 381 KB/s], Decompressed: 55
+2026-12-24T22:22:37.1258613Z Downloaded: 771 file(s) [attempted 771/8908 = 8%, 1074 KB/s], Decompressed: 55
+2026-12-24T22:22:37.1259017Z Downloaded: 1024 file(s) [attempted 1024/8908 = 11%, 1006 KB/s], Decompressed: 55
+2026-12-24T22:22:37.1259450Z Downloaded: 1209 file(s) [attempted 1209/8908 = 13%, 867 KB/s], Decompressed: 55
+2026-12-24T22:22:37.1260083Z Downloaded: 1449 file(s) [attempted 1449/8908 = 16%, 1490 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1260538Z Downloaded: 1652 file(s) [attempted 1652/8908 = 18%, 1166 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1260948Z Downloaded: 1806 file(s) [attempted 1806/8908 = 20%, 904 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1261594Z Downloaded: 1965 file(s) [attempted 1965/8908 = 22%, 1566 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1262097Z Downloaded: 2210 file(s) [attempted 2210/8908 = 24%, 874 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1262521Z Downloaded: 2433 file(s) [attempted 2433/8908 = 27%, 852 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1262933Z Downloaded: 2693 file(s) [attempted 2693/8908 = 30%, 3648 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1263346Z Downloaded: 2904 file(s) [attempted 2904/8908 = 32%, 1346 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1263760Z Downloaded: 3134 file(s) [attempted 3134/8908 = 35%, 1601 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1264193Z Downloaded: 3303 file(s) [attempted 3303/8908 = 37%, 3633 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1264605Z Downloaded: 3512 file(s) [attempted 3512/8908 = 39%, 1804 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1265154Z Downloaded: 3737 file(s) [attempted 3737/8908 = 41%, 1800 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1265577Z Downloaded: 3959 file(s) [attempted 3959/8908 = 44%, 4164 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1265985Z Downloaded: 4237 file(s) [attempted 4237/8908 = 47%, 4184 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1266406Z Downloaded: 4466 file(s) [attempted 4466/8908 = 50%, 2137 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1266858Z Downloaded: 4685 file(s) [attempted 4685/8908 = 52%, 200 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1267259Z Downloaded: 4847 file(s) [attempted 4847/8908 = 54%, 1379 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1267676Z Downloaded: 5012 file(s) [attempted 5012/8908 = 56%, 4811 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1268090Z Downloaded: 5242 file(s) [attempted 5242/8908 = 58%, 11933 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1268501Z Downloaded: 5468 file(s) [attempted 5468/8908 = 61%, 1761 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1268922Z Downloaded: 5676 file(s) [attempted 5676/8908 = 63%, 1276 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1269313Z Downloaded: 5875 file(s) [attempted 5875/8908 = 65%, 507 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1269756Z Downloaded: 6105 file(s) [attempted 6105/8908 = 68%, 1845 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1270201Z Downloaded: 6306 file(s) [attempted 6306/8908 = 70%, 6988 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1270615Z Downloaded: 6439 file(s) [attempted 6439/8908 = 72%, 17022 KB/s], Decompressed: 270
+2026-12-24T22:22:37.1271040Z Downloaded: 6658 file(s) [attempted 6658/8908 = 74%, 1840 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1271574Z Downloaded: 6839 file(s) [attempted 6839/8908 = 76%, 731 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1272035Z Downloaded: 7019 file(s) [attempted 7019/8908 = 78%, 1103 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1272508Z Downloaded: 7231 file(s) [attempted 7231/8908 = 81%, 2554 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1273096Z Downloaded: 7448 file(s) [attempted 7448/8908 = 83%, 2408 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1273610Z Downloaded: 7652 file(s) [attempted 7652/8908 = 85%, 4712 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1274143Z Downloaded: 7848 file(s) [attempted 7848/8908 = 88%, 1958 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1274738Z Downloaded: 8074 file(s) [attempted 8074/8908 = 90%, 468 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1275200Z Downloaded: 8282 file(s) [attempted 8282/8908 = 92%, 4586 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1275608Z Downloaded: 8496 file(s) [attempted 8496/8908 = 95%, 1317 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1276034Z Downloaded: 8709 file(s) [attempted 8709/8908 = 97%, 4650 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1276450Z Downloaded: 8905 file(s) [attempted 8905/8908 = 99%, 5426 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1277005Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 5426 KB/s], Decompressed: 1326
+2026-12-24T22:22:37.1277350Z Decompressed 8908 file(s)
+2026-12-24T22:22:37.1277639Z Already decompressed 8908 file(s)
+2026-12-24T22:22:38.9231233Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-24T22:22:38.9533088Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-24T22:22:39.0040237Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-24T22:22:39.0352986Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-24T22:22:39.1061500Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-24T22:22:39.1408321Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-24T22:22:39.1732029Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-24T22:22:39.2066173Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-24T22:22:39.2369719Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-24T22:22:39.2681841Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-24T22:22:39.3089995Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-24T22:22:40.7690590Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-24T22:22:40.8165267Z ##[debug]Finishing: Restore pinned Lean and Mathlib
+2026-12-24T22:22:40.8172595Z ##[debug]Evaluating condition for step: 'Build the donors from source'
+2026-12-24T22:22:40.8174647Z ##[debug]Evaluating: success()
+2026-12-24T22:22:40.8175081Z ##[debug]Evaluating success:
+2026-12-24T22:22:40.8175500Z ##[debug]=> true
+2026-12-24T22:22:40.8175868Z ##[debug]Result: true
+2026-12-24T22:22:40.8176469Z ##[debug]Starting: Build the donors from source
+2026-12-24T22:22:40.8186319Z ##[debug]Loading inputs
+2026-12-24T22:22:40.8187686Z ##[debug]Loading env
+2026-12-24T22:22:40.8191091Z ##[group]Run set -euo pipefail
+2026-12-24T22:22:40.8191620Z [36;1mset -euo pipefail[0m
+2026-12-24T22:22:40.8191894Z [36;1mWD="$RUNNER_TEMP/bfss-cla5"[0m
+2026-12-24T22:22:40.8192157Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-24T22:22:40.8192440Z [36;1mpython3 -I "$Q" oai "$WD" 2>&1 | tee "$WD/oai.log"[0m
+2026-12-24T22:22:40.8192852Z [36;1mtest "$(tail -n1 "$WD/oai.log")" = BFSS_CLA5_OAI_PASS[0m
+2026-12-24T22:22:40.8584291Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T22:22:40.8584737Z env:
+2026-12-24T22:22:40.8584991Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T22:22:40.8585288Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T22:22:40.8585564Z ##[endgroup]
+2026-12-24T22:22:40.8613683Z ##[debug]/usr/bin/bash --noprofile --norc -e -o pipefail /home/runner/work/_temp/46611cba-4b2e-4981-8aec-2a4f58231b90.sh
+2026-12-24T22:55:33.5033029Z BFSS_CLA5_OAI_PASS
+2026-12-24T22:55:33.6104109Z ##[debug]Finishing: Build the donors from source
+2026-12-24T22:55:33.6173275Z ##[debug]Evaluating: github.token
+2026-12-24T22:55:33.6173994Z ##[debug]Evaluating Index:
+2026-12-24T22:55:33.6174282Z ##[debug]..Evaluating github:
+2026-12-24T22:55:33.6174773Z ##[debug]..=> Object
+2026-12-24T22:55:33.6175446Z ##[debug]..Evaluating String:
+2026-12-24T22:55:33.6175795Z ##[debug]..=> 'token'
+2026-12-24T22:55:33.6181728Z ##[debug]=> '***'
+2026-12-24T22:55:33.6183600Z ##[debug]Result: '***'
+2026-12-24T22:55:33.6185469Z ##[debug]Evaluating condition for step: 'Restore custody-checked BU closure'
+2026-12-24T22:55:33.6189074Z ##[debug]Evaluating: success()
+2026-12-24T22:55:33.6189503Z ##[debug]Evaluating success:
+2026-12-24T22:55:33.6190490Z ##[debug]=> true
+2026-12-24T22:55:33.6190863Z ##[debug]Result: true
+2026-12-24T22:55:33.6192729Z ##[debug]Starting: Restore custody-checked BU closure
+2026-12-24T22:55:33.6220015Z ##[debug]Loading inputs
+2026-12-24T22:55:33.6222398Z ##[debug]Loading env
+2026-12-24T22:55:33.6232426Z ##[group]Run set -euo pipefail
+2026-12-24T22:55:33.6232887Z [36;1mset -euo pipefail[0m
+2026-12-24T22:55:33.6233153Z [36;1mWD="$RUNNER_TEMP/bfss-cla5"[0m
+2026-12-24T22:55:33.6233535Z [36;1mpython3 -I "$Q" restore "$WD" 2>&1 | tee "$WD/restore.log"[0m
+2026-12-24T22:55:33.6233916Z [36;1mtest "$(tail -n1 "$WD/restore.log")" = BFSS_CLA5_RESTORE_PASS[0m
+2026-12-24T22:55:33.7386535Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T22:55:33.7386949Z env:
+2026-12-24T22:55:33.7387505Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T22:55:33.7387871Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T22:55:33.7390288Z   GH_TOKEN: ***
+2026-12-24T22:55:33.7390512Z ##[endgroup]
+2026-12-24T22:55:33.7427624Z ##[debug]/usr/bin/bash --noprofile --norc -e -o pipefail /home/runner/work/_temp/b90c0dd8-6457-4df6-8b32-9ce90e2e124d.sh
+2026-12-24T22:57:17.9540083Z merged root entries: 7598
+2026-12-24T22:57:17.9540996Z BFSS_FIXED52_BW_RESTORE_PASS
+2026-12-24T22:57:17.9541909Z BFSS_CLA5_RESTORE_PASS
+2026-12-24T22:57:17.9668670Z ##[debug]Finishing: Restore custody-checked BU closure
+2026-12-24T22:57:17.9677325Z ##[debug]Evaluating condition for step: 'Strict build, leanchecker replay and controls'
+2026-12-24T22:57:17.9679395Z ##[debug]Evaluating: success()
+2026-12-24T22:57:17.9679806Z ##[debug]Evaluating success:
+2026-12-24T22:57:17.9680253Z ##[debug]=> true
+2026-12-24T22:57:17.9680623Z ##[debug]Result: true
+2026-12-24T22:57:17.9681240Z ##[debug]Starting: Strict build, leanchecker replay and controls
+2026-12-24T22:57:17.9707872Z ##[debug]Loading inputs
+2026-12-24T22:57:17.9709804Z ##[debug]Loading env
+2026-12-24T22:57:17.9713922Z ##[group]Run set -euo pipefail
+2026-12-24T22:57:17.9714263Z [36;1mset -euo pipefail[0m
+2026-12-24T22:57:17.9714803Z [36;1mWD="$RUNNER_TEMP/bfss-cla5"[0m
+2026-12-24T22:57:17.9715105Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-24T22:57:17.9715477Z [36;1mpython3 -I "$Q" build "$WD" 2>&1 | tee "$WD/build.log"[0m
+2026-12-24T22:57:17.9715860Z [36;1mtest "$(tail -n1 "$WD/build.log")" = BFSS_CLA5_BUILD_PASS[0m
+2026-12-24T22:57:17.9716291Z [36;1mtest "$(grep -c '^MODULE .* PASS ' "$WD/build.log")" -eq 65[0m
+2026-12-24T22:57:17.9716659Z [36;1mpython3 -I "$Q" controls "$WD" 2>&1 | tee "$WD/controls.log"[0m
+2026-12-24T22:57:17.9717050Z [36;1mtest "$(tail -n1 "$WD/controls.log")" = BFSS_CLA5_CONTROLS_PASS[0m
+2026-12-24T22:57:17.9717450Z [36;1mtest "$(grep -c '^CONTROL .* REJECTED as expected$' "$WD/controls.log")" -eq 3[0m
+2026-12-24T22:57:17.9717865Z [36;1mecho BFSS_CLA5_STRICT_PASS | tee "$WD/result.txt"[0m
+2026-12-24T22:57:17.9749162Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T22:57:17.9749488Z env:
+2026-12-24T22:57:17.9749796Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T22:57:17.9750210Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T22:57:17.9750627Z ##[endgroup]
+2026-12-24T22:57:17.9787381Z ##[debug]/usr/bin/bash --noprofile --norc -e -o pipefail /home/runner/work/_temp/909e962e-9c02-44a5-8086-a4b6a8078daf.sh
+2026-12-24T22:57:50.2628796Z AXIOMS FCP.FrozenInequality.OneBody.P_trace: propext, Classical.choice, Quot.sound
+2026-12-24T22:57:50.2630450Z AXIOMS FCP.FrozenInequality.coordinate_bound: propext, Classical.choice, Quot.sound
+2026-12-24T22:57:50.2631017Z AXIOMS FCP.FrozenInequality.fermion_bound: propext, Classical.choice, Quot.sound
+2026-12-24T22:57:50.2631635Z AXIOMS FCP.FrozenInequality.plane_bound: propext, Classical.choice, Quot.sound
+2026-12-24T22:57:50.2632174Z AXIOMS FCP.FrozenInequality.quad_antisymmetric_bound: propext, Classical.choice, Quot.sound
+2026-12-24T22:57:50.2632832Z AXIOMS FCP.FrozenInequality.quad_projection_nonneg: propext, Classical.choice, Quot.sound
+2026-12-24T22:57:50.2633278Z MODULE FrozenInequality PASS secs=32 roots=6
+2026-12-24T22:58:13.5449347Z AXIOMS FCP.FrozenForm.colour_bound: propext, Classical.choice, Quot.sound
+2026-12-24T22:58:13.5450247Z AXIOMS FCP.FrozenForm.frozen_form_bound: propext, Classical.choice, Quot.sound
+2026-12-24T22:58:13.5450706Z MODULE FrozenForm PASS secs=23 roots=2
+2026-12-24T22:58:47.6269227Z AXIOMS FCP.FrozenSource.fermionField_rankOne: propext, Classical.choice, Quot.sound
+2026-12-24T22:58:47.6269754Z AXIOMS FCP.FrozenSource.oneBody: propext, Classical.choice, Quot.sound
+2026-12-24T22:58:47.6270463Z AXIOMS FCP.FrozenSource.oneBody_trace: propext, Classical.choice, Quot.sound
+2026-12-24T22:58:47.6270967Z AXIOMS FCP.FrozenSource.paired_structureConstant: propext, Classical.choice, Quot.sound
+2026-12-24T22:58:47.6271538Z MODULE FrozenSource PASS secs=34 roots=4
+2026-12-24T22:59:19.0445473Z AXIOMS FCP.RotationMultiplier.contraction: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:19.0446280Z AXIOMS FCP.RotationMultiplier.multiplier_first: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:19.0447160Z AXIOMS FCP.RotationMultiplier.multiplier_other: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:19.0447758Z AXIOMS FCP.RotationMultiplier.multiplier_second: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:19.0448266Z AXIOMS FCP.RotationMultiplier.trace_kinetic: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:19.0448894Z AXIOMS FCP.RotationMultiplier.trace_potential: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:19.0449346Z MODULE RotationMultiplier PASS secs=31 roots=6
+2026-12-24T22:59:52.9135380Z AXIOMS FCP.RotationAlgebra.rotation_charge: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:52.9136143Z AXIOMS FCP.RotationAlgebra.rotation_eq_anticommutators: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:52.9136800Z AXIOMS FCP.RotationAlgebra.rotation_multiplier: propext, Classical.choice, Quot.sound
+2026-12-24T22:59:52.9137377Z MODULE RotationAlgebra PASS secs=34 roots=3
+2026-12-24T23:00:40.9874747Z AXIOMS FCP.CoreRotation.charge_eq: propext, Classical.choice, Quot.sound
+2026-12-24T23:00:40.9876031Z AXIOMS FCP.CoreRotation.core_relations: propext, Classical.choice, Quot.sound
+2026-12-24T23:00:40.9876649Z AXIOMS FCP.CoreRotation.rotation_charge_commutator: propext, Classical.choice, Quot.sound
+2026-12-24T23:00:40.9877359Z AXIOMS FCP.CoreRotation.rotation_eq_charge_anticommutators: propext, Classical.choice, Quot.sound
+2026-12-24T23:00:40.9877976Z AXIOMS FCP.CoreRotation.rotation_multiplier_commutator: propext, Classical.choice, Quot.sound
+2026-12-24T23:00:40.9878635Z MODULE CoreRotation PASS secs=48 roots=5
+2026-12-24T23:01:55.8509484Z AXIOMS FCP.SliceBound.assembled_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:01:55.8510219Z AXIOMS FCP.SliceBound.rotation_pairing: propext, Classical.choice, Quot.sound
+2026-12-24T23:01:55.8510727Z AXIOMS FCP.SliceBound.slice_frozen_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:01:55.8511201Z AXIOMS FCP.SliceBound.sym_momentum: propext, Classical.choice, Quot.sound
+2026-12-24T23:01:55.8511706Z MODULE SliceBound PASS secs=75 roots=4
+2026-12-24T23:02:19.3274239Z AXIOMS FCP.WeightRestriction.generated_eq: propext, Classical.choice, Quot.sound
+2026-12-24T23:02:19.3275862Z AXIOMS FCP.WeightRestriction.intertwiner_eq_zero: propext, Classical.choice, Quot.sound
+2026-12-24T23:02:19.3276966Z MODULE WeightRestriction PASS secs=23 roots=2
+2026-12-24T23:02:54.5682727Z AXIOMS FCP.GeneratorRelations.bilin_commutator: propext, Classical.choice, Quot.sound
+2026-12-24T23:02:54.5683376Z AXIOMS FCP.GeneratorRelations.fermion_commute: propext, Classical.choice, Quot.sound
+2026-12-24T23:02:54.5683858Z AXIOMS FCP.GeneratorRelations.gen_commutator_ne: propext, Classical.choice, Quot.sound
+2026-12-24T23:02:54.5684372Z AXIOMS FCP.GeneratorRelations.square_commute: propext, Classical.choice, Quot.sound
+2026-12-24T23:02:54.5684779Z MODULE GeneratorRelations PASS secs=35 roots=4
+2026-12-24T23:03:18.4209706Z AXIOMS FCP.CompressionBound.exists_weight_vector: propext, Classical.choice, Quot.sound
+2026-12-24T23:03:18.4210640Z AXIOMS FCP.CompressionBound.form_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:03:18.4211097Z MODULE CompressionBound PASS secs=24 roots=2
+2026-12-24T23:03:43.9856770Z AXIOMS FCP.TypeBound.congr_of_eq: propext, Classical.choice, Quot.sound
+2026-12-24T23:03:43.9857313Z AXIOMS FCP.TypeBound.type_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:03:43.9857703Z MODULE TypeBound PASS secs=26 roots=2
+2026-12-24T23:06:32.6376083Z AXIOMS FCP.SliceTypeBound.assembled_type_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:06:32.6376653Z AXIOMS FCP.SliceTypeBound.frozenH_commute: propext, Classical.choice, Quot.sound
+2026-12-24T23:06:32.6377128Z AXIOMS FCP.SliceTypeBound.frozenH_energy: propext, Classical.choice, Quot.sound
+2026-12-24T23:06:32.6377623Z AXIOMS FCP.SliceTypeBound.gen_rotations: propext, Classical.choice, Quot.sound
+2026-12-24T23:06:32.6378186Z AXIOMS FCP.SliceTypeBound.slice_type_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:06:32.6378706Z MODULE SliceTypeBound PASS secs=169 roots=5
+2026-12-24T23:07:02.6398525Z AXIOMS FCP.SliceField.frozenEnergy_type_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:02.6399302Z AXIOMS FCP.SliceField.quad_eq_field: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:02.6399707Z MODULE SliceField PASS secs=30 roots=2
+2026-12-24T23:07:30.4519564Z AXIOMS FCP.FrameChange.gen_colour: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:30.4520366Z AXIOMS FCP.FrameChange.gen_space: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:30.4521152Z AXIOMS FCP.FrameChange.relations_colour: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:30.4521907Z AXIOMS FCP.FrameChange.relations_space: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:30.4522381Z MODULE FrameChange PASS secs=28 roots=4
+2026-12-24T23:07:59.3594626Z AXIOMS FCP.FrameExp.exists_turn: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:59.3596058Z AXIOMS FCP.FrameExp.exp_turn: propext, Classical.choice, Quot.sound
+2026-12-24T23:07:59.3596670Z MODULE FrameExp PASS secs=29 roots=2
+2026-12-24T23:08:32.1354784Z AXIOMS FCP.FrameWeights.turned_weights: propext, Classical.choice, Quot.sound
+2026-12-24T23:08:32.1355279Z MODULE FrameWeights PASS secs=33 roots=1
+2026-12-24T23:10:16.6711110Z AXIOMS FCP.FrameSlice.fgen: propext, Classical.choice, Quot.sound
+2026-12-24T23:10:16.6712193Z AXIOMS FCP.FrameSlice.frame_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:10:16.6712799Z AXIOMS FCP.FrameSlice.frelations: propext, Classical.choice, Quot.sound
+2026-12-24T23:10:16.6713287Z MODULE FrameSlice PASS secs=105 roots=3
+2026-12-24T23:11:17.6516209Z AXIOMS FCP.FrameField.direction_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:17.6516821Z AXIOMS FCP.FrameField.eps_rotate: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:17.6517271Z AXIOMS FCP.FrameField.field_valley: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:17.6517759Z AXIOMS FCP.FrameField.frame_field: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:17.6518223Z AXIOMS FCP.FrameField.frame_quad: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:17.6518687Z MODULE FrameField PASS secs=61 roots=5
+2026-12-24T23:11:45.8889561Z AXIOMS FCP.RotationalEnergyBound.normalForm_card_le_three: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:45.8890565Z AXIOMS FCP.RotationalEnergyBound.rotational_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:45.8891355Z AXIOMS FCP.RotationalEnergyBound.rotational_bound_normalForm: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:45.8892156Z AXIOMS FCP.RotationalEnergyBound.rotational_bound_sharp: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:45.8892733Z AXIOMS FCP.RotationalEnergyBound.rotational_bound_three: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:45.8893245Z AXIOMS FCP.RotationalEnergyBound.wedge_cauchy: propext, Classical.choice, Quot.sound
+2026-12-24T23:11:45.8893741Z MODULE RotationalEnergyBound PASS secs=28 roots=6
+2026-12-24T23:12:12.2351271Z AXIOMS FCP.RotationalSourceBinding.source_potential: propext, Classical.choice, Quot.sound
+2026-12-24T23:12:12.2353466Z AXIOMS FCP.RotationalSourceBinding.source_rotational_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:12:12.2353975Z MODULE RotationalSourceBinding PASS secs=26 roots=2
+2026-12-24T23:12:40.0842599Z AXIOMS FCP.ValleyChart.chart_integrable: propext, Classical.choice, Quot.sound
+2026-12-24T23:12:40.0843911Z AXIOMS FCP.ValleyChart.integral_chart: propext, Classical.choice, Quot.sound
+2026-12-24T23:12:40.0844618Z MODULE ValleyChart PASS secs=28 roots=2
+2026-12-24T23:13:10.5085122Z MODULE ValleyForm PASS secs=30 roots=0
+2026-12-24T23:13:37.7316503Z AXIOMS FCP.ColourNet.V_ge_net: propext, Classical.choice, Quot.sound
+2026-12-24T23:13:37.7317016Z AXIOMS FCP.ColourNet.cone_of_ge: propext, Classical.choice, Quot.sound
+2026-12-24T23:13:37.7317435Z AXIOMS FCP.ColourNet.exists_net: propext, Classical.choice, Quot.sound
+2026-12-24T23:13:37.7317791Z AXIOMS FCP.ColourNet.exists_rotation: propext, Classical.choice, Quot.sound
+2026-12-24T23:13:37.7318368Z MODULE ColourNet PASS secs=27 roots=4
+2026-12-24T23:14:06.6644537Z AXIOMS FCP.MultiplierSize.multiplier_size: propext, Classical.choice, Quot.sound
+2026-12-24T23:14:06.6645055Z AXIOMS FCP.MultiplierSize.rotationMultiplier_apply: propext, Classical.choice, Quot.sound
+2026-12-24T23:14:06.6645772Z AXIOMS FCP.MultiplierSize.rotationMultiplier_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:14:06.6646240Z AXIOMS FCP.MultiplierSize.rotationMultiplier_symmetric: propext, Classical.choice, Quot.sound
+2026-12-24T23:14:06.6646692Z AXIOMS FCP.MultiplierSize.rotation_symmetric: propext, Classical.choice, Quot.sound
+2026-12-24T23:14:06.6647027Z MODULE MultiplierSize PASS secs=29 roots=5
+2026-12-24T23:14:28.7851973Z AXIOMS FCP.CutoffIdentity.cutoff_identity: propext, Classical.choice, Quot.sound
+2026-12-24T23:14:28.7852467Z MODULE CutoffIdentity PASS secs=22 roots=1
+2026-12-24T23:15:23.2482878Z AXIOMS FCP.CoreEstimate.cutoff_estimate: propext, Classical.choice, Quot.sound
+2026-12-24T23:15:23.2483328Z AXIOMS FCP.CoreEstimate.rotation_apply: propext, Classical.choice, Quot.sound
+2026-12-24T23:15:23.2483748Z AXIOMS FCP.CoreEstimate.rotation_realCutoff: propext, Classical.choice, Quot.sound
+2026-12-24T23:15:23.2484151Z MODULE CoreEstimate PASS secs=54 roots=3
+2026-12-24T23:15:59.7421259Z AXIOMS FCP.AngularCutoff.angular_gram: propext, Classical.choice, Quot.sound
+2026-12-24T23:15:59.7421894Z AXIOMS FCP.AngularCutoff.cut_class: propext, Classical.choice, Quot.sound
+2026-12-24T23:15:59.7422664Z AXIOMS FCP.AngularCutoff.rotation_cutoff: propext, Classical.choice, Quot.sound
+2026-12-24T23:15:59.7423190Z MODULE AngularCutoff PASS secs=36 roots=3
+2026-12-24T23:16:31.9136477Z AXIOMS FCP.ColourPartition.cell_angular: propext, Classical.choice, Quot.sound
+2026-12-24T23:16:31.9137128Z AXIOMS FCP.ColourPartition.exists_partition: propext, Classical.choice, Quot.sound
+2026-12-24T23:16:31.9138250Z AXIOMS FCP.ColourPartition.gradient_bounded: propext, Classical.choice, Quot.sound
+2026-12-24T23:16:31.9138940Z MODULE ColourPartition PASS secs=32 roots=3
+2026-12-24T23:17:01.1063082Z AXIOMS FCP.ValleyBound.coreForm_density: propext, Classical.choice, Quot.sound
+2026-12-24T23:17:01.1063608Z AXIOMS FCP.ValleyBound.density_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:17:01.1064010Z AXIOMS FCP.ValleyBound.pointwise: propext, Classical.choice, Quot.sound
+2026-12-24T23:17:01.1064501Z AXIOMS FCP.ValleyBound.valley_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:17:01.1064822Z MODULE ValleyBound PASS secs=29 roots=4
+2026-12-24T23:17:29.1108262Z AXIOMS FCP.CellBound.cell_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:17:29.1108682Z AXIOMS FCP.CellBound.field_sub: propext, Classical.choice, Quot.sound
+2026-12-24T23:17:29.1108967Z MODULE CellBound PASS secs=28 roots=2
+2026-12-24T23:18:00.2764978Z AXIOMS FCP.ClassBound.class_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:18:00.2765408Z AXIOMS FCP.ClassBound.cone_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:18:00.2766049Z AXIOMS FCP.ClassBound.outer_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:18:00.2766371Z MODULE ClassBound PASS secs=31 roots=3
+2026-12-24T23:18:32.3343270Z AXIOMS FCP.TypeStates.exists_highest_core: propext, Classical.choice, Quot.sound
+2026-12-24T23:18:32.3345530Z AXIOMS FCP.TypeStates.level_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:18:32.3346087Z MODULE TypeStates PASS secs=32 roots=2
+2026-12-24T23:19:00.8147225Z AXIOMS FCP.ClaimA.claim_a: propext, Classical.choice, Quot.sound
+2026-12-24T23:19:00.8147569Z MODULE ClaimA PASS secs=28 roots=1
+2026-12-24T23:19:32.6743931Z AXIOMS FCP.LowEnergy.heavy_totallyBounded: propext, Classical.choice, Quot.sound
+2026-12-24T23:19:32.6744781Z AXIOMS FCP.LowEnergy.kin_le: propext, Classical.choice, Quot.sound
+2026-12-24T23:19:32.6745517Z AXIOMS FCP.LowEnergy.no_orthonormal_sequence: propext, Classical.choice, Quot.sound
+2026-12-24T23:19:32.6745876Z MODULE LowEnergy PASS secs=32 roots=3
+2026-12-24T23:20:06.9397924Z AXIOMS FCP.WeakRotation.closedGraph_weak_rotation_zero: propext, Classical.choice, Quot.sound
+2026-12-24T23:20:06.9399046Z AXIOMS FCP.WeakRotation.radialCutoff_scale_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:20:06.9399548Z AXIOMS FCP.WeakRotation.weak_rotation_zero: propext, Classical.choice, Quot.sound
+2026-12-24T23:20:06.9399864Z MODULE WeakRotation PASS secs=34 roots=3
+2026-12-24T23:20:41.9869852Z AXIOMS FCP.LocalAngularDomain.bounded_weak_rotation: propext, Classical.choice, Quot.sound
+2026-12-24T23:20:41.9870554Z AXIOMS FCP.LocalAngularDomain.closedGraph_cutoff_rotation: propext, Classical.choice, Quot.sound
+2026-12-24T23:20:41.9871019Z MODULE LocalAngularDomain PASS secs=35 roots=2
+2026-12-24T23:21:14.5028839Z AXIOMS FCP.HeavyPositivity.heavy_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-24T23:21:14.5029340Z AXIOMS FCP.HeavyPositivity.heavy_positive: propext, Classical.choice, Quot.sound
+2026-12-24T23:21:14.5029722Z MODULE HeavyPositivity PASS secs=33 roots=2
+2026-12-24T23:21:44.6833303Z AXIOMS FCP.MixedTypes.form_nonneg: propext, Classical.choice, Quot.sound
+2026-12-24T23:21:44.6833770Z AXIOMS FCP.MixedTypes.meets_sup: propext, Classical.choice, Quot.sound
+2026-12-24T23:21:44.6834141Z AXIOMS FCP.MixedTypes.shifted_nonneg: propext, Classical.choice, Quot.sound
+2026-12-24T23:21:44.6834505Z AXIOMS FCP.MixedTypes.square_comm: propext, Classical.choice, Quot.sound
+2026-12-24T23:21:44.6834922Z MODULE MixedTypes PASS secs=30 roots=4
+2026-12-24T23:22:20.2671361Z AXIOMS FCP.HeavySpace.exists_hamiltonian: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:20.2672018Z AXIOMS FCP.HeavySpace.good_sup: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:20.2672466Z AXIOMS FCP.HeavySpace.heavy_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:20.2672982Z AXIOMS FCP.HeavySpace.heavy_totallyBounded: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:20.2673384Z MODULE HeavySpace PASS secs=36 roots=4
+2026-12-24T23:22:50.3741618Z AXIOMS FCP.HeavyRaise.cyclic_meets: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:50.3742179Z AXIOMS FCP.HeavyRaise.enlarge_minor: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:50.3742615Z AXIOMS FCP.HeavyRaise.raise_minor: propext, Classical.choice, Quot.sound
+2026-12-24T23:22:50.3742998Z MODULE HeavyRaise PASS secs=30 roots=3
+2026-12-24T23:23:18.6829117Z AXIOMS FCP.FormSpectrum.eig_complete: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:18.6830894Z AXIOMS FCP.FormSpectrum.eig_discrete: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:18.6831514Z AXIOMS FCP.FormSpectrum.eig_finite: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:18.6831919Z AXIOMS FCP.FormSpectrum.eig_ge: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:18.6832264Z AXIOMS FCP.FormSpectrum.eig_iff_seq: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:18.6832623Z AXIOMS FCP.FormSpectrum.emb_injective: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:18.6832923Z MODULE FormSpectrum PASS secs=28 roots=6
+2026-12-24T23:23:52.1018603Z AXIOMS FCP.HeavySpectrum.emb_compact: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:52.1019075Z AXIOMS FCP.HeavySpectrum.embedding_compact: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:52.1019497Z AXIOMS FCP.HeavySpectrum.heavy_eigenvalue_pos: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:52.1019901Z AXIOMS FCP.HeavySpectrum.heavy_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:52.1020293Z AXIOMS FCP.HeavySpectrum.heavy_positive: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:52.1020664Z AXIOMS FCP.HeavySpectrum.heavy_spectrum: propext, Classical.choice, Quot.sound
+2026-12-24T23:23:52.1020969Z MODULE HeavySpectrum PASS secs=33 roots=6
+2026-12-24T23:24:43.5574084Z AXIOMS FCP.HeavyNonzero.heavy_ne_bot: propext, Classical.choice, Quot.sound
+2026-12-24T23:24:43.5574521Z MODULE HeavyNonzero PASS secs=51 roots=1
+2026-12-24T23:25:13.8535846Z AXIOMS FCP.HeavySector.eigenspace_iff: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:13.8536396Z AXIOMS FCP.HeavySector.heavy_sector: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:13.8537187Z AXIOMS FCP.HeavySector.inD_iff: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:13.8537575Z MODULE HeavySector PASS secs=30 roots=3
+2026-12-24T23:25:36.6742417Z AXIOMS FCP.KernelSmoothing.smooth_bound: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:36.6743312Z AXIOMS FCP.KernelSmoothing.smooth_equivariant: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:36.6743860Z AXIOMS FCP.KernelSmoothing.smooth_fderiv: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:36.6744435Z AXIOMS FCP.KernelSmoothing.smooth_tendsto: propext, Classical.choice, Quot.sound
+2026-12-24T23:25:36.6744857Z MODULE KernelSmoothing PASS secs=23 roots=4
+2026-12-24T23:26:09.0730337Z AXIOMS FCP.FiniteCore.exists_smoothed: propext, Classical.choice, Quot.sound
+2026-12-24T23:26:09.0730857Z AXIOMS FCP.FiniteCore.separated_base: propext, Classical.choice, Quot.sound
+2026-12-24T23:26:09.0731267Z MODULE FiniteCore PASS secs=32 roots=2
+2026-12-24T23:26:37.4587376Z AXIOMS FCP.PairingDerivative.pairing_constant: propext, Classical.choice, Quot.sound
+2026-12-24T23:26:37.4587924Z AXIOMS FCP.PairingDerivative.pairing_hasDerivAt: propext, Classical.choice, Quot.sound
+2026-12-24T23:26:37.4588331Z MODULE PairingDerivative PASS secs=28 roots=2
+2026-12-24T23:27:22.3568603Z AXIOMS FCP.ZeroModeInvariance.generator_eq: propext, Classical.choice, Quot.sound
+2026-12-24T23:27:22.3569101Z AXIOMS FCP.ZeroModeInvariance.group_fixed: propext, Classical.choice, Quot.sound
+2026-12-24T23:27:22.3569522Z AXIOMS FCP.ZeroModeInvariance.zero_mode_graph: propext, Classical.choice, Quot.sound
+2026-12-24T23:27:22.3569966Z AXIOMS FCP.ZeroModeInvariance.zero_mode_rotation_invariant: propext, Classical.choice, Quot.sound
+2026-12-24T23:27:22.3570335Z MODULE ZeroModeInvariance PASS secs=45 roots=4
+2026-12-24T23:27:56.2752634Z AXIOMS FCP.Approximation.exists_approximation: propext, Classical.choice, Quot.sound
+2026-12-24T23:27:56.2753239Z AXIOMS FCP.Approximation.graph_tendsto_zero: propext, Classical.choice, Quot.sound
+2026-12-24T23:27:56.2753716Z MODULE Approximation PASS secs=34 roots=2
+2026-12-24T23:28:39.5852510Z AXIOMS FCP.HeavySplit.heavy_map: propext, Classical.choice, Quot.sound
+2026-12-24T23:28:39.5852909Z AXIOMS FCP.HeavySplit.heavy_split: propext, Classical.choice, Quot.sound
+2026-12-24T23:28:39.5853311Z AXIOMS FCP.HeavySplit.rot_invariant: propext, Classical.choice, Quot.sound
+2026-12-24T23:28:39.5853694Z AXIOMS FCP.HeavySplit.split: propext, Classical.choice, Quot.sound
+2026-12-24T23:28:39.5853966Z MODULE HeavySplit PASS secs=43 roots=4
+2026-12-24T23:29:11.6535794Z AXIOMS FCP.OriginalEigenvectors.eig_iff_hamiltonian: propext, Classical.choice, Quot.sound
+2026-12-24T23:29:11.6536444Z AXIOMS FCP.OriginalEigenvectors.eig_le: propext, Classical.choice, Quot.sound
+2026-12-24T23:29:11.6536874Z MODULE OriginalEigenvectors PASS secs=32 roots=2
+2026-12-24T23:29:43.4978645Z AXIOMS FCP.PhysicalNonzero.physical_infinite: propext, Classical.choice, Quot.sound
+2026-12-24T23:29:43.4979117Z AXIOMS FCP.PhysicalNonzero.physical_ne_bot: propext, Classical.choice, Quot.sound
+2026-12-24T23:29:43.4979468Z MODULE PhysicalNonzero PASS secs=32 roots=2
+2026-12-24T23:30:13.4320004Z AXIOMS FCP.PhysicalSpectrum.eig_eq: propext, Classical.choice, Quot.sound
+2026-12-24T23:30:13.4320492Z AXIOMS FCP.PhysicalSpectrum.exists_eigenvectors: propext, Classical.choice, Quot.sound
+2026-12-24T23:30:13.4320958Z AXIOMS FCP.PhysicalSpectrum.physical_spectrum: propext, Classical.choice, Quot.sound
+2026-12-24T23:30:13.4321292Z MODULE PhysicalSpectrum PASS secs=30 roots=3
+2026-12-24T23:30:41.4655022Z AXIOMS FCP.PositiveEigenvalues.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-24T23:30:41.4655422Z MODULE PositiveEigenvalues PASS secs=28 roots=1
+2026-12-24T23:33:13.3544462Z AXIOMS FCP.MixedAnticommutators.mixed_anticommutator: propext, Classical.choice, Quot.sound
+2026-12-24T23:33:13.3544971Z AXIOMS FCP.MixedAnticommutators.mixed_of_weighted: propext, Classical.choice, Quot.sound
+2026-12-24T23:33:13.3545331Z MODULE MixedAnticommutators PASS secs=152 roots=2
+2026-12-24T23:33:35.7295547Z AXIOMS FCP.CliffordDimension.clifford_dvd: propext, Classical.choice, Quot.sound
+2026-12-24T23:33:35.7296527Z AXIOMS FCP.CliffordDimension.two_mul_finrank: propext, Classical.choice, Quot.sound
+2026-12-24T23:33:35.7296976Z MODULE CliffordDimension PASS secs=22 roots=2
+2026-12-24T23:34:07.6122509Z AXIOMS FCP.ClosedMultiplet.closed_anticommute: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:07.6123020Z AXIOMS FCP.ClosedMultiplet.closed_mixed_pairing: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:07.6123447Z AXIOMS FCP.ClosedMultiplet.eigenspace_dvd: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:07.6123845Z AXIOMS FCP.ClosedMultiplet.output_mem_domain: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:07.6124177Z MODULE ClosedMultiplet PASS secs=32 roots=4
+2026-12-24T23:34:38.2901755Z AXIOMS FCP.Partners.charge_step: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:38.2902320Z AXIOMS FCP.Partners.partner: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:38.2902835Z AXIOMS FCP.Partners.partner_light: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:38.2903328Z AXIOMS FCP.Partners.partner_singlet: propext, Classical.choice, Quot.sound
+2026-12-24T23:34:38.2903691Z MODULE Partners PASS secs=31 roots=4
+2026-12-24T23:35:18.3238868Z AXIOMS FCP.FiveCharges.five_eqs: propext, Classical.choice, Quot.sound
+2026-12-24T23:35:18.3239457Z AXIOMS FCP.FiveCharges.gamma_entry: propext, Classical.choice, Quot.sound
+2026-12-24T23:35:18.3239843Z MODULE FiveCharges PASS secs=40 roots=2
+2026-12-24T23:35:45.8752118Z AXIOMS FCP.ChargeSymbol.commutators: propext, Classical.choice, Quot.sound
+2026-12-24T23:35:45.8752597Z AXIOMS FCP.ChargeSymbol.exists_symbol: propext, Classical.choice, Quot.sound
+2026-12-24T23:35:45.8752914Z MODULE ChargeSymbol PASS secs=28 roots=2
+2026-12-24T23:36:14.6170530Z AXIOMS FCP.SingletWitness.five_physical: propext, Classical.choice, Quot.sound
+2026-12-24T23:36:14.6172638Z AXIOMS FCP.SingletWitness.repeated: propext, Classical.choice, Quot.sound
+2026-12-24T23:36:14.6173181Z AXIOMS FCP.SingletWitness.square_eq: propext, Classical.choice, Quot.sound
+2026-12-24T23:36:14.6173493Z MODULE SingletWitness PASS secs=29 roots=3
+2026-12-24T23:36:44.1740979Z AXIOMS FCP.SingletShells.exists_power: propext, Classical.choice, Quot.sound
+2026-12-24T23:36:44.1741750Z AXIOMS FCP.SingletShells.exists_shell: propext, Classical.choice, Quot.sound
+2026-12-24T23:36:44.1742142Z MODULE SingletShells PASS secs=30 roots=2
+2026-12-24T23:37:19.3692583Z AXIOMS FCP.SingletBoundStates.average_core: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:19.3693048Z AXIOMS FCP.SingletBoundStates.exists_invariant: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:19.3693471Z AXIOMS FCP.SingletBoundStates.finite_of_bounded: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:19.3693878Z AXIOMS FCP.SingletBoundStates.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:19.3694207Z MODULE SingletBoundStates PASS secs=35 roots=4
+2026-12-24T23:37:54.4180997Z AXIOMS FCP.SeedWitness.planes_of_star: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:54.4181734Z AXIOMS FCP.SeedWitness.seed_coordinate: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:54.4182204Z AXIOMS FCP.SeedWitness.seed_five: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:54.4182707Z AXIOMS FCP.SeedWitness.suitable_of: propext, Classical.choice, Quot.sound
+2026-12-24T23:37:54.4183092Z MODULE SeedWitness PASS secs=35 roots=4
+2026-12-24T23:38:27.5150175Z AXIOMS FCP.NativeSinglets.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-24T23:38:27.5151022Z AXIOMS FCP.NativeSinglets.seed_suitable: propext, Classical.choice, Quot.sound
+2026-12-24T23:38:27.5151601Z MODULE NativeSinglets PASS secs=33 roots=2
+2026-12-24T23:38:27.7376988Z BFSS_CLA5_BUILD_PASS
+2026-12-24T23:38:49.8084139Z CONTROL weight REJECTED as expected
+2026-12-24T23:39:04.3093953Z CONTROL coordinate REJECTED as expected
+2026-12-24T23:39:16.4324255Z CONTROL support REJECTED as expected
+2026-12-24T23:39:16.4330581Z BFSS_CLA5_CONTROLS_PASS
+2026-12-24T23:39:16.4444812Z BFSS_CLA5_STRICT_PASS
+2026-12-24T23:39:16.4455775Z ##[debug]Finishing: Strict build, leanchecker replay and controls
+2026-12-24T23:39:16.4465133Z ##[debug]Evaluating condition for step: 'Preserve CLA5 evidence'
+2026-12-24T23:39:16.4468654Z ##[debug]Evaluating: always()
+2026-12-24T23:39:16.4469082Z ##[debug]Evaluating always:
+2026-12-24T23:39:16.4469955Z ##[debug]=> true
+2026-12-24T23:39:16.4470362Z ##[debug]Result: true
+2026-12-24T23:39:16.4471030Z ##[debug]Starting: Preserve CLA5 evidence
+2026-12-24T23:39:16.4564259Z ##[debug]Loading inputs
+2026-12-24T23:39:16.4570032Z ##[debug]Evaluating: format('bfss-cla5-receipt-{0}-{1}', github.sha, github.run_attempt)
+2026-12-24T23:39:16.4570389Z ##[debug]Evaluating format:
+2026-12-24T23:39:16.4573593Z ##[debug]..Evaluating String:
+2026-12-24T23:39:16.4573851Z ##[debug]..=> 'bfss-cla5-receipt-{0}-{1}'
+2026-12-24T23:39:16.4582538Z ##[debug]..Evaluating Index:
+2026-12-24T23:39:16.4582768Z ##[debug]....Evaluating github:
+2026-12-24T23:39:16.4583038Z ##[debug]....=> Object
+2026-12-24T23:39:16.4583242Z ##[debug]....Evaluating String:
+2026-12-24T23:39:16.4583435Z ##[debug]....=> 'sha'
+2026-12-24T23:39:16.4583730Z ##[debug]..=> 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T23:39:16.4584271Z ##[debug]..Evaluating Index:
+2026-12-24T23:39:16.4584457Z ##[debug]....Evaluating github:
+2026-12-24T23:39:16.4584650Z ##[debug]....=> Object
+2026-12-24T23:39:16.4584825Z ##[debug]....Evaluating String:
+2026-12-24T23:39:16.4585024Z ##[debug]....=> 'run_attempt'
+2026-12-24T23:39:16.4585223Z ##[debug]..=> '2'
+2026-12-24T23:39:16.4585550Z ##[debug]=> 'bfss-cla5-receipt-b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04-2'
+2026-12-24T23:39:16.4586005Z ##[debug]Result: 'bfss-cla5-receipt-b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04-2'
+2026-12-24T23:39:16.4587027Z ##[debug]Evaluating: format('{0}/bfss-cla5/*.log
+2026-12-24T23:39:16.4587243Z ##[debug]{1}/bfss-cla5/*.txt
+2026-12-24T23:39:16.4587422Z ##[debug]{2}/bfss-cla5/*.json
+2026-12-24T23:39:16.4587605Z ##[debug]{3}/bfss-cla5/logs/
+2026-12-24T23:39:16.4587895Z ##[debug]', runner.temp, runner.temp, runner.temp, runner.temp)
+2026-12-24T23:39:16.4588198Z ##[debug]Evaluating format:
+2026-12-24T23:39:16.4588385Z ##[debug]..Evaluating String:
+2026-12-24T23:39:16.4588587Z ##[debug]..=> '{0}/bfss-cla5/*.log
+2026-12-24T23:39:16.4588790Z ##[debug]{1}/bfss-cla5/*.txt
+2026-12-24T23:39:16.4589001Z ##[debug]{2}/bfss-cla5/*.json
+2026-12-24T23:39:16.4589206Z ##[debug]{3}/bfss-cla5/logs/
+2026-12-24T23:39:16.4589374Z ##[debug]'
+2026-12-24T23:39:16.4589647Z ##[debug]..Evaluating Index:
+2026-12-24T23:39:16.4589894Z ##[debug]....Evaluating runner:
+2026-12-24T23:39:16.4590077Z ##[debug]....=> Object
+2026-12-24T23:39:16.4590246Z ##[debug]....Evaluating String:
+2026-12-24T23:39:16.4590438Z ##[debug]....=> 'temp'
+2026-12-24T23:39:16.4590718Z ##[debug]..=> '/home/runner/work/_temp'
+2026-12-24T23:39:16.4590958Z ##[debug]..Evaluating Index:
+2026-12-24T23:39:16.4591137Z ##[debug]....Evaluating runner:
+2026-12-24T23:39:16.4591338Z ##[debug]....=> Object
+2026-12-24T23:39:16.4591691Z ##[debug]....Evaluating String:
+2026-12-24T23:39:16.4591881Z ##[debug]....=> 'temp'
+2026-12-24T23:39:16.4592111Z ##[debug]..=> '/home/runner/work/_temp'
+2026-12-24T23:39:16.4592323Z ##[debug]..Evaluating Index:
+2026-12-24T23:39:16.4592507Z ##[debug]....Evaluating runner:
+2026-12-24T23:39:16.4592686Z ##[debug]....=> Object
+2026-12-24T23:39:16.4592858Z ##[debug]....Evaluating String:
+2026-12-24T23:39:16.4593033Z ##[debug]....=> 'temp'
+2026-12-24T23:39:16.4593248Z ##[debug]..=> '/home/runner/work/_temp'
+2026-12-24T23:39:16.4593459Z ##[debug]..Evaluating Index:
+2026-12-24T23:39:16.4593635Z ##[debug]....Evaluating runner:
+2026-12-24T23:39:16.4593811Z ##[debug]....=> Object
+2026-12-24T23:39:16.4593976Z ##[debug]....Evaluating String:
+2026-12-24T23:39:16.4594148Z ##[debug]....=> 'temp'
+2026-12-24T23:39:16.4594318Z ##[debug]..=> '/home/runner/work/_temp'
+2026-12-24T23:39:16.4594568Z ##[debug]=> '/home/runner/work/_temp/bfss-cla5/*.log
+2026-12-24T23:39:16.4594805Z ##[debug]/home/runner/work/_temp/bfss-cla5/*.txt
+2026-12-24T23:39:16.4595217Z ##[debug]/home/runner/work/_temp/bfss-cla5/*.json
+2026-12-24T23:39:16.4595612Z ##[debug]/home/runner/work/_temp/bfss-cla5/logs/
+2026-12-24T23:39:16.4595816Z ##[debug]'
+2026-12-24T23:39:16.4596031Z ##[debug]Result: '/home/runner/work/_temp/bfss-cla5/*.log
+2026-12-24T23:39:16.4596279Z ##[debug]/home/runner/work/_temp/bfss-cla5/*.txt
+2026-12-24T23:39:16.4596507Z ##[debug]/home/runner/work/_temp/bfss-cla5/*.json
+2026-12-24T23:39:16.4596781Z ##[debug]/home/runner/work/_temp/bfss-cla5/logs/
+2026-12-24T23:39:16.4596980Z ##[debug]'
+2026-12-24T23:39:16.4599181Z ##[debug]Loading env
+2026-12-24T23:39:16.4603549Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-24T23:39:16.4603833Z with:
+2026-12-24T23:39:16.4604066Z   name: bfss-cla5-receipt-b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04-2
+2026-12-24T23:39:16.4604613Z   path: /home/runner/work/_temp/bfss-cla5/*.log
+/home/runner/work/_temp/bfss-cla5/*.txt
+/home/runner/work/_temp/bfss-cla5/*.json
+/home/runner/work/_temp/bfss-cla5/logs/
+
+2026-12-24T23:39:16.4605096Z   if-no-files-found: warn
+2026-12-24T23:39:16.4605279Z   retention-days: 90
+2026-12-24T23:39:16.4605444Z   compression-level: 6
+2026-12-24T23:39:16.4605609Z   overwrite: false
+2026-12-24T23:39:16.4605777Z   include-hidden-files: false
+2026-12-24T23:39:16.4605950Z env:
+2026-12-24T23:39:16.4606106Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-24T23:39:16.4606308Z   Q: research/claim-a-20261223/qualify_cla5.py
+2026-12-24T23:39:16.4606517Z ##[endgroup]
+2026-12-24T23:39:16.7014808Z ##[debug]followSymbolicLinks 'true'
+2026-12-24T23:39:16.7015319Z ##[debug]implicitDescendants 'true'
+2026-12-24T23:39:16.7015773Z ##[debug]omitBrokenSymbolicLinks 'true'
+2026-12-24T23:39:16.7016235Z ##[debug]excludeHiddenFiles 'true'
+2026-12-24T23:39:16.7034244Z (node:36050) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T23:39:16.7034991Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T23:39:16.7035716Z ##[debug]followSymbolicLinks 'true'
+2026-12-24T23:39:16.7036149Z ##[debug]implicitDescendants 'true'
+2026-12-24T23:39:16.7036625Z ##[debug]matchDirectories 'true'
+2026-12-24T23:39:16.7037071Z ##[debug]omitBrokenSymbolicLinks 'true'
+2026-12-24T23:39:16.7037515Z ##[debug]excludeHiddenFiles 'true'
+2026-12-24T23:39:16.7041889Z ##[debug]Search path '/home/runner/work/_temp/bfss-cla5'
+2026-12-24T23:39:16.7173748Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/build.log was found using the provided searchPath
+2026-12-24T23:39:16.7174917Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/bw-restoration.json was found using the provided searchPath
+2026-12-24T23:39:16.7175668Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/cache.log was found using the provided searchPath
+2026-12-24T23:39:16.7176584Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/cla5-pins.json was found using the provided searchPath
+2026-12-24T23:39:16.7177235Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/cla5-summary.json was found using the provided searchPath
+2026-12-24T23:39:16.7178176Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/cla5-tested-blobs.txt was found using the provided searchPath
+2026-12-24T23:39:16.7178863Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/controls.log was found using the provided searchPath
+2026-12-24T23:39:16.7179787Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/environment-sha256.txt was found using the provided searchPath
+2026-12-24T23:39:16.7182285Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/lean-version.txt was found using the provided searchPath
+2026-12-24T23:39:16.7188163Z ##[debug]Removing /home/runner/work/_temp/bfss-cla5/logs from rawSearchResults because it is a directory
+2026-12-24T23:39:16.7188810Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/AngularCutoff.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7189453Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/AngularCutoff.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7190459Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Approximation.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7191100Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Approximation.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7192014Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CellBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7213085Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CellBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7214541Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ChargeSymbol.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7232577Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ChargeSymbol.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7233677Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ClaimA.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7234687Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ClaimA.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7235704Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ClassBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7236717Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ClassBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7237782Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CliffordDimension.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7238870Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CliffordDimension.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7239945Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ClosedMultiplet.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7241007Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ClosedMultiplet.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7242326Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ColourNet.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7243327Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ColourNet.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7244351Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ColourPartition.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7245401Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ColourPartition.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7246461Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CompressionBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7247524Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CompressionBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7248739Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Control_coordinate.log was found using the provided searchPath
+2026-12-24T23:39:16.7249763Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Control_support.log was found using the provided searchPath
+2026-12-24T23:39:16.7250752Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Control_weight.log was found using the provided searchPath
+2026-12-24T23:39:16.7251974Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CoreEstimate.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7253028Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CoreEstimate.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7254045Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CoreRotation.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7255039Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CoreRotation.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7256078Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CutoffIdentity.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7257437Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/CutoffIdentity.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7258408Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FiniteCore.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7259352Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FiniteCore.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7260311Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FiveCharges.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7261229Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FiveCharges.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7262387Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FormSpectrum.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7263356Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FormSpectrum.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7264333Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameChange.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7265285Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameChange.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7266225Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameExp.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7267156Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameExp.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7268092Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameField.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7269042Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameField.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7269986Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameSlice.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7270934Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameSlice.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7272053Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameWeights.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7273030Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrameWeights.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7273977Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrozenForm.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7274921Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrozenForm.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7275897Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrozenInequality.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7276900Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrozenInequality.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7277877Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrozenSource.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7278846Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/FrozenSource.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7279841Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/GeneratorRelations.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7280884Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/GeneratorRelations.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7282044Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavyNonzero.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7283007Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavyNonzero.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7283987Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavyPositivity.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7285220Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavyPositivity.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7286189Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavyRaise.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7287127Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavyRaise.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7288246Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySector.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7289284Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySector.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7290264Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySpace.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7291235Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySpace.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7292354Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySpectrum.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7293332Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySpectrum.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7294286Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySplit.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7295219Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/HeavySplit.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7296193Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/KernelSmoothing.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7297191Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/KernelSmoothing.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7298203Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/LocalAngularDomain.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7299232Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/LocalAngularDomain.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7300210Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/LowEnergy.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7301145Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/LowEnergy.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7302356Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/MixedAnticommutators.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7303402Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/MixedAnticommutators.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7304399Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/MixedTypes.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7305339Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/MixedTypes.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7306321Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/MultiplierSize.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7307295Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/MultiplierSize.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7308279Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/NativeSinglets.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7309268Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/NativeSinglets.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7310284Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/OriginalEigenvectors.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7311962Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/OriginalEigenvectors.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7313546Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PairingDerivative.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7315435Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PairingDerivative.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7317038Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Partners.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7318416Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/Partners.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7319972Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PhysicalNonzero.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7321863Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PhysicalNonzero.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7323391Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PhysicalSpectrum.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7325065Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PhysicalSpectrum.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7326608Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PositiveEigenvalues.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7328291Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/PositiveEigenvalues.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7329892Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationAlgebra.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7331387Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationAlgebra.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7332562Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationMultiplier.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7333662Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationMultiplier.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7334721Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationalEnergyBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7335683Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationalEnergyBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7336640Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationalSourceBinding.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7337603Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/RotationalSourceBinding.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7338515Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SeedWitness.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7339383Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SeedWitness.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7340268Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SingletBoundStates.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7341648Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SingletBoundStates.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7343206Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SingletShells.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7344388Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SingletShells.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7345358Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SingletWitness.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7346286Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SingletWitness.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7347165Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SliceBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7348016Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SliceBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7349254Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SliceField.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7350161Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SliceField.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7351066Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SliceTypeBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7352691Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/SliceTypeBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7353832Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/TypeBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7354716Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/TypeBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7355608Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/TypeStates.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7356495Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/TypeStates.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7357385Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ValleyBound.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7358436Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ValleyBound.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7359336Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ValleyChart.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7360214Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ValleyChart.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7361084Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ValleyForm.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7362337Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ValleyForm.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7363334Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/WeakRotation.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7364228Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/WeakRotation.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7365161Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/WeightRestriction.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7366129Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/WeightRestriction.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7367094Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ZeroModeInvariance.compile.log was found using the provided searchPath
+2026-12-24T23:39:16.7368176Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/logs/ZeroModeInvariance.replay.log was found using the provided searchPath
+2026-12-24T23:39:16.7369129Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/oai-build.log was found using the provided searchPath
+2026-12-24T23:39:16.7369961Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/oai.log was found using the provided searchPath
+2026-12-24T23:39:16.7370765Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/preflight.log was found using the provided searchPath
+2026-12-24T23:39:16.7371820Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/restore.log was found using the provided searchPath
+2026-12-24T23:39:16.7372644Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/result.txt was found using the provided searchPath
+2026-12-24T23:39:16.7373460Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/tested-sha.txt was found using the provided searchPath
+2026-12-24T23:39:16.7374292Z ##[debug]File:/home/runner/work/_temp/bfss-cla5/workflow-identity.txt was found using the provided searchPath
+2026-12-24T23:39:16.7374834Z With the provided path, there will be 149 files uploaded
+2026-12-24T23:39:16.7375383Z ##[debug]Root artifact directory is /home/runner/work/_temp/bfss-cla5
+2026-12-24T23:39:16.7376027Z Artifact name is valid!
+2026-12-24T23:39:16.7376300Z Root directory input is valid!
+2026-12-24T23:39:16.7376870Z ##[debug]Workflow Run Backend ID: 18bd212e-dd78-8d57-84bf-59f97dd0be31
+2026-12-24T23:39:16.7377482Z ##[debug]Workflow Job Run Backend ID: e3407b7c-bed7-5d7f-a065-1f0099e2d3a0
+2026-12-24T23:39:16.7378424Z ##[debug][Request] CreateArtifact https://results-receiver.actions.githubusercontent.com/twirp/github.actions.results.api.v1.ArtifactService/CreateArtifact
+2026-12-24T23:39:17.1808493Z ##[debug][Response] - 200
+2026-12-24T23:39:17.1809309Z ##[debug]Headers: {
+2026-12-24T23:39:17.1809693Z ##[debug]  "content-length": "580",
+2026-12-24T23:39:17.1810142Z ##[debug]  "content-type": "application/json",
+2026-12-24T23:39:17.1810596Z ##[debug]  "date": "Thu, 24 Dec 2026 23:39:17 GMT",
+2026-12-24T23:39:17.1811091Z ##[debug]  "x-github-backend": "Kubernetes",
+2026-12-24T23:39:17.1811884Z ##[debug]  "x-github-request-id": "2F44:17D47A:78A79C0:7EE1C18:6B2DAD24",
+2026-12-24T23:39:17.1812347Z ##[debug]  "x-github-edge-region": "iad",
+2026-12-24T23:39:17.1812776Z ##[debug]  "server": "github.com"
+2026-12-24T23:39:17.1813161Z ##[debug]}
+2026-12-24T23:39:17.1814548Z ::add-mask::***
+2026-12-24T23:39:17.1817916Z ::add-mask::***
+2026-12-24T23:39:17.1818995Z ##[debug]Body: {
+2026-12-24T23:39:17.1819357Z ##[debug]  "ok": true,
+2026-12-24T23:39:17.1821353Z ##[debug]  "signed_upload_url": "https://productionresultssa6.blob.core.windows.net/actions-results/18bd212e-dd78-8d57-84bf-59f97dd0be31/workflow-job-run-e3407b7c-bed7-5d7f-a065-1f0099e2d3a0/artifacts/3bd93b23b2adade777d69482c1051d2412182ed02566f70f681468d7037ee1aa.zip?se=2026-12-25T00%3A39%3A17Z&sig=***&ske=2026-12-25T03%3A13%3A46Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-24T23%3A13%3A46Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2026-12-24T23%3A39%3A12Z&sv=2025-11-05"
+2026-12-24T23:39:17.1823171Z ##[debug]}
+2026-12-24T23:39:17.1823835Z ##[debug]Creating Artifact archive with compressionLevel: 6
+2026-12-24T23:39:17.1830882Z ##[debug]Zip write high watermark value 8388608
+2026-12-24T23:39:17.1831763Z ##[debug]Zip read high watermark value 8388608
+2026-12-24T23:39:17.1862588Z ##[debug]Uploading artifact zip to blob storage with maxConcurrency: 5, bufferSize: 8388608
+2026-12-24T23:39:17.1868023Z Beginning upload of artifact content to blob storage
+2026-12-24T23:39:17.2859584Z ##[debug]Zip stream for upload has ended.
+2026-12-24T23:39:17.2861190Z ##[debug]Zip stream for upload has finished.
+2026-12-24T23:39:17.2941872Z (node:36050) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-24T23:39:17.9037780Z Uploaded bytes 145873
+2026-12-24T23:39:18.0013120Z Finished uploading artifact content to blob storage!
+2026-12-24T23:39:18.0013839Z SHA256 digest of uploaded artifact zip is 865ef4cd15a750bc6207e5e705b9657e722ed55496e0f73a83a584ee189534eb
+2026-12-24T23:39:18.0014575Z Finalizing artifact upload
+2026-12-24T23:39:18.0018195Z ##[debug][Request] FinalizeArtifact https://results-receiver.actions.githubusercontent.com/twirp/github.actions.results.api.v1.ArtifactService/FinalizeArtifact
+2026-12-24T23:39:18.4034096Z ##[debug][Response] - 200
+2026-12-24T23:39:18.4035089Z ##[debug]Headers: {
+2026-12-24T23:39:18.4035650Z ##[debug]  "content-length": "40",
+2026-12-24T23:39:18.4036279Z ##[debug]  "content-type": "application/json",
+2026-12-24T23:39:18.4036841Z ##[debug]  "date": "Thu, 24 Dec 2026 23:39:18 GMT",
+2026-12-24T23:39:18.4037334Z ##[debug]  "x-github-backend": "Kubernetes",
+2026-12-24T23:39:18.4037948Z ##[debug]  "x-github-request-id": "2F44:17D47A:78A80D8:7EE2383:6B2DAD25",
+2026-12-24T23:39:18.4038660Z ##[debug]  "x-github-edge-region": "iad",
+2026-12-24T23:39:18.4039233Z ##[debug]  "server": "github.com"
+2026-12-24T23:39:18.4039704Z ##[debug]}
+2026-12-24T23:39:18.4040528Z ##[debug]Body: {
+2026-12-24T23:39:18.4041017Z ##[debug]  "ok": true,
+2026-12-24T23:39:18.4042098Z ##[debug]  "artifact_id": "17809971514"
+2026-12-24T23:39:18.4042613Z ##[debug]}
+2026-12-24T23:39:18.4043483Z Artifact bfss-cla5-receipt-b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04-2.zip successfully finalized. Artifact ID 17809971514
+2026-12-24T23:39:18.4044470Z Artifact bfss-cla5-receipt-b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04-2 has been successfully uploaded! Final size is 145873 bytes. Artifact ID is 17809971514
+2026-12-24T23:39:18.4045621Z Artifact download URL: https://github.com/etblink/math/actions/runs/51672156549/artifacts/17809971514
+2026-12-24T23:39:18.4137592Z ##[debug]Node Action run completed with exit code 0
+2026-12-24T23:39:18.4140121Z ##[debug]Set output artifact-id = 17809971514
+2026-12-24T23:39:18.4140807Z ##[debug]Set output artifact-digest = 865ef4cd15a750bc6207e5e705b9657e722ed55496e0f73a83a584ee189534eb
+2026-12-24T23:39:18.4141799Z ##[debug]Set output artifact-url = https://github.com/etblink/math/actions/runs/51672156549/artifacts/17809971514
+2026-12-24T23:39:18.4143685Z ##[debug]Finishing: Preserve CLA5 evidence
+2026-12-24T23:39:18.4172283Z ##[debug]Evaluating condition for step: 'Post Checkout exact approved candidate'
+2026-12-24T23:39:18.4174735Z ##[debug]Evaluating: always()
+2026-12-24T23:39:18.4175368Z ##[debug]Evaluating always:
+2026-12-24T23:39:18.4175930Z ##[debug]=> true
+2026-12-24T23:39:18.4176602Z ##[debug]Result: true
+2026-12-24T23:39:18.4177438Z ##[debug]Starting: Post Checkout exact approved candidate
+2026-12-24T23:39:18.4236555Z ##[debug]Loading inputs
+2026-12-24T23:39:18.4238596Z ##[debug]Evaluating: github.sha
+2026-12-24T23:39:18.4239058Z ##[debug]Evaluating Index:
+2026-12-24T23:39:18.4239453Z ##[debug]..Evaluating github:
+2026-12-24T23:39:18.4239889Z ##[debug]..=> Object
+2026-12-24T23:39:18.4240274Z ##[debug]..Evaluating String:
+2026-12-24T23:39:18.4240632Z ##[debug]..=> 'sha'
+2026-12-24T23:39:18.4241097Z ##[debug]=> 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T23:39:18.4241751Z ##[debug]Result: 'b6e03af87f573cc76d23f66ca8f8f5db3f8a5a04'
+2026-12-24T23:39:18.4243171Z ##[debug]Evaluating: github.repository
+2026-12-24T23:39:18.4243586Z ##[debug]Evaluating Index:
+2026-12-24T23:39:18.4243938Z ##[debug]..Evaluating github:
+2026-12-24T23:39:18.4244380Z ##[debug]..=> Object
+2026-12-24T23:39:18.4244709Z ##[debug]..Evaluating String:
+2026-12-24T23:39:18.4245088Z ##[debug]..=> 'repository'
+2026-12-24T23:39:18.4245562Z ##[debug]=> 'etblink/math'
+2026-12-24T23:39:18.4245896Z ##[debug]Result: 'etblink/math'
+2026-12-24T23:39:18.4247100Z ##[debug]Evaluating: github.token
+2026-12-24T23:39:18.4247457Z ##[debug]Evaluating Index:
+2026-12-24T23:39:18.4247909Z ##[debug]..Evaluating github:
+2026-12-24T23:39:18.4248322Z ##[debug]..=> Object
+2026-12-24T23:39:18.4248659Z ##[debug]..Evaluating String:
+2026-12-24T23:39:18.4249071Z ##[debug]..=> 'token'
+2026-12-24T23:39:18.4251100Z ##[debug]=> '***'
+2026-12-24T23:39:18.4253058Z ##[debug]Result: '***'
+2026-12-24T23:39:18.4266476Z ##[debug]Loading env
+2026-12-24T23:39:18.4272948Z Post job cleanup.
+2026-12-24T23:39:18.4937840Z ##[debug]Getting git version
+2026-12-24T23:39:18.4946995Z [command]/usr/bin/git version
+2026-12-24T23:39:18.5010813Z git version 2.56.1
+2026-12-24T23:39:18.5022641Z ##[debug]0
+2026-12-24T23:39:18.5023615Z ##[debug]git version 2.56.1
+2026-12-24T23:39:18.5024170Z ##[debug]
+2026-12-24T23:39:18.5025050Z ##[debug]Set git useragent to: git/2.56.1 (github-actions-checkout)
+2026-12-24T23:39:18.5026098Z ::add-mask::***
+2026-12-24T23:39:18.5034951Z Temporarily overriding HOME='/home/runner/work/_temp/820f3fb5-7d84-40f6-bb40-42d27867e358' before making global git config changes
+2026-12-24T23:39:18.5036027Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T23:39:18.5039297Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-24T23:39:18.5090804Z ##[debug]0
+2026-12-24T23:39:18.5091855Z ##[debug]
+2026-12-24T23:39:18.5096244Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T23:39:18.5137126Z ##[debug]1
+2026-12-24T23:39:18.5138348Z ##[debug]
+2026-12-24T23:39:18.5139430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T23:39:18.6011310Z ##[debug]0
+2026-12-24T23:39:18.6012160Z ##[debug]
+2026-12-24T23:39:18.6017582Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T23:39:18.6039565Z ##[debug]1
+2026-12-24T23:39:18.6040207Z ##[debug]
+2026-12-24T23:39:18.6042481Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T23:39:18.6429137Z ##[debug]0
+2026-12-24T23:39:18.6429735Z ##[debug]
+2026-12-24T23:39:18.6437137Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T23:39:18.6459379Z ##[debug]1
+2026-12-24T23:39:18.6460558Z ##[debug]
+2026-12-24T23:39:18.6466156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T23:39:18.6845741Z ##[debug]0
+2026-12-24T23:39:18.6846639Z ##[debug]
+2026-12-24T23:39:18.6847517Z ##[debug]Unsetting HOME override
+2026-12-24T23:39:18.6911730Z ##[debug]Node Action run completed with exit code 0
+2026-12-24T23:39:18.6916681Z ##[debug]Finishing: Post Checkout exact approved candidate
+2026-12-24T23:39:18.6967583Z ##[debug]Starting: Complete job
+2026-12-24T23:39:18.6970286Z Uploading runner diagnostic logs
+2026-12-24T23:39:18.6989926Z ##[debug]Starting diagnostic file upload.
+2026-12-24T23:39:18.6990380Z ##[debug]Setting up diagnostic log folders.
+2026-12-24T23:39:18.6992705Z ##[debug]Creating diagnostic log files folder.
+2026-12-24T23:39:18.7003469Z ##[debug]Copying 1 worker diagnostic logs.
+2026-12-24T23:39:18.7017755Z ##[debug]Copying 1 runner diagnostic logs.
+2026-12-24T23:39:18.7019877Z ##[debug]Zipping diagnostic files.
+2026-12-24T23:39:18.7105261Z ##[debug]Uploading diagnostic metadata file.
+2026-12-24T23:39:18.7155781Z ##[debug]Diagnostic file upload complete.
+2026-12-24T23:39:18.7156534Z Completed runner diagnostic log upload
+2026-12-24T23:39:18.7156944Z Cleaning up orphan processes
+2026-12-24T23:39:18.7463068Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-12-24T23:39:18.7468653Z ##[debug]Finishing: Complete job
+2026-12-24T23:39:18.7500733Z ##[debug]Finishing: cla5

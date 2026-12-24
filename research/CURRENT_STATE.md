@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-24, CLA5 prepared.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
+**As of 2026-12-24, after CLA5.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
@@ -29,15 +29,15 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors; the sector is not zero. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
 | **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Theorem of the October 5 manuscript (family 270); new is the machine-checked proof | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
-| **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity.** No hypotheses | L, gate CLA5 awaits dispatch | [record](claim-a-20261223/ROTATION_INVARIANT_2026_12_24.md) |
-| Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | L, same gate | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
+| **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity.** No hypotheses | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
+| Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, same gate | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | Discrete spectrum on every multiplet `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | same |
 | Multiplets with `R = (ℓ,0,0,0)`, and zero energy | open | |
 
 ## Next
 
-1. **CLA5** ([contract](claim-a-20261223/CLA5_CONTRACT_2026_12_24.md)): dispatch by the owner, then assess. No successor gate before that.
-2. The multiplets with `R = (ℓ,0,0,0)`: decide what can be stated and proved.
+1. The multiplets with `R = (ℓ,0,0,0)`: decide what can be stated and proved.
+2. No gate is prepared. The next one that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 
 ## Before you derive or prove anything

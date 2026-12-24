@@ -1,6 +1,6 @@
 # Rotation-invariant bound states of the SU(2) Hamiltonian
 
-Mathematics Project Lead, 2026-12-24. **L**: strict local Lean and `leanchecker` replay, standard axioms only. Not qualified; [gate contract](CLA5_CONTRACT_2026_12_24.md).
+Mathematics Project Lead, 2026-12-24. **Q** since [CLA5](CLA5_GREEN_2026_12_24.md), run 51672156549. Standard axioms only.
 
 ## Statement
 
@@ -36,7 +36,7 @@ Write `Q_α` for the sixteen charges.
 | [`SeedWitness`](lean/SeedWitness.lean) | `seed_five`, `planes_of_star`, `suitable_of` |
 | [`NativeSinglets`](lean/NativeSinglets.lean) | `seed_suitable`, `main_theorem` |
 
-**What it rests on.** Every CLA4 module, `Partners` (L), CELL1 and CSQF2 (Q), and two facts about the seed: it is killed by the eight star-plane generators (run 48645709860) and fixed by the gauge group (run 49907672429). The invariance of the seed comes from large generated certificates, already qualified. O5 is not used.
+**What it rests on.** Every CLA4 module, `Partners`, CELL1 and CSQF2 (Q), and two facts about the seed: it is killed by the eight star-plane generators (run 48645709860) and fixed by the gauge group (run 49907672429). The invariance of the seed comes from large generated certificates, already qualified. O5 is not used.
 
 ## Limits
 

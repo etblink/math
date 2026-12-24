@@ -1,6 +1,6 @@
 # CLA5 candidate contract (2026-12-24)
 
-**Status: awaiting the owner's dispatch.** All earlier gates are GREEN and assessed (last: [CLA4](CLA4_GREEN_2026_12_24.md)). One job. Sentinel `BFSS_CLA5_STRICT_PASS`, 65 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
+**Status: GREEN on attempt 2, run 51672156549 ([receipt](CLA5_GREEN_2026_12_24.md)).** All earlier gates were GREEN and assessed before dispatch (last: [CLA4](CLA4_GREEN_2026_12_24.md)). One job. Sentinel `BFSS_CLA5_STRICT_PASS`, 65 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
 
 **Setting.** `H` is the upstream operator `originalMinimalPhysicalNormalizedHamiltonian pairedAlgebraData pairedGaugeData`, as in CLA4.
 

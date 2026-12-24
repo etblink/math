@@ -189,7 +189,7 @@ eigenvalues tending to infinity. This is the main theorem of the October 5 manus
 | the same on the whole heavy space `D`; discrete spectrum of the form closed from `D`; `D ≠ 0` | **Q** ([CLA3](CLA3_GREEN_2026_12_24.md)) | |
 | on the gauge-invariant space, eigenvectors of that form are eigenvectors of the full closed Hamiltonian | **Q** ([CLA4](CLA4_GREEN_2026_12_24.md)) | |
 | `N = λ₂ + λ₃` for a type `λ`, and `D` dense in the sum of those sectors | A | classical weight theory, averaging |
-| types with `λ₂ + λ₃ ≤ 2` | rotation-invariant bound states **L** ([record](ROTATION_INVARIANT_2026_12_24.md)); the rest A in part ([note](LIGHT_TYPES_2026_12_24.md)) | open: multiplets with `R = (ℓ,0,0,0)`, and zero energy |
+| types with `λ₂ + λ₃ ≤ 2` | rotation-invariant bound states **Q** ([CLA5](CLA5_GREEN_2026_12_24.md), [record](ROTATION_INVARIANT_2026_12_24.md)); the rest A in part ([note](LIGHT_TYPES_2026_12_24.md)) | open: multiplets with `R = (ℓ,0,0,0)`, and zero energy |
 
 **Not concluded:** a gap of the Hamiltonian, or existence or uniqueness of a ground state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.
