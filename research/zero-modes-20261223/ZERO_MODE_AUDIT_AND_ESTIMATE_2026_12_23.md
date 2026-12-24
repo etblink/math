@@ -4,6 +4,10 @@ Mathematics Project Lead, 2026-12-23. Source: RWE review at `etblink/relational-
 byte for byte in [rwe-review-12fac40](rwe-review-12fac40/bfss-zero-mode-rotation-review-claude.md) (its ZIP is kept with the
 [RWEX1 evidence](../rwe-crosswalk-20261223/RWEX1_GREEN_2026_12_23.md)). Labels: **Q** qualified, **L** local Lean, **A** analytical, **C** computation.
 
+> **Update, 2026-12-23, night.** ZMR1 is GREEN (**Q**, [record](ZMR1_GREEN_2026_12_23.md)). Steps 1 and 2 of section 6 are done locally (**L**): the
+> estimate, the limit and the theorem `H u = 0 ⟹ P_rot u = u` are proved in Lean for the original operator, gate [ZMI1](ZMI1_CONTRACT_2026_12_23.md) prepared.
+> Sections 3 and 4 stay **A** and are under review by RWE.
+
 ## Summary
 
 | Item | Finding | Status |

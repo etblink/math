@@ -155,6 +155,17 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
   Unfolding them inside an application exhausts the elaborator. `CoreRotation.lean` (L).
 * **Test-function estimates replace regularity** for statements about vectors in a closed graph (A; RWE `12fac40f`).
 
+## T13. From a core estimate to a group statement (added 2026-12-23)
+
+* **Generalize before applying.** To use an abstract lemma on the concrete smooth core, state every hypothesis with `have`, `revert` them, `generalize` each concrete
+  operator to a variable, `intro`, then apply. Direct application timed out; this form checks in seconds. `CoreEstimate.lean` (L).
+* **A dominating core function instead of a multiplication operator.** State a cut-off bound with any core `G` satisfying `|x||∇χ||f| ≤ |G|`. With `G = K(f − g)`, `g` a core
+  approximant of the limit, no dominated convergence and no `L²` multiplier is needed. `WeakRotation.lean` (L).
+* **Cut-offs need not have compact support** when every function is a test function. An explicit `smoothTransition(2 − h|x|²)` is provably radial; Mathlib's chosen bump function is not. (L)
+* **Weak annihilation to invariance.** Differentiate `⟨a_t, ψ⟩` under the integral, using commutation of the generator with the action for a uniform bound; no Stone theorem. `PairingDerivative.lean` (L).
+* **Kernel cost of exponentials on Fock space.** Prove identities between operators and pass to vectors through `Unitary`; the same identity stated on vectors timed out in the kernel. `ZeroModeInvariance.lean` (L).
+* **Sharp Frobenius bounds by convexity:** `(aA − bB)² ≤ (a + b)(aA² + bB²)` entrywise, when both products have the same norm. `MultiplierSize.lean` (L).
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.

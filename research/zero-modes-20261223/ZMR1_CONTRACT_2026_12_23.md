@@ -1,6 +1,6 @@
 # ZMR1 candidate contract (2026-12-23)
 
-**Status: prepared, not dispatched.** Prepared after CELL1 was GREEN and assessed ([record](../colour-cell-20261223/CELL1_GREEN_2026_12_23.md)).
+**Status: GREEN**, run 51471375077 ([record](ZMR1_GREEN_2026_12_23.md)). Prepared after CELL1 was GREEN and assessed ([record](../colour-cell-20261223/CELL1_GREEN_2026_12_23.md)).
 One job; no artifacts consumed. Sentinel `BFSS_ZMR1_STRICT_PASS`, four `MODULE … PASS` lines.
 
 Notation: `Q_α` is the original `AlgebraData.charge α` on `SmoothCore N`; `J_ij = x_i·p_j − x_j·p_i − (i/4) θγ^iγ^jθ`; `Λ_α = Σ_m x_m (M^m θ)_α` with
