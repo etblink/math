@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Generate rska-pilot/network-v7.json: FIXED52-AS to ZMI1, the frontier after them, and donors the frontier has not cited.
+
+Runs, commits, receipts, pins and RED histories come from the ledger and Git. Titles, scopes, relations and the frontier are editorial.
+No status is invented: INTEGRATED_STRICT is used only where a GREEN receipt exists at the baseline. Usage: build_network_v7.py DATA_DIR
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+data = Path(sys.argv[1])
+ROOT = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+ledger = json.loads((data / "QUALIFICATION_LEDGER.json").read_text())
+base = ledger["audited_commit"]
+bind = {r["run"]: r for r in json.loads((data / "SOURCE_BINDINGS.json").read_text())["rows"]}
+prov = json.loads((data / "PROVIDER_RUNS_SINCE_2026_11_27.json").read_text())
+runs = {r[0]: dict(zip(prov["columns"], r)) for r in prov["rows"]}
+tree = {l.split("\t")[1]: l.split()[2] for l in subprocess.check_output(["git", "ls-tree", "-r", base, "--", "lean/OAI/MathematicalPhysics/BFSS", "lean/diagnostics", ".github/workflows", "research", "contributions"], cwd=ROOT, text=True).splitlines()}
+PI = "research/computational/python-first-20261124/bfss-physical-implication/"
+first = {}
+for line in open(data / "QUALIFIED_DECLARATION_INDEX.tsv"):
+    if not line.startswith("#") and line.count("\t") == 2:
+        n, r, _ = line.rstrip("\n").split("\t")
+        if r.isdigit():
+            first.setdefault(int(r), []).append(n)
+
+# id: (run, title, scope, prerequisites, roots kept by hand because the job log does not print axiom reports)
+G = {
+ "PE-FIXED52-AS": (48917976836, "Sparse extension of injective colour sectors", "Zero extension including off-image occupations and exact record-list assembly. No literal seed binding.", ["PE-FIXED52-AR"], []),
+ "PE-FIXED52-AT": (49057190110, "Executable plane-01 emitter", "Computable encoder and layout with exact maximal-width emission. Finite source records only.", ["PE-FIXED52-AS"], []),
+ "PE-FIXED52-AU": (49062219424, "Bounded source-block binding", "Emitted records equal the source for a bounded block. Not global.", ["PE-FIXED52-AT"], []),
+ "PE-FIXED52-AV": (49091654093, "Source-group composition pilot", "One group of eight blocks and the conditional global assembly bridge.", ["PE-FIXED52-AU"], []),
+ "PE-FIXED52-AW": (49152127487, "Full plane-01 partition shards", "All 72 groups, 256 blocks, 19,136 records. Assembly is AX.", ["PE-FIXED52-AV"], []),
+ "PE-FIXED52-AX": (49212071198, "Literal plane-01 cancellation", "literal_plane01_zero for the frozen seed over all blocks.", ["PE-FIXED52-AW"], []),
+ "PE-FIXED52-AY": (49348178703, "Signed exchange criterion", "Conditional exchange from plane 01 to plane 02.", ["PE-FIXED52-AX"], []),
+ "PE-FIXED52-AZ": (49462303135, "Exchange record binding pilot", "Bounded pilot of the exchange orbits.", ["PE-FIXED52-AY"], []),
+ "PE-FIXED52-BA": (49647856632, "Exchange shards", "All exchange shards; Shard1 recovered in R3.", ["PE-FIXED52-AZ"], []),
+ "PE-FIXED52-BB": (49663197362, "Literal two-plane cancellation", "literal_two_planes_zero for the frozen seed.", ["PE-FIXED52-BA"], []),
+ "PE-FIXED52-BC": (49668732076, "Native annihilation by colour generators 1 and 2", "Nonzero native fibre annihilated by the two generators. No physical membership.", ["PE-FIXED52-BB"], []),
+ "PE-FIXED52-BD": (49746836518, "Seed fixed by the whole gauge group", "Fermion fibre statement for every SU(2) element. Not the full trial.", ["PE-FIXED52-BC"], []),
+ "PE-FIXED52-BE": (49907672429, "Normalized seed fixedness and K transport", "originalSeed_actualGauge_fixed and originalTrialK_actualGauge_forward.", ["PE-FIXED52-BD"], []),
+ "PE-FIXED52-BF": (49936422439, "Ordered colour square contraction", "Generic double contraction under explicit orthogonality hypotheses.", ["PE-FIXED52-BE"], []),
+ "PE-FIXED52-BG": (49965369355, "H3 colour tensor rotation", "Coefficient rotation of the ordered H3 tensor.", ["PE-FIXED52-BF"], []),
+ "PE-FIXED52-BH": (49979951873, "Ordered H3 binding", "Ordered three-operator contraction without commuting the operators.", ["PE-FIXED52-BG"], []),
+ "PE-FIXED52-BI": (49991489386, "Actual cores transform under the gauge group", "originalSeedCore_actualGauge_forward for every family and power.", ["PE-FIXED52-BH"], []),
+ "PE-FIXED52-BJ": (50002622367, "Gaussian profile gauge invariance", "Exact normalized sphere measure and profile invariance.", ["PE-FIXED52-BI"], []),
+ "PE-FIXED52-BK": (50018021510, "Trial lies in the physical space", "original_fixed52_physical and the normalized physical unit. No domain or energy statement.", ["PE-FIXED52-BJ", "PE-FIXED52-AL"], []),
+ "PE-FIXED52-BL": (50036607985, "Domain adapter from weak pairing", "Conditional adapter from a weak pair to the native charge domain.", ["PE-FIXED52-BK"], []),
+ "PE-FIXED52-BM": (50121810905, "Derivative of the averaged Gaussian profile", "C1 profile, exact derivative and bound.", ["PE-FIXED52-BL"], []),
+ "PE-FIXED52-BN": (50141147348, "Polynomial and trial derivatives", "originalGaussianTrial_contDiff_one for arbitrary algebra data and seed.", ["PE-FIXED52-BM"], []),
+ "PE-FIXED52-BO": (50181268726, "Trial and derivative integrability", "Derivative and quadratic radial multiplier in L2.", ["PE-FIXED52-BN"], []),
+ "PE-FIXED52-BP": (50265481162, "Ordinary charge output in L2", "Ordinary charge fields and their L2 representatives. No closed-domain claim.", ["PE-FIXED52-BO"], []),
+ "PE-FIXED52-BQ": (50324901736, "Trial in the native charge-form domain", "normalized_fixed52_native_unit. Form domain, not the Hamiltonian operator domain.", ["PE-FIXED52-BP", "PE-FIXED52-BK"], []),
+ "PE-FIXED52-BR": (50346457008, "Native energy as an exact quotient", "Charge outputs and the normalized energy quotient. No number.", ["PE-FIXED52-BQ"], []),
+ "PE-FIXED52-BS": (50374232342, "Regulated weighted graph of the trial", "Exact weighted graph and domain for every positive regulator.", ["PE-FIXED52-BR"], []),
+ "PE-FIXED52-BT": (50391328310, "Exact weighted integrals and margin equivalence", "Ratio threshold at regulator 1/4 is equivalent to 25M > 66(A+H/16). No margin proved.", ["PE-FIXED52-BS"], []),
+ "PE-FIXED52-BU": (50520343201, "Conditional nonzero kernel from the scalar margin", "quarter_margin_nonzero_kernel: the literal margin implies a nonzero native zero-energy vector. The margin is a hypothesis.", ["PE-FIXED52-BT", "PE-FIXED52-AL", "PE-G18HBD68E"], []),
+ "PE-FIXED52-BV": (50566577644, "Local margin of the frozen rows", "trial_local_margin for the LOCAL integral objects. Identification with the literal integrals is separate.", [], ["trial_local_margin"]),
+ "PE-FIXED52-BW": (50716249847, "Conditional existence from the seven O5 identities", "fixed52_conditional_nonzero_kernel. The seven O5 family identities at originalFixed52Seed remain hypotheses; they hold at A+C level only.", ["PE-FIXED52-BU", "PE-FIXED52-BV"], ["FCP.BFSSFixed52LiteralBoundary.fixed52_conditional_nonzero_kernel"]),
+ "PE-FIXED52-BX": (50978201610, "Weakest endpoint: no condition on literalH", "aux_margin_nonzero_kernel and the rational form 66 A < 25 M. The inequality is a hypothesis.", ["PE-FIXED52-BU"], ["FCP.BFSSFixed52AuxMarginEndpoint.aux_margin_nonzero_kernel", "FCP.BFSSFixed52AuxMarginEndpoint.aux_rational_margin_nonzero_kernel"]),
+ "PE-FIXED52-BY": (51232966025, "The invariant fermion space is exactly the seed line", "Uniqueness of a fermion vector under eight star planes and colour generators 1, 2. Not uniqueness of a ground state.", ["PE-FIXED52-BE"], ["FCP.NativeSeedCharacterization.invariantSubspace_eq_span", "FCP.NativeSeedCharacterization.finrank_invariantSubspace", "FCP.NativeSeedCharacterization.groupInv_iff_mem_span"]),
+ "QIT-W0C2B3": (51220489437, "Original skew-K Lie bracket", "[K(A),K(B)] = K(AB-BA) for skew A on the original Fock carrier. Closes the W0C2B2 obligation by a different route; the W0C2B2 R1 and R2 REDs stay RED.", ["SPIN-W0C2A"], ["FCP.W0C2LieBracket.originalSource48K_lieBracket", "originalSource48K_lieDefect_eq_zero"]),
+ "PE-RWEX1": (51435670941, "Classical rotational bound and core anticommutators", "source_rotational_bound, sharp constant, potential_ge, and mixed_anticommutator on the physical smooth core. No spectral or closed-domain claim.", [], []),
+ "PE-CELL1": (51461241168, "Closed charges anticommute; confining-moment compactness", "On Dom H, for unequal charges; 256 divides finite positive eigenspace dimensions; compactness from any confining weight. The linear-weight case was already A-03 and A-04.", ["PE-RWEX1", "A-03"], []),
+ "PE-ZMR1": (51471375077, "Rotation generator as a charge anticommutator sum", "J_ij = sum {Q, Lambda} and spinor covariance on the full smooth core, every N. Core algebra only.", [], []),
+ "PE-ZMI1": (51480186595, "Every zero mode is rotation invariant", "H u = 0 implies the paired Haar projection fixes u, original SU(2) model. No existence, uniqueness, isolation or gap; vacuous if the kernel is zero.", ["PE-ZMR1", "PE-G18HBD33"], []),
+}
+pins, records = {}, []
+
+
+def pin(p):
+    pins[p] = tree[p]
+    return p
+
+
+by_run = {x["run"]: x for x in ledger["rows"]}
+seen = set()
+reds = sorted(p for p in tree if p.startswith(PI + "FIXED52_") and re.search(r"_(RED|FAILURE|INTERRUPTION)_", p) and p.endswith(".md"))
+used = set()
+for rid, (run, title, scope, pre, hand) in G.items():
+    x = by_run[run]
+    b = bind[run]
+    own = [p for p in b["own_sources"] if p in tree and tree[p] == b["own_sources"][p] and p not in seen]
+    seen |= set(own)
+    letter = rid.split("-")[-1]
+    hist = []
+    for p in reds:
+        if rid.startswith("PE-FIXED52") and re.match(rf"FIXED52_{letter}_", Path(p).name):
+            t = (ROOT / p).read_text()
+            for i in dict.fromkeys(int(i) for i in re.findall(r"(?<!\d)(4[89]\d{9}|5\d{10})(?!\d)", t)):
+                r = runs.get(i)
+                if r and r["conclusion"] == "failure" and i not in used and f"-{letter.lower()}" in r["name"].lower().replace("fixed52-", "-"):
+                    used.add(i)
+                    hist.append({"run_id": i, "tested_commit": r["head_sha"], "evidence_record": pin(p)})
+                    break
+    new = first.get(run, [])
+    rec = {"id": rid, "title": title, "status": "INTEGRATED_STRICT", "track": "quantum-information" if rid.startswith("QIT") else "physical-existence",
+           "scope": scope, "prerequisites": pre, "evidence_record": pin(x["receipt"]), "source_paths": [pin(p) for p in own[:12]],
+           "run_id": run, "tested_commit": x["tested_commit"], "aliases": [rid.removeprefix("PE-").removeprefix("QIT-")],
+           "named_roots": hand or (new if len(new) <= 60 else [n for n in new if not re.search(r"\d{2}", n.split(".")[-1])][:60])}
+    if hand:
+        rec["axiom_evidence"] = "Asserted by the CI qualifier. The per-root report is in the run artifact, not in the job log."
+    if hist:
+        rec["red_history"] = hist
+    records.append(rec)
+
+CA = "research/claim-a-20261223/"
+ROUTE, CONTRACT = CA + "CLAIM_A_ROUTE_2026_12_23.md", CA + "CLA1_CONTRACT_2026_12_23.md"
+REVIEW = "research/methodology/BFSS_EVIDENCE_LED_UNIFICATION_BRANCH_REVIEW_2026_11_23.md"
+AUD = "research/zero-modes-20261223/ZERO_MODE_AUDIT_AND_ESTIMATE_2026_12_23.md"
+CELL = "research/colour-cell-20261223/COLOUR_CELL_ASSESSMENT_2026_12_23.md"
+O5 = PI + "FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md"
+
+
+def rec(i, title, status, scope, pre, ev, aliases=(), roots=(), sources=(), **kw):
+    records.append({"id": i, "title": title, "status": status, "track": kw.pop("track", "physical-existence"), "scope": scope, "prerequisites": list(pre),
+                    "evidence_record": pin(ev), "source_paths": [pin(s) for s in sources], "aliases": list(aliases), "named_roots": list(roots), **kw})
+
+
+KL = "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/"
+rec("PE-P2C2", "Fermion field growth bound on the original carrier", "INTEGRATED_STRICT", "originalMasslessFermionField_inner_lower with the explicit, non-sharp constant fermionGrowthConstant. Supplies obligation O-02 in that form.",
+    [], "research/spectral-p2-original-field/P2C2_GREEN_43174015946_ACCEPTANCE_AND_CORE_GATE.md", ["P2C2", "fermion growth", "linear growth"],
+    ["FCP.BFSSP2C2OriginalMasslessGrowth.originalMasslessFermionField_growth", "FCP.BFSSP2C2OriginalMasslessGrowth.originalMasslessFermionField_inner_lower"],
+    [KL + "BFSSP2C2OriginalMasslessGrowthBinding.lean"], run_id=43174015946, tested_commit=by_run[43174015946]["tested_commit"])
+rec("LOC-ESCAPE", "Non-singlet part escapes every ball at low energy", "LOCAL_LEAN_REPLAY", "SU(2), invariant core, uniform over rotation types, no rate. Local replay only; not in any gate. Not a gap.",
+    ["PE-ZMI1", "PE-GM5E10"], "research/zero-modes-20261223/GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md", ["NonsingletEscape"],
+    ["FCP.NonsingletEscape.nonsinglet_escape"], ["research/zero-modes-20261223/lean/NonsingletEscape.lean"])
+rec("AN-CONFINE-NOV23", "November 23 confinement manuscript for vacuum-excluded rotation types", "ANALYTICAL_DERIVATION",
+    "Phase III 006, 007, 018 and manuscript 019 on branch research/evidence-led-unification-20261123, commit 986fcbb53d1cde5e72aa11d5fed6cbb039897f7d (019 is blob "
+    + subprocess.check_output(["git", "rev-parse", "986fcbb53d1cde5e72aa11d5fed6cbb039897f7d:research/foundations/PHASE_III_ORDINARY_SECTOR_CONFINEMENT_MANUSCRIPT_019_2026_11_23.md"], cwd=ROOT, text=True).strip()
+    + "). Same sectors as Claim A: vacuum-excluded is equivalent to lambda2 + lambda3 >= 3. Claims one constant for all such types. Internal, conditional on its interfaces I1 to I4, no external review. The pinned review predates 010 to 020.",
+    [], REVIEW, ["vacuum-excluded", "confinement manuscript", "fixed-colour cones", "Phase III 019"], track="unification")
+rec("KN-CLA1", "CLA1: frozen bound for whole rotation types at one slice", "PROVIDER_SUCCESS_ASSESSMENT_PENDING",
+    "Run 51503355189 on f0c341a2682f5d9784f10e8c6e14e7a6826fd451 completed with success. The Project Lead has not assessed the artifact. Not qualified in this record.", ["PE-ZMR1"], CONTRACT, ["CLA1", "51503355189"],
+    ["FCP.SliceField.frozenEnergy_type_bound"])
+for i, t, s in [
+    ("KN-CLAIMA-WEIGHTS", "Highest-weight vectors exist and generate", "A core function of type lambda lies in a finite-dimensional space generated by core highest-weight vectors."),
+    ("KN-CLAIMA-DIRECTIONS", "Other directions and frozen colour vectors", "Carry the slice bound to every direction and to a finite net of unit colour vectors. IBI-SO3-HOM supplies a gauge element for every colour rotation."),
+    ("KN-CLAIMA-FUBINI", "From slices to the full form", "T >= T_n, V >= V_n and integration over the frozen vector. potential_ge (PE-RWEX1) and A-01 are donors."),
+    ("KN-CLAIMA-CELLS", "Finite cells near the valley", "Spin(9)-invariant square partition with bounded gradients. Fixed-colour cells are not gauge invariant, so use upstream coreForm_ims on the full core, not PE-GM5E7."),
+    ("KN-CLAIMA-FAR", "Region away from the valley", "Quartic lower bound of the potential off the cells, against the linear fermion bound.")]:
+    rec(i, t, "OPEN_PROOF_OBLIGATION", s, ["KN-CLA1"] if i != "KN-CLAIMA-FAR" else [], ROUTE)
+rec("KN-CLAIMA", "Claim A: linear-moment coercivity for lambda2 + lambda3 >= 3", "OPEN_PROOF_OBLIGATION", "q(f) >= c int |x||f|^2 - C|f|^2 on those rotation types. Status A. The same estimate as atlas obligation O-04. Not a gap of the full Hamiltonian.",
+    ["KN-CLAIMA-WEIGHTS", "KN-CLAIMA-DIRECTIONS", "KN-CLAIMA-FUBINI", "KN-CLAIMA-CELLS", "KN-CLAIMA-FAR"], CELL, ["Claim A", "colour cells"])
+rec("KN-SECTOR-POSITIVE", "Positivity in sectors lambda2 + lambda3 >= 3", "ANALYTICAL_CONDITIONAL", "Conditional on Claim A. Whether the bound is uniform over types is open and depends on Claim A's constants.", ["KN-CLAIMA", "LOC-ESCAPE"], AUD)
+rec("KN-O5-NATIVE", "Native proof of the seven O5 family identities", "OPEN_PROOF_OBLIGATION", "The only hypotheses left in FIXED52-BW. Exact at A+C level with N = 1. Native Lean route deferred by the owner for kernel cost.", ["PE-FIXED52-BW"], O5, ["O5", "family identities"])
+
+REL = [("PE-FIXED52-BB", "KN-COLOR-BIND"), ("PE-FIXED52-BD", "KN-COLOR-FIX"), ("PE-FIXED52-BI", "KN-COLOR-CORES"), ("PE-FIXED52-BJ", "KN-COLOR-PROFILE"),
+       ("PE-FIXED52-BK", "KN-PHYSICAL52"), ("PE-FIXED52-BS", "KN-WEIGHTED52"), ("PE-FIXED52-BW", "KN-ENERGY52"), ("PE-FIXED52-BU", "KN-APPLY68E"), ("QIT-W0C2B3", "QIT-W0C2B2-E1"),
+       ("PE-P2C2", "O-02"), ("KN-CLAIMA", "O-04")]
+NOTE = {"PE-FIXED52-BW": "Reduces the literal energy obligation to the seven O5 identities. The numerical step is not native.", "PE-P2C2": "Discharges the growth inequality with a non-sharp constant.",
+        "KN-CLAIMA": "Current form of the same open estimate, with the sharp sector threshold.", "QIT-W0C2B3": "The parent W0C2B2 bracket obligation is closed by this gate."}
+relations = [{"from": a, "to": b, "kind": "scope_update", "scope": NOTE.get(a, "Discharges this obligation in the receipt's exact scope."), "evidence": next(r["evidence_record"] for r in records if r["id"] == a)} for a, b in REL]
+relations += [{"from": a, "to": b, "kind": k, "scope": s, "evidence": e} for a, b, k, s, e in [
+    ("A-03", "PE-CELL1", "donor_for", "core_linear_moment_totallyBounded (run 42318037096, November 6) already proved the linear-moment case that CELL1 proves again.", by_run[51461241168]["receipt"]),
+    ("A-04", "PE-CELL1", "donor_for", "weightedClosure_sqrt_radial_totallyBounded (run 42320696105) is the closed linear-moment case.", by_run[51461241168]["receipt"]),
+    ("IBI-SO3-HOM", "KN-CLAIMA-DIRECTIONS", "applicable_to", "Every colour rotation is the adjoint action of an original SU(2) element.", ROUTE),
+    ("PE-P2C2", "KN-CLAIMA-CELLS", "applicable_to", "Any finite growth constant is enough once the colour net is fine; the sharp rank-two constant is then not needed. Analytical, see the crosswalk.", ROUTE),
+    ("PE-RWEX1", "KN-CLAIMA-FUBINI", "applicable_to", "potential_ge is V >= V_n for every unit colour vector.", ROUTE),
+    ("A-01", "KN-CLAIMA-FUBINI", "applicable_to", "The form identity on the full smooth core, valid for cut-off states that are not gauge invariant.", ROUTE),
+    ("AN-CONFINE-NOV23", "KN-CLAIMA", "applicable_to", "Independent earlier route to the same estimate. A derivation, not evidence that Claim A is proved.", REVIEW),
+    ("PE-GM5E7", "KN-CLAIMA-CELLS", "limits", "Its partition must be gauge invariant. Fixed-colour cells are not.", ROUTE)]]
+frontier = [{"id": i, "classification": c, "role": r, "note": n} for i, c, r, n in [
+    ("KN-CLA1", "INTEGRATION_REQUIRED", "next gate", "Project Lead: assess the artifact of run 51503355189, then record GREEN or RED."),
+    ("KN-CLAIMA-DIRECTIONS", "INTEGRATION_REQUIRED", "remaining", "Donors: IBI-SO3-HOM, PE-G18HBD29 to 33, upstream deformedFermionField_covariant."),
+    ("KN-CLAIMA-FUBINI", "INTEGRATION_REQUIRED", "remaining", "Donors: PE-RWEX1 potential_ge, A-01, upstream slice_kinetic_le."),
+    ("KN-CLAIMA-CELLS", "INTEGRATION_REQUIRED", "remaining", "Donors: upstream coreForm_ims, PE-P2C2. New: cut-offs in x^T x commute with J; rotation_realCutoff covers radial ones only."),
+    ("KN-CLAIMA-FAR", "INTEGRATION_REQUIRED", "remaining", "Compactness on the unit sphere and PE-P2C2."),
+    ("KN-CLAIMA-WEIGHTS", "INTEGRATION_REQUIRED", "remaining", "Finite-dimensional representation theory of so(9)."),
+    ("KN-CLAIMA", "SCIENTIFICALLY_OPEN", "endpoint", "Status A."),
+    ("KN-O5-NATIVE", "INTEGRATION_REQUIRED", "deferred", "Only open premise of the conditional existence theorem."),
+    ("PE-EXIST", "SCIENTIFICALLY_OPEN", "endpoint", "Audited computer-assisted argument. No integrated native theorem."),
+    ("PE-FIXED52-BW", "ESTABLISHED", "active donor", "Existence given the seven O5 identities."),
+    ("PE-FIXED52-BX", "ESTABLISHED", "active donor", "Weakest scalar endpoint."),
+    ("PE-ZMI1", "ESTABLISHED", "active donor", "Zero modes are rotation invariant."),
+    ("PE-CELL1", "ESTABLISHED", "active donor", "Closed anticommutators and compactness."),
+    ("KN-INDEPENDENT-ARITH", "INTEGRATION_REQUIRED", "confidence track", "Independent arithmetic certification remains separate.")]]
+alt = [{"id": "fixed52-o5-dec23", "target": "PE-EXIST", "status": "PROPOSED_ANALYTICAL_ROUTE", "scope": "Conditional route: FIXED52-BW plus the seven O5 identities in native Lean. O5 is open natively.",
+        "requires": ["PE-FIXED52-BW", "KN-O5-NATIVE"], "evidence": [pin(O5), by_run[50716249847]["receipt"]]}]
+mutable = sorted({p for p in pins if p.startswith(CA)})
+out = {"schema": "rska-reuse-v7", "baseline": base, "scope": "Generated by housekeeping-20261223/tools/build_network_v7.py. Receipt-backed gates after FIXED52-AR R2, the December 23 frontier, and donors not cited by it. Editorial relations carry no implication of proof.",
+       "mutable_paths": mutable, "pins": dict(sorted(pins.items())), "records": records, "relations": relations, "frontier": frontier, "alternatives": alt}
+(ROOT / "research/maintenance/rska-pilot/network-v7.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+print("records", len(records), "strict", sum(r["status"] == "INTEGRATED_STRICT" for r in records), "pins", len(pins), "RED attempts", sum(len(r.get("red_history", [])) for r in records), "roots", sum(len(r["named_roots"]) for r in records))
+for r in records:
+    if not r["named_roots"] and r["status"] == "INTEGRATED_STRICT":
+        print("no roots", r["id"])
