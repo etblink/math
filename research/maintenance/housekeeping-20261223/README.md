@@ -11,6 +11,7 @@ Generated on 2026-12-23 against `f0c341a2682f5d9784f10e8c6e14e7a6826fd451`. Desc
 | [ARTIFACTS_TO_DOWNLOAD.tsv](data/ARTIFACTS_TO_DOWNLOAD.tsv) | Which small original ZIPs exist only at the provider, by expiry date, with links? |
 | [LARGE_ARTIFACTS_TO_DOWNLOAD.tsv](data/LARGE_ARTIFACTS_TO_DOWNLOAD.tsv) | Which larger original ZIPs exist only at the provider? Added after the audit. |
 | [axiom_reports_check.py](checks/axiom_reports_check.py) | What do the axiom reports of FIXED52-BV to BY and W0C2B3 say? Added after the audit. |
+| [REMAINING_ARTIFACTS_TO_DOWNLOAD.tsv](data/REMAINING_ARTIFACTS_TO_DOWNLOAD.tsv), [REMAINING_LARGE_ARTIFACTS.tsv](data/REMAINING_LARGE_ARTIFACTS.tsv) | What else exists only at the provider, failed runs included? Added after the audit. |
 | [ARTIFACT_CUSTODY.json](data/ARTIFACT_CUSTODY.json) | Where does the original ZIP survive, and when does the provider copy expire? |
 | [SUCCESS_RUNS_WITHOUT_ACCEPTANCE_RECORD.json](data/SUCCESS_RUNS_WITHOUT_ACCEPTANCE_RECORD.json) | Which successes have no acceptance record of their own? A review queue |
 | [REUSE_GRAPH.json](data/REUSE_GRAPH.json), [DUPLICATE_STATEMENTS.json](data/DUPLICATE_STATEMENTS.json) | Which modules does no proof import? Which statements appear twice? |

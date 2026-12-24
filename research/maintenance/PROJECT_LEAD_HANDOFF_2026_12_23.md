@@ -20,3 +20,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Build notes.** Terms with the original fermion field can exhaust the kernel's memory: a bare `.re` makes it evaluate the field on a space of dimension `2^24`. Use a named function for the real part, state inner-product facts for a general index type, and avoid `generalize` on `‖·‖ ^ 2`.
   Run Lean with `-M 9000`; an unlimited run was killed for lack of memory.
 - No gate prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 3. Custody, second round (2026-12-24)
+
+- The owner saved all 39 large archives and the CSQF2 ZIP: 262 ZIPs in his folder.
+- **Gap found:** runs of November 24 to 26, and failed runs, were on no list. 37 ZIPs existed nowhere else and begin to expire **December 24, 8:22 pm Pacific**. `download_zips.py --remaining` saves them and 400 later small ones. Details: [assessment, section 4](HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md).
+- Job logs of 135 runs without a log in Git are stored in `housekeeping-20261223/job-logs/UNMATCHED_RUN_LOGS.tar.xz`.

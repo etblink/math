@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Save the original run ZIPs that exist only at GitHub, and check each SHA-256. Needs Python 3 and a signed-in GitHub CLI (`gh auth status`).
 
-Usage, from a checkout (on Windows write `python` for `python3`):  python3 research/maintenance/housekeeping-20261223/tools/download_zips.py [--large] [OUT_DIR]
-Without --large: the 222 small ZIPs (22 MB). With --large: the other 39 (6.8 GB, mostly compiled donor archives). Default OUT_DIR is ~/bfss-run-zips.
+Usage, from a checkout (on Windows write `python` for `python3`):  python3 research/maintenance/housekeeping-20261223/tools/download_zips.py [LIST] [OUT_DIR]
+LIST is one of
+  (none)             222 small ZIPs of accepted runs (22 MB)
+  --large            39 large ZIPs of accepted runs (6.8 GB)
+  --remaining        437 small ZIPs in neither list: runs of November 24 to 26, and later failed or unmatched runs (68 MB)
+  --remaining-large  187 large ZIPs of later failed or unmatched runs (10.4 GB)
+Default OUT_DIR is ~/bfss-run-zips.
 Soonest expiry first. Safe to interrupt and run again: verified files are skipped. It only reads from GitHub.
 """
 import hashlib
@@ -11,8 +16,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-args = [a for a in sys.argv[1:] if a != "--large"]
-LIST = "LARGE_ARTIFACTS_TO_DOWNLOAD.tsv" if "--large" in sys.argv else "ARTIFACTS_TO_DOWNLOAD.tsv"
+LISTS = {"--large": "LARGE_ARTIFACTS_TO_DOWNLOAD.tsv", "--remaining": "REMAINING_ARTIFACTS_TO_DOWNLOAD.tsv", "--remaining-large": "REMAINING_LARGE_ARTIFACTS.tsv"}
+flags = [a for a in sys.argv[1:] if a.startswith("--")]
+if len(flags) > 1 or any(f not in LISTS for f in flags):
+    sys.exit(__doc__)
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+LIST = LISTS[flags[0]] if flags else "ARTIFACTS_TO_DOWNLOAD.tsv"
 OUT = Path(args[0] if args else "~/bfss-run-zips").expanduser()
 rows = [l.split("\t") for l in (HERE.parent / "data" / LIST).read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")][1:]
 jobs = [(r[1], r[2], r[4].removeprefix("sha256:")) for r in sorted(rows)]

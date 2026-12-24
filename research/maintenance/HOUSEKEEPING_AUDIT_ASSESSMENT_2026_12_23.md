@@ -61,7 +61,21 @@ December 28 and later expiries. Custodian: the owner, outside this repository. F
 
 - First expiry **2027-01-09 21:32 UTC**, most by January 17; the two from FIXED52-BU on 2027-03-19.
 - By their names they are mostly assembled or compiled donor archives. The job log of each of the 26 runs is in Git, and so are the tested sources. Losing them would cost rebuild time and the original bytes, not the record of what was proved.
-- `download_zips.py --large` saves them with the same check. Status: **open, owner's choice**.
+- `download_zips.py --large` saves them with the same check. Status: **done**, see the next paragraph.
+
+**Large archives saved (2026-12-24).** The owner ran `download_zips.py --large`: **39 of 39 saved and verified**, no failures (the output was given to me; I have not seen the files). He also saved, with its digest checked, the ZIP of
+CSQF2 (run 46094976004, artifact 15243354904, SHA-256 `a9706542a8d35705e8c75174803c65954318908a6cad10b0a640957ff1b1bf8e`). Git held it only on the branch `archive/pre-gc-evidence-20261128`. The owner's folder now holds **262 ZIPs**.
+
+**Second correction: older runs and failed runs (2026-12-24).** The audit's provider data begins on November 27, and both lists cover accepted runs only. GitHub still held 128 ZIPs of runs from November 24 to 26 (UTC). Of these, 91 are in Git, most of them only on
+the archive branch, and **37 were nowhere else: 15 accepted runs (twelve MSY gates, UGC0, UGC1, UGC2), 19 failed and 3 other runs**. Later failed or unmatched runs were never listed either.
+
+| List | ZIPs | Size | First expiry | Status |
+|---|---|---|---|---|
+| [REMAINING](housekeeping-20261223/data/REMAINING_ARTIFACTS_TO_DOWNLOAD.tsv), `--remaining` | 437 | 68 MB | **2026-12-25 04:22 UTC, December 24 at 8:22 pm Pacific** | **owner action, urgent** |
+| [REMAINING_LARGE](housekeeping-20261223/data/REMAINING_LARGE_ARTIFACTS.tsv), `--remaining-large` | 187 | 10.4 GB | 2027-01-08 21:10 UTC | open, optional: failed runs and unmatched successes, mostly build products by size |
+
+**Logs saved now.** I fetched the job logs of all 135 runs in these two lists that had none in Git under their run number: 227 of 228 jobs, [index](housekeeping-20261223/job-logs/UNMATCHED_RUN_LOGS.tsv). The one missing is job 144837342943 of the failed run 47272229441, for which GitHub returned
+nothing. ZIPs that Git holds only on an archive branch depend on that branch, which must never be deleted.
 
 **Axiom reports: read, all clean (2026-12-23, late).** The audit's finding "five receipts rest on unread axiom reports" is closed. The owner supplied the five ZIPs below; all match the provider digests and are now stored beside their run logs.
 
