@@ -47,3 +47,14 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Simplification:** mixed types need no orthogonality between types. A negative direction of an invariant form gives a stable subspace, hence a highest-weight vector that violates CLA2.
 - **Lean note:** `def`s of operators on `SmoothCore 2` exhaust the kernel. State the algebra for a general module, and hand the concrete operator over as an existential with the properties needed (`exists_hamiltonian`, `exists_coord`).
 - **CLA3 awaits the owner's dispatch.** No successor gate before it is assessed. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion for the Hamiltonian.
+
+## 6. Positive eigenvalues of the original Hamiltonian; CLA3 running (2026-12-24, third session)
+
+- **CLA2 ZIP verified and stored** ([receipt](../claim-a-20261223/CLA2_GREEN_2026_12_24.md)). CLA3 was dispatched on the approved commit `752bad86d` (run 51618546968).
+- **New L:** `main_theorem`: the original SU(2) Hamiltonian has an orthonormal sequence of eigenvectors with positive eigenvalues tending to infinity. Eight new modules, `KernelSmoothing` to `PositiveEigenvalues`; no earlier module was
+  changed. [Record](../claim-a-20261223/POSITIVE_EIGENVALUES_2026_12_24.md).
+- **Prior art checked before claiming anything:** it is the main theorem of the October 5 manuscript of family 270, and Bajaj–Lin (arXiv:2611.14512) build on that. New is the machine-checked proof. A web search found the link to family 270; the network did not, because
+  the claim was never recorded with its manuscript. The network entry now names it.
+- **Simplifications:** a polynomial kernel replaces the Haar average for finite-type approximation; orthogonal splitting of finite-dimensional spaces replaces isotypic projections.
+- **Lean note:** to use an upstream theorem about a concrete closed operator, state the argument for any subspace, partial operator and graph (`operator_iff`), then apply it. The direct proof times out.
+- **Next:** assess CLA3 and ask for its ZIP; then one gate for the eight modules, with controls and an independent reading. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

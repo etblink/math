@@ -145,10 +145,14 @@ rec("PE-CLA2", "CLA2: Claim A inequality, compactness and positivity for lambda2
      "FCP.ColourPartition.exists_partition", "FCP.AngularCutoff.cut_class", "FCP.ColourNet.V_ge_net", "FCP.CellBound.cell_bound", "FCP.ValleyBound.valley_bound", "FCP.FrameField.direction_bound"],
     [CA + f"lean/{f}.lean" for f in ("ClaimA", "ClassBound", "HeavyPositivity", "LowEnergy", "TypeStates", "ColourPartition", "AngularCutoff", "ColourNet", "CellBound", "ValleyBound", "FrameField")],
     run_id=51553660709, tested_commit="a7972d56112b879e3c466bb52747e71ccaca4b15")
-rec("LOC-HEAVY", "Heavy sector: discrete spectrum of the charge form closed from the heavy core functions", "LOCAL_LEAN_REPLAY", "All types with lambda2 + lambda3 >= 3 together: the heavy core functions form a nonzero linear space; the form closed from it has a smallest eigenvalue l0 > 0, finite multiplicities, finitely many eigenvalues below any bound, complete eigenvectors. Local replay only; gate CLA3 prepared. Not a gap or ground state of the Hamiltonian.",
+rec("LOC-HEAVY", "Heavy sector: discrete spectrum of the charge form closed from the heavy core functions", "LOCAL_LEAN_REPLAY", "All types with lambda2 + lambda3 >= 3 together: the heavy core functions form a nonzero linear space; the form closed from it has a smallest eigenvalue l0 > 0, finite multiplicities, finitely many eigenvalues below any bound, complete eigenvectors. Local replay only; gate CLA3 running. Not a gap or ground state of the Hamiltonian.",
     ["PE-CLA2"], CA + "CLA3_CONTRACT_2026_12_24.md", ["heavy sector", "CLA3", "heavy_sector", "mixed types"], ["FCP.HeavySector.heavy_sector", "FCP.HeavySpace.heavy_bound", "FCP.FormSpectrum.eig_complete", "FCP.HeavyNonzero.heavy_ne_bot"],
     [CA + f"lean/{f}.lean" for f in ("HeavySector", "HeavySpace", "FormSpectrum", "HeavyNonzero", "MixedTypes", "HeavySpectrum", "HeavyRaise")])
-rec("KN-CLAIMA-CLOSED", "The heavy sector reduces the full closed Hamiltonian", "OPEN_PROOF_OBLIGATION", "Eigenvectors of the form closed from the heavy core functions are eigenvectors of the full closed Hamiltonian. Needs Haar averaging, or density of (1 + H) D in the closure of D.", ["LOC-HEAVY"], ROUTE)
+rec("LOC-POSEIG", "Positive eigenvalues of the original SU(2) Hamiltonian", "LOCAL_LEAN_REPLAY", "An orthonormal sequence of eigenvectors in the domain of the original closed Hamiltonian, with positive eigenvalues tending to infinity; in the closure of the gauge-invariant heavy core functions the eigenvectors are complete, with a smallest eigenvalue and finite multiplicities. Main theorem of the October 5 manuscript of family 270 (preprints/Positive-eigenvalues-of-the-relative-SU-2-BFSS-Hamiltonian-October-5-2026), by another proof. Local replay only; no gate. Nothing about lambda2 + lambda3 <= 2; not a gap or ground state.",
+    ["LOC-HEAVY", "PE-ZMI1"], CA + "POSITIVE_EIGENVALUES_2026_12_24.md", ["positive eigenvalues", "family 270", "KN-CLAIMA-CLOSED", "bound states", "arXiv:2611.14512"],
+    ["FCP.PositiveEigenvalues.main_theorem", "FCP.PhysicalSpectrum.physical_spectrum", "FCP.OriginalEigenvectors.eig_iff_hamiltonian", "FCP.HeavySplit.heavy_split", "FCP.Approximation.exists_approximation"],
+    [CA + f"lean/{f}.lean" for f in ("PositiveEigenvalues", "PhysicalSpectrum", "OriginalEigenvectors", "HeavySplit", "Approximation", "FiniteCore", "KernelSmoothing", "PhysicalNonzero")])
+rec("KN-LOW-TYPES", "Rotation types with lambda2 + lambda3 <= 2", "OPEN_PROOF_OBLIGATION", "The valley bound sqrt2 r (N - 2) gives nothing for these types, which include the rotation-invariant sector and all scattering states. No statement is proposed yet.", ["PE-CLA2"], ROUTE)
 rec("KN-O5-NATIVE", "Native proof of the seven O5 family identities", "OPEN_PROOF_OBLIGATION", "The only hypotheses left in FIXED52-BW. Exact at A+C level with N = 1. Native Lean route deferred by the owner for kernel cost.", ["PE-FIXED52-BW"], O5, ["O5", "family identities"])
 
 REL = [("PE-FIXED52-BB", "KN-COLOR-BIND"), ("PE-FIXED52-BD", "KN-COLOR-FIX"), ("PE-FIXED52-BI", "KN-COLOR-CORES"), ("PE-FIXED52-BJ", "KN-COLOR-PROFILE"),
@@ -168,8 +172,9 @@ relations += [{"from": a, "to": b, "kind": k, "scope": s, "evidence": e} for a, 
     ("PE-GM5E7", "PE-CLA2", "limits", "Its partition must be gauge invariant. Fixed-colour cells are not.", ROUTE)]]
 frontier = [{"id": i, "classification": c, "role": r, "note": n} for i, c, r, n in [
     ("PE-CLA2", "ESTABLISHED", "active donor", "CLA2 GREEN, on the smooth core."),
-    ("LOC-HEAVY", "INTEGRATION_REQUIRED", "next gate", "Local Lean. Gate CLA3 prepared, awaiting dispatch and assessment."),
-    ("KN-CLAIMA-CLOSED", "INTEGRATION_REQUIRED", "next step", "Donors: HBD33 Haar projection, NAG4 self-adjoint core closure."),
+    ("LOC-HEAVY", "INTEGRATION_REQUIRED", "gate running", "Local Lean. Gate CLA3, run 51618546968, awaiting assessment."),
+    ("LOC-POSEIG", "INTEGRATION_REQUIRED", "after CLA3", "Local Lean. No gate before CLA3 is assessed."),
+    ("KN-LOW-TYPES", "SCIENTIFICALLY_OPEN", "next question", "Includes the rotation-invariant sector, where any zero mode lies."),
     ("KN-O5-NATIVE", "INTEGRATION_REQUIRED", "deferred", "Only open premise of the conditional existence theorem."),
     ("PE-EXIST", "SCIENTIFICALLY_OPEN", "endpoint", "Audited computer-assisted argument. No integrated native theorem."),
     ("PE-FIXED52-BW", "ESTABLISHED", "active donor", "Existence given the seven O5 identities."),

@@ -176,13 +176,18 @@ CLA2 treats one `N` at a time and single core functions. For a closed form one n
 **Result** ([HeavySector](lean/HeavySector.lean)): the charge form closed from `D` has a smallest eigenvalue `l₀ > 0`, finite-dimensional eigenspaces, finitely many eigenvalues below any bound, and complete eigenvectors. Gate
 [CLA3](CLA3_CONTRACT_2026_12_24.md).
 
+## Eigenvectors of the original Hamiltonian (L, 2026-12-24)
+
+The step marked open before is done in Lean: eigenvectors of the form closed from the gauge-invariant heavy functions are eigenvectors of the original closed `H`. So `H` has an orthonormal sequence of eigenvectors with positive
+eigenvalues tending to infinity. This is the main theorem of the October 5 manuscript (family 270), by another proof. [Statement, proof, comparison and limits](POSITIVE_EIGENVALUES_2026_12_24.md).
+
 ## What is left for Claim A
 
 | Step | Status | Needs |
 |---|---|---|
 | Claim A inequality, compactness, positivity for one `N` at a time | **Q** ([CLA2](CLA2_GREEN_2026_12_24.md)) | |
 | the same on the whole heavy space `D`; discrete spectrum of the form closed from `D`; `D ≠ 0` | **L** | gate CLA3 |
-| eigenvectors of that form are eigenvectors of the full closed Hamiltonian | A | the heavy sector reduces the closed Hamiltonian; Haar averaging, or density of `(1 + H) D` |
+| on the gauge-invariant space, eigenvectors of that form are eigenvectors of the full closed Hamiltonian | **L** ([record](POSITIVE_EIGENVALUES_2026_12_24.md)) | a gate, after CLA3 is assessed |
 | `N = λ₂ + λ₃` for a type `λ`, and `D` dense in the sum of those sectors | A | classical weight theory, averaging |
 | the remaining non-trivial types, `λ₂ + λ₃ ≤ 2` | open | the valley bound `√2 r (N − 2)` gives nothing there |
 

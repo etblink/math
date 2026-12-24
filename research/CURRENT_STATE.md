@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-24, after CLA2.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
+**As of 2026-12-24, CLA3 running.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
@@ -27,14 +27,14 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 | Low-energy non-singlet states leave every ball | L | [assessment](zero-modes-20261223/GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md) |
 | Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
-| **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors; the sector is not zero. Not a gap of `H` | L, gate **CLA3** prepared | [contract](claim-a-20261223/CLA3_CONTRACT_2026_12_24.md) |
-| These eigenvectors are eigenvectors of the full closed `H` | A, active | [open rows](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) |
+| **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors; the sector is not zero. Not a gap of `H` | L, gate **CLA3** running | [contract](claim-a-20261223/CLA3_CONTRACT_2026_12_24.md) |
+| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Theorem of the October 5 manuscript (family 270); new is the machine-checked proof | L | [record](claim-a-20261223/POSITIVE_EIGENVALUES_2026_12_24.md) |
 | Types with `λ₂ + λ₃ ≤ 2`, the rotation-invariant sector included | open | |
 
 ## Next
 
-1. CLA3: owner dispatch, then assessment. No other gate before that.
-2. The heavy sector reduces the full closed Hamiltonian.
+1. Assess CLA3 (run 51618546968). No other gate before that; then one gate for the positive eigenvalues.
+2. Types with `λ₂ + λ₃ ≤ 2`: what the same method can and cannot say.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
