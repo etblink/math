@@ -11,6 +11,9 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 >
 > **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector", "Cut-offs for the cells" and "Integrated over the valley", which are later and still **L**.
 
+> **Fourth update, 2026-12-24.** The inequality itself is proved in Lean (**L**) on finite-dimensional rotation-stable spaces of core functions: `claim_a` in [ClaimA](lean/ClaimA.lean).
+> See "The whole inequality" at the end. Prepared as gate [CLA2](CLA2_CONTRACT_2026_12_24.md).
+
 ## The step
 
 Fix a unit colour vector `n`, and let `u = xn`, `r = |u|`. The frozen energy `h = T_n + V_n + B_n` should satisfy `h ≥ √2 r (N − 2)` on states of type `λ`, with `N = λ₂ + λ₃`.
@@ -110,27 +113,64 @@ with `K` the growth constant of the original field (upstream `deformedFermionFie
 
 [Receipt](lean/LOCAL_RECEIPT_VALLEY_2026_12_24.json). Not staged for CI.
 
+## The whole inequality (L, 2026-12-24)
+
+    c ∫ |x| |f|²  ≤  q(f) + C ∫ |f|²       for f in W, all constituents with N ≥ 3; c > 0 and C independent of W and N.
+
+- **Outer region, without compactness.** With rows `x_i ∈ ℝ³`, `V(x) = ½ (|x|⁴ − Σ_i |x x_i|²)`. So if `|x n|² ≤ r |x|²` for all unit `n`, then `V ≥ ½ (1 − r) |x|⁴`. A finite net of
+  directions suffices, with a smaller constant. No singular values are needed ([ColourNet](lean/ColourNet.lean)).
+- **Partition.** Every cut-off is a smooth function of `x/√(1 + |x|²)`. This point stays in the unit ball, so all gradients are bounded with no estimate at infinity, and the origin needs no separate cut-off.
+  The functions depend on `xᵀx` only ([ColourPartition](lean/ColourPartition.lean)).
+- **Assembly.** Upstream `coreForm_ims`; `cell_bound` in each cone; outside, `e₀|x|⁴` against `K|x|` ([ClassBound](lean/ClassBound.lean)).
+- **Highest-weight vectors, without Lie's theorem.** `J_oi` has a largest eigenvalue on a finite-dimensional stable space. `J_ok + i J_ik` raises it by one, so it kills the top eigenspace, and the other two planes act there.
+  The orthogonal complement of what these vectors generate is stable, so it is zero ([TypeStates](lean/TypeStates.lean)).
+
+### Consequence: finitely many heavy states below any energy (L)
+
+Call a core function *heavy* if it lies in such a `W` with some `N ≥ 3`. For every `E` the heavy `f` with `q(f) ≤ E` and `‖f‖ ≤ B` form a totally bounded set in `L²`. So there is **no infinite orthonormal sequence of heavy
+core states with energy at most `E`**, across all rotation types at once ([LowEnergy](lean/LowEnergy.lean)). The gradient bound uses only `V ≥ 0` and `B ≥ −K|x|`; the rest is the qualified
+`core_linear_moment_totallyBounded` (42318037096). The bound is not effective: no number of states and no energy is computed.
+
+### Consequence: positivity on heavy states (L)
+
+**There is one `ε > 0` with `ε ∫ |f|² ≤ q(f)` for every heavy `f`** ([HeavyPositivity](lean/HeavyPositivity.lean)). Suppose normalised heavy `f_n` had `q(f_n) → 0`.
+
+1. By compactness a subsequence converges in norm to some `v` with `‖v‖ = 1`.
+2. `⟨J_jk φ, v⟩ = 0` for every core `φ`. This is `bounded_weak_rotation` in [LocalAngularDomain](../zero-modes-20261223/lean/LocalAngularDomain.lean) (**L**), the version for sequences of the ZMI1 cut-off estimate.
+3. Every heavy `f` is a sum of vectors `J_jk w`. Otherwise `W` would contain a nonzero vector killed by all `J_jk`, whose span contradicts `N ≥ 3`. So `⟨f_n, v⟩ = 0`, and `v = 0`. ∎
+
+No group action, Haar projection or cut-off is used in step 3. `ε` is not computed. **This is not a spectral gap of the Hamiltonian:** types with `λ₂ + λ₃ ≤ 2`, the rotation-invariant sector included, are untouched.
+
+### Tests of the statement
+
+A proof that compiles can still say less than intended. The [relational-intelligence](https://github.com/etblink/relational-intelligence/blob/c48a5901588546decb37cf388a6bd002190ab4a7/research/RESEARCH_STATE.md) (RI) project records several ways this
+goes wrong. Its results are provisional and are used here only to choose tests, not as evidence.
+
+| RI lesson | Test here | Result |
+|---|---|---|
+| A calculation can pass its final test after a needed part is deleted | weaken a hypothesis and require failure | `N ≥ 2`: rejected, at the step that needs `√2 (N − 2) > ½`. Raising condition from uncut vectors: rejected. Heavy with `N ≥ 2`: rejected. All three run inside the gate |
+| A conclusion needs its reasons kept with it | restate the result with upstream definitions only | `claim_a` |
+| Two conditions can hide the same mistake | look for a vector that meets one condition only | `(x₂ + i x₃)³` has `N = 3` but fails the raising condition. Its type is `(3,0,0,0)`, with `λ₂ + λ₃ = 0`. So `N ≥ 3` alone would admit wrong types ([check](checks/highest_weight_witness.py), C) |
+| A statement about possible cases needs a case | exhibit a type with `N ≥ 3` | below (A, polynomial part C) |
+| Checks with a common source can fail together | list what the 37 modules share | upstream definitions, one toolchain, one author. The RWE proof of the frozen bound is a different argument (branching and spectra) and gives the same threshold and constant. **An independent reading of `claim_a` is still wanted** |
+
+**The statement is not empty (A).** Let `P` be the 3×3 minor times the leading 2×2 minor of `z_k = x_{2k−1} + i x_{2k}`, `k = 1, 2, 3`. Exact computation: weight `(2,2,1,0)`, all raising conditions hold. Let `ω` span the top
+eigenspace of the spin part of `J_oi` in the fermion space. That space is a line, so rotations of the other seven axes act on it trivially, and its weight is `(6,0,0,0)`. Then `φ(|x|) P ω` is a highest-weight vector with `N = 3`.
+
 ## What is left for Claim A
 
 | Step | Status | Needs |
 |---|---|---|
-| restriction, compression | **Q** (CLA1) | |
-| operator inequality on slices | **Q** (CLA1) | |
-| relations `[J_ab, J_cd]` on the smooth core; the frozen form commutes with rotations fixing `o` | **Q** (CLA1) | |
-| frozen bound for a whole type at one slice, with the original fermion field | **Q** (CLA1) | |
-| a core function of type `λ` lies in such a `W` (highest-weight vectors exist and generate) | A | standard for finite-dimensional modules of `so(9)`; Lie's theorem or weights |
-| other directions of `u`, other frozen colour vectors | **L** | |
-| `T ≥ T_n`, `V ≥ V_n`, integration over `u` | **L** | `valley_bound` |
-| the bound in one colour cone | **L** | `cell_bound` |
-| finite partition into cones and an outer region, functions of `xᵀx`, gradient `≤ C/\|x\|` | A | upstream `coreForm_ims`; explicit functions |
-| cut pieces stay in the class of the frozen bound | **L** | `cut_class` |
+| frozen bound at one slice | **Q** (CLA1) | |
 | linear bound `B(x) ≥ −K\|x\|`, any `K` | **Q** (P2-C2, 43174015946) | replaces the sharp rank-two constant ([why](../maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)) |
-| region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
-| **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
+| directions, colour vectors, valley, cones, partition, outer region, highest-weight vectors, inequality on `W` | **L** | gate CLA2 |
+| `N = λ₂ + λ₃` for a type `λ` | A | classical weight theory; or define the sector by `N` |
+| low-energy heavy core states are precompact, all types together | **L** | gate CLA2 |
+| from finite-dimensional `W` to the closed form on the whole sector | A | density of such functions in the sector; closure |
+| compact resolvent in the sector | A | the two previous rows |
+| positivity on heavy core states, one constant | **L** | gate CLA2; for the closed form, density as above |
 
-The estimate inside a cone is finished. What remains is the partition, the outer region and the existence of highest-weight vectors.
+**Next:** the passage to the closed form. For CLA2, an independent reading of the statement.
 
-**Next:** the outer region, then the partition.
-
-**Not concluded:** Claim A itself, a gap, discreteness, or existence or uniqueness of any state. The restriction argument looks standard (it is the fact that
+**Not concluded:** compact resolvent, a gap, discreteness, or existence or uniqueness of any state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.

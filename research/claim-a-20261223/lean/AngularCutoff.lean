@@ -46,8 +46,8 @@ theorem gram_fderiv (x e : Boson N) : fderiv ℝ (gram (N := N)) x e = fun b c =
   refine (congrFun (congrFun (congrArg (fun L => L e) h3) b) c).trans ?_
   simp
 
-/-- **Every smooth function of `xᵀx` is angular.** -/
-theorem angular_gram {φ : (ColorIndex N → ColorIndex N → ℝ) → ℝ} (hφ : Differentiable ℝ φ) : Angular (fun x : Boson N => φ (gram x)) := by
+/-- **Every smooth function of `xᵀx` is angular.** Only differentiability at the matrices `xᵀx` is needed. -/
+theorem angular_gram {φ : (ColorIndex N → ColorIndex N → ℝ) → ℝ} (hφ : ∀ x : Boson N, DifferentiableAt ℝ φ (gram x)) : Angular (fun x : Boson N => φ (gram x)) := by
   classical
   let E : ColorIndex N → ColorIndex N → ColorIndex N → ColorIndex N → ℝ := fun a b => fun b' c' =>
     (if a = c' ∧ b = b' then 1 else 0) + (if a = b' ∧ b = c' then 1 else 0)
@@ -57,7 +57,7 @@ theorem angular_gram {φ : (ColorIndex N → ColorIndex N → ℝ) → ℝ} (hφ
     change (if a = c' ∧ b = b' then (1 : ℝ) else 0) + (if a = b' ∧ b = c' then 1 else 0) = (if b = c' ∧ a = b' then 1 else 0) + (if b = b' ∧ a = c' then 1 else 0)
     rw [add_comm]; simp only [and_comm]
   · change fderiv ℝ (φ ∘ gram) x (EuclideanSpace.single (k, a) 1) = _
-    rw [fderiv_comp x (hφ _) (gram_contDiff.differentiable (by simp) x)]
+    rw [fderiv_comp x (hφ x) (gram_contDiff.differentiable (by simp) x)]
     change fderiv ℝ φ (gram x) (fderiv ℝ gram x (EuclideanSpace.single (k, a) 1)) = _
     have e : fderiv ℝ (gram (N := N)) x (EuclideanSpace.single (k, a) 1) = ∑ b, x (k, b) • E a b := by
       rw [gram_fderiv]

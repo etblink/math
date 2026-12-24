@@ -26,3 +26,13 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - The owner saved all 39 large archives and the CSQF2 ZIP: 262 ZIPs in his folder.
 - **Gap found:** runs of November 24 to 26, and failed runs, were on no list. 37 ZIPs existed nowhere else and begin to expire **December 24, 8:22 pm Pacific**. `download_zips.py --remaining` saves them and 400 later small ones. Details: [assessment, section 4](HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md).
 - Job logs of 135 runs without a log in Git are stored in `housekeeping-20261223/job-logs/UNMATCHED_RUN_LOGS.tar.xz`.
+
+## 4. Claim A inequality in Lean; gate CLA2 prepared (2026-12-24)
+
+- **New L:** `claim_a`, `c ∫ |x| |f|² ≤ q(f) + C ∫ |f|²` for the original charge form on finite-dimensional rotation-stable core spaces with `N = λ₂ + λ₃ ≥ 3`; and `no_orthonormal_sequence`: below any energy there are only finitely
+  many orthogonal core states of these types, all types together. Then **`heavy_positive`: one `ε > 0` with `q(f) ≥ ε‖f‖²` on all of them**. Seven new modules, `ColourNet` to `HeavyPositivity`; `AngularCutoff` generalised. [Route note](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md), [contract](../claim-a-20261223/CLA2_CONTRACT_2026_12_24.md).
+- **Three planned steps became simpler:** heavy states are orthogonal to invariant vectors by algebra alone, so positivity needs no Haar projection; a Gram identity with a finite net replaced compactness in the outer region, and the top eigenspace of one generator replaced Lie's theorem.
+- **Relational Intelligence (RI).** The owner asked for its lessons to be used. Read at `c48a5901`. They chose the tests of the statement (route note): controls inside the gate that must fail, a consumer in upstream terms, a check of paired
+  conditions, a witness that the statement is not empty, and a list of shared premises. RI marks none of its results as qualified, and none is used as evidence.
+- **Still A:** `N = λ₂ + λ₃` for a named type, the closed form on a sector, compact resolvent. **Wanted:** an independent reading of `claim_a`.
+- **CLA2 awaits the owner's dispatch.** No successor gate before it is assessed. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

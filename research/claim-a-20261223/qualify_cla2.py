@@ -1,0 +1,222 @@
+"""CLA2 qualifier: Claim A, the linear lower bound of the original charge form on rotation types with lambda_2 + lambda_3 >= 3.
+
+Modes (each ends with one marker line BFSS_CLA2_<MODE>_PASS):
+  preflight OUT  pins the modules (CLA1, ZMR1 and RWEX1 modules are rebuilt here) and the OAI donors by Git blob, scans for
+                 sorry/admit/native_decide/axiom/implemented_by/extern, checks import discipline.
+  oai OUT        lake-builds the donor targets from source.
+  build OUT      strict compile, stock leanchecker replay, standard axioms only, key roots present, lean/ unchanged. Prints every axiom report.
+  controls OUT   edits a needed hypothesis in three ways; each edited file must fail to compile with the expected message. Run after build.
+
+What GREEN qualifies: CLA2_CONTRACT_2026_12_24.md. No gap, existence, uniqueness or physical claim.
+Structure adapted from qualify_cla1.py (GREEN, run 51503355189).
+"""
+import hashlib, json, re, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+R = ROOT / "research"
+LEAN = ROOT / "lean"
+K = "OAI.MathematicalPhysics.BFSS.Contrib.Kotler."
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+FLAGS = "-DElab.async=false -DautoImplicit=false -DwarningAsError=true"
+BIN = ".lake/build/lib/lean/"
+
+# (module, directory below research/, Git blob)
+MODULES = [("FrozenInequality", "claim-a-20261223/lean", "209f3b825312f8b6b582f5fb388c533c0312edac"),
+           ("FrozenForm", "claim-a-20261223/lean", "346e5ebe4a91b6bc04c410dc642a36bdcb522fe0"),
+           ("FrozenSource", "claim-a-20261223/lean", "025d26d7c75e662d22e048d5a624f6b0f630a420"),
+           ("RotationMultiplier", "zero-modes-20261223/lean", "c64e78f845cf22ea6ee114e0a362933c00f27942"),
+           ("RotationAlgebra", "zero-modes-20261223/lean", "b32780a586cdd3ed0ca2117ddeaf4697d06effc7"),
+           ("CoreRotation", "zero-modes-20261223/lean", "eafa8e076c344ab75db6484bbfac7bdd682f0843"),
+           ("SliceBound", "claim-a-20261223/lean", "9eed6aac4c848a058ff96de822accbcc58857b15"),
+           ("WeightRestriction", "claim-a-20261223/lean", "20baf2ceb8718ef82cf8e4fd69059a37df35f1ca"),
+           ("GeneratorRelations", "claim-a-20261223/lean", "c05556568cdbe0ea1dce037e668a513371f78e64"),
+           ("CompressionBound", "claim-a-20261223/lean", "2be6fcd83f5623142a17fda0e65c4de6cab7148d"),
+           ("TypeBound", "claim-a-20261223/lean", "c552b29c2ff951ff0fece036eb1d2d35443c3f59"),
+           ("SliceTypeBound", "claim-a-20261223/lean", "7a29b01dde9f0234552d8753663abf58da9a7251"),
+           ("SliceField", "claim-a-20261223/lean", "4c6de43dcbfb9c1bc27673c75f082951bc041846"),
+           ("FrameChange", "claim-a-20261223/lean", "c0a35849b104f33965a2d847dd7e735a468e09b5"),
+           ("FrameExp", "claim-a-20261223/lean", "842a50bd970e9efea6452d5fb7ccd2b84636e221"),
+           ("FrameWeights", "claim-a-20261223/lean", "eb84044467ab227adabbc07bb7fdb3df26d97796"),
+           ("FrameSlice", "claim-a-20261223/lean", "0f28015f81542680da3136f8745263dbf9d5480f"),
+           ("FrameField", "claim-a-20261223/lean", "822be2cfeed58877d6f25619d78c3943ea730a1e"),
+           ("RotationalEnergyBound", "rwe-crosswalk-20261223/lean", "d6db30924e6da802e43e19af58eb065d77f23624"),
+           ("RotationalSourceBinding", "rwe-crosswalk-20261223/lean", "81fe17e82aeecf452562131503484ee836ef3854"),
+           ("ValleyChart", "claim-a-20261223/lean", "06931cd9bfe76476fd9a774166148fda70df65d3"),
+           ("ValleyForm", "claim-a-20261223/lean", "4bb0d51c8d9cefb9ac923b2561ac03224f3e17bb"),
+           ("ColourNet", "claim-a-20261223/lean", "853608e31beada15ec278bc0c605c7740f224b29"),
+           ("MultiplierSize", "zero-modes-20261223/lean", "8dfcc5cfa57b933a5b4a42500ec629c6f26e4faa"),
+           ("CutoffIdentity", "zero-modes-20261223/lean", "d62ede8397af9992ac08fa82d0a49b4238751852"),
+           ("CoreEstimate", "zero-modes-20261223/lean", "ddba8385c66c895f034342d0689b2397265583bb"),
+           ("AngularCutoff", "claim-a-20261223/lean", "fd1fdb62259f6a6105cd5be0b16c34a4dedf3dbc"),
+           ("ColourPartition", "claim-a-20261223/lean", "022f753349da9b8cdc0a1ded60dcdde4f5905834"),
+           ("ValleyBound", "claim-a-20261223/lean", "cf1752bca1f37c3fed6a7a1c928b1b1729538275"),
+           ("CellBound", "claim-a-20261223/lean", "c1684c116a9fd19453870e3c29a288bbeb88bc99"),
+           ("ClassBound", "claim-a-20261223/lean", "c208364474aa39eb61c5f03ed68f0b8a15fc4754"),
+           ("TypeStates", "claim-a-20261223/lean", "9a9a122c59945fc4ef90f969f795dca2f0403246"),
+           ("ClaimA", "claim-a-20261223/lean", "85729238afe75043ad6bb5db486102a5ea8b7735"),
+           ("LowEnergy", "claim-a-20261223/lean", "ca2ff743689048635ae8673deb03b5df814ab088"),
+           ("WeakRotation", "zero-modes-20261223/lean", "aadf14e10dcd84afd15d4d430d8663a9228bdb16"),
+           ("LocalAngularDomain", "zero-modes-20261223/lean", "609a86bf80fb81e17ed02fddd197c2bd1233f3ed"),
+           ("HeavyPositivity", "claim-a-20261223/lean", "fe424a30a8b2bc7605e51f5e80d8d10471fa91a2")]
+DONORS = [(K + "IBIG1BOriginalSignedCross", "b42291fe0aa5f8b22a31bad19b9de5c775372a71"),
+          ("OAI.MathematicalPhysics.BFSS.FermionQuantization", "c6b72d030225c707ef54f5285a18a7a8175ee280"),
+          ("OAI.MathematicalPhysics.BFSS.GammaWords", "d12051e70de679f5458dbd456667a32c7b407ce4"),
+          (K + "OperatorDependencies.SU2BFSSPhysicalDomainL6G4AOriginalCoreCalculusProbe", "f28dd1e283ce824b406acd15529c2e101c844814"),
+          ("OAI.MathematicalPhysics.BFSS.Cutoffs", "7fe937b9af79f4ea7a8f994fa37d510608464c2b"),
+          (K + "BFSSP2C0OriginalPauliPotentialBinding", "3a2aa136e97bb907ac0d36a7b1559523f42c4d14"),
+          (K + "OperatorDependencies.SU2BFSSG1APairedThetaProbe", "152204ef15a6569534e0503824a697cb9ae8e4ce"),
+          (K + "SpectralMasslessCoreFormIdentity", "3a8dd27bb573e62c8f86b79b83e0ab96f391602a"),
+          ("OAI.MathematicalPhysics.BFSS.PotentialBounds", "06afe0a2fa0c6d65439ad15e4e6031f1d43260b7"),
+          (K + "SpectralCoreLinearMomentCompactness", "7604eb127156b9772fad48cb0ad04c8fe488e3c9")]
+KEY_ROOTS = {
+    "FrozenInequality": ["FCP.FrozenInequality.coordinate_bound", "FCP.FrozenInequality.plane_bound", "FCP.FrozenInequality.quad_projection_nonneg", "FCP.FrozenInequality.quad_antisymmetric_bound", "FCP.FrozenInequality.OneBody.P_trace", "FCP.FrozenInequality.fermion_bound"],
+    "FrozenForm": ["FCP.FrozenForm.colour_bound", "FCP.FrozenForm.frozen_form_bound"],
+    "FrozenSource": ["FCP.FrozenSource.oneBody", "FCP.FrozenSource.oneBody_trace", "FCP.FrozenSource.fermionField_rankOne", "FCP.FrozenSource.paired_structureConstant"],
+    "RotationMultiplier": ["FCP.RotationMultiplier.multiplier_first", "FCP.RotationMultiplier.multiplier_second", "FCP.RotationMultiplier.multiplier_other", "FCP.RotationMultiplier.trace_kinetic", "FCP.RotationMultiplier.trace_potential", "FCP.RotationMultiplier.contraction"],
+    "RotationAlgebra": ["FCP.RotationAlgebra.rotation_eq_anticommutators", "FCP.RotationAlgebra.rotation_charge", "FCP.RotationAlgebra.rotation_multiplier"],
+    "CoreRotation": ["FCP.CoreRotation.core_relations", "FCP.CoreRotation.charge_eq", "FCP.CoreRotation.rotation_eq_charge_anticommutators", "FCP.CoreRotation.rotation_charge_commutator", "FCP.CoreRotation.rotation_multiplier_commutator"],
+    "SliceBound": ["FCP.SliceBound.sym_momentum", "FCP.SliceBound.rotation_pairing", "FCP.SliceBound.assembled_bound", "FCP.SliceBound.slice_frozen_bound"],
+    "WeightRestriction": ["FCP.WeightRestriction.generated_eq", "FCP.WeightRestriction.intertwiner_eq_zero"],
+    "GeneratorRelations": ["FCP.GeneratorRelations.bilin_commutator", "FCP.GeneratorRelations.gen_commutator_ne", "FCP.GeneratorRelations.square_commute", "FCP.GeneratorRelations.fermion_commute"],
+    "CompressionBound": ["FCP.CompressionBound.exists_weight_vector", "FCP.CompressionBound.form_bound"],
+    "TypeBound": ["FCP.TypeBound.congr_of_eq", "FCP.TypeBound.type_bound"],
+    "SliceTypeBound": ["FCP.SliceTypeBound.gen_rotations", "FCP.SliceTypeBound.frozenH_commute", "FCP.SliceTypeBound.frozenH_energy", "FCP.SliceTypeBound.assembled_type_bound", "FCP.SliceTypeBound.slice_type_bound"],
+    "SliceField": ["FCP.SliceField.quad_eq_field", "FCP.SliceField.frozenEnergy_type_bound"],
+    "FrameChange": ["FCP.FrameChange.relations_space", "FCP.FrameChange.relations_colour", "FCP.FrameChange.gen_space", "FCP.FrameChange.gen_colour"],
+    "FrameExp": ["FCP.FrameExp.exp_turn", "FCP.FrameExp.exists_turn"],
+    "FrameWeights": ["FCP.FrameWeights.turned_weights"],
+    "FrameSlice": ["FCP.FrameSlice.frelations", "FCP.FrameSlice.fgen", "FCP.FrameSlice.frame_bound"],
+    "FrameField": ["FCP.FrameField.eps_rotate", "FCP.FrameField.field_valley", "FCP.FrameField.frame_field", "FCP.FrameField.frame_quad", "FCP.FrameField.direction_bound"],
+    "RotationalEnergyBound": ["FCP.RotationalEnergyBound.wedge_cauchy", "FCP.RotationalEnergyBound.rotational_bound", "FCP.RotationalEnergyBound.normalForm_card_le_three", "FCP.RotationalEnergyBound.rotational_bound_normalForm", "FCP.RotationalEnergyBound.rotational_bound_three", "FCP.RotationalEnergyBound.rotational_bound_sharp"],
+    "RotationalSourceBinding": ["FCP.RotationalSourceBinding.source_potential", "FCP.RotationalSourceBinding.source_rotational_bound"],
+    "ValleyChart": ["FCP.ValleyChart.integral_chart", "FCP.ValleyChart.chart_integrable"],
+    "ValleyForm": [],
+    "ColourNet": ["FCP.ColourNet.V_ge_net", "FCP.ColourNet.exists_net", "FCP.ColourNet.exists_rotation", "FCP.ColourNet.cone_of_ge"],
+    "MultiplierSize": ["FCP.MultiplierSize.multiplier_size", "FCP.MultiplierSize.rotationMultiplier_apply", "FCP.MultiplierSize.rotationMultiplier_bound", "FCP.MultiplierSize.rotationMultiplier_symmetric", "FCP.MultiplierSize.rotation_symmetric"],
+    "CutoffIdentity": ["FCP.CutoffIdentity.cutoff_identity"],
+    "CoreEstimate": ["FCP.CoreEstimate.rotation_apply", "FCP.CoreEstimate.rotation_realCutoff", "FCP.CoreEstimate.cutoff_estimate"],
+    "AngularCutoff": ["FCP.AngularCutoff.angular_gram", "FCP.AngularCutoff.rotation_cutoff", "FCP.AngularCutoff.cut_class"],
+    "ColourPartition": ["FCP.ColourPartition.gradient_bounded", "FCP.ColourPartition.cell_angular", "FCP.ColourPartition.exists_partition"],
+    "ValleyBound": ["FCP.ValleyBound.pointwise", "FCP.ValleyBound.density_bound", "FCP.ValleyBound.coreForm_density", "FCP.ValleyBound.valley_bound"],
+    "CellBound": ["FCP.CellBound.field_sub", "FCP.CellBound.cell_bound"],
+    "ClassBound": ["FCP.ClassBound.outer_bound", "FCP.ClassBound.cone_bound", "FCP.ClassBound.class_bound"],
+    "TypeStates": ["FCP.TypeStates.exists_highest_core", "FCP.TypeStates.level_bound"],
+    "ClaimA": ["FCP.ClaimA.claim_a"],
+    "LowEnergy": ["FCP.LowEnergy.kin_le", "FCP.LowEnergy.heavy_totallyBounded", "FCP.LowEnergy.no_orthonormal_sequence"],
+    "WeakRotation": ["FCP.WeakRotation.radialCutoff_scale_bound", "FCP.WeakRotation.weak_rotation_zero", "FCP.WeakRotation.closedGraph_weak_rotation_zero"],
+    "LocalAngularDomain": ["FCP.LocalAngularDomain.closedGraph_cutoff_rotation", "FCP.LocalAngularDomain.bounded_weak_rotation"],
+    "HeavyPositivity": ["FCP.HeavyPositivity.heavy_orthogonal", "FCP.HeavyPositivity.heavy_positive"],
+}
+# Each control edits one hypothesis that the proof needs. The edited file must NOT compile, and must fail with the stated message.
+CONTROLS = [("ClassBound", "threshold", [("(hN : 3 ≤ N) (hX", "(hN : 2 ≤ N) (hX"), ("3 ≤ N → HighestWeight", "2 ≤ N → HighestWeight")], "linarith failed"),
+            ("ClassBound", "raising", [("h.1, h.2.1,", "h.1, hX.raise,")], "Application type mismatch"),
+            ("LowEnergy", "heavy_threshold", [("b'].Nodup ∧ 3 ≤ N ∧", "b'].Nodup ∧ 2 ≤ N ∧")], "Application type mismatch")]
+FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide|implemented_by|extern)\b|^\s*axiom\s", re.M)
+
+
+def blob(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def preflight(out):
+    names = [m for m, _, _ in MODULES]
+    donors = [d for d, _ in DONORS]
+    for d, pin in DONORS:
+        assert blob((LEAN / (d.replace(".", "/") + ".lean")).read_bytes()) == pin, d
+    for m, d, pin in MODULES:
+        data = (R / d / f"{m}.lean").read_bytes()
+        assert blob(data) == pin, (m, blob(data))
+        text = data.decode()
+        assert not FORBIDDEN.search(re.sub(r"/-.*?-/|--[^\n]*", "", text, flags=re.S)), m
+        for imp in re.findall(r"^import (\S+)", text, re.M):
+            if imp in names:
+                assert imp in names[:names.index(m)], (m, imp)
+            elif imp.startswith("OAI."):
+                assert imp in donors, (m, imp)
+            else:
+                assert imp.startswith("Mathlib."), (m, imp)
+        for n in KEY_ROOTS[m]:
+            assert f"#print axioms {n.split('.', 2)[2]}" in text, n
+    (out / "cla2-pins.json").write_text(json.dumps({"modules": MODULES, "donors": DONORS,
+                                                      "key_roots": KEY_ROOTS}, indent=1))
+    print("BFSS_CLA2_PREFLIGHT_PASS")
+
+
+def oai(out):
+    r = subprocess.run(["timeout", "7200s", "lake", "build", *[d for d, _ in DONORS]], cwd=LEAN,
+                       capture_output=True, text=True)
+    (out / "oai-build.log").write_text(r.stdout + r.stderr)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-4000:]
+    for d, _ in DONORS:
+        assert (LEAN / BIN / (d.replace(".", "/") + ".olean")).is_file(), d
+    print("BFSS_CLA2_OAI_PASS")
+
+
+def build(out):
+    obj, logs = out / "olean", out / "logs"
+    obj.mkdir(parents=True, exist_ok=True)
+    logs.mkdir(exist_ok=True)
+    summary = {"modules": {}, "roots": {}}
+    path = f"$LEAN_PATH:{obj}"
+    for m, d, pin in MODULES:
+        src = R / d / f"{m}.lean"
+        assert blob(src.read_bytes()) == pin, m
+        start = time.time()
+        cmd = f'LEAN_PATH="{path}" lean -R "{R / d}" {FLAGS} -o "{obj}/{m}.olean" "{src}"'
+        c = subprocess.run(["lake", "env", "bash", "-c", cmd], cwd=LEAN, capture_output=True, text=True, timeout=3600)
+        (logs / f"{m}.compile.log").write_text(c.stdout + c.stderr)
+        assert c.returncode == 0 and (obj / f"{m}.olean").is_file(), (m, (c.stdout + c.stderr)[-3000:])
+        r = subprocess.run(["lake", "env", "bash", "-c", f'LEAN_PATH="{path}" leanchecker -v "{m}"'],
+                           cwd=LEAN, capture_output=True, text=True, timeout=3600)
+        (logs / f"{m}.replay.log").write_text(r.stdout + r.stderr)
+        assert r.returncode == 0 and f"replaying {m}" in r.stdout + r.stderr, (m, (r.stdout + r.stderr)[-3000:])
+        text = (c.stdout + c.stderr).replace("\n", " ")
+        roots = {n: [x.strip() for x in a.split(",") if x.strip()]
+                 for n, a in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)}
+        roots.update({n: [] for n in re.findall(r"'([^']+)' does not depend on any axioms", text)})
+        for n, ax in roots.items():
+            assert set(ax) <= STANDARD, (m, n, ax)
+        for n in KEY_ROOTS[m]:
+            assert n in roots, (m, n)
+        summary["roots"].update(roots)
+        summary["modules"][m] = {"source_blob": pin, "olean_sha256": sha((obj / f"{m}.olean").read_bytes()),
+                                 "seconds": round(time.time() - start)}
+        for n, ax in sorted(roots.items()):
+            print(f"AXIOMS {n}: {', '.join(ax) or 'none'}")
+        print(f"MODULE {m} PASS secs={summary['modules'][m]['seconds']} roots={len(roots)}", flush=True)
+    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", "lean"], cwd=ROOT, check=True)
+    (out / "cla2-summary.json").write_text(json.dumps(summary, indent=1))
+    print("BFSS_CLA2_BUILD_PASS")
+
+
+def controls(out):
+    obj, tmp = out / "olean", out / "controls"
+    tmp.mkdir(exist_ok=True)
+    for m, name, edits, message in CONTROLS:
+        d, pin = next((d, pin) for n, d, pin in MODULES if n == m)
+        data = (R / d / f"{m}.lean").read_bytes()
+        assert blob(data) == pin and (obj / f"{m}.olean").is_file(), m
+        text = data.decode()
+        for old, new in edits:
+            assert text.count(old) == 1, (name, old)
+            text = text.replace(old, new)
+        src = tmp / f"Control_{name}.lean"
+        src.write_text(text)
+        cmd = f'LEAN_PATH="$LEAN_PATH:{obj}" lean -R "{tmp}" {FLAGS} -o "{tmp}/Control_{name}.olean" "{src}"'
+        c = subprocess.run(["lake", "env", "bash", "-c", cmd], cwd=LEAN, capture_output=True, text=True, timeout=3600)
+        log = c.stdout + c.stderr
+        (out / "logs" / f"Control_{name}.log").write_text(log)
+        assert c.returncode != 0 and message in log and "unknown module" not in log, (name, c.returncode, log[-2000:])
+        print(f"CONTROL {name} REJECTED as expected", flush=True)
+    print("BFSS_CLA2_CONTROLS_PASS")
+
+
+if __name__ == "__main__":
+    mode, out = sys.argv[1], Path(sys.argv[2]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    {"preflight": preflight, "oai": oai, "build": build, "controls": controls}[mode](out)

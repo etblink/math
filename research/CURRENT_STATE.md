@@ -26,13 +26,15 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 | Closed charges anticommute; compactness from a linear moment | Q | [CELL1](colour-cell-20261223/CELL1_GREEN_2026_12_23.md) |
 | Low-energy non-singlet states leave every ball | L | [assessment](zero-modes-20261223/GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md) |
 | Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
-| In one colour cone, `q(f) ≥ (√2 (λ₂ + λ₃ − 2) − Kη) ∫ \|u\| \|f\|²` for the original form | L | [route](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) |
-| **Claim A:** linear-moment coercivity for `λ₂ + λ₃ ≥ 3` | **A**, active | [route and open rows](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) · [donors](maintenance/housekeeping-20261223/CLAIM_A_DONOR_CROSSWALK_2026_12_23.md) |
+| **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` on finite-dimensional rotation-stable core spaces with `λ₂ + λ₃ ≥ 3` | L, gate **CLA2** prepared | [contract](claim-a-20261223/CLA2_CONTRACT_2026_12_24.md) · [route](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) |
+| No infinite orthonormal sequence of such core states below any energy, all these types together | L, in CLA2 | [contract](claim-a-20261223/CLA2_CONTRACT_2026_12_24.md) |
+| `q(f) ≥ ε‖f‖²` on those core states, one `ε > 0` for all these types. Not a gap of `H`: types with `λ₂ + λ₃ ≤ 2` are untouched | L, in CLA2 | [route](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) |
+| Compact resolvent in those sectors | A, active | [open rows](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) |
 
 ## Next
 
-1. Claim A: the region away from the valley, where `V ≥ e₀\|x\|⁴`.
-2. Then a finite partition into colour cones (cut-offs in `xᵀx`; that they preserve rotation types is **L**), and highest-weight vectors for a given type. The sharp fermion constant is not needed ([why](maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)).
+1. CLA2: owner dispatch, then assessment. No other gate before that.
+2. From finite-dimensional spaces to the closed form on a sector; then compact resolvent.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
