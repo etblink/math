@@ -685,9 +685,9 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 
 ## 52. Addendum (2026-12-23, night): ZMI1 GREEN; Gemini review assessed; next is Claim A
 
-- **ZMI1 GREEN**, run 51480186595 on `0fd0ac1f` ([record](../zero-modes-20261223/ZMI1_GREEN_2026_12_23.md)): **Q**, every zero mode of the original SU(2) Hamiltonian is rotation invariant. Log stored. Artifact 17725964327 expires 2027-03-24; ZIP still to be supplied by the owner.
+- **ZMI1 GREEN**, run 51480186595 on `0fd0ac1f` ([record](../zero-modes-20261223/ZMI1_GREEN_2026_12_23.md)): **Q**, every zero mode of the original SU(2) Hamiltonian is rotation invariant. Log stored. Artifact 17725964327: ZIP supplied by the owner, verified and stored beside the record.
 - **Review received through RWE** ([assessment](../zero-modes-20261223/GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md); report, script and output stored). Constants confirmed; six corrections to our audit accepted and entered there, original text kept. One disagreement: the closure needs no projection.
 - **New L** (strict compile and `leanchecker` replay, standard axioms): `LocalAngularDomain` (estimate on the whole closed charge graph; `⟨Jφ, f_n⟩ → 0` for bounded low-energy sequences; every N) and `NonsingletEscape` (SU(2): the non-singlet part leaves every ball, uniformly in the type, no rate). Not staged: they go into the next gate that uses them.
 - **Plan changed.** The 36-plane constants and the Casimir bound are not formalized now. **Claim A** is the only missing analytical input for positivity when `λ₂ + λ₃ ≥ 3`. First step: the frozen bound for fixed colour directions on states of one rotation type.
-- **For the owner:** [fifth RWE note](../zero-modes-20261223/RETURN_TO_RWE_LEAD_5_2026_12_23.md) to route; ZMI1 ZIP. No gate is prepared or awaiting dispatch.
+- **For the owner:** [fifth RWE note](../zero-modes-20261223/RETURN_TO_RWE_LEAD_5_2026_12_23.md) is being routed. No gate is prepared or awaiting dispatch.
 - **Boundary (owner, still in force):** no uniform gap, ground-state existence or uniqueness conclusion.
