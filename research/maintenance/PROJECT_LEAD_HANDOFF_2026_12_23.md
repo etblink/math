@@ -71,3 +71,14 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **RWE's side question** on section polynomials is answered in outline for later use ([sixth note](../zero-modes-20261223/RETURN_TO_RWE_LEAD_6_2026_12_24.md)): the approximation theorem gives density, not extension; regularity at one wall at a time is enough. The frontier here is unchanged.
 - **No gate is prepared.** `Partners` alone is an implication without a witness, so it waits for the witness. **Next:** that witness in Lean; an independent reading of section 3 of the note.
 - Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 8. Rotation-invariant bound states; gate CLA5 prepared (2026-12-24, fifth session)
+
+- **CLA4 ZIP verified and stored** ([receipt](../claim-a-20261223/CLA4_GREEN_2026_12_24.md)). CLA1 to CLA4 are complete.
+- **New L, no hypotheses:** `NativeSinglets.main_theorem`: infinitely many rotation-invariant eigenvectors of the original `H`, positive energies tending to infinity. Seven new modules, `FiveCharges` to `NativeSinglets`; no earlier module was changed. [Record](../claim-a-20261223/ROTATION_INVARIANT_2026_12_24.md).
+- **Simplifications:** a product of five charges satisfies the highest-weight equations by itself, so degree 16, the splitting of the fermions and a large-momentum limit are not needed. Track 1's seed vector gives a value for which one stored coordinate decides that the product is not zero. Disjoint shells give infinitely many energies.
+- **Tracks 1 and 2 now meet:** the proof uses the seed's invariance (qualified) but not O5.
+- **Gate:** CLA5 consumes one artifact, the BU closure (expires 2027-03-19), with BW's custody check unchanged. Everything else is built from source.
+- **Lean notes:** subtraction on `SmoothCore 2` in a `let` breaks unification; wrap it in a definition for a general module (`diff`). Hand `n ↦ w n` to later steps as an opaque sequence with a named predicate (`Witness`). To compile against the seed chain, merge the BU tree and the `lake` tree in one root; Lean takes the first directory that contains the package name.
+- **CLA5 awaits the owner's dispatch** ([contract](../claim-a-20261223/CLA5_CONTRACT_2026_12_24.md)). No successor gate before it is assessed.
+- Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

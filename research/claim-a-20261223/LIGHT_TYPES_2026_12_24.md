@@ -9,8 +9,8 @@ The valley estimate says nothing about light types. Supersymmetry does. Each cha
 
 1. **(A)** On all multiplets with `R ≠ (ℓ,0,0,0)` together, `H` has purely discrete spectrum, with no eigenvalue below the lowest heavy one, finite multiplicities and complete eigenvectors.
 2. **(A)** So two parts of the spectrum are left open: multiplets with `R = (ℓ,0,0,0)`, and zero energy.
-3. **(A)** There are infinitely many **rotation-invariant** eigenvectors with positive energies tending to infinity. No ground state is assumed.
-4. **(L)** The transfer principle behind 1 and 3: `partner`, `partner_light`, `partner_singlet` in [Partners](lean/Partners.lean). They are implications. The witness needed for 3 is A, not L.
+3. **(L, same day)** There are infinitely many **rotation-invariant** eigenvectors with positive energies tending to infinity. No ground state is assumed. [Record](ROTATION_INVARIANT_2026_12_24.md). The proof there is shorter than section 3 below and replaces it.
+4. **(L)** The transfer principle behind 1 and 3: `partner`, `partner_light`, `partner_singlet` in [Partners](lean/Partners.lean). They are implications; the record under 3 supplies the function they need.
 
 **Prior work.** The multiplet form, and scattering only for `R = (ℓ,0,0,0)`, are in [arXiv:2611.14512](https://arxiv.org/abs/2611.14512) and arXiv:2611.17325, argued from asymptotic states. The first also argues for 3, starting from the ground state and its
 tail. Our [November 23 receipt 006](../foundations/PHASE_III_PARTNER_CONFINEMENT_006_RECEIPT_2026_11_23.md), section M4, has the transfer for `R = 84, 128` under stated hypotheses. New here: 1 rests on the CLA2 inequality instead of asymptotics, 3 needs no
@@ -35,7 +35,9 @@ If moreover `φ` is orthogonal to all of these heavy functions, there is an eige
 
 Reason: `⟨Wφ, u⟩ = ⟨φ, W*u⟩` for a heavy eigenvector `u`, and `W*u` is an eigenvector with the same eigenvalue. [Receipt](lean/LOCAL_RECEIPT_PARTNERS_2026_12_24.json).
 
-## 3. Rotation-invariant bound states
+## 3. Rotation-invariant bound states: the first argument (A)
+
+> Kept for its description of the space and the count 2066. For existence use the [Lean proof](ROTATION_INVARIANT_2026_12_24.md).
 
 **Structure of the space.** At a point `x` (three rows of colour `x^a ∈ ℝ⁹`) with three different singular values put `c(y)_α = Σ_a (y^a·γ)_{αβ} θ^a_β` for `y = xT`, `T` a symmetric function of the 3×3 matrix `xᵀx`. If `T, T'` satisfy `tr(xᵀx T T') = 0`, then `c(xT)` and `c(xT')`
 anticommute, and `{c(y)_α, c(y)_β} = |y|² δ_αβ`. There are three independent choices of `T`, the first `T = 1`. So the 48 fermions split into three sets of 16, each a spinor under rotations and invariant under gauge transformations, and on this region
@@ -61,11 +63,12 @@ Splitting the 2066 components by the type of the first pair gives 547, 555 and 9
 
 ## Limits
 
-- Section 3 is not in Lean and has not been read by anyone else. Its weakest points are the sign argument (tested only by the count) and smoothness of the splitting on the region of different singular values.
+- The argument of section 3 is not in Lean and has not been read by anyone else; its conclusion is now proved in Lean another way. Its weakest points are the sign argument (tested only by the count) and smoothness of the splitting on the region of different singular values.
 - Nothing about the energies themselves. The published value 6.53 is neither used nor confirmed.
 - **Nothing about zero energy.** Partners of a zero-energy state vanish. No statement about a gap: multiplets with `R = (ℓ,0,0,0)` are untouched and are expected to fill `[0, ∞)`.
 
 ## Next
 
-1. The witness of section 3 in Lean would make rotation-invariant bound states a theorem without hypotheses. Needed: the three commuting sets of fermions, a highest-weight computation in `S`, and the large-`t` step. The last two look routine; the first is new code.
-2. An independent reading of section 3.
+1. ~~The witness in Lean~~ done, [record](ROTATION_INVARIANT_2026_12_24.md).
+2. Statement 1 (discrete spectrum on all multiplets with `R ≠ (ℓ,0,0,0)`) is still A.
+3. An independent reading of section 3 is no longer needed for existence.

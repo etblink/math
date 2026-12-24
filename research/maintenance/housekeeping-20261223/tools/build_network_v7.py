@@ -155,11 +155,14 @@ rec("PE-CLA4", "CLA4: positive eigenvalues of the original SU(2) Hamiltonian", "
     [CA + f"lean/{f}.lean" for f in ("PositiveEigenvalues", "PhysicalSpectrum", "OriginalEigenvectors", "HeavySplit", "Approximation", "FiniteCore", "KernelSmoothing", "PhysicalNonzero")],
     run_id=51636320709, tested_commit="357bfa74e2a407cade6954d57f0b3a6a6e3e0b43")
 LIGHT = CA + "LIGHT_TYPES_2026_12_24.md"
-rec("LOC-PARTNERS", "Superpartners of heavy eigenvectors", "LOCAL_LEAN_REPLAY", "If a product of charges applied to a gauge-invariant core function is not orthogonal to the heavy sector, the function is not orthogonal to the positive-energy eigenvectors; versions for light and for rotation-invariant functions. Implications: no function with the property is exhibited in Lean. Local replay only; no gate.",
+rec("LOC-PARTNERS", "Superpartners of heavy eigenvectors", "LOCAL_LEAN_REPLAY", "If a product of charges applied to a gauge-invariant core function is not orthogonal to the heavy sector, the function is not orthogonal to the positive-energy eigenvectors; versions for light and for rotation-invariant functions. Implications; LOC-SINGLETS supplies a function with the property. Local replay only; in gate CLA5.",
     ["PE-CLA4", "PE-CELL1", "PE-G18HBD33"], LIGHT, ["partners", "superpartner", "light types", "multiplet"], ["FCP.Partners.charge_step", "FCP.Partners.partner", "FCP.Partners.partner_light", "FCP.Partners.partner_singlet"], [CA + "lean/Partners.lean"])
 rec("AN-LIGHT", "Discrete spectrum on multiplets with R not (l,0,0,0); rotation-invariant bound states", "ANALYTICAL_DERIVATION", "One author, no independent review. Infinitely many rotation-invariant eigenvectors with positive energy, without assuming a ground state. The tensor form S x S x S x functions reproduces the count 2066 (exact computation). Published arguments: arXiv:2611.14512, arXiv:2611.17325; earlier conditional transfer: Phase III 006.",
-    ["LOC-PARTNERS", "PE-CLA4"], LIGHT, ["rotation-invariant bound states", "singlet bound states", "2066", "S x R"], [], [CA + "checks/light_types.py"])
-rec("KN-SINGLET-WITNESS", "A rotation-invariant core function with a heavy partner, in Lean", "OPEN_PROOF_OBLIGATION", "The hypothesis of partner_singlet for one explicit or abstract function. Would give rotation-invariant positive-energy eigenvectors without hypotheses.", ["LOC-PARTNERS"], LIGHT)
+    ["LOC-PARTNERS", "PE-CLA4"], LIGHT, ["2066", "S x R"], [], [CA + "checks/light_types.py"])
+rec("LOC-SINGLETS", "Rotation-invariant bound states of the original SU(2) Hamiltonian", "LOCAL_LEAN_REPLAY", "An orthonormal sequence of rotation-invariant eigenvectors in the domain of the original closed Hamiltonian, with positive eigenvalues tending to infinity. No hypotheses. Uses the invariance of the FIXED52 seed, not O5. Argued before in arXiv:2611.14512. Nothing about zero energy; not a gap or ground state. Gate CLA5 prepared.",
+    ["LOC-PARTNERS", "PE-CLA4", "PE-FIXED52-BU"], CA + "ROTATION_INVARIANT_2026_12_24.md", ["KN-SINGLET-WITNESS", "CLA5", "singlet bound states", "rotation-invariant bound states", "five charges"],
+    ["FCP.NativeSinglets.main_theorem", "FCP.SingletBoundStates.main_theorem", "FCP.SingletShells.exists_shell", "FCP.SingletWitness.five_physical", "FCP.FiveCharges.five_eqs", "FCP.SeedWitness.seed_five"],
+    [CA + f"lean/{f}.lean" for f in ("NativeSinglets", "SingletBoundStates", "SingletShells", "SingletWitness", "FiveCharges", "ChargeSymbol", "SeedWitness")])
 rec("KN-LOW-TYPES", "Multiplets with R = (l,0,0,0), and zero energy", "OPEN_PROOF_OBLIGATION", "What the partner argument leaves open: multiplets S x (l,0,0,0), where scattering states are expected, and zero-energy states, which have no partners. No statement is proposed yet.", ["PE-CLA4"], LIGHT)
 rec("KN-O5-NATIVE", "Native proof of the seven O5 family identities", "OPEN_PROOF_OBLIGATION", "The only hypotheses left in FIXED52-BW. Exact at A+C level with N = 1. Native Lean route deferred by the owner for kernel cost.", ["PE-FIXED52-BW"], O5, ["O5", "family identities"])
 
@@ -184,7 +187,7 @@ frontier = [{"id": i, "classification": c, "role": r, "note": n} for i, c, r, n 
     ("PE-CLA2", "ESTABLISHED", "active donor", "CLA2 GREEN, on the smooth core."),
     ("PE-CLA3", "ESTABLISHED", "active donor", "CLA3 GREEN: the form closed from the heavy core functions."),
     ("PE-CLA4", "ESTABLISHED", "active donor", "CLA4 GREEN: eigenvectors of the original Hamiltonian."),
-    ("KN-SINGLET-WITNESS", "INTEGRATION_REQUIRED", "next step", "Turns partner_singlet into a theorem without hypotheses."),
+    ("LOC-SINGLETS", "INTEGRATION_REQUIRED", "next step", "Local Lean theorem; gate CLA5 awaits dispatch."),
     ("KN-LOW-TYPES", "SCIENTIFICALLY_OPEN", "open", "What the partner argument leaves: scattering multiplets, and any zero mode."),
     ("KN-O5-NATIVE", "INTEGRATION_REQUIRED", "deferred", "Only open premise of the conditional existence theorem."),
     ("PE-EXIST", "SCIENTIFICALLY_OPEN", "endpoint", "Audited computer-assisted argument. No integrated native theorem."),
