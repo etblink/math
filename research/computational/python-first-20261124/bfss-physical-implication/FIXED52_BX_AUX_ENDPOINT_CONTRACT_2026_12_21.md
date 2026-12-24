@@ -1,6 +1,6 @@
 # FIXED52-BX candidate contract: weakest-statement endpoint (2026-12-21)
 
-Project Lead record, prepared at the owner's request of 2026-12-21 20:32 ("Preserve and qualify the endpoint improvement … Keep this obligation separate from O5 discharge"). **Status: prepared, not dispatched.** Nothing in this record is qualified until a run is verified. The owner dispatches manually after review.
+Project Lead record, prepared at the owner's request of 2026-12-21 20:32 ("Preserve and qualify the endpoint improvement … Keep this obligation separate from O5 discharge"). **Status: GREEN**, run 50978201610 ([record](FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md)). The text below is the contract as prepared.
 
 ## Target
 

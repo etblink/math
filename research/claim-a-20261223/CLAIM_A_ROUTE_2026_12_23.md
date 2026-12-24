@@ -91,8 +91,9 @@ with `p'`, `z'` the transverse components in the frame `(u, n)`. Every unit `u` 
 | frozen bound for a whole type at one slice, with the original fermion field | **Q** (CLA1) | |
 | a core function of type `λ` lies in such a `W` (highest-weight vectors exist and generate) | A | standard for finite-dimensional modules of `so(9)`; Lie's theorem or weights |
 | other directions of `u`, other frozen colour vectors | **L** | |
-| `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | Fubini |
-| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|`, `B(y) ≥ −8√2\|y\|` for rank ≤ 2 | A | upstream `coreForm_ims`; explicit functions |
+| `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | donors `slice_kinetic_le` (upstream), `potential_ge` (**Q**, RWEX1); Fubini |
+| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|`; the cut-offs commute with `J` | A | upstream `coreForm_ims`; explicit functions |
+| linear bound `B(x) ≥ −K\|x\|`, any `K` | **Q** (P2-C2, 43174015946) | replaces the sharp rank-two constant ([why](../maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)) |
 | region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
 | **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
 

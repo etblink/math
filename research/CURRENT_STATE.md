@@ -1,6 +1,6 @@
 # Current state
 
-**As of `f0c341a26` (2026-12-23).** One page, replaced in place at the end of every session. History belongs in dated records, not here.
+**As of 2026-12-23, late, after CLA1.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
@@ -25,13 +25,14 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 | Every zero mode is rotation invariant | Q | [ZMI1](zero-modes-20261223/ZMI1_GREEN_2026_12_23.md) |
 | Closed charges anticommute; compactness from a linear moment | Q | [CELL1](colour-cell-20261223/CELL1_GREEN_2026_12_23.md) |
 | Low-energy non-singlet states leave every ball | L | [assessment](zero-modes-20261223/GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md) |
-| Frozen bound for whole rotation types at one slice (CLA1) | L. Run 51503355189 succeeded; **artifact not yet assessed** | [contract](claim-a-20261223/CLA1_CONTRACT_2026_12_23.md) |
+| Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
+| The same in every direction and for every colour vector | L | [route](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) |
 | **Claim A:** linear-moment coercivity for `λ₂ + λ₃ ≥ 3` | **A**, active | [route and open rows](claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md) · [donors](maintenance/housekeeping-20261223/CLAIM_A_DONOR_CROSSWALK_2026_12_23.md) |
 
 ## Next
 
-1. Assess the CLA1 artifact.
-2. Claim A: other directions and colour vectors, integration over the frozen vector, then cells.
+1. Claim A: `T ≥ T_n`, `V ≥ V_n` and integration over the frozen vector, for one colour vector.
+2. Then cells (cut-offs in `xᵀx`) and the region away from the valley. The sharp fermion constant is not needed ([why](maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)).
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
@@ -53,6 +54,6 @@ gauge-invariant cut-offs for fixed-colour cells · the centrality-first W0C2B2 p
 | You want | Read |
 |---|---|
 | to run a session, dispatch a gate or write a receipt | [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) |
-| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md), newest addendum last · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
+| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_23.md), newest section last; [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
 | the receipt, commit, sources or failures behind a result | [qualification ledger](maintenance/housekeeping-20261223/README.md) |
 | Hopf, quantum information, Standard Model or other tracks | [research library](README.md) |

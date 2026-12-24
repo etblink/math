@@ -93,7 +93,7 @@ Assume Claim A's inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` on a form cor
 | needs Claim A's inequality, type-λ projection, form core | yes | yes |
 
 So the compactness dependency can be dropped for positivity, but Claim A, which is analytical, cannot. **This is not a uniform gap:** `c` and `C`
-depend on λ, their values have not been computed, and the displayed number is not an energy prediction.
+depend on λ [corrected 2026-12-23: they need not, see the [assessment of the housekeeping audit](../maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md), section 2; the boundary stands], their values have not been computed, and the displayed number is not an energy prediction.
 
 ## 5. Status and boundaries
 

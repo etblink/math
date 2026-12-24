@@ -59,7 +59,7 @@ unbounded operators, for which I know no Mathlib donor. On `Dom H` the closed ch
 | **P2** form identity | `massless_coreForm_energy` on the **full** core (42325087575); potential = wedge form (P2C0, 43169341680; RWEX1) | explicit `B`: frozen spectrum and `min spec B` (finite Clifford algebra) | none |
 | **P3** core, closed form, operator | self-adjoint closed charges (NAG2, 46059907504); `A_a² = H` with domains (CSQ-F2, 46094976004); Haar projection onto invariants (HBD33, 46738603756) | projection onto type λ and the reduced form | none |
 | **Cell IMS** | gauge-invariant partitions (GM5E7, 45201004845) | upstream `coreForm_ims` takes any finite partition; the cells and their gradient bound must be built. Claim B also needs a gauge-averaged version | none |
-| **Linear-moment compactness** | no, only the quadratic moment | **done, L**; gate CELL1 | none |
+| **Linear-moment compactness** | **yes** (corrected 2026-12-23): `core_linear_moment_totallyBounded` (42318037096) and its closure form (42320696105), November 6. This row first said only the quadratic case was. | CELL1 re-proved it for any confining weight; that generality is what is new | none |
 | **Weyl action, neutrality** | no | finite fermion computation; sign checked here (C) | none known |
 | **Clifford relations** | on the core (RWEX1, 51435670941) | **done on closed domains, L**; gate CELL1 | the bounded version needs unbounded functional calculus; avoidable |
 | **Trivial kernel** | no | core identity | regularity, or a weak proof |

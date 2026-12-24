@@ -1,0 +1,11 @@
+# Project Lead handoff, from December 23, 2026
+
+Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (sections 1 to 56, now closed). Position on one page: [current state](../CURRENT_STATE.md).
+
+## 1. Housekeeping audit accepted (2026-12-23, late)
+
+- Audit branch merged; [assessment](HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md) with checks, answers and decisions.
+- **For Claim A:** the sharp rank-two fermion constant is dropped; constants are uniform in the type (A); cut-offs in `xᵀx` commute with the generators and keep the cut pieces in the class of `direction_bound`.
+- **Owner:** the ZIPs that exist only at GitHub begin to expire December 28, 4:34 pm Pacific. One script saves them all.
+- **New habits:** run `network.mjs find` before deriving; replace the current-state page at session end; run `check_navigation.py` before pushing; new qualifiers print axiom reports to the job log.
+- No gate prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
