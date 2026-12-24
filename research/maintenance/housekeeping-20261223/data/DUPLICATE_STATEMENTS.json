@@ -1,0 +1,2444 @@
+{
+ "commit": "f0c341a2682f5d9784f10e8c6e14e7a6826fd451",
+ "scope": "Identical normalised theorem text in more than one non-audit file. Local variables and open namespaces are not resolved, so equal text need not mean equal type.",
+ "rows": [
+  {
+   "statement": "{V : Type*} [AddCommGroup V] [Module \u2102 V] (A : SpinIndex \u2192 V) (a : SpinIndex) : (\u2211 b : SpinIndex, (basisSpinor a b : \u2102) \u2022 A b) = A a",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0OriginalCoreEnergy.lean",
+     "name": "basisWeightedSum"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0aOriginalBasisSelector.lean",
+     "name": "basisWeightedSum"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (a : SpinIndex) : sourceAllSpinorCharge M (basisSpinor a) = M.charge a",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0OriginalCoreEnergy.lean",
+     "name": "basisCharge"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0aOriginalBasisSelector.lean",
+     "name": "basisCharge"
+    }
+   ]
+  },
+  {
+   "statement": "(a b : SpinIndex) (f : pairedGaugeData.invariantCore) (x : Boson 2) : ((pairedAlgebraData.charge a * pairedAlgebraData.charge a) f.val) x = ((pairedAlgebraData.charge b * pairedAlgebraData.charge b) f.val) x",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0OriginalCoreEnergy.lean",
+     "name": "basisSquarePoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0b3BasisSquareComposition.lean",
+     "name": "basisSquarePoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0bOriginalBasisSquare.lean",
+     "name": "basisSquarePoint"
+    }
+   ]
+  },
+  {
+   "statement": "(a b : SpinIndex) (f : pairedGaugeData.invariantCore) : pairedAlgebraData.charge a (pairedAlgebraData.charge a f.val) = pairedAlgebraData.charge b (pairedAlgebraData.charge b f.val)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0OriginalCoreEnergy.lean",
+     "name": "basisSquareCore"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0b3BasisSquareComposition.lean",
+     "name": "basisSquareCore"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0bOriginalBasisSquare.lean",
+     "name": "basisSquareCore"
+    }
+   ]
+  },
+  {
+   "statement": "(w z : SpinIndex \u2192 \u211d) (hn : spinorSquareNorm w = spinorSquareNorm z) (f : pairedGaugeData.invariantCore) (x : Boson 2) : ((sourceAllSpinorCharge pairedAlgebraData w * sourceAllSpinorCharge pairedAlgebraData w) f.val) x = ((sourceAllSpinorCharge pairedAlgebraData z * sourceAllSpinorCharge pairedAlgebraData z) f.val) x",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0b0WeightedSquareTransport.lean",
+     "name": "weightedSquarePoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0bOriginalBasisSquare.lean",
+     "name": "weightedSquarePoint"
+    }
+   ]
+  },
+  {
+   "statement": "(A B C D : SourceEnd 2) (f : SmoothCore 2) (x : Boson 2) (ha : A = C) (hb : B = D) (h : ((A * A) f) x = ((B * B) f) x) : ((C * C) f) x = ((D * D) f) x",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0b0WeightedSquareTransport.lean",
+     "name": "squarePointTransport"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQE0bOriginalBasisSquare.lean",
+     "name": "squarePointTransport"
+    }
+   ]
+  },
+  {
+   "statement": "{N : \u2115} (M : AlgebraData N) (G : M.GaugeData) (u : (originalMinimalPhysicalHilbertChargeColumn M G).domain) : (((u : G.physicalSpace) : FullL2 N), originalMinimalHilbertOutputEquiv (originalMinimalPhysicalHilbertChargeColumn M G u)) \u2208 originalMinimalClosedGraph M G",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQF1OriginalNativeChargeForm.lean",
+     "name": "source_column_point"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52NativeEnergy.lean",
+     "name": "native_column_point"
+    }
+   ]
+  },
+  {
+   "statement": "{C V : Type*} [Fintype C] [AddCommGroup V] [Module \u2102 V] (D : V) (d : C \u2192 \u2102) (j : C \u2192 V) (h : -D - (\u2211 c : C, d c \u2022 (Complex.I \u2022 j c)) = 0) : (-Complex.I) \u2022 D + (\u2211 c : C, d c \u2022 j c) = 0",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "gaussSignCancel"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "gaussSignCancel"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (c : ColorIndex 2) (v : Fermion 2) : sourceFiberFermionColorGenerator M c v = Complex.I \u2022 sourceFiberFermionColorCurrent M c v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "generator_apply"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "generator_apply"
+    }
+   ]
+  },
+  {
+   "statement": "(u : ColorVector 2) (f : pairedGaugeData.invariantCore) (x : Boson 2) : (-Complex.I) \u2022 fderiv \u211d (f.val : Boson 2 \u2192 Fermion 2) x (pairedAlgebraData.gaugeTangent x u) + (\u2211 c : ColorIndex 2, (u c : \u2102) \u2022 sourceFiberFermionColorCurrent pairedAlgebraData c (f.val x)) = 0",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "physicalGaussCancel"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "physicalGaussCancel"
+    }
+   ]
+  },
+  {
+   "statement": "(A B : SourceEnd 2) (f : SmoothCore 2) (x : Boson 2) : ((A + B) f) x = (A f) x + (B f) x",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "evaluateAdd"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "evaluateAdd"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (w : SpinIndex \u2192 \u211d) (f : SmoothCore 2) (x : Boson 2) : ((sourceAllSpinorCharge M w * sourceAllSpinorCharge M w) f) x = (((1 / 2 : \u2102) \u2022 (\u2211 p : FermionLabel 2, sourceAllSpinorCoefficient M w p * sourceAllSpinorCoefficient M w p)) f) x + ((sourceOriginalOrderedFermionicResponse M w) f) x",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "namedSplitAtPoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "normalOrder_apply"
+    }
+   ]
+  },
+  {
+   "statement": "{V : Type*} [AddCommGroup V] (sW sZ fW fZ O F : V) (hs : sW - sZ = O) (hf : fW - fZ = F) (hzero : O + F = 0) : (sW + fW) - (sZ + fZ) = 0",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "joinDifferences"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "joinDifferences"
+    }
+   ]
+  },
+  {
+   "statement": "(w z : SpinIndex \u2192 \u211d) (hn : spinorSquareNorm w = spinorSquareNorm z) (f : pairedGaugeData.invariantCore) (x : Boson 2) : ((sourceAllSpinorCharge pairedAlgebraData w * sourceAllSpinorCharge pairedAlgebraData w) f.val) x - ((sourceAllSpinorCharge pairedAlgebraData z * sourceAllSpinorCharge pairedAlgebraData z) f.val) x = 0",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0LiteralPhysicalSquare.lean",
+     "name": "physicalSquareDifference"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQG0OriginalPhysicalSquare.lean",
+     "name": "physicalSquareDifference"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (hcolor : \u2200 a : ColorIndex 2, M.color a = FCP.BFSSSU2.normalizedPauli a) (w : SpinIndex \u2192 \u211d) (hgamma : M.gamma = originalGamma) (f : SmoothCore 2) (x : Boson 2) : (((1 / 2 : \u2102) \u2022 (\u2211 p : FermionLabel 2, sourceAllSpinorCoefficient M w p * sourceAllSpinorCoefficient M w p)) f) x = (((-(spinorSquareNorm w : \u2102) / 2) \u2022 sourceOriginalSecondDerivativeSum (N",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQO0LiteralOrbitalDifference.lean",
+     "name": "literalSingleSpinor"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6G5POriginalScalarMixedRemainderProbe.lean",
+     "name": "sourceSU2HalfScalarSquare_kinetic_mixed_potential_apply"
+    }
+   ]
+  },
+  {
+   "statement": "(f : SmoothCore 2) (x v : Boson 2) : fderiv \u211d (f : Boson 2 \u2192 Fermion 2) x v = \u2211 u : BosonLabel 2, (v u) \u2022 ((sourceD u f) x)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQO0LiteralOrbitalDifference.lean",
+     "name": "originalFderiv_coordinate_sum"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQO0OriginalOrbitalDifference.lean",
+     "name": "originalFderiv_coordinate_sum"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (hgamma : M.gamma = originalGamma) (w : SpinIndex \u2192 \u211d) (f : SmoothCore 2) (x : Boson 2) : ((sourceSpinorRightOrderedMixed M w) f) x = (-Complex.I) \u2022 fderiv \u211d (f : Boson 2 \u2192 Fermion 2) x (M.gaugeTangent x (sourceSpinorWeightedColor M w x))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQO0LiteralOrbitalDifference.lean",
+     "name": "rightOrderedMixed_orbital_apply"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSCSQO0OriginalOrbitalDifference.lean",
+     "name": "rightOrderedMixed_orbital_apply"
+    }
+   ]
+  },
+  {
+   "statement": ": ((List.finRange 24).flatMap fun j => (List.finRange 2).flatMap fun e => rowTable j e) = literalRows",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Imag0.lean",
+     "name": "rowTable_literal"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52Bucket0Real7.lean",
+     "name": "rowTable_literal"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (0,0) 41)) 3 (0,0) (phaseReal (residualPhase 3 (0,0))) = row00",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row00_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row00_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (0,1) 41)) 3 (0,1) (phaseReal (residualPhase 3 (0,1))) = row01",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row01_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row01_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (1,0) 41)) 3 (1,0) (phaseReal (residualPhase 3 (1,0))) = row02",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row02_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row02_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (1,1) 41)) 3 (1,1) (phaseReal (residualPhase 3 (1,1))) = row03",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row03_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row03_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (2,0) 41)) 3 (2,0) (phaseReal (residualPhase 3 (2,0))) = row04",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row04_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row04_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (2,1) 41)) 3 (2,1) (phaseReal (residualPhase 3 (2,1))) = row05",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row05_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row05_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (3,0) 41)) 3 (3,0) (phaseReal (residualPhase 3 (3,0))) = row06",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row06_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row06_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (3,1) 41)) 3 (3,1) (phaseReal (residualPhase 3 (3,1))) = row07",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row07_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row07_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (4,0) 41)) 3 (4,0) (phaseReal (residualPhase 3 (4,0))) = row08",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row08_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row08_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (4,1) 41)) 3 (4,1) (phaseReal (residualPhase 3 (4,1))) = row09",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row09_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row09_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (5,0) 41)) 3 (5,0) (phaseReal (residualPhase 3 (5,0))) = row10",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row10_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row10_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (5,1) 41)) 3 (5,1) (phaseReal (residualPhase 3 (5,1))) = row11",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row11_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row11_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (6,0) 41)) 3 (6,0) (phaseReal (residualPhase 3 (6,0))) = row12",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row12_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row12_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (6,1) 41)) 3 (6,1) (phaseReal (residualPhase 3 (6,1))) = row13",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row13_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row13_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (7,0) 41)) 3 (7,0) (phaseReal (residualPhase 3 (7,0))) = row14",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row14_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row14_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (7,1) 41)) 3 (7,1) (phaseReal (residualPhase 3 (7,1))) = row15",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row15_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row15_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (8,0) 41)) 3 (8,0) (phaseReal (residualPhase 3 (8,0))) = row16",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row16_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row16_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (8,1) 41)) 3 (8,1) (phaseReal (residualPhase 3 (8,1))) = row17",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row17_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row17_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (9,0) 41)) 3 (9,0) (phaseReal (residualPhase 3 (9,0))) = row18",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row18_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row18_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (9,1) 41)) 3 (9,1) (phaseReal (residualPhase 3 (9,1))) = row19",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row19_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row19_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (10,0) 41)) 3 (10,0) (phaseReal (residualPhase 3 (10,0))) = row20",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row20_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row20_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (10,1) 41)) 3 (10,1) (phaseReal (residualPhase 3 (10,1))) = row21",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row21_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row21_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (11,0) 41)) 3 (11,0) (phaseReal (residualPhase 3 (11,0))) = row22",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row22_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row22_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (11,1) 41)) 3 (11,1) (phaseReal (residualPhase 3 (11,1))) = row23",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row23_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row23_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (12,0) 41)) 3 (12,0) (phaseReal (residualPhase 3 (12,0))) = row24",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row24_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row24_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (12,1) 41)) 3 (12,1) (phaseReal (residualPhase 3 (12,1))) = row25",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row25_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row25_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (13,0) 41)) 3 (13,0) (phaseReal (residualPhase 3 (13,0))) = row26",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row26_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row26_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (13,1) 41)) 3 (13,1) (phaseReal (residualPhase 3 (13,1))) = row27",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row27_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row27_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (14,0) 41)) 3 (14,0) (phaseReal (residualPhase 3 (14,0))) = row28",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row28_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row28_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (14,1) 41)) 3 (14,1) (phaseReal (residualPhase 3 (14,1))) = row29",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row29_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row29_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (15,0) 41)) 3 (15,0) (phaseReal (residualPhase 3 (15,0))) = row30",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row30_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row30_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (15,1) 41)) 3 (15,1) (phaseReal (residualPhase 3 (15,1))) = row31",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row31_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row31_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (16,0) 41)) 3 (16,0) (phaseReal (residualPhase 3 (16,0))) = row32",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row32_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row32_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (16,1) 41)) 3 (16,1) (phaseReal (residualPhase 3 (16,1))) = row33",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row33_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row33_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (17,0) 41)) 3 (17,0) (phaseReal (residualPhase 3 (17,0))) = row34",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row34_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row34_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (17,1) 41)) 3 (17,1) (phaseReal (residualPhase 3 (17,1))) = row35",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row35_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row35_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (18,0) 41)) 3 (18,0) (phaseReal (residualPhase 3 (18,0))) = row36",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row36_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row36_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (18,1) 41)) 3 (18,1) (phaseReal (residualPhase 3 (18,1))) = row37",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row37_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row37_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (19,0) 41)) 3 (19,0) (phaseReal (residualPhase 3 (19,0))) = row38",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row38_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row38_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (19,1) 41)) 3 (19,1) (phaseReal (residualPhase 3 (19,1))) = row39",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row39_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row39_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (20,0) 41)) 3 (20,0) (phaseReal (residualPhase 3 (20,0))) = row40",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row40_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row40_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (20,1) 41)) 3 (20,1) (phaseReal (residualPhase 3 (20,1))) = row41",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row41_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row41_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (21,0) 41)) 3 (21,0) (phaseReal (residualPhase 3 (21,0))) = row42",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row42_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row42_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (21,1) 41)) 3 (21,1) (phaseReal (residualPhase 3 (21,1))) = row43",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row43_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row43_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (22,0) 41)) 3 (22,0) (phaseReal (residualPhase 3 (22,0))) = row44",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row44_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row44_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (22,1) 41)) 3 (22,1) (phaseReal (residualPhase 3 (22,1))) = row45",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row45_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row45_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (23,0) 41)) 3 (23,0) (phaseReal (residualPhase 3 (23,0))) = row46",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row46_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row46_eq"
+    }
+   ]
+  },
+  {
+   "statement": ": rowPhaseRecords (globalBlockRecords (sourceBucket 3 (23,1) 41)) 3 (23,1) (phaseReal (residualPhase 3 (23,1))) = row47",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "row47_eq"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "row47_eq"
+    }
+   ]
+  },
+  {
+   "statement": "(j : Fin 24) (e : Fin 2) : rowPhaseRecords (globalBlockRecords (sourceBucket 3 (j,e) 41)) 3 (j,e) (phaseReal (residualPhase 3 (j,e))) = rowTable j e",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52ByteP3B041.lean",
+     "name": "rowTable_source"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52CompactP3B041.lean",
+     "name": "rowTable_source"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (G : M.GaugeData) (f : \u2115 \u2192 G.invariantCore) (u : FullL2 2) (q : PiLp 2 (fun _ : SpinIndex => FullL2 2)) (w : FullL2 2) (hu : Tendsto (fun n => coreToL2 (f n).val) atTop (\ud835\udcdd u)) (hq : Tendsto (fun n => nativeCoreChargeValue M G (f n)) atTop (\ud835\udcdd q)) (hw : Tendsto (fun n => radialWeightedCore (f n).val) atTop (\ud835\udcdd w)) : \u2203 g : PiLp 2 (fun _ : CoordinateIndex 2 => FullL2 2), Tendsto (fu",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSGM5E3OriginalWeightedGraphGradientLimit.lean",
+     "name": "weightedNativeGraph_gradientLimit"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSGM5E4OriginalWeightedGradientLimitBound.lean",
+     "name": "weightedNativeGraph_gradientLimit_sq_le"
+    }
+   ]
+  },
+  {
+   "statement": "[CompleteSpace F] (J : D \u2192\u2097[\u2102] E) (A : \u03b9 \u2192 D \u2192\u2097[\u2102] F) (a : \u03b9) (h : \u2200 (d : D) (b : \u03b9), \u2016A b d\u2016 = \u2016A a d\u2016) (u : E) (v : F) : (u, v) \u2208 closure (Set.range (fun d : D => (J d, A a d))) \u2194 \u2203 y : \u03b9 \u2192 F, (u, y) \u2208 closure (Set.range (fun d : D => (J d, fun b : \u03b9 => A b d))) \u2227 y a = v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICD0OriginalCommonChargeDomain.lean",
+     "name": "component_graph_iff"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICDB0OriginalComponentGraphLifting.lean",
+     "name": "component_graph_iff"
+    }
+   ]
+  },
+  {
+   "statement": "{N : \u2115} (M : AlgebraData N) (G : M.GaugeData) (a : SpinIndex) (h : \u2200 (f : G.invariantCore) (b : SpinIndex), \u2016coreToL2 (M.charge b f.val)\u2016 = \u2016coreToL2 (M.charge a f.val)\u2016) (u v : FullL2 N) : (u, v) \u2208 originalIndividualClosedGraph M G a \u2194 \u2203 y : SpinIndex \u2192 FullL2 N, (u, y) \u2208 originalMinimalClosedGraph M G \u2227 y a = v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICD0OriginalCommonChargeDomain.lean",
+     "name": "source_component_graph_iff"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICDB0OriginalComponentGraphLifting.lean",
+     "name": "source_component_graph_iff"
+    }
+   ]
+  },
+  {
+   "statement": "{N : \u2115} (M : AlgebraData N) (G : M.GaugeData) (a : SpinIndex) (h : \u2200 (f : G.invariantCore) (b : SpinIndex), \u2016coreToL2 (M.charge b f.val)\u2016 = \u2016coreToL2 (M.charge a f.val)\u2016) (u : G.physicalSpace) : (\u2203 v : FullL2 N, ((u : FullL2 N), v) \u2208 originalIndividualClosedGraph M G a) \u2194 u \u2208 (originalMinimalPhysicalHilbertChargeColumn M G).domain",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICD0OriginalCommonChargeDomain.lean",
+     "name": "source_common_domain"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICDC0OriginalPhysicalCommonDomain.lean",
+     "name": "source_common_domain"
+    }
+   ]
+  },
+  {
+   "statement": "(a b : SpinIndex) (f : pairedGaugeData.invariantCore) : \u2016coreToL2 (pairedAlgebraData.charge b f.val)\u2016 = \u2016coreToL2 (pairedAlgebraData.charge a f.val)\u2016",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICD0OriginalCommonChargeDomain.lean",
+     "name": "paired_core_charge_norm"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICDC0OriginalPhysicalCommonDomain.lean",
+     "name": "paired_core_charge_norm"
+    }
+   ]
+  },
+  {
+   "statement": "(a : SpinIndex) (u v : FullL2 2) : (u, v) \u2208 originalIndividualClosedGraph pairedAlgebraData pairedGaugeData a \u2194 \u2203 y : SpinIndex \u2192 FullL2 2, (u, y) \u2208 originalMinimalClosedGraph pairedAlgebraData pairedGaugeData \u2227 y a = v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICD0OriginalCommonChargeDomain.lean",
+     "name": "paired_component_graph_iff"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICDC0OriginalPhysicalCommonDomain.lean",
+     "name": "paired_component_graph_iff"
+    }
+   ]
+  },
+  {
+   "statement": "(a : SpinIndex) (u : pairedGaugeData.physicalSpace) : (\u2203 v : FullL2 2, ((u : FullL2 2), v) \u2208 originalIndividualClosedGraph pairedAlgebraData pairedGaugeData a) \u2194 u \u2208 (originalMinimalPhysicalHilbertChargeColumn pairedAlgebraData pairedGaugeData).domain",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICD0OriginalCommonChargeDomain.lean",
+     "name": "paired_common_domain"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSICDC0OriginalPhysicalCommonDomain.lean",
+     "name": "paired_common_domain"
+    }
+   ]
+  },
+  {
+   "statement": "(w u : FullL2 2) (hu : u \u2208 G.physicalSpace) : inner \u2102 (sourceFullHaarAverageCLM M G w) u = inner \u2102 w u",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6BOriginalHaarGraphTransfer.lean",
+     "name": "haar_inner_physical"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6OriginalPhysicalWeakGraph.lean",
+     "name": "haar_inner_physical"
+    }
+   ]
+  },
+  {
+   "statement": "(a : SpinIndex) (f : SmoothCore 2) : sourceFullHaarAverageCLM M G (coreToL2 (M.charge a f)) = coreToL2 (M.charge a (sourceHaarAverageCore M G f))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6BOriginalHaarGraphTransfer.lean",
+     "name": "haar_individual_charge_commutes"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6OriginalPhysicalWeakGraph.lean",
+     "name": "haar_individual_charge_commutes"
+    }
+   ]
+  },
+  {
+   "statement": "(a : SpinIndex) (u v : FullL2 2) (hu : u \u2208 G.physicalSpace) (hv : v \u2208 G.physicalSpace) (h : \u2200 f : G.invariantCore, inner \u2102 (coreToL2 (M.charge a f.val)) u = inner \u2102 (coreToL2 f.val) v) : \u2200 f : SmoothCore 2, inner \u2102 (coreToL2 (M.charge a f)) u = inner \u2102 (coreToL2 f) v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6BOriginalHaarGraphTransfer.lean",
+     "name": "physical_weak_pair_ambient"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6OriginalPhysicalWeakGraph.lean",
+     "name": "physical_weak_pair_ambient"
+    }
+   ]
+  },
+  {
+   "statement": "{N : \u2115} (M : AlgebraData N) (G : M.GaugeData) (a : SpinIndex) : originalIndividualClosedGraph M G a \u2286 closure (Set.range (fun f : SmoothCore N => (coreToL2 f, coreToL2 (M.charge a f))))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSLOC6COriginalPhysicalWeakEquivalence.lean",
+     "name": "individual_graph_subset_ambient"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52NativeEnergy.lean",
+     "name": "individual_graph_le_ambient"
+    }
+   ]
+  },
+  {
+   "statement": "(t : \u211d) : adjointColorMatrix (sourcePlusIGaugeCurve (2 : Fin 3) t) = !![Real.cos (Real.sqrt 2 * t), Real.sin (Real.sqrt 2 * t), 0; -Real.sin (Real.sqrt 2 * t), Real.cos (Real.sqrt 2 * t), 0; 0, 0, 1]",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYBosonicPlane01.lean",
+     "name": "native_adjoint_plane01"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYColorPlane01.lean",
+     "name": "native_adjoint_plane01"
+    }
+   ]
+  },
+  {
+   "statement": "[CompleteSpace E] (theta : SpinIndex \u2192 ColorIndex 2 \u2192 E \u2192L[\u2102] E) (J : E \u2243\u2097\u1d62[\u2102] Fermion 2) (hJ : \u2200 \u03b1 a v, J (pullMajorana (fun \u03b2 b => (theta \u03b2 b).toLinearMap) \u03b1 a v) = pairedTheta \u03b1 a (J v)) (t : \u211d) (v : E) : J (NormedSpace.exp (((Real.sqrt 2 * t : \u211d) : \u2102) \u2022 planeBilinear theta) v) = fermionGaugeLinearEquiv (sourcePlusIGaugeCurve (2 : Fin 3) t) (J v)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYColorPlane01.lean",
+     "name": "finite_plane01_intertwines"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSMSYFinitePlane01.lean",
+     "name": "finite_plane01_intertwines"
+    }
+   ]
+  },
+  {
+   "statement": "(a : SpinIndex) : letI : CompleteSpace pairedGaugeData.physicalSpace",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSNAG2OriginalIndividualPhysicalAdjoint.lean",
+     "name": "paired_native_selfAdjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSNAG4OriginalIndividualCoreESA.lean",
+     "name": "paired_native_core_selfAdjoint_closure"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSNAG4OriginalIndividualCoreESA.lean",
+     "name": "paired_native_core_esa"
+    }
+   ]
+  },
+  {
+   "statement": "(v w : Source48Vector) (hv : source48Quadratic v = 1) (hw : source48Quadratic w = 1) (hvw : source48Quadratic (v + w) = 2) : sourceGammaRealLinear v * sourceGammaRealLinear w + sourceGammaRealLinear w * sourceGammaRealLinear v = (0 : Op)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AOriginalPlaneWitness.lean",
+     "name": "originalPlane_pair_anticommute"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR2OriginalPlaneWitness.lean",
+     "name": "originalPlane_pair_anticommute"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR3OriginalPlaneWitness.lean",
+     "name": "originalPlane_pair_anticommute"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR4OriginalPlaneWitness.lean",
+     "name": "originalPlane_pair_anticommute"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR5OriginalPlaneWitness.lean",
+     "name": "originalPlane_pair_anticommute"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6POriginalPlanePolarization.lean",
+     "name": "originalPlane_pair_anticommute"
+    }
+   ]
+  },
+  {
+   "statement": "(v w : Source48Vector) (hv : source48Quadratic v = 1) (hw : source48Quadratic w = 1) (hvw : source48Quadratic (v + w) = 2) : star (originalPlaneWitness v w) = originalPlaneWitness v w",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AOriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_selfAdjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR2OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_selfAdjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR3OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_selfAdjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR4OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_selfAdjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR5OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_selfAdjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6SOriginalPlaneSelfAdjoint.lean",
+     "name": "originalPlaneWitness_selfAdjoint"
+    }
+   ]
+  },
+  {
+   "statement": "(v w : Source48Vector) (hv : source48Quadratic v = 1) (hw : source48Quadratic w = 1) (hvw : source48Quadratic (v + w) = 2) : originalPlaneWitness v w * originalPlaneWitness v w = (1 : Op)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AOriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR2OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR3OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR4OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR5OriginalPlaneWitness.lean",
+     "name": "originalPlaneWitness_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6IOriginalPlaneInvolution.lean",
+     "name": "originalPlaneWitness_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6IR2OriginalPlaneInvolution.lean",
+     "name": "originalPlaneWitness_sq_one"
+    }
+   ]
+  },
+  {
+   "statement": "(a b : Op) (ha : a * a = 1) (hb : b * b = 1) (hanti : a * b + b * a = 0) : (Complex.I \u2022 (a * b)) * (Complex.I \u2022 (a * b)) = (1 : Op)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6IOriginalPlaneInvolution.lean",
+     "name": "operatorPair_plane_sq_one"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0AR6IR2OriginalPlaneInvolution.lean",
+     "name": "operatorPair_plane_sq_one"
+    }
+   ]
+  },
+  {
+   "statement": "(U : Fermion 2 \u2243\u2097\u1d62[\u2102] Fermion 2) (a b a' b' : Op) (ha : \u2200 \u03c8 : Fermion 2, U (a \u03c8) = a' (U \u03c8)) (hb : \u2200 \u03c8 : Fermion 2, U (b \u03c8) = b' (U \u03c8)) (\u03c8 : Fermion 2) : U (Complex.I \u2022 (a (b \u03c8))) = Complex.I \u2022 (a' (b' (U \u03c8)))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B1OriginalPlaneAxisCovariance.lean",
+     "name": "plane_intertwine_eval"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B1R2OriginalPlaneAxisCovariance.lean",
+     "name": "plane_intertwine_eval"
+    }
+   ]
+  },
+  {
+   "statement": "(q : GaugeGroup 2) (j k : Fin 8) (s t : Fin 2) (A B : ColorIndex 2) (\u03c8 : Fermion 2) : FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom q (originalPlaneWitness (sourceBlockColorAxis (j,s) A) (sourceBlockColorAxis (k,t) B) \u03c8) = originalPlaneWitness ((FCP.BFSSSU2PhysicalDomainS1J.sourceRealMajoranaMatrix q).mulVec (sourceBlockColorAxis (j,s) A)) ((FCP.BFSSSU2PhysicalDomainS1J.sourceRealMajoranaMatrix q).mu",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B1OriginalPlaneAxisCovariance.lean",
+     "name": "originalGaugeUnitary_plane_axes_forward"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B1R2OriginalPlaneAxisCovariance.lean",
+     "name": "originalGaugeUnitary_plane_axes_forward"
+    }
+   ]
+  },
+  {
+   "statement": "(R : Matrix (Fin 3) (Fin 3) \u211d) (A B C : Fin 3) : (\u2211 a : Fin 3, \u2211 b : Fin 3, \u2211 c : Fin 3, FCP.BFSSSU2.epsilon3 a b c * R a A * R b B * R c C) = R.det * FCP.BFSSSU2.epsilon3 A B C",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B2AOriginalSignedColorCovariance.lean",
+     "name": "epsilonTriple_eq_det"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B2AR2OriginalSignedColorCovariance.lean",
+     "name": "epsilonTriple_eq_det"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) (A B C : ColorIndex 2) : (\u2211 a : ColorIndex 2, \u2211 b : ColorIndex 2, \u2211 c : ColorIndex 2, FCP.BFSSSU2.epsilon3 a b c * FCP.BFSSSU2GaugeG3A.adjointColorMatrix g a A * FCP.BFSSSU2GaugeG3A.adjointColorMatrix g b B * FCP.BFSSSU2GaugeG3A.adjointColorMatrix g c C) = FCP.BFSSSU2.epsilon3 A B C",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B2AOriginalSignedColorCovariance.lean",
+     "name": "originalAdjoint_epsilonTriple"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B2AR2OriginalSignedColorCovariance.lean",
+     "name": "originalAdjoint_epsilonTriple"
+    }
+   ]
+  },
+  {
+   "statement": "(U : Fermion 2 \u2243\u2097\u1d62[\u2102] Fermion 2) (a d : Fin 3 \u2192 Op) (R : Fin 3 \u2192 Fin 3 \u2192 \u2102) (ha : \u2200 b : Fin 3, \u2200 \u03c8 : Fermion 2, U (a b \u03c8) = \u2211 B : Fin 3, R B b \u2022 a B (U \u03c8)) (hd : \u2200 c : Fin 3, \u2200 \u03c8 : Fermion 2, U (d c \u03c8) = \u2211 C : Fin 3, R C c \u2022 d C (U \u03c8)) (b c : Fin 3) (\u03c8 : Fermion 2) : U (Complex.I \u2022 (a b (d c \u03c8))) = \u2211 B : Fin 3, \u2211 C : Fin 3, (R B b * R C c) \u2022 (Complex.I \u2022 a B (d C (U \u03c8)))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3AOriginalPlaneColorSum.lean",
+     "name": "planePair_eval_color_sum"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3AR2OriginalPlaneColorSum.lean",
+     "name": "planePair_eval_color_sum"
+    }
+   ]
+  },
+  {
+   "statement": "(f : Col \u2192 Col \u2192 Col \u2192 Col \u2192 Fermion 2) : (\u2211 b : Col, \u2211 c : Col, \u2211 B : Col, \u2211 C : Col, f b c B C) = \u2211 B : Col, \u2211 C : Col, \u2211 b : Col, \u2211 c : Col, f b c B C",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "fourColor_sum_swap"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "fourColor_sum_swap"
+    }
+   ]
+  },
+  {
+   "statement": "(e : Col \u2192 Col \u2192 Col \u2192 \u2102) (R : Col \u2192 Col \u2192 \u2102) (h : \u2200 a B C : Col, (\u2211 b : Col, \u2211 c : Col, e a b c * (R B b * R C c)) = \u2211 A : Col, R A a * e A B C) (a : Col) (X : Col \u2192 Col \u2192 Fermion 2) : (\u2211 b : Col, \u2211 c : Col, e a b c \u2022 (\u2211 B : Col, \u2211 C : Col, (R B b * R C c) \u2022 X B C)) = \u2211 A : Col, R A a \u2022 (\u2211 B : Col, \u2211 C : Col, e A B C \u2022 X B C)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "signedPair_eval_contract"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "signedPair_eval_contract"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) (a B C : Col) : (\u2211 b : Col, \u2211 c : Col, epsilonCoeff a b c * (colorCoeff g B b * colorCoeff g C c)) = \u2211 A : Col, colorCoeff g A a * epsilonCoeff A B C",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "originalEpsilonPair_complex"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "originalEpsilonPair_complex"
+    }
+   ]
+  },
+  {
+   "statement": "(j k : Fin 8) (s t : Fin 2) (a : Col) (\u03c8 : Fermion 2) : orderedWitness j k s t a \u03c8 = \u2211 b : Col, \u2211 c : Col, epsilonCoeff a b c \u2022 sourcePlane j k s t b c \u03c8",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "orderedWitness_eval"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "orderedWitness_eval"
+    }
+   ]
+  },
+  {
+   "statement": "(U : Fermion 2 \u2243\u2097\u1d62[\u2102] Fermion 2) (P : Col \u2192 Col \u2192 Op) (e : Col \u2192 Col \u2192 Col \u2192 \u2102) (R : Col \u2192 Col \u2192 \u2102) (hp : \u2200 b c : Col, \u2200 \u03c8 : Fermion 2, U (P b c \u03c8) = \u2211 B : Col, \u2211 C : Col, (R B b * R C c) \u2022 P B C (U \u03c8)) (h : \u2200 a B C : Col, (\u2211 b : Col, \u2211 c : Col, e a b c * (R B b * R C c)) = \u2211 A : Col, R A a * e A B C) (a : Col) (\u03c8 : Fermion 2) : U (\u2211 b : Col, \u2211 c : Col, e a b c \u2022 P b c \u03c8) = \u2211 A : Col, R A a \u2022 (\u2211 B",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "orderedWitness_transport_eval"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "orderedWitness_transport_eval"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) (j k : Fin 8) (s t : Fin 2) (a : Col) (\u03c8 : Fermion 2) : FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom g (orderedWitness j k s t a \u03c8) = \u2211 A : Col, colorCoeff g A a \u2022 orderedWitness j k s t A (FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom g \u03c8)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "originalOrderedWitness_covariant"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "originalOrderedWitness_covariant"
+    }
+   ]
+  },
+  {
+   "statement": "(j k : Fin 8) (s t : Fin 2) (a : Col) (\u03c8 : Fermion 2) : sourceSignedWitness j k s t a \u03c8 = (1 / 4 : \u2102) \u2022 (orderedWitness j k s t a \u03c8 + orderedWitness k j t s a \u03c8)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "sourceSignedWitness_eval"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "sourceSignedWitness_eval"
+    }
+   ]
+  },
+  {
+   "statement": "(U : Fermion 2 \u2243\u2097\u1d62[\u2102] Fermion 2) (P Q : Col \u2192 Op) (R : Col \u2192 Col \u2192 \u2102) (z : \u2102) (hp : \u2200 a : Col, \u2200 \u03c6 : Fermion 2, U (P a \u03c6) = \u2211 A : Col, R A a \u2022 P A (U \u03c6)) (hq : \u2200 a : Col, \u2200 \u03c6 : Fermion 2, U (Q a \u03c6) = \u2211 A : Col, R A a \u2022 Q A (U \u03c6)) (a : Col) (\u03c8 : Fermion 2) : U (z \u2022 (P a \u03c8 + Q a \u03c8)) = \u2211 A : Col, R A a \u2022 (z \u2022 (P A (U \u03c8) + Q A (U \u03c8)))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "colorVector_combine_eval"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "colorVector_combine_eval"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) (j k : Fin 8) (s t : Fin 2) (a : Col) (\u03c8 : Fermion 2) : FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom g (sourceSignedWitness j k s t a \u03c8) = \u2211 A : Col, colorCoeff g A a \u2022 sourceSignedWitness j k s t A (FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom g \u03c8)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BOriginalSignedWitnessCovariance.lean",
+     "name": "originalSignedWitness_covariant"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0B3BR2OriginalSignedWitnessCovariance.lean",
+     "name": "originalSignedWitness_covariant"
+    }
+   ]
+  },
+  {
+   "statement": "(j k : Fin 8) (s t : Fin 2) : orderedWitness j k s t (2 : Fin 3) = sourcePlane j k s t (0 : Fin 3) (1 : Fin 3) - sourcePlane j k s t (1 : Fin 3) (0 : Fin 3)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1OriginalColorTwoWitness.lean",
+     "name": "orderedWitness_two"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1R2OriginalColorTwoWitness.lean",
+     "name": "orderedWitness_two"
+    }
+   ]
+  },
+  {
+   "statement": "(j k : Fin 8) (s t : Fin 2) (b c : Fin 3) (hbc : b \u2260 c) : sourceAxis j s b * sourceAxis k t c + sourceAxis k t c * sourceAxis j s b = (0 : Op)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1OriginalColorTwoWitness.lean",
+     "name": "crossColor_axis_CAR"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1R2OriginalColorTwoWitness.lean",
+     "name": "crossColor_axis_CAR"
+    }
+   ]
+  },
+  {
+   "statement": "(j k : Fin 8) (s t : Fin 2) (b c : Fin 3) (hbc : b \u2260 c) : sourcePlane j k s t b c = -sourcePlane k j t s c b",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1OriginalColorTwoWitness.lean",
+     "name": "sourcePlane_crossColor_reverse"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1R2OriginalColorTwoWitness.lean",
+     "name": "sourcePlane_crossColor_reverse"
+    }
+   ]
+  },
+  {
+   "statement": "(A B : Op) : (1 / 4 : \u2102) \u2022 ((A - (-B)) + (B - (-A))) = (1 / 2 : \u2102) \u2022 (A + B)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1OriginalColorTwoWitness.lean",
+     "name": "symmetricQuarter"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1R2OriginalColorTwoWitness.lean",
+     "name": "symmetricQuarter"
+    }
+   ]
+  },
+  {
+   "statement": "(j k : Fin 8) (s t : Fin 2) : sourceSignedWitness j k s t (2 : Fin 3) = (1 / 2 : \u2102) \u2022 (sourcePlane j k s t (0 : Fin 3) (1 : Fin 3) + sourcePlane k j t s (0 : Fin 3) (1 : Fin 3))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1OriginalColorTwoWitness.lean",
+     "name": "signedWitness_two"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/HPCARTL0C1R2OriginalColorTwoWitness.lean",
+     "name": "signedWitness_two"
+    }
+   ]
+  },
+  {
+   "statement": ": letI : CompleteSpace (independentPhysicalSpace theta hCAR hHermitian)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4D3BActualNativeAdjointForward.lean",
+     "name": "nativeAdjoint_forward_domain_action"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4D3CActualNativeAdjointReverse.lean",
+     "name": "nativeAdjoint_reverse_domain_action"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4D3DActualNativeAdjointDomainIff.lean",
+     "name": "nativeAdjoint_domain_iff"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4D4AActualNativeAdjointSquareDomain.lean",
+     "name": "nativeAdjointSquare_naturalDomain_iff"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4D4BActualNativeAdjointSquareAction.lean",
+     "name": "nativeAdjointSquare_action_intertwine"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4E3D2IndependentHistoricalTrueSquareDomain.lean",
+     "name": "independentNativeAdjointSquare_domain_iff_historical"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4E3D3IndependentHistoricalTrueSquareAction.lean",
+     "name": "independentNativeAdjointSquare_action_historical"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4E3D4AIndependentNormalizedPhysicalHamiltonianDomain.lean",
+     "name": "independentNativeNormalizedPhysicalHamiltonian_domain_iff_historical"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4E3D4BIndependentNormalizedHistoricalHamiltonianAction.lean",
+     "name": "independentNativeNormalizedPhysicalHamiltonian_action_historical"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4E3D4C2ActualIndependentHistoricalUnitaryGraphEquivalence.lean",
+     "name": "independentNormalizedHamiltonian_graph_mem_iff_historical"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/FCPM4F9H4E3D4C4ActualIndependentHistoricalUnitaryGraphImageEquality.lean",
+     "name": "independentNormalizedHamiltonian_graph_map_eq_historical"
+    }
+   ]
+  },
+  {
+   "statement": "(\u03b1 \u03b2 : SpinIndex) (A B : ColorIndex 2) : pairedTheta \u03b1 A * pairedTheta \u03b2 B + pairedTheta \u03b2 B * pairedTheta \u03b1 A = (if \u03b1 = \u03b2 \u2227 A = B then (1 : \u2102) else 0) \u2022 (1 : Fermion 2 \u2192L[\u2102] Fermion 2)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSG1APairedThetaProbe.lean",
+     "name": "pairedTheta_CAR"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2PairedThetaLabelCrosswalkProbe.lean",
+     "name": "pairedTheta_CAR"
+    }
+   ]
+  },
+  {
+   "statement": "(g : F \u2192\u2097.[\u2102] K) (f : E \u2192\u2097.[\u2102] F) : (naturalComp g f).domain = naturalCompDomain g f",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B18NaturalChargeAdjointSquareProbe.lean",
+     "name": "naturalComp_domain"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalComp_domain"
+    }
+   ]
+  },
+  {
+   "statement": "{g : F \u2192\u2097.[\u2102] K} {f : E \u2192\u2097.[\u2102] F} {x : E} : x \u2208 (naturalComp g f).domain \u2194 \u2203 hx : x \u2208 f.domain, f \u27e8x, hx\u27e9 \u2208 g.domain",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B18NaturalChargeAdjointSquareProbe.lean",
+     "name": "naturalComp_mem_domain"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalComp_mem_domain"
+    }
+   ]
+  },
+  {
+   "statement": "{g : F \u2192\u2097.[\u2102] K} {f : E \u2192\u2097.[\u2102] F} : (naturalComp g f).domain \u2264 f.domain",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B18NaturalChargeAdjointSquareProbe.lean",
+     "name": "naturalComp_domain_le"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalComp_domain_le"
+    }
+   ]
+  },
+  {
+   "statement": "{g : F \u2192\u2097.[\u2102] K} {f : E \u2192\u2097.[\u2102] F} (x : (naturalComp g f).domain) : f \u27e8x, naturalComp_domain_le x.property\u27e9 \u2208 g.domain",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B18NaturalChargeAdjointSquareProbe.lean",
+     "name": "naturalComp_apply_mem"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalComp_apply_mem"
+    }
+   ]
+  },
+  {
+   "statement": "{g : F \u2192\u2097.[\u2102] K} {f : E \u2192\u2097.[\u2102] F} (x : (naturalComp g f).domain) : naturalComp g f x = g \u27e8f \u27e8x, naturalComp_domain_le x.property\u27e9, naturalComp_apply_mem x\u27e9",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B18NaturalChargeAdjointSquareProbe.lean",
+     "name": "naturalComp_apply"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalComp_apply"
+    }
+   ]
+  },
+  {
+   "statement": "(T : E \u2192\u2097.[\u2102] F) (A : F \u2192\u2097.[\u2102] E) (hA : A.IsFormalAdjoint T) (u : (naturalComp A T).domain) : inner \u2102 (naturalComp A T u) (u : E) = inner \u2102 (T \u27e8u, naturalComp_domain_le u.property\u27e9) (T \u27e8u, naturalComp_domain_le u.property\u27e9)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B19NaturalChargeSquarePositiveProbe.lean",
+     "name": "naturalFormalProduct_inner"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalFormalProduct_inner"
+    }
+   ]
+  },
+  {
+   "statement": "(T : E \u2192\u2097.[\u2102] F) (A : F \u2192\u2097.[\u2102] E) (hA : A.IsFormalAdjoint T) : (naturalComp A T).IsFormalAdjoint (naturalComp A T)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B19NaturalChargeSquarePositiveProbe.lean",
+     "name": "naturalFormalProduct_symmetric"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BCOriginalPhysicalChargeNaturalAdjointSquareProbe.lean",
+     "name": "naturalFormalProduct_symmetric"
+    }
+   ]
+  },
+  {
+   "statement": "{T : E \u2192\u2097.[\u2102] F} {A : F \u2192\u2097.[\u2102] E} {x z : E} : (x, z) \u2208 (naturalComp A T).graph \u2194 \u2203 y : F, (x, y) \u2208 T.graph \u2227 (y, z) \u2208 A.graph",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B20VonNeumannGraphSurjectivityProbe.lean",
+     "name": "mem_graph_naturalComp"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BDOriginalPhysicalChargeAdjointSquareSelfAdjointProbe.lean",
+     "name": "mem_graph_naturalComp"
+    }
+   ]
+  },
+  {
+   "statement": "(T : E \u2192\u2097.[\u2102] F) (hT : T.IsClosed) (hd : Dense (T.domain : Set E)) (h : E) : \u2203 x z : E, (x, z) \u2208 (naturalComp T.adjoint T).graph \u2227 x + z = h",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B20VonNeumannGraphSurjectivityProbe.lean",
+     "name": "naturalAdjointSquare_shift_graph_surjective"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BDOriginalPhysicalChargeAdjointSquareSelfAdjointProbe.lean",
+     "name": "naturalAdjointSquare_shift_graph_surjective"
+    }
+   ]
+  },
+  {
+   "statement": "(A : E \u2192\u2097.[\u2102] E) (hA : A.IsFormalAdjoint A) {a b u v : E} (hab : (a, b) \u2208 A.graph) (huv : (u, v) \u2208 A.graph) : inner \u2102 b u = inner \u2102 a v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B21SelfAdjointChargeSquareProbe.lean",
+     "name": "formalSymmetry_graph_pairing"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BDOriginalPhysicalChargeAdjointSquareSelfAdjointProbe.lean",
+     "name": "formalSymmetry_graph_pairing"
+    }
+   ]
+  },
+  {
+   "statement": "(A : E \u2192\u2097.[\u2102] E) (hA : A.IsFormalAdjoint A) (hs : \u2200 h : E, \u2203 u v : E, (u, v) \u2208 A.graph \u2227 u + v = h) : IsSelfAdjoint A",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B21SelfAdjointChargeSquareProbe.lean",
+     "name": "selfAdjoint_of_formalSymmetry_and_shift_surjectivity"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BDOriginalPhysicalChargeAdjointSquareSelfAdjointProbe.lean",
+     "name": "selfAdjoint_of_formalSymmetry_and_shift_surjectivity"
+    }
+   ]
+  },
+  {
+   "statement": "(T : E \u2192\u2097.[\u2102] F) (hd : Dense (T.domain : Set E)) (y : F) (w : E) : (\u2200 v : T.domain, inner \u2102 w (v : E) = inner \u2102 y (T v)) \u2194 \u2203 hy : y \u2208 T.adjoint.domain, w = T.adjoint \u27e8y, hy\u27e9",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B26WeakFormAssociatedOperatorProbe.lean",
+     "name": "weakRepresentative_iff_adjoint"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "weakRepresentative_iff_adjoint"
+    }
+   ]
+  },
+  {
+   "statement": "(T : E \u2192\u2097.[\u2102] F) (hd : Dense (T.domain : Set E)) (u : T.domain) (w : E) : (\u2200 v : T.domain, inner \u2102 w (v : E) = inner \u2102 (T u) (T v)) \u2194 \u2203 h : (u : E) \u2208 (naturalComp T.adjoint T).domain, w = naturalComp T.adjoint T \u27e8u, h\u27e9",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B26WeakFormAssociatedOperatorProbe.lean",
+     "name": "weakRepresentative_iff_naturalAdjointSquare"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "weakRepresentative_iff_naturalAdjointSquare"
+    }
+   ]
+  },
+  {
+   "statement": "(x y : E) : inner \u2102 ((16 : \u2102) \u2022 x) y = (16 : \u2102) * inner \u2102 x y",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B26WeakFormAssociatedOperatorProbe.lean",
+     "name": "sixteen_inner_smul"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "sixteen_inner_smul"
+    }
+   ]
+  },
+  {
+   "statement": "(x y : E) : inner \u2102 ((1 / 16 : \u2102) \u2022 x) y = (1 / 16 : \u2102) * inner \u2102 x y",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B26WeakFormAssociatedOperatorProbe.lean",
+     "name": "one_sixteenth_inner_smul"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "one_sixteenth_inner_smul"
+    }
+   ]
+  },
+  {
+   "statement": "(T : E \u2192\u2097.[\u2102] F) (hd : Dense (T.domain : Set E)) (u : T.domain) (w : E) : (\u2200 v : T.domain, inner \u2102 w (v : E) = (1 / 16 : \u2102) * inner \u2102 (T u) (T v)) \u2194 \u2203 h : (u : E) \u2208 (naturalComp T.adjoint T).domain, w = (1 / 16 : \u2102) \u2022 (naturalComp T.adjoint T \u27e8u, h\u27e9)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B26WeakFormAssociatedOperatorProbe.lean",
+     "name": "normalizedWeakRepresentative_iff_naturalAdjointSquare"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "normalizedWeakRepresentative_iff_naturalAdjointSquare"
+    }
+   ]
+  },
+  {
+   "statement": "(U : E \u2192\u2097.[\u2102] F) (hd : Dense (U.domain : Set E)) {c : \u2102} (hc : c \u2260 0) : (c \u2022 U).adjoint = (starRingEnd \u2102) c \u2022 U.adjoint",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B27NormalizedHamiltonianSelfAdjointProbe.lean",
+     "name": "adjoint_smul_of_dense"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "adjoint_smul_of_dense"
+    }
+   ]
+  },
+  {
+   "statement": "(A : E \u2192\u2097.[\u2102] E) (hA : IsSelfAdjoint A) {c : \u2102} (hc : c \u2260 0) (hr : (starRingEnd \u2102) c = c) : IsSelfAdjoint (c \u2022 A)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B27NormalizedHamiltonianSelfAdjointProbe.lean",
+     "name": "selfAdjoint_smul_real"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BEOriginalNormalizedPhysicalHamiltonianProbe.lean",
+     "name": "selfAdjoint_smul_real"
+    }
+   ]
+  },
+  {
+   "statement": ": pairedGaugeData.physicalSpace \u2260 (\u22a5 : Submodule \u2102 (FullL2 2))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainD2B28ConcretePairedSU2HamiltonianProbe.lean",
+     "name": "pairedSU2PhysicalSpace_ne_bot"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8BFOriginalSourceGraphAndPairedHamiltonianProbe.lean",
+     "name": "pairedOriginalPhysicalSpace_ne_bot"
+    }
+   ]
+  },
+  {
+   "statement": "{N : \u2115} (i : SpaceIndex) (A : ColorIndex N) : (originalSmoothParity (N",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AFOriginalSmoothParityInvolutionProbe.lean",
+     "name": "originalSmoothParity_position"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8AGOriginalSmoothParityDerivativeProbe.lean",
+     "name": "originalSmoothParity_coordinateDerivative"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) : Matrix.adjugate (g : ColorMatrix 2) = (g : ColorMatrix 2)\u1d34",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8POriginalSU2UnitaryQuaternionMatrixFormProbe.lean",
+     "name": "originalSU2_adjugate_eq_conjTranspose"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainS1V52C2ANativeSU2MatrixAdjugateSourceProbe.lean",
+     "name": "originalNativeSU2_adjugate_eq_conjTranspose"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) : ((g : ColorMatrix 2) 1 1) = star ((g : ColorMatrix 2) 0 0)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8POriginalSU2UnitaryQuaternionMatrixFormProbe.lean",
+     "name": "originalSU2_bottomRight_eq_conj_topLeft"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainS1V52C2ANativeSU2MatrixAdjugateSourceProbe.lean",
+     "name": "originalNativeSU2_bottomRight_eq_conj_topLeft"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) : ((g : ColorMatrix 2) 1 0) = -star ((g : ColorMatrix 2) 0 1)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8POriginalSU2UnitaryQuaternionMatrixFormProbe.lean",
+     "name": "originalSU2_bottomLeft_eq_neg_conj_topRight"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainS1V52C2ANativeSU2MatrixAdjugateSourceProbe.lean",
+     "name": "originalNativeSU2_bottomLeft_eq_neg_conj_topRight"
+    }
+   ]
+  },
+  {
+   "statement": "(g : GaugeGroup 2) : (g : ColorMatrix 2) = !![(g : ColorMatrix 2) 0 0, (g : ColorMatrix 2) 0 1; -star ((g : ColorMatrix 2) 0 1), star ((g : ColorMatrix 2) 0 0)]",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainL6H5E8QOriginalSU2QuaternionUnitSphereProbe.lean",
+     "name": "originalSU2_quaternion_matrix"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainS1V52C2BNativeSU2QuaternionWholeMatrixSourceProbe.lean",
+     "name": "originalNativeSU2_wholeQuaternionMatrix"
+    }
+   ]
+  },
+  {
+   "statement": "(a ell b : Source48Vector) : FCP.BFSSS1V37.source48_rankOneConjugationMatrix a ell *\u1d65 b = (ell \u2b1d\u1d65 b) \u2022 a - b",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/OperatorDependencies/SU2BFSSPhysicalDomainS1V39Original48CliffordGeneratorMatrixActionProbe.lean",
+     "name": "source48_rankOneConjugationMatrix_mulVec"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V52K1D18CRankOneActualCliffordGeneratorProbe.lean",
+     "name": "source48_rankOneConjugationMatrix_mulVec"
+    }
+   ]
+  },
+  {
+   "statement": "(z : \u2102) (v : Source48Vector) : FCP.BFSSS1V52M3I.originalComplexCliffordFockAlgEquiv (CliffordAlgebra.\u03b9 (source48Quadratic.baseChange \u2102) (z \u2297\u209c[\u211d] v)) = z \u2022 sourceGammaRealLinear v",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P2bB1OriginalFockComplexifiedGammaPhysicalStar.lean",
+     "name": "originalComplexCliffordFockAlgEquiv_tmul_activeGamma"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0A3OriginalComplexPureTensorGammaTransport.lean",
+     "name": "originalComplexEquiv_pureTensorGenerator_eq_activeGamma"
+    }
+   ]
+  },
+  {
+   "statement": "(K : A) (g : \u03b9 \u2192 A) (C : Matrix \u03b9 \u03b9 \u2102) (h : \u2200 q, K * g q - g q * K = \u2211 p : \u03b9, C p q \u2022 g p) (q : \u03b9) : NormedSpace.exp K * g q = (\u2211 p : \u03b9, (NormedSpace.exp C) p q \u2022 g p) * NormedSpace.exp K",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HAGenericExponential.lean",
+     "name": "finite_exponential_intertwine"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HFinitaryExponentialCovariance.lean",
+     "name": "finite_exponential_intertwine"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (i : SpaceIndex) (t : \u211d) (q : Source48Label) : ((t : \u2102) \u2022 planeK M i) * sourceNormalizedGamma q - sourceNormalizedGamma q * ((t : \u2102) \u2022 planeK M i) = \u2211 p : Source48Label, planeCoefficients M i t p q \u2022 sourceNormalizedGamma p",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD1OriginalScaledCommutator.lean",
+     "name": "scaled_plane_commutator"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBOriginalMajoranaCovariance.lean",
+     "name": "scaled_plane_commutator"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (i : SpaceIndex) (t : \u211d) (q : Source48Label) : (planeUnitary M i t : Op) * sourceNormalizedGamma q * star (planeUnitary M i t : Op) = \u2211 p : Source48Label, (NormedSpace.exp (planeCoefficients M i t)) p q \u2022 sourceNormalizedGamma p",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD2OriginalMajoranaConjugation.lean",
+     "name": "plane_majorana_conjugation"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBOriginalMajoranaCovariance.lean",
+     "name": "planeMajorana_conjugation"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HFinitaryExponentialCovariance.lean",
+     "name": "planeMajorana_conjugation"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) (f : SmoothCore 2) (hJ : \u2200 x : Boson 2, originalFourPlaneGeneratorValue M f x = (2 : \u2102) \u2022 f x) : (\u222b x : Boson 2, inner \u2102 (f x) (originalRegulatedAnticommutatorValue M \u03b5 f x)).re = 2 * \u2016originalReciprocalFullL2CLM h\u03b5 (coreToL2 f)\u2016 ^ 2 + (\u222b x : Boson 2, inner \u2102 (f x) (originalRegulatedCutoffCorrectionValue M \u03b5 f x)).re",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR2.lean",
+     "name": "originalRegulatedEigenTwo_diagonal_re"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegralR3.lean",
+     "name": "originalRegulatedEigenTwo_diagonal_re"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60IntegratedJoin.lean",
+     "name": "originalRegulatedEigenTwo_diagonal_re"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R2RegulatedEigenTwoDiagonal.lean",
+     "name": "originalRegulatedEigenTwo_diagonal_re"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60R4RegulatedEigenTwoIntegral.lean",
+     "name": "originalRegulatedEigenTwo_diagonal_re"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBD60RegulatedEigenTwoEstimate.lean",
+     "name": "originalRegulatedEigenTwo_diagonal_re"
+    }
+   ]
+  },
+  {
+   "statement": "(M : AlgebraData 2) (i : SpaceIndex) (t : \u211d) (q : Source48Label) : (planeUnitary M i t : Op) * sourceNormalizedGamma q = (\u2211 p : Source48Label, (NormedSpace.exp (planeCoefficients M i t)) p q \u2022 sourceNormalizedGamma p) * (planeUnitary M i t : Op)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HBOriginalMajoranaCovariance.lean",
+     "name": "planeMajorana_intertwine"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3AuxHardyG18HFinitaryExponentialCovariance.lean",
+     "name": "planeMajorana_intertwine"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (T : Op) (x : \u03b9 \u2192 Op) (a b : Matrix \u03b9 \u03b9 \u2102) (hcov : \u2200 k : \u03b9, T * x k - x k * T = \u2211 p : \u03b9, a p k \u2022 x p) : T * originalFockQuadratic x b - originalFockQuadratic x b * T = originalFockQuadratic x (a * b + b * a.transpose)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4QTC0BOriginalFockQuadraticTensorContraction.lean",
+     "name": "originalFock_quadratic_covariance_tensor"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4QTC0DOriginalFockThinTensorAdapter.lean",
+     "name": "originalFock_quadratic_covariance_tensor"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (T : Op) (x : \u03b9 \u2192 Op) (a b : Matrix \u03b9 \u03b9 \u2102) (hcov : \u2200 k : \u03b9, T * x k - x k * T = \u2211 p : \u03b9, a p k \u2022 x p) (hskew : a.transpose = -a) : T * originalFockQuadratic x b - originalFockQuadratic x b * T = originalFockQuadratic x (a * b - b * a)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4QTC0BOriginalFockQuadraticTensorContraction.lean",
+     "name": "originalFock_quadratic_covariance_skew"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4QTC0DOriginalFockThinTensorAdapter.lean",
+     "name": "originalFock_quadratic_covariance_skew"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (w : \u03b9 \u2192 \u03b9 \u2192 Op) (B : Matrix \u03b9 \u03b9 \u211d) : (\u2211 p : \u03b9, \u2211 q : \u03b9, (B p q / 4 : \u211d) \u2022 w p q) = (1 / 4 : \u2102) \u2022 (\u2211 p : \u03b9, \u2211 q : \u03b9, ((B p q : \u211d) : \u2102) \u2022 w p q)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4QTC1G0OriginalFockGenericRealQuarter.lean",
+     "name": "originalFock_real_quarter_quadratic_generic"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4QTC1OriginalSourceRealComplexQuarterBridge.lean",
+     "name": "originalFock_real_quarter_quadratic"
+    }
+   ]
+  },
+  {
+   "statement": "(D : Op) (hgamma : \u2200 p : Source48Label, Commute D (sourceNormalizedGamma p)) (htrace : originalFockTrace D = 0) : D = 0",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C1OriginalCommutatorTraceWitness.lean",
+     "name": "originalFockWitness_kernel_zero"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C1OriginalCommutatorTraceWitnessR2.lean",
+     "name": "originalFockWitness_kernel_zero"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (x : \u03b9 \u2192 Op) (A B : Matrix \u03b9 \u03b9 \u2102) (k : \u03b9) : (\u2211 p : \u03b9, B p k \u2022 (\u2211 q : \u03b9, A q p \u2022 x q)) = \u2211 q : \u03b9, (A * B) q k \u2022 x q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0MOriginalFockComplexNestedCoefficient.lean",
+     "name": "originalFock_complex_nested_coefficient_compose"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0MOriginalFockComplexNestedCoefficientR2.lean",
+     "name": "originalFock_complex_nested_coefficient_compose"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (x : \u03b9 \u2192 Op) (A B : Matrix \u03b9 \u03b9 \u2102) (k : \u03b9) : (\u2211 p : \u03b9, B p k \u2022 (\u2211 q : \u03b9, A q p \u2022 x q)) - (\u2211 p : \u03b9, A p k \u2022 (\u2211 q : \u03b9, B q p \u2022 x q)) = \u2211 q : \u03b9, (A * B - B * A) q k \u2022 x q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0MOriginalFockComplexNestedCoefficient.lean",
+     "name": "originalFock_complex_nested_coefficient_bracket"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0MOriginalFockComplexNestedCoefficientR2.lean",
+     "name": "originalFock_complex_nested_coefficient_bracket"
+    }
+   ]
+  },
+  {
+   "statement": "(T X : Op) (c : \u211d) : T * (c \u2022 X) - (c \u2022 X) * T = c \u2022 (T * X - X * T)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0OriginalRealFockCoefficientContraction.lean",
+     "name": "originalFock_commutator_real_smul"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0OriginalRealFockCoefficientContractionR2.lean",
+     "name": "originalFock_commutator_real_smul"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (x : \u03b9 \u2192 Op) (A B : Matrix \u03b9 \u03b9 \u211d) (k : \u03b9) : (\u2211 p : \u03b9, (B p k : \u211d) \u2022 (\u2211 q : \u03b9, (A q p : \u211d) \u2022 x q)) - (\u2211 p : \u03b9, (A p k : \u211d) \u2022 (\u2211 q : \u03b9, (B q p : \u211d) \u2022 x q)) = \u2211 q : \u03b9, ((A * B - B * A) q k : \u211d) \u2022 x q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0OriginalRealFockCoefficientContraction.lean",
+     "name": "originalFock_real_matrix_bracket_contraction"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0OriginalRealFockCoefficientContractionR2.lean",
+     "name": "originalFock_real_matrix_bracket_contraction"
+    }
+   ]
+  },
+  {
+   "statement": "(A B : Mat) (k : Source48Label) : (\u2211 p : Source48Label, (B p k : \u211d) \u2022 (\u2211 q : Source48Label, (A q p : \u211d) \u2022 sourceNormalizedGamma q)) - (\u2211 p : Source48Label, (A p k : \u211d) \u2022 (\u2211 q : Source48Label, (B q p : \u211d) \u2022 sourceNormalizedGamma q)) = \u2211 q : Source48Label, ((A * B - B * A) q k : \u211d) \u2022 sourceNormalizedGamma q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0OriginalRealFockCoefficientContraction.lean",
+     "name": "originalSource48_gamma_real_bracket_contraction"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B0OriginalRealFockCoefficientContractionR2.lean",
+     "name": "originalSource48_gamma_real_bracket_contraction"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (T : Op) (f : \u03b9 \u2192 Op) : T * (\u2211 i : \u03b9, f i) - (\u2211 i : \u03b9, f i) * T = \u2211 i : \u03b9, (T * f i - f i * T)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceAction.lean",
+     "name": "originalFock_commutator_sum"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceActionR2.lean",
+     "name": "originalFock_commutator_sum"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (T : Op) (c : \u03b9 \u2192 \u2102) (x : \u03b9 \u2192 Op) : T * (\u2211 i : \u03b9, c i \u2022 x i) - (\u2211 i : \u03b9, c i \u2022 x i) * T = \u2211 i : \u03b9, c i \u2022 (T * x i - x i * T)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceAction.lean",
+     "name": "originalFock_commutator_weighted_sum"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceActionR2.lean",
+     "name": "originalFock_commutator_weighted_sum"
+    }
+   ]
+  },
+  {
+   "statement": "(T U X : Op) : (T * U - U * T) * X - X * (T * U - U * T) = (T * (U * X - X * U) - (U * X - X * U) * T) - (U * (T * X - X * T) - (T * X - X * T) * U)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceAction.lean",
+     "name": "originalFock_commutator_jacobi"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceActionR2.lean",
+     "name": "originalFock_commutator_jacobi"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} [Fintype \u03b9] (T U : Op) (x : \u03b9 \u2192 Op) (A B : Matrix \u03b9 \u03b9 \u2102) (hT : \u2200 k : \u03b9, T * x k - x k * T = \u2211 p : \u03b9, A p k \u2022 x p) (hU : \u2200 k : \u03b9, U * x k - x k * U = \u2211 p : \u03b9, B p k \u2022 x p) (k : \u03b9) : (T * U - U * T) * x k - x k * (T * U - U * T) = \u2211 q : \u03b9, (A * B - B * A) q k \u2022 x q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceAction.lean",
+     "name": "originalFock_commutator_covariance_bracket"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B1OriginalFockJacobiCovarianceActionR2.lean",
+     "name": "originalFock_commutator_covariance_bracket"
+    }
+   ]
+  },
+  {
+   "statement": "(A : Mat) (hA : A.transpose = -A) (k : Source48Label) : originalSource48BivectorK A * sourceNormalizedGamma k - sourceNormalizedGamma k * originalSource48BivectorK A = \u2211 p : Source48Label, (originalSource48_complexify A) p k \u2022 sourceNormalizedGamma p",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentrality.lean",
+     "name": "originalSource48K_skew_complex_gamma_covariance"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentralityR2.lean",
+     "name": "originalSource48K_skew_complex_gamma_covariance"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/ProbeW0C2B2E1OriginalSkewBracketGammaAction.lean",
+     "name": "originalSource48K_skew_complex_gamma_covariance"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/W0C2LieBracket.lean",
+     "name": "originalSource48K_skew_complex_gamma_covariance"
+    }
+   ]
+  },
+  {
+   "statement": "(A B : Mat) (hA : A.transpose = -A) (hB : B.transpose = -B) (k : Source48Label) : (originalSource48BivectorK A * originalSource48BivectorK B - originalSource48BivectorK B * originalSource48BivectorK A) * sourceNormalizedGamma k - sourceNormalizedGamma k * (originalSource48BivectorK A * originalSource48BivectorK B - originalSource48BivectorK B * originalSource48BivectorK A) = \u2211 q : Source48Label, (",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentrality.lean",
+     "name": "originalSource48K_skew_bracket_complex_gamma_covariance"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentralityR2.lean",
+     "name": "originalSource48K_skew_bracket_complex_gamma_covariance"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/ProbeW0C2B2E1OriginalSkewBracketGammaAction.lean",
+     "name": "originalSource48K_skew_bracket_complex_gamma_covariance"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/W0C2LieBracket.lean",
+     "name": "originalSource48K_skew_bracket_complex_gamma_covariance"
+    }
+   ]
+  },
+  {
+   "statement": "(A B : Mat) (hA : A.transpose = -A) (hB : B.transpose = -B) (k : Source48Label) : originalSource48K_lieDefect A B * sourceNormalizedGamma k - sourceNormalizedGamma k * originalSource48K_lieDefect A B = 0",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentrality.lean",
+     "name": "originalSource48K_lieDefect_gamma_commutator_zero"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentralityR2.lean",
+     "name": "originalSource48K_lieDefect_gamma_commutator_zero"
+    }
+   ]
+  },
+  {
+   "statement": "(A B : Mat) (hA : A.transpose = -A) (hB : B.transpose = -B) : \u2200 k : Source48Label, Commute (originalSource48K_lieDefect A B) (sourceNormalizedGamma k)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentrality.lean",
+     "name": "originalSource48K_lieDefect_gamma_central"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0C2B2OriginalSource48KLieDefectGammaCentralityR2.lean",
+     "name": "originalSource48K_lieDefect_gamma_central"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/W0C2LieBracket.lean",
+     "name": "originalSource48K_lieDefect_gamma_central"
+    }
+   ]
+  },
+  {
+   "statement": "(T : Op) (h : \u2200 p : Source48Label, Commute T (sourceNormalizedGamma p)) (w : \u2102 \u2297[\u211d] Source48Vector) : CliffordAlgebra.\u03b9 (source48Quadratic.baseChange \u2102) w \u2208 originalSourceCentralizerPullback T",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0H1AOriginalGeneratorCentralizerComap.lean",
+     "name": "originalGenerator_mem_sourceCentralizerPullback"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0H1AOriginalGeneratorCentralizerComapR2.lean",
+     "name": "originalGenerator_mem_sourceCentralizerPullback"
+    }
+   ]
+  },
+  {
+   "statement": "(T : Op) (h : \u2200 p : Source48Label, Commute T (sourceNormalizedGamma p)) : originalSourceCentralizerPullback T = (\u22a4 : Subalgebra \u2102 A)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0H1BOriginalAdjoinFullCliffordCommutant.lean",
+     "name": "originalSourceCentralizerPullback_eq_top"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0H1BOriginalAdjoinFullCliffordCommutantR2.lean",
+     "name": "originalSourceCentralizerPullback_eq_top"
+    }
+   ]
+  },
+  {
+   "statement": "(T : Op) (h : \u2200 p : Source48Label, Commute T (sourceNormalizedGamma p)) (a : A) : Commute T (FCP.BFSSS1V52M3I.originalComplexCliffordFockAlgEquiv a)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0H1BOriginalAdjoinFullCliffordCommutant.lean",
+     "name": "originalComplexEquiv_fullClifford_commutes"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/P3M4W0H1BOriginalAdjoinFullCliffordCommutantR2.lean",
+     "name": "originalComplexEquiv_fullClifford_commutes"
+    }
+   ]
+  },
+  {
+   "statement": ": letI : TopologicalSpace (Projectivization \u2102 (EuclideanSpace \u2102 (Fin 2)))",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/RHOPFP9C3D2G1D66CanonicalComplexProjectiveTopology.lean",
+     "name": "relationalCanonicalProjectivizationMk_isQuotientMap"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/RHOPFP9C3D2G1D67CanonicalProjectiveForwardContinuity.lean",
+     "name": "relationalStandardUnitSphereProjectivePoint_continuous"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/RHOPFP9C3D2G1D67CanonicalProjectiveForwardContinuity.lean",
+     "name": "relationalStandardCircleOrbitProjectivizationEquiv_continuous"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/RHOPFP9C3D2G1D68CCanonicalProjectiveInverseContinuity.lean",
+     "name": "relationalStandardCircleOrbitProjectivizationEquiv_symm_continuous"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/RHOPFP9C3D2G1D68DCanonicalProjectiveHomeomorph.lean",
+     "name": "relationalStandardCircleOrbitCanonicalProjectivizationHomeomorph_class"
+    }
+   ]
+  },
+  {
+   "statement": "(g : spinGroup source9Quadratic) : (((source9SpinOriginalPaired48OrthogonalHom g) : Matrix Source48Label Source48Label \u211d)).det = (((source9SpinGammaOrthogonalHom g) : GammaMatrix).det)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPairedSpin9SourceDeterminantCharacterProbe.lean",
+     "name": "source9SpinOriginalPaired48_det_eq_gamma"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPairedSpin9V10HTypedDeterminantFixture.lean",
+     "name": "pairedDetEqualGamma"
+    }
+   ]
+  },
+  {
+   "statement": "(g : spinGroup source9Quadratic) (hg : ((source9SpinVectorOrthogonalHom g) : Matrix SpaceIndex SpaceIndex \u211d) = 1) : \u2200 j : SpaceIndex, CliffordAlgebra.contractLeft (Q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPairedSpin9V10HF10CQPolarContractionKernel.lean",
+     "name": "source9NaturalKernel_coordinateContractions_zero"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPairedSpin9V10HF10CRExteriorContractionTransport.lean",
+     "name": "source9NaturalKernel_exteriorCoordinateContractions_zero"
+    }
+   ]
+  },
+  {
+   "statement": "(g : spinGroup source9Quadratic) (hg : g \u2208 source9SpinNaturalMatrixRecoveryNeighborhood) : \u2200 j : SpaceIndex, CliffordAlgebra.contractLeft (Q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPairedSpin9V10HF10CQPolarContractionKernel.lean",
+     "name": "source9Reconstruction_relative_coordinateContractions_zero_on_sourceNeighborhood"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPairedSpin9V10HF10CRExteriorContractionTransport.lean",
+     "name": "source9Reconstruction_relative_exteriorCoordinateContractions_zero_on_sourceNeighborhood"
+    }
+   ]
+  },
+  {
+   "statement": "(x : E) (hzero : \u2200 j : Source48Label, CliffordAlgebra.contractLeft (Q",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V52K1D2F2OriginalPBWAllContractionsNoOccupiedLabelsProbe.lean",
+     "name": "originalSourcePBWAllContractions_zero_implies_no_occupied_labels"
+    },
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/SU2BFSSPhysicalDomainS1V52K1D3OriginalExteriorScalarCommonCoordinateKernel.lean",
+     "name": "originalExteriorScalar_of_all_coordinateContractions_zero"
+    }
+   ]
+  },
+  {
+   "statement": "(U : Fermion 2 \u2243\u2097\u1d62[\u2102] Fermion 2) (A B : Fermion 2 \u2192L[\u2102] Fermion 2) (h : \u2200 \u03c8 : Fermion 2, U (A \u03c8) = B (U \u03c8)) : (U : Fermion 2 \u2192L[\u2102] Fermion 2) * A = B * (U : Fermion 2 \u2192L[\u2102] Fermion 2)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/TDC1AD0NativeCarrierEvaluationInterface.lean",
+     "name": "native_operator_of_pointwise"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/BFSSTDC1AD0GenericVariableLift.lean",
+     "name": "generic_variable_lift"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/TDC1AD0NativeCarrierEvaluationInterface.lean",
+     "name": "native_operator_of_pointwise"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D1_43556707461/BFSSTDC1AD1VariableApplicationControl.lean",
+     "name": "variable_explicit_lift"
+    }
+   ]
+  },
+  {
+   "statement": "(U : Fermion 2 \u2243\u2097\u1d62[\u2102] Fermion 2) (A B : Fermion 2 \u2192L[\u2102] Fermion 2) (h : (U : Fermion 2 \u2192L[\u2102] Fermion 2) * A = B * (U : Fermion 2 \u2192L[\u2102] Fermion 2)) (\u03c8 : Fermion 2) : U (A \u03c8) = B (U \u03c8)",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/TDC1AD0NativeCarrierEvaluationInterface.lean",
+     "name": "native_pointwise_of_operator"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/BFSSTDC1AD0GenericVariableEvaluation.lean",
+     "name": "generic_variable_evaluation"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/TDC1AD0NativeCarrierEvaluationInterface.lean",
+     "name": "native_pointwise_of_operator"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D1_43556707461/BFSSTDC1AD1VariableApplicationControl.lean",
+     "name": "variable_explicit_evaluation"
+    }
+   ]
+  },
+  {
+   "statement": "(A B C : ColorIndex N) : M.structureConstant A C B = -M.structureConstant A B C",
+   "at": [
+    {
+     "path": "lean/OAI/MathematicalPhysics/BFSS/FrequencyContraction.lean",
+     "name": "structureConstant_swap"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52NativeYukawa.lean",
+     "name": "structureConstant_antisymm"
+    }
+   ]
+  },
+  {
+   "statement": "(q : GaugeGroup 2) (v : Source48Vector) (h : (FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom q : Fermion 2 \u2192L[\u2102] Fermion 2) * sourceGammaRealLinear v = sourceGammaRealLinear ((FCP.BFSSSU2PhysicalDomainS1J.sourceRealMajoranaMatrix q).mulVec v) * (FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom q : Fermion 2 \u2192L[\u2102] Fermion 2)) (\u03c8 : Fermion 2) : FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom q ((sourceGammaRealLin",
+   "at": [
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/BFSSTDC1AD0GenericConditionalEvaluation.lean",
+     "name": "generic_conditional_evaluation"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/BFSSTDC1AD0NativeConditionalEvaluation.lean",
+     "name": "native_conditional_evaluation"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D1_43556707461/BFSSTDC1AD1ExplicitConditionalEvaluation.lean",
+     "name": "explicit_conditional_evaluation"
+    }
+   ]
+  },
+  {
+   "statement": "(q : GaugeGroup 2) (j : Fin 8) (s : Fin 2) (a : ColorIndex 2) : (FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom q : Fermion 2 \u2192L[\u2102] Fermion 2) * sourceGammaRealLinear (sourceBlockColorAxis (j, s) a) = sourceGammaRealLinear ((FCP.BFSSSU2PhysicalDomainS1J.sourceRealMajoranaMatrix q).mulVec (sourceBlockColorAxis (j, s) a)) * (FCP.BFSSSU2GaugeG4E.fermionGaugeUnitaryHom q : Fermion 2 \u2192L[\u2102] Fermion 2)",
+   "at": [
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D0_43554665838/BFSSTDC1AD0NativeAxisLift.lean",
+     "name": "native_axis_lift"
+    },
+    {
+     "path": "research/top-down-symmetry/evidence/TD_C1A_D1_43556707461/BFSSTDC1AD1ExplicitAxisLift.lean",
+     "name": "explicit_axis_lift"
+    }
+   ]
+  },
+  {
+   "statement": "{\u03b9 : Type*} (L : List \u03b9) (f g : \u03b9 \u2192 \u211d) : (L.map fun i => f i + g i).sum = (L.map f).sum + (L.map g).sum",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52CorrExpand.lean",
+     "name": "sum_add_map'"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52HSplit.lean",
+     "name": "sum_add_map"
+    }
+   ]
+  },
+  {
+   "statement": "(c : ColorIndex 2) (v : Fermion 2) (h : sourceFiberFermionColorGenerator pairedAlgebraData c v = 0) (t : \u211d) : sourceFermionColorFlow c t v = v",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52GaugeBinding.lean",
+     "name": "generator_zero_implies_fiber_flow_fixed"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeGroupForm.lean",
+     "name": "flow_fixed"
+    }
+   ]
+  },
+  {
+   "statement": "{a b c : \u211a} (hb : 0 < b) (hba : b \u2264 a) (hbc : b \u2264 c) (r L q : \u2115) (hr : r \u2264 3 + L) : let \u03b3 : \u211d",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52OrientationMoment.lean",
+     "name": "paired_orientation_rational_replay"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52SphereLaw.lean",
+     "name": "sphere_rational_replay"
+    }
+   ]
+  },
+  {
+   "statement": "{a b c : \u211a} (hb : 0 < b) (ha : b \u2264 a) (hc : b \u2264 c) : let \u03b3 : \u211d",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52Trace.lean",
+     "name": "trace_orientation"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52Trace.lean",
+     "name": "trace_gaussian"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/BFSSFixed52TraceAssembly.lean",
+     "name": "averaged_trace_rational"
+    }
+   ]
+  },
+  {
+   "statement": "(g a : \u2115) : \u2200 L : List (\u2115 \u00d7 \u2115), sumG c (addTo g a L) = (a : R) * c g + sumG c L | [] => by simp [addTo, sumG] | h :: t => by unfold addTo split_ifs with hg \u00b7 simp only [sumG, List.map_cons, List.sum_cons, cast_mod, Nat.cast_add, hg] ring \u00b7 have ih",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeStaticChecker.lean",
+     "name": "sumG_addTo"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeUFChecker.lean",
+     "name": "sumG_addTo"
+    }
+   ]
+  },
+  {
+   "statement": ": \u2200 L : List (\u2115 \u00d7 \u2115), sumG c (L.filter (fun x => x.2 != 0)) = sumG c L | [] => rfl | h :: t => by have ih",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeStaticChecker.lean",
+     "name": "sumG_filter"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeUFChecker.lean",
+     "name": "sumG_filter"
+    }
+   ]
+  },
+  {
+   "statement": "(a i : \u2115) : (((P - 1) * a % P * i % P : \u2115) : R) = -((a : R) * (i : R))",
+   "at": [
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeStaticChecker.lean",
+     "name": "neg_cast_mul"
+    },
+    {
+     "path": "research/computational/python-first-20261124/bfss-physical-implication/local-exact/native_uniqueness/NativeUFChecker.lean",
+     "name": "neg_cast_mul"
+    }
+   ]
+  }
+ ]
+}
