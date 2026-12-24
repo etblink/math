@@ -36,3 +36,4 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
   conditions, a witness that the statement is not empty, and a list of shared premises. RI marks none of its results as qualified, and none is used as evidence.
 - **Still A:** `N = λ₂ + λ₃` for a named type, the closed form on a sector, compact resolvent. **Wanted:** an independent reading of `claim_a`.
 - **CLA2 awaits the owner's dispatch.** No successor gate before it is assessed. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+- **Receipts.** `cla2_local_receipt.json` supersedes the `AngularCutoff` entry of the frames receipt: that module was generalised, so its blob changed. The network frontier is updated; the next open item is `KN-CLAIMA-CLOSED`.

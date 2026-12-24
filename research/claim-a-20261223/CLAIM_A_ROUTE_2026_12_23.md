@@ -141,6 +141,9 @@ core states with energy at most `E`**, across all rotation types at once ([LowEn
 
 No group action, Haar projection or cut-off is used in step 3. `ε` is not computed. **This is not a spectral gap of the Hamiltonian:** types with `λ₂ + λ₃ ≤ 2`, the rotation-invariant sector included, are untouched.
 
+**Earlier claim.** Our November 23 manuscript (Phase III 019, [foundations](../foundations/README.md)) already derived confinement with one constant for the same rotation types, conditional on its interfaces I1 to I4 and without external review.
+The Lean proof is a different argument and does not use it.
+
 ### Tests of the statement
 
 A proof that compiles can still say less than intended. The [relational-intelligence](https://github.com/etblink/relational-intelligence/blob/c48a5901588546decb37cf388a6bd002190ab4a7/research/RESEARCH_STATE.md) (RI) project records several ways this
