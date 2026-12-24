@@ -178,6 +178,8 @@ relations += [{"from": a, "to": b, "kind": k, "scope": s, "evidence": e} for a, 
     ("A-01", "PE-CLA2", "applicable_to", "The form identity on the full smooth core, valid for cut-off states that are not gauge invariant.", ROUTE),
     ("AN-CONFINE-NOV23", "PE-CLA2", "applicable_to", "Independent earlier route to the same estimate, with one constant for all these types. A derivation, conditional on its interfaces; the Lean proof does not use it.", REVIEW),
     ("PE-GM5E7", "PE-CLA2", "limits", "Its partition must be gauge invariant. Fixed-colour cells are not.", ROUTE)]]
+for r in relations:  # evidence of a relation must be pinned even if no record cites it
+    pin(r["evidence"])
 frontier = [{"id": i, "classification": c, "role": r, "note": n} for i, c, r, n in [
     ("PE-CLA2", "ESTABLISHED", "active donor", "CLA2 GREEN, on the smooth core."),
     ("PE-CLA3", "ESTABLISHED", "active donor", "CLA3 GREEN: the form closed from the heavy core functions."),
