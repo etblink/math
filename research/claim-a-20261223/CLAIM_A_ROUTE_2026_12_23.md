@@ -12,7 +12,7 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 > **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector", "Cut-offs for the cells" and "Integrated over the valley", which are later and still **L**.
 
 > **Fourth update, 2026-12-24.** The inequality itself is proved in Lean (**L**) on finite-dimensional rotation-stable spaces of core functions: `claim_a` in [ClaimA](lean/ClaimA.lean).
-> See "The whole inequality". **Q** since [CLA2](CLA2_GREEN_2026_12_24.md). The closed form on the heavy sector follows at the end (**Q** since [CLA3](CLA3_GREEN_2026_12_24.md)), then the eigenvectors of the original Hamiltonian (**L**).
+> See "The whole inequality". **Q** since [CLA2](CLA2_GREEN_2026_12_24.md). The closed form on the heavy sector follows at the end (**Q** since [CLA3](CLA3_GREEN_2026_12_24.md)), then the eigenvectors of the original Hamiltonian (**Q** since [CLA4](CLA4_GREEN_2026_12_24.md)). Light types: [separate note](LIGHT_TYPES_2026_12_24.md).
 
 ## The step
 
@@ -176,7 +176,7 @@ CLA2 treats one `N` at a time and single core functions. For a closed form one n
 **Result** ([HeavySector](lean/HeavySector.lean)): the charge form closed from `D` has a smallest eigenvalue `l₀ > 0`, finite-dimensional eigenspaces, finitely many eigenvalues below any bound, and complete eigenvectors. Gate
 [CLA3](CLA3_CONTRACT_2026_12_24.md).
 
-## Eigenvectors of the original Hamiltonian (L, 2026-12-24)
+## Eigenvectors of the original Hamiltonian (Q since CLA4)
 
 The step marked open before is done in Lean: eigenvectors of the form closed from the gauge-invariant heavy functions are eigenvectors of the original closed `H`. So `H` has an orthonormal sequence of eigenvectors with positive
 eigenvalues tending to infinity. This is the main theorem of the October 5 manuscript (family 270), by another proof. [Statement, proof, comparison and limits](POSITIVE_EIGENVALUES_2026_12_24.md).
@@ -187,9 +187,9 @@ eigenvalues tending to infinity. This is the main theorem of the October 5 manus
 |---|---|---|
 | Claim A inequality, compactness, positivity for one `N` at a time | **Q** ([CLA2](CLA2_GREEN_2026_12_24.md)) | |
 | the same on the whole heavy space `D`; discrete spectrum of the form closed from `D`; `D ≠ 0` | **Q** ([CLA3](CLA3_GREEN_2026_12_24.md)) | |
-| on the gauge-invariant space, eigenvectors of that form are eigenvectors of the full closed Hamiltonian | **L** ([record](POSITIVE_EIGENVALUES_2026_12_24.md)) | gate CLA4 |
+| on the gauge-invariant space, eigenvectors of that form are eigenvectors of the full closed Hamiltonian | **Q** ([CLA4](CLA4_GREEN_2026_12_24.md)) | |
 | `N = λ₂ + λ₃` for a type `λ`, and `D` dense in the sum of those sectors | A | classical weight theory, averaging |
-| the remaining non-trivial types, `λ₂ + λ₃ ≤ 2` | open | the valley bound `√2 r (N − 2)` gives nothing there |
+| types with `λ₂ + λ₃ ≤ 2` | A in part ([note](LIGHT_TYPES_2026_12_24.md)) | open: multiplets with `R = (ℓ,0,0,0)`, and zero energy |
 
 **Not concluded:** a gap of the Hamiltonian, or existence or uniqueness of a ground state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.

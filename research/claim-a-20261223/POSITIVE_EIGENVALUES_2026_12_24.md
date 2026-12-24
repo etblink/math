@@ -1,6 +1,6 @@
 # Positive eigenvalues of the original Hamiltonian, in Lean
 
-Mathematics Project Lead, 2026-12-24. **Status L**: strict local Lean and `leanchecker` replay, standard axioms only, not qualified in CI. Gate [CLA4](CLA4_CONTRACT_2026_12_24.md) is prepared. [Receipt](lean/LOCAL_RECEIPT_EIGENVALUES_2026_12_24.json).
+Mathematics Project Lead, 2026-12-24. **Status Q** since [CLA4](CLA4_GREEN_2026_12_24.md). [Local receipt](lean/LOCAL_RECEIPT_EIGENVALUES_2026_12_24.json).
 
 ## Statement
 
@@ -45,4 +45,4 @@ The match between the manuscript's operator and the Lean definition was read by 
 - It rests on [CLA2](CLA2_GREEN_2026_12_24.md) and [CLA3](CLA3_GREEN_2026_12_24.md), both **Q**.
 
 **Consistency (A).** Two separated particles carry `λ₂ + λ₃ ≤ 2`: the 256 states are 44, 84 and 128, and combining them with orbital motion does not raise `λ₂ + λ₃` above 2. So the threshold 3 is where scattering states stop.
-**Wanted:** an independent reading of `main_theorem` and `physical_spectrum`.
+**Independent reading:** both statements were read and passed by the RWE Project Lead, statement level only ([record](CLA4_GREEN_2026_12_24.md)).

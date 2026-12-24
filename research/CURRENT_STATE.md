@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-24, after CLA3.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
+**As of 2026-12-24, after CLA4.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
@@ -28,13 +28,15 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 | Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors; the sector is not zero. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
-| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Theorem of the October 5 manuscript (family 270); new is the machine-checked proof | L, gate **CLA4** prepared | [record](claim-a-20261223/POSITIVE_EIGENVALUES_2026_12_24.md) |
-| Types with `λ₂ + λ₃ ≤ 2`, the rotation-invariant sector included | open | |
+| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Theorem of the October 5 manuscript (family 270); new is the machine-checked proof | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
+| Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | L, implications only | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
+| Discrete spectrum on every multiplet `S ⊗ R` with `R ≠ (ℓ,0,0,0)`; infinitely many rotation-invariant eigenvectors at positive energy | A, one author | same |
+| Multiplets with `R = (ℓ,0,0,0)`, and zero energy | open | |
 
 ## Next
 
-1. CLA4: owner dispatch, then assessment. No other gate before that.
-2. Types with `λ₂ + λ₃ ≤ 2`: what the same method can and cannot say.
+1. A witness in Lean for rotation-invariant bound states ([plan](claim-a-20261223/LIGHT_TYPES_2026_12_24.md)); then one gate together with `Partners`. No gate is prepared.
+2. An independent reading of section 3 of that note.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything

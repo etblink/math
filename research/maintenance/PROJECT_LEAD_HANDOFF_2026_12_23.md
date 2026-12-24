@@ -60,3 +60,14 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Lean note:** to use an upstream theorem about a concrete closed operator, state the argument for any subspace, partial operator and graph (`operator_iff`), then apply it. The direct proof times out.
 - **CLA4 awaits the owner's dispatch** ([contract](../claim-a-20261223/CLA4_CONTRACT_2026_12_24.md)). No successor gate before it is assessed. **Wanted:** an independent reading of `main_theorem`.
 - Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 7. CLA4 GREEN; light rotation types (2026-12-24, fourth session)
+
+- **CLA3 ZIP verified and stored** ([receipt](../claim-a-20261223/CLA3_GREEN_2026_12_24.md)). **CLA4 is GREEN and assessed** from the job log ([receipt](../claim-a-20261223/CLA4_GREEN_2026_12_24.md), run 51636320709); its ZIP is still to be preserved (expires 2027-03-24).
+- **Independent reading:** the RWE Lead passed `main_theorem` and `physical_spectrum` at statement level. No replay, no dependency audit.
+- **Light types** ([note](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md)). New **L**: `Partners` (four roots, implications). New **A**: discrete spectrum on all multiplets with `R ≠ (ℓ,0,0,0)`; infinitely many rotation-invariant bound states without assuming a ground
+  state. The tensor form `S ⊗ S ⊗ S ⊗` functions behind the second reproduces the known count 2066 exactly (**C**).
+- **Earlier work found first:** the November 23 receipt 006 already had the partner transfer, conditionally; two published papers have the scattering statement. The note says what is new.
+- **RWE's side question** on section polynomials is answered in outline for later use ([sixth note](../zero-modes-20261223/RETURN_TO_RWE_LEAD_6_2026_12_24.md)): the approximation theorem gives density, not extension; regularity at one wall at a time is enough. The frontier here is unchanged.
+- **No gate is prepared.** `Partners` alone is an implication without a witness, so it waits for the witness. **Next:** that witness in Lean; an independent reading of section 3 of the note.
+- Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

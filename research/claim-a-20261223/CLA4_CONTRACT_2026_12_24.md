@@ -1,6 +1,6 @@
 # CLA4 candidate contract (2026-12-24)
 
-**Status: prepared, not dispatched.** All earlier gates are GREEN and assessed (last: [CLA3](CLA3_GREEN_2026_12_24.md)). One job, no artifacts consumed. Sentinel `BFSS_CLA4_STRICT_PASS`,
+**Status: GREEN** ([record](CLA4_GREEN_2026_12_24.md)). All earlier gates are GREEN and assessed (last: [CLA3](CLA3_GREEN_2026_12_24.md)). One job, no artifacts consumed. Sentinel `BFSS_CLA4_STRICT_PASS`,
 54 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines. All 44 CLA3 modules are rebuilt from the same blobs, and two ZMI1 modules (`PairingDerivative`, `ZeroModeInvariance`); eight modules are new.
 
 **Setting.** `H` is the upstream operator `originalMinimalPhysicalNormalizedHamiltonian pairedAlgebraData pairedGaugeData`: the self-adjoint operator of the closed form `(1/16) Σ_α ‖Q_α ψ‖²` on the gauge-invariant space of the paired SU(2) model.
