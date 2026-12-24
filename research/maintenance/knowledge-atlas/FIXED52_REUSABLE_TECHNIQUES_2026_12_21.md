@@ -187,6 +187,12 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **Slices as a linear map.** Restrict core functions to an affine subspace and take `L²` there. Operators of the full core stay symmetric with respect to that map, so abstract inequalities apply to each slice. `SliceBound.lean` (L).
 * **Diagnosing timeouts.** Replace the last step by `sorry` first. If the pieces pass, the declaration only needs a larger budget. `SliceBound.lean`.
 
+## T17. From one irreducible copy to a whole type; quotients by symmetry (added 2026-12-23)
+
+* **One vector is not a type.** A form bound on every irreducible copy does not give the bound on their sum. State generation lemmas for a *set* of highest-weight vectors; the proofs do not change. `WeightRestriction.lean` (L).
+* **Descent without injectivity.** If operators are symmetric for a semi-inner product `⟨e f, e g⟩`, they preserve `ker e` and act on the image. A linear section then turns the module into operators on a finite-dimensional inner product
+  space. `TypeBound.lean` (L).
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.

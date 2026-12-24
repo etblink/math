@@ -17,28 +17,33 @@ variable {ι V F : Type*} [DecidableEq ι] [AddCommGroup V] [Module ℂ V] [Norm
 
 /-- Every eigenspace of `T` contains a vector of weight `N`. -/
 theorem exists_weight_vector {J : ι → ι → Module.End ℂ V} (hJ : Rotations J) (K : ι → ι → Module.End ℂ F) {o p : ι} (hop : p ≠ o)
-    {v : V} {r : ℂ} (hc : J o p v = r • v) (hraise : ∀ a, a ≠ o → a ≠ p → J o a v = (-Complex.I) • J p a v)
+    {X : Set V} (hc : ∀ v ∈ X, ∃ r : ℂ, J o p v = r • v)
+    (hraise : ∀ v ∈ X, ∀ a, a ≠ o → a ≠ p → J o a v = (-Complex.I) • J p a v)
     (A : V →ₗ[ℂ] F) (hA : ∀ a b, a ≠ o → b ≠ o → ∀ w, A (J a b w) = K a b (A w))
-    (hsurj : ∀ y : F, ∃ w ∈ generated J (fun _ => True) v, A w = y)
+    (hsurj : ∀ y : F, ∃ w ∈ generated J (fun _ => True) X, A w = y)
     (hK : ∀ a b, a ≠ o → b ≠ o → (K a b).IsSymmetric) {a b c d : ι} (ha : a ≠ o) (hb : b ≠ o) (hc' : c ≠ o) (hd : d ≠ o)
-    {N : ℂ} (hN : J a b v + J c d v = N • v) (S : Submodule ℂ F) (hS : ∀ a b, a ≠ o → b ≠ o → ∀ y ∈ S, K a b y ∈ S) (hS0 : S ≠ ⊥) :
+    {N : ℂ} (hN : ∀ v ∈ X, J a b v + J c d v = N • v) (S : Submodule ℂ F) (hS : ∀ a b, a ≠ o → b ≠ o → ∀ y ∈ S, K a b y ∈ S) (hS0 : S ≠ ⊥) :
     ∃ y ∈ S, y ≠ 0 ∧ K a b y + K c d y = N • y := by
   have hperp : ∀ a b, a ≠ o → b ≠ o → ∀ y ∈ Sᗮ, K a b y ∈ Sᗮ := fun a b ha hb y hy => by
     rw [Submodule.mem_orthogonal] at hy ⊢
     exact fun u hu => (hK a b ha hb u y).symm.trans (hy _ (hS a b ha hb u hu))
-  obtain ⟨y, hy, z, hz, e⟩ := Submodule.exists_add_mem_mem_orthogonal (K := S) (A v)
-  have hw : K a b (A v) + K c d (A v) = N • A v := by rw [← hA a b ha hb, ← hA c d hc' hd, ← map_add, hN, map_smul]
-  refine ⟨y, hy, fun h0 => hS0 ?_, ?_⟩
-  · -- otherwise the image of the whole module is orthogonal to `S`
-    have hvp : A v ∈ Sᗮ := by rw [e, h0, zero_add]; exact hz
-    have hle : generated J (fun a => a ≠ o) v ≤ Sᗮ.comap A :=
-      generated_le hvp fun a b ha hb w hw => by
+  -- some vector of `X` has an image that is not orthogonal to `S`
+  have hex : ∃ v ∈ X, A v ∉ Sᗮ := by
+    by_contra hno
+    push Not at hno
+    refine hS0 ?_
+    have hle : generated J (fun a => a ≠ o) X ≤ Sᗮ.comap A :=
+      generated_le hno fun a b ha hb w hw => by
         rw [Submodule.mem_comap, hA a b ha hb]; exact hperp a b ha hb _ hw
     rw [Submodule.eq_bot_iff]
     intro x hx
     obtain ⟨w, hw, rfl⟩ := hsurj x
     rw [generated_eq hJ hop hc hraise] at hw
     exact inner_self_eq_zero.mp ((Submodule.mem_orthogonal S _).mp (hle hw) _ hx)
+  obtain ⟨v, hv, hvS⟩ := hex
+  obtain ⟨y, hy, z, hz, e⟩ := Submodule.exists_add_mem_mem_orthogonal (K := S) (A v)
+  have hw : K a b (A v) + K c d (A v) = N • A v := by rw [← hA a b ha hb, ← hA c d hc' hd, ← map_add, hN v hv, map_smul]
+  refine ⟨y, hy, fun h0 => hvS (by rw [e, h0, zero_add]; exact hz), ?_⟩
   · have h1 : K a b y + K c d y - N • y ∈ S := S.sub_mem (S.add_mem (hS a b ha hb y hy) (hS c d hc' hd y hy)) (S.smul_mem N hy)
     have h2 : K a b z + K c d z - N • z ∈ Sᗮ :=
       Sᗮ.sub_mem (Sᗮ.add_mem (hperp a b ha hb z hz) (hperp c d hc' hd z hz)) (Sᗮ.smul_mem N hz)
@@ -51,11 +56,12 @@ theorem exists_weight_vector {J : ι → ι → Module.End ℂ V} (hJ : Rotation
 
 /-- **Compression bound.** -/
 theorem form_bound {J : ι → ι → Module.End ℂ V} (hJ : Rotations J) (K : ι → ι → Module.End ℂ F) {o p : ι} (hop : p ≠ o)
-    {v : V} {r : ℂ} (hc : J o p v = r • v) (hraise : ∀ a, a ≠ o → a ≠ p → J o a v = (-Complex.I) • J p a v)
+    {X : Set V} (hc : ∀ v ∈ X, ∃ r : ℂ, J o p v = r • v)
+    (hraise : ∀ v ∈ X, ∀ a, a ≠ o → a ≠ p → J o a v = (-Complex.I) • J p a v)
     (A : V →ₗ[ℂ] F) (hA : ∀ a b, a ≠ o → b ≠ o → ∀ w, A (J a b w) = K a b (A w))
-    (hsurj : ∀ y : F, ∃ w ∈ generated J (fun _ => True) v, A w = y)
+    (hsurj : ∀ y : F, ∃ w ∈ generated J (fun _ => True) X, A w = y)
     (hK : ∀ a b, a ≠ o → b ≠ o → (K a b).IsSymmetric) {a b c d : ι} (ha : a ≠ o) (hb : b ≠ o) (hc' : c ≠ o) (hd : d ≠ o)
-    {N : ℂ} (hN : J a b v + J c d v = N • v) (T : Module.End ℂ F) (hT : T.IsSymmetric)
+    {N : ℂ} (hN : ∀ v ∈ X, J a b v + J c d v = N • v) (T : Module.End ℂ F) (hT : T.IsSymmetric)
     (hTK : ∀ a b, a ≠ o → b ≠ o → ∀ y, T (K a b y) = K a b (T y)) (m : ℝ)
     (hm : ∀ y : F, K a b y + K c d y = N • y → m * ‖y‖ ^ 2 ≤ (inner ℂ (T y) y).re) (y : F) :
     m * ‖y‖ ^ 2 ≤ (inner ℂ (T y) y).re := by

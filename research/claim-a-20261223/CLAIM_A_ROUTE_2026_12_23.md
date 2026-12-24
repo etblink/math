@@ -6,6 +6,8 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 
 > **Update, later on 2026-12-23.** The operator inequality of step 3 is proved in Lean (**L**) for the original core operators: `slice_frozen_bound` in
 > [SliceBound](lean/SliceBound.lean). The section "Operator inequality in Lean" and the table of remaining steps are updated; the argument below is unchanged.
+>
+> **Second update, same day.** The bound for a whole rotation type at one slice is proved in Lean (**L**): `frozenEnergy_type_bound` in [SliceField](lean/SliceField.lean). See "Whole rotation type in Lean".
 
 ## The step
 
@@ -46,7 +48,17 @@ Freeze colour `c` at `r e_o` and let the other two colours vary over `ℝ¹⁸`.
 - **Source.** `fermionField_rankOne`: the original massless fermion field at `r e_o ⊗ n` is exactly `½ √2 r Σ β_rs θ_r θ_s`.
 
 Modules: [FrozenInequality](lean/FrozenInequality.lean), [FrozenForm](lean/FrozenForm.lean), [FrozenSource](lean/FrozenSource.lean), [SliceBound](lean/SliceBound.lean); [receipt](lean/LOCAL_RECEIPT_2026_12_23.json).
-**Limits:** one slice at a time; the fermion term is written as the form of `β`, and its identification with the field inside the slice integral is a short step not yet written.
+**Limits:** one slice at a time. (The fermion term, written here as the form of `β`, is identified with the field in the next section.)
+
+## Whole rotation type in Lean (L)
+
+Same slice. `X` is a set of core functions of highest weight, all with `(J_ab + J_a'b') v = N v`, and `W` the finite-dimensional space generated from `X`. For every `f ∈ W` the frozen energy, with the original
+fermion field at `r e_o ⊗ e_c`, is at least `√2 r (N − 2) ∫|f|²`. Exact statement: [CLA1 contract](CLA1_CONTRACT_2026_12_23.md).
+
+- **Relations.** `[J, J]` follows from the canonical relations by finite algebra ([GeneratorRelations](lean/GeneratorRelations.lean)). The frozen energy commutes with rotations fixing `o`.
+- **Slices.** Restriction to a slice is not injective on `W`. It does not matter: an operator symmetric for the slice form maps the kernel of restriction into itself, so it descends to the image ([TypeBound](lean/TypeBound.lean)).
+- **Correction to steps 1 and 2 above.** They take a single highest-weight vector `v`. That covers one irreducible copy only, and a state of type `λ` can be spread over several copies, for which
+  a bound on each copy separately is not enough. The lemmas are now stated for a set `X` of highest-weight vectors; the proof is the same.
 
 ## What is left for Claim A
 
@@ -54,17 +66,18 @@ Modules: [FrozenInequality](lean/FrozenInequality.lean), [FrozenForm](lean/Froze
 |---|---|---|
 | restriction, compression | **L** | |
 | operator inequality on slices | **L** | |
-| relations `[J_ab, J_cd]` on the smooth core; the frozen form commutes with rotations fixing `o` | A | finite algebra |
-| frozen bound for a whole type at one slice | A | the two rows above joined through `form_bound` |
+| relations `[J_ab, J_cd]` on the smooth core; the frozen form commutes with rotations fixing `o` | **L** | |
+| frozen bound for a whole type at one slice, with the original fermion field | **L** | |
+| a core function of type `λ` lies in such a `W` (highest-weight vectors exist and generate) | A | standard for finite-dimensional modules of `so(9)`; Lie's theorem or weights |
 | other directions of `u`, other frozen colour vectors | A | rotation and gauge actions on the core (donors HBD20 to HBD32, **Q**) |
 | `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | Fubini |
 | cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|`, `B(y) ≥ −8√2\|y\|` for rank ≤ 2 | A | upstream `coreForm_ims`; explicit functions |
 | region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
 | **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
 
-Representation theory, which I had listed as the main cost, is reduced to the first four rows. The analytical work in the middle rows is now the larger part.
+The frozen bound itself is finished at one slice. What remains is mostly analysis: directions, Fubini and cells.
 
-**Next:** the relations of the generators on the core, and the frozen bound for a whole rotation type at one slice.
+**Next:** other directions of `u` and other frozen colour vectors, then integration over `u`.
 
 **Not concluded:** Claim A itself, a gap, discreteness, or existence or uniqueness of any state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.
