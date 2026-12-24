@@ -63,9 +63,10 @@ with checksums. This session's network settings block the artifact host, so I co
 ## Work that exists only off `main`
 
 - **Evidence-led unification**, 76 files: restored byte for byte in [research/foundations](../../foundations/README.md), with an index.
-- **Hopfion counterfactuals**, 176 files, branch `research/bfss-hopfion-gut-counterfactuals-20261121`: not restored. Fourteen of its 22 GREEN gates were requalified on `main`. The other eight (ADJ-A0 to A2d, D1S0, D1S3) are not there;
+- **Hopfion counterfactuals**, 176 files, branch `research/bfss-hopfion-gut-counterfactuals-20261121`: not restored. The sources of 14 of its 22 GREEN gates are on `main` and were built
+  together in run 45059474635. The other eight (ADJ-A0 to A2d, D1S0, D1S3) are not there;
   the ADJ chain re-proves an upstream theorem. Its `COUNTERFACTUAL_LEDGER.md` holds rejected Hopf and GUT claims that `main` lacks.
-- **Eleven other branches** hold workflows, superseded drafts or community notes. One, `research/bfss-ibi-p3-potential-consumer-20261115`, has a RED (43791435059) with a utility test that `main` does not record.
+- **Eleven other branches** hold workflows, superseded drafts or community notes. One holds the full diagnosis of a RED (43791435059) that `main` records in a single line.
 
 ## Underused qualified results
 
