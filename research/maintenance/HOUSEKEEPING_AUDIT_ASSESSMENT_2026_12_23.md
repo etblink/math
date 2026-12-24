@@ -28,7 +28,7 @@ With `NonsingletEscape` (**L**, uniform in the type) this would give one positiv
 It would not be a gap of the Hamiltonian: the singlet and all types with `λ₂ + λ₃ ≤ 2` are untouched. The owner's boundary stands.
 
 **Non-radial cut-offs: a real gap in the plan.** Cells need `J_ij(χf) = χ J_ij f` for `χ` a function of `xᵀx`. The hypothesis `Σ_a (x_ia ∂_ja − x_ja ∂_ia) χ = 0` suffices. It also settles something the route had left vague: if `X` generates `W`, then
-`χX` generates `χW` with the same weights. So the cut pieces stay in the class covered by `direction_bound`, and no projection onto a type is needed (A).
+`χX` generates `χW` with the same weights. So the cut pieces stay in the class covered by `direction_bound`, and no projection onto a type is needed. **Proved in Lean the same evening (L):** `rotation_cutoff` and `cut_class` in [AngularCutoff](../claim-a-20261223/lean/AngularCutoff.lean).
 
 **The November 23 manuscript** reached the same sectors by Spin(8) branching. It stays **A**, internally reviewed only. I use its idea of finitely many fixed colour directions; the frozen step stays with CLA1.
 

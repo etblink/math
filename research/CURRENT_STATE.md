@@ -32,7 +32,7 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 ## Next
 
 1. Claim A: `T ≥ T_n`, `V ≥ V_n` and integration over the frozen vector, for one colour vector.
-2. Then cells (cut-offs in `xᵀx`) and the region away from the valley. The sharp fermion constant is not needed ([why](maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)).
+2. Then cells (cut-offs in `xᵀx`; that they preserve rotation types is **L**) and the region away from the valley. The sharp fermion constant is not needed ([why](maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)).
 3. O5 stays deferred.
 
 ## Before you derive or prove anything

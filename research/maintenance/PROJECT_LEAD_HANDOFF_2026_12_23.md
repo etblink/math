@@ -5,7 +5,8 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 ## 1. Housekeeping audit accepted (2026-12-23, late)
 
 - Audit branch merged; [assessment](HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md) with checks, answers and decisions.
-- **For Claim A:** the sharp rank-two fermion constant is dropped; constants are uniform in the type (A); cut-offs in `xᵀx` commute with the generators and keep the cut pieces in the class of `direction_bound`.
+- **For Claim A:** the sharp rank-two fermion constant is dropped; constants are uniform in the type (A). **New L:** cut-offs in `xᵀx` commute with the generators and keep the cut pieces in the class of `direction_bound` (`AngularCutoff`), so no type projection is needed.
+- **Next:** `T ≥ T_n`, `V ≥ V_n` and Fubini for one colour vector. Donors `slice_kinetic_le`, `potential_ge`. Then the cells and the outer region.
 - **Owner:** the ZIPs that exist only at GitHub begin to expire December 28, 4:34 pm Pacific. One script saves them all.
 - **New habits:** run `network.mjs find` before deriving; replace the current-state page at session end; run `check_navigation.py` before pushing; new qualifiers print axiom reports to the job log.
 - No gate prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

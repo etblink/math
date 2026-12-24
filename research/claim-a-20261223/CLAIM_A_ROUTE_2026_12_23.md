@@ -9,7 +9,7 @@ Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` f
 >
 > **Second update, same day.** The bound for a whole rotation type at one slice is proved in Lean (**L**): `frozenEnergy_type_bound` in [SliceField](lean/SliceField.lean). See "Whole rotation type in Lean".
 >
-> **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the section "Every direction and every colour vector", which is later and still **L**.
+> **Third update.** CLA1 is GREEN ([record](CLA1_GREEN_2026_12_23.md)): every item marked **L** in this note is now **Q**, except in the sections "Every direction and every colour vector" and "Cut-offs for the cells", which are later and still **L**.
 
 ## The step
 
@@ -81,6 +81,15 @@ with `p'`, `z'` the transverse components in the frame `(u, n)`. Every unit `u` 
 
 [Receipt](lean/LOCAL_RECEIPT_FRAMES_2026_12_23.json). Not staged for CI: these modules go into the next gate, together with the integrated bound.
 
+## Cut-offs for the cells (L)
+
+The housekeeping audit pointed out that our commutation lemma covered radial cut-offs only, while cells need functions of `xᵀx`. [AngularCutoff](lean/AngularCutoff.lean) closes this.
+
+- `angular_gram`, `rotation_cutoff`: multiplication by any smooth function of `xᵀx` commutes with every `J_ij`, for every SU(N).
+- `cut_class`: if `X` generates `W`, then `χX` has the same highest weights and generates a finite-dimensional space containing `χf` for every `f ∈ W`. So `direction_bound` applies to each cut piece, and **no projection onto a rotation type is needed**.
+
+The cells themselves, their covering property and their gradient bound are not constructed yet.
+
 ## What is left for Claim A
 
 | Step | Status | Needs |
@@ -92,7 +101,8 @@ with `p'`, `z'` the transverse components in the frame `(u, n)`. Every unit `u` 
 | a core function of type `λ` lies in such a `W` (highest-weight vectors exist and generate) | A | standard for finite-dimensional modules of `so(9)`; Lie's theorem or weights |
 | other directions of `u`, other frozen colour vectors | **L** | |
 | `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | donors `slice_kinetic_le` (upstream), `potential_ge` (**Q**, RWEX1); Fubini |
-| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|`; the cut-offs commute with `J` | A | upstream `coreForm_ims`; explicit functions |
+| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|` | A | upstream `coreForm_ims`; explicit functions |
+| cut pieces stay in the class of the frozen bound | **L** | `cut_class` |
 | linear bound `B(x) ≥ −K\|x\|`, any `K` | **Q** (P2-C2, 43174015946) | replaces the sharp rank-two constant ([why](../maintenance/HOUSEKEEPING_AUDIT_ASSESSMENT_2026_12_23.md)) |
 | region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
 | **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
