@@ -142,7 +142,7 @@ rec("LOC-DIRECTIONS", "Frozen bound in every direction and for every colour vect
     "direction_bound: the CLA1 bound in rotated frames of the canonical relations. Checked in CLA2.", ["PE-CLA1"], C2, ["direction_bound", "KN-CLAIMA-DIRECTIONS"],
     ["FCP.FrameField.direction_bound"], [CA + "lean/FrameField.lean"], **RUN2)
 rec("LOC-CONE", "Original charge form in one colour cone", "INTEGRATED_STRICT",
-    "cell_bound and valley_bound: q(f) >= (sqrt2 (N - 2) - K eta) int |u||f|^2 for f supported where |y| <= eta |u|. Checked in CLA2.", ["LOC-DIRECTIONS", "PE-RWEX1"], ROUTE,
+    "cell_bound and valley_bound: q(f) >= (sqrt2 (N - 2) - K eta) int |u||f|^2 for f supported where |y| <= eta |u|. Checked in CLA2.", ["LOC-DIRECTIONS", "PE-RWEX1"], C2,
     ["cell_bound", "valley_bound", "KN-CLAIMA-FUBINI"], ["FCP.CellBound.cell_bound", "FCP.ValleyBound.valley_bound"], [CA + "lean/CellBound.lean", CA + "lean/ValleyBound.lean"], **RUN2)
 for i, t, s, deps, decls, files in [
     ("KN-CLAIMA-WEIGHTS", "Highest-weight vectors exist and generate", "Every nonzero finite-dimensional rotation-stable space of core functions contains a highest-weight vector, and such vectors generate it. The identification N = lambda2 + lambda3 is classical and not formalised.",
