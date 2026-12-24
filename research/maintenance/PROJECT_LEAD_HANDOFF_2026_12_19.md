@@ -663,10 +663,12 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 
 ## 50. Addendum (2026-12-23, evening): CELL1 GREEN; zero-mode audit; ZMR1 prepared
 
-- **CELL1 GREEN**, run 51461241168 on `3abe2bc35` ([record](../colour-cell-20261223/CELL1_GREEN_2026_12_23.md)); log stored. Artifact 17718698467 expires 2027-03-23 and is not downloadable from this session.
+- **CELL1 GREEN**, run 51461241168 on `3abe2bc35` ([record](../colour-cell-20261223/CELL1_GREEN_2026_12_23.md)); log stored. Artifact 17718698467: ZIP supplied by the owner, verified (digest, blobs, oleans, axioms) and stored beside the record.
 - **RWEX1 artifact preserved** and verified ([record](../rwe-crosswalk-20261223/RWEX1_GREEN_2026_12_23.md)).
 - **Zero modes** (owner request 15:39): [audit](../zero-modes-20261223/ZERO_MODE_AUDIT_AND_ESTIMATE_2026_12_23.md); RWE's review copied by blob; [third note for the RWE Lead](../zero-modes-20261223/RETURN_TO_RWE_LEAD_3_2026_12_23.md), for the owner to route.
 - **Lesson.** The operator was already in our September 24 preprint. Search `preprints/` before deriving, not only the research records.
 - **New L:** `RotationMultiplier`, `RotationAlgebra`, `CoreRotation`, `CutoffIdentity`; exact qualifier passed in all modes. **ZMR1 prepared after CELL1 was assessed, not dispatched** ([contract](../zero-modes-20261223/ZMR1_CONTRACT_2026_12_23.md)).
 - **Boundary (owner):** no uniform gap, ground-state existence or uniqueness conclusion.
 - **Next:** ZMR1 dispatch; the estimate on the core; then `H u = 0` implies the Haar projection fixes `u`.
+
+**Later on 2026-12-23:** the owner reports ZMR1 in progress and has routed the third note to the RWE Lead. Standing instruction: wait for the RWE Lead's direction before proceeding; do not formalise the estimate or dispatch anything until then. Assess ZMR1 from its log when the owner reports it.
