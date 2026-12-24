@@ -166,6 +166,13 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **Kernel cost of exponentials on Fock space.** Prove identities between operators and pass to vectors through `Unitary`; the same identity stated on vectors timed out in the kernel. `ZeroModeInvariance.lean` (L).
 * **Sharp Frobenius bounds by convexity:** `(aA − bB)² ≤ (a + b)(aA² + bB²)` entrywise, when both products have the same norm. `MultiplierSize.lean` (L).
 
+## T14. Linear estimates close themselves; compactness instead of constants (added 2026-12-23)
+
+* **A linear a priori estimate extends to the closure by itself.** Apply it to differences of approximants. Projection onto sectors is unnecessary. `LocalAngularDomain.lean` (L).
+* **A cut-off with small `|x||∇χ|`** (`smoothTransition(2 − h log(1 + |x|²))`) replaces strong convergence by boundedness in weak-limit arguments. `LocalAngularDomain.lean` (L).
+* **Uniformity over representation types from compactness.** Local compactness and a statement about limit points give uniform results without a Casimir bound, at the cost of the rate. `NonsingletEscape.lean` (L).
+* **Before formalizing a constant, ask what depends on it.** The 36-plane constants were confirmed and are not needed.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.

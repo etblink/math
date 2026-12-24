@@ -1,0 +1,32 @@
+[1] EXACT RATIONAL MULTI-COLOR (d_g=3, SU(2)) LAMBDA^2 IDENTITY
+    PASSED: sum_{i<j,a} Lambda^2 = 666/7 = (9/28)*296; fixed-alpha = (9/448)*|x|^2 for all 16 spinors.
+
+[2] OPERATOR ALGEBRA {Q, Lambda} = J AND HERMITIAN CANCELLATION
+    Hermitian (i/2)G    : |A+B|_phys = 8.88e-16, |A+B|_math = 8.88e-16
+    Real antisym (1/2)G : |A+B|_phys = 1.42e+01, |A+B|_math = 1.42e+01
+
+[3] SPIN(9) QUADRATIC CASIMIR AND 256-DIM FOCK SPACE CHECKS
+    PASSED: Matrix C2(9)=8, C2(16)=9; lowest nontrivial Casimirs: [8, 9, 14, 18, 18, 18, 20]
+    PASSED: 256-dim Fock space C_2 = 18*I_256 and sum Lambda^2 = (9/28)|x|^2*I_256.
+
+[4-5] LOG CUTOFF, CONSTANTS ROUNDING, AND LAMBERT-W OPTIMIZATION
+    2*sqrt(72/7) = 6.4142698059 < 6.42; 12/sqrt(7) = 4.5355736761 < 4.54
+    Nontriviality at c_2=8: doc exact u < 0.03737609, Lambert-W u < 0.03817449
+    u=1.0e-02: doc=0.652800, opt=0.648627, ratio=0.99361
+    u=1.0e-06: doc=0.165751, opt=0.138951, ratio=0.83831
+    u=1.0e-20: doc=0.049244, opt=0.030291, ratio=0.61511
+
+[6] SECTION 4 DIRECT SECTOR POSITIVITY AUDIT
+    Sec 3 + log [R,2R] at R=8(1+C)/c:  kappa = 1.9366127148e-04 (> 1.9e-4)
+    Sec 3 + lin [R,2R] at R=8(1+C)/c:  kappa = 2.7126736111e-05 (= 1/36864)
+    Sec 3 + log joint opt: alpha=3.85211, k=3.39128, kappa=3.4197302069e-04
+    Review + log at SAME R=8(1+C)/c: works for k > 2.22951; opt k=3.98271 -> kappa=1.6879491106e-05
+
+[7] COUNTEREXAMPLES AND 9D FREE GAUSSIAN BENCHMARK
+    Counterexample 7A (50-50 mixture): naive <C_2>^(1/2)||chi f|| = 50.020 vs actual = 2.000 (25.01x overestimate)
+    Counterexample 7C (non-radial cone eps=0.05): ratio <= 0.002506 << 8
+    9D Gaussian (sigma=  10.0, E=2.25e-02): ||f||_B = 4.353e-06 <= 1.2121
+    9D Gaussian (sigma= 100.0, E=2.25e-04): ||f||_B = 1.382e-10 <= 0.4914
+    9D Gaussian (sigma=1000.0, E=2.25e-06): ||f||_B = 4.371e-15 <= 0.2742
+
+ALL INDEPENDENT CHECKS PASSED.

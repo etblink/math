@@ -8,6 +8,14 @@ byte for byte in [rwe-review-12fac40](rwe-review-12fac40/bfss-zero-mode-rotation
 > estimate, the limit and the theorem `H u = 0 ⟹ P_rot u = u` are proved in Lean for the original operator, gate [ZMI1](ZMI1_CONTRACT_2026_12_23.md) prepared.
 > Sections 3 and 4 stay **A** and are under review by RWE.
 
+> **Corrections after review, 2026-12-23, night** ([assessment](GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md)). The original text below is unchanged. ZMI1 is GREEN (**Q**, [record](ZMI1_GREEN_2026_12_23.md)).
+> 1. **Conventions, sections 2 to 4:** `q(f) = (1/16) Σ_α ‖Q_α f‖²`; `χ` is smooth, radial, `|χ| ≤ 1`, and zero for `|x| > ρ`.
+> 2. **Section 3, energy term:** uses `Σ_{i<j} (Λ^{ij}_α)² = (9/448)|x|²` for each fixed `α`.
+> 3. **Section 3, cut-off:** `ln(ρ/|x|)/ln(ρ/R)` must be smoothed; the limit is taken in the final inequality. The radius `(R/√E)^{1/2}` is not optimal: the optimal one halves the leading constant as `E → 0`.
+> 4. **Section 3, scope:** stated for one type. For a general `f` in the form domain the bound holds, with 8 for `c₂`, for `(1 − P₀)f` only. The passage from the core to the form domain was missing; it is now proved (`closedGraph_cutoff_rotation`, L).
+> 5. **Section 4, cut-off:** `1.9·10⁻⁴` uses a logarithmic cut-off on `[R, 2R]`; the exact value is `((7 − 3/ln 2)/192)² = 1.9366·10⁻⁴`.
+> 6. **Section 4, error:** "The same `R` does not work with the review's constants" is true only for `ρ = 2R`. With a logarithmic cut-off and `ρ > 2.23 R` it works.
+
 ## Summary
 
 | Item | Finding | Status |
