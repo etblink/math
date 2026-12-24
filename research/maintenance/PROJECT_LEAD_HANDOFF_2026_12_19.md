@@ -676,9 +676,9 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 ## 51. Addendum (2026-12-23, night): ZMR1 GREEN; zero-mode theorem in Lean; ZMI1 prepared
 
 - **RWE released us** to continue; its reviewer (Gemini) is checking the all-plane estimate, the low-energy statement and the sector bound. No RWE requests are open. The wait instruction in §50 is lifted.
-- **ZMR1 GREEN**, run 51471375077 on `88b2bf67` ([record](../zero-modes-20261223/ZMR1_GREEN_2026_12_23.md)); log stored. Artifact 17722341090 expires 2027-03-24; ZIP still to be supplied by the owner.
+- **ZMR1 GREEN**, run 51471375077 on `88b2bf67` ([record](../zero-modes-20261223/ZMR1_GREEN_2026_12_23.md)); log stored. Artifact 17722341090: ZIP supplied by the owner, verified and stored beside the record.
 - **New L, the main result:** `ZeroModeInvariance.zero_mode_rotation_invariant`: `H u = 0` implies `pairedRotationHaarProjection u = u`, for the original physical SU(2) Hamiltonian, no further hypothesis. On the way: `MultiplierSize`, `CoreEstimate`, `WeakRotation` (every N) and `PairingDerivative`. Standard axioms only.
-- **ZMI1 prepared after ZMR1 was assessed, not dispatched** ([contract](../zero-modes-20261223/ZMI1_CONTRACT_2026_12_23.md)). It uses only the single-plane estimate, not the items under review.
+- **ZMI1 prepared after ZMR1 was assessed** ([contract](../zero-modes-20261223/ZMI1_CONTRACT_2026_12_23.md)); dispatched by the owner as run 51480186595 on `0fd0ac1f`, result to be assessed before any successor gate. The owner is routing the fourth RWE note. It uses only the single-plane estimate, not the items under review.
 - **For the main programme:** the kernel lies in the rotation-fixed space, so restricting trial vectors to that space (as FIXED52 does) loses no overlap with the kernel. This says nothing about whether the kernel is nonzero.
 - **Boundary (owner, still in force):** no uniform gap, ground-state existence or uniqueness conclusion.
-- **Next:** ZMI1 dispatch; then, depending on the RWE review, the all-plane estimate or the type-λ projection needed for sector positivity.
+- **Next:** assess ZMI1; then, depending on the RWE review, the all-plane estimate or the type-λ projection needed for sector positivity.

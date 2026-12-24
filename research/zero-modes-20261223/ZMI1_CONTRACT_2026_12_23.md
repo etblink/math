@@ -1,6 +1,6 @@
 # ZMI1 candidate contract (2026-12-23)
 
-**Status: prepared, not dispatched.** Prepared after ZMR1 was GREEN and assessed ([record](ZMR1_GREEN_2026_12_23.md)). One job; no artifacts
+**Status: dispatched by the owner**, run [51480186595](https://github.com/etblink/math/actions/runs/51480186595) on `0fd0ac1f4872d6f7cb62af3ef3272609cf804a09`; result not yet assessed. Prepared after ZMR1 was GREEN and assessed ([record](ZMR1_GREEN_2026_12_23.md)). One job; no artifacts
 consumed. Sentinel `BFSS_ZMI1_STRICT_PASS`, nine `MODULE … PASS` lines. The four ZMR1 modules are rebuilt from the same blobs.
 
 **Main statement** (`zero_mode_rotation_invariant`). For the original physical SU(2) Hamiltonian `H`:
