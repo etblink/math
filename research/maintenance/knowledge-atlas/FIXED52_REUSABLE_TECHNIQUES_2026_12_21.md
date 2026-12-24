@@ -193,6 +193,13 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **Descent without injectivity.** If operators are symmetric for a semi-inner product `⟨e f, e g⟩`, they preserve `ker e` and act on the image. A linear section then turns the module into operators on a finite-dimensional inner product
   space. `TypeBound.lean` (L).
 
+## T18. Change the frame, not the function (added 2026-12-23)
+
+* **Frame-free relations.** If a result uses only the canonical and Clifford relations, apply it to rotated coordinates, momenta, Majoranas and gamma matrices. This gives every direction without unitary actions, spin lifts or
+  covariance proofs. `FrameChange.lean`, `FrameSlice.lean` (L).
+* **Turning weights.** On a finite-dimensional module, conjugation by one exponential turns generators and highest-weight vectors; a constant-derivative argument in a Banach algebra is enough. `FrameExp.lean`, `FrameWeights.lean` (L).
+* **Instance copies.** Definitions with values in linear maps of the smooth core abstract their instance proofs. Prefer the generic operator applied inline. `FrameField.lean`.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.

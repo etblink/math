@@ -715,3 +715,12 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **Claim A itself is still A.** **Next:** other directions and colour vectors, Fubini over `u`, then the cells.
 - Build notes: `sub_eq_zero.mp` against `Commute` on `Module.End` hits the recursion limit; prove the `Commute` lemma for an abstract ring first. Generalize concrete operators before `LinearMap.congr_fun`.
 - Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 56. Addendum (2026-12-23, late): CLA1 GREEN; frozen bound for every direction and colour vector
+
+- **CLA1 GREEN**, run 51503355189 on `f0c341a26` ([record](../claim-a-20261223/CLA1_GREEN_2026_12_23.md)): **Q**, the frozen bound for whole rotation types on slices `x_{·c} = r e_o`. Log stored. Artifact 17735567302: ZIP supplied by the owner, verified and stored beside the record.
+- **New L** ([route note](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md), [receipt](../claim-a-20261223/lean/LOCAL_RECEIPT_FRAMES_2026_12_23.json)): `direction_bound`, the same bound for every valley direction and every colour vector, with highest-weight vectors for the original axes. Modules `FrameChange`, `FrameExp`, `FrameWeights`, `FrameSlice`, `FrameField`.
+- **Plan changed:** the rotation and gauge actions on functions (HBD20 to HBD32) are not needed. The canonical relations are frame independent, and the weights are turned inside a finite-dimensional module.
+- **Claim A itself is still A.** **Next:** `T ≥ T_n`, `V ≥ V_n` and integration over the valley coordinate; then cells and the outer region.
+- Build note: a `def` of type `SmoothCore 2 →ₗ[ℂ] SmoothCore 2` built from a generic operator stores its own copies of instance proofs, and later unification then exhausts the recursion limit. State the generic operator inline.
+- No gate is prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.

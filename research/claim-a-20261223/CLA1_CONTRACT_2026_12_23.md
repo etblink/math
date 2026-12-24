@@ -1,6 +1,6 @@
 # CLA1 candidate contract (2026-12-23)
 
-**Status: prepared, not dispatched.** All earlier gates are GREEN and assessed (last: [ZMI1](../zero-modes-20261223/ZMI1_GREEN_2026_12_23.md)). One job; no artifacts
+**Status: GREEN**, run [51503355189](https://github.com/etblink/math/actions/runs/51503355189) ([record](CLA1_GREEN_2026_12_23.md)). Prepared when all earlier gates were GREEN and assessed (last: [ZMI1](../zero-modes-20261223/ZMI1_GREEN_2026_12_23.md)). One job; no artifacts
 consumed. Sentinel `BFSS_CLA1_STRICT_PASS`, thirteen `MODULE … PASS` lines. Three ZMR1 modules are rebuilt from the same blobs.
 
 **Main statement** (`SliceField.frozenEnergy_type_bound`), original paired SU(2) model, smooth compactly supported core.
