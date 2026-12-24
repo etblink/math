@@ -4,6 +4,9 @@ Mathematics Project Lead, 2026-12-23. Labels: **Q** qualified, **L** local Lean 
 Claim A is RWE's colour-cell inequality `q(f) ≥ c∫|x||f|² − C‖f‖²` for rotation types with `λ₂ + λ₃ ≥ 3`
 ([assessment](../colour-cell-20261223/COLOUR_CELL_ASSESSMENT_2026_12_23.md)). **It is still A.** This note covers only its first step.
 
+> **Update, later on 2026-12-23.** The operator inequality of step 3 is proved in Lean (**L**) for the original core operators: `slice_frozen_bound` in
+> [SliceBound](lean/SliceBound.lean). The section "Operator inequality in Lean" and the table of remaining steps are updated; the argument below is unchanged.
+
 ## The step
 
 Fix a unit colour vector `n`, and let `u = xn`, `r = |u|`. The frozen energy `h = T_n + V_n + B_n` should satisfy `h ≥ √2 r (N − 2)` on states of type `λ`, with `N = λ₂ + λ₃`.
@@ -28,22 +31,40 @@ minimum is −12, so the constant 2 becomes 4. The two-plane functional is the r
 
 **Consistency:** 1 and 2 give again that every transverse type in `λ` has `ν₁ + ν₂ ≥ λ₂ + λ₃`, which the sector note proved with determinants.
 
+## Operator inequality in Lean (L)
+
+Freeze colour `c` at `r e_o` and let the other two colours vary over `ℝ¹⁸`. For every function in the original smooth core, and any two planes `(a,b)`, `(a',b')` not containing `o`
+(five distinct axes), integrated over the slice:
+
+    ½ Σ_{k≠o} ( ‖p_k f‖² + 2r² ‖z_k f‖² ) + ½ √2 r Σ β_rs ⟨θ_r f, θ_s f⟩  ≥  √2 r ( ⟨(J_ab + J_a'b') f, f⟩ − 2 ‖f‖² ).
+
+`J` is the full rotation generator of ZMR1. The first sum runs over both unfrozen colours.
+
+- **Fermions without spectra.** The one-body matrix of `B_n/(√2 r) − (S_ab + S_a'b')` is `P − Pᵀ`, where `P` is a sum of three Hermitian projections. So the form is at least `−½ tr P = −10`. The trace, 20, is computed
+  for the original gamma matrices and any unit colour vector (`oneBody`, `oneBody_trace`). This replaces the numerical check.
+- **Oscillators without spectra.** Two squares: `‖p f − iω z f‖² ≥ 0` for one direction and its analogue for one plane.
+- **Source.** `fermionField_rankOne`: the original massless fermion field at `r e_o ⊗ n` is exactly `½ √2 r Σ β_rs θ_r θ_s`.
+
+Modules: [FrozenInequality](lean/FrozenInequality.lean), [FrozenForm](lean/FrozenForm.lean), [FrozenSource](lean/FrozenSource.lean), [SliceBound](lean/SliceBound.lean); [receipt](lean/LOCAL_RECEIPT_2026_12_23.json).
+**Limits:** one slice at a time; the fermion term is written as the form of `β`, and its identification with the field inside the slice integral is a short step not yet written.
+
 ## What is left for Claim A
 
 | Step | Status | Needs |
 |---|---|---|
-| restriction, compression | **L** ([WeightRestriction](lean/WeightRestriction.lean), [CompressionBound](lean/CompressionBound.lean), [receipt](lean/LOCAL_RECEIPT_2026_12_23.json)) | |
-| relations `[J_ab, J_cd]` on the smooth core, all planes | A | finite algebra; ZMR1 has the charge relations |
-| operator inequality of step 3 | A, fermion part C | per-plane oscillator bound; a 32-dimensional quadratic form |
-| slices at `u`, `T ≥ T_n`, `V ≥ V_n` | A | one-colour-direction Fubini argument |
-| other directions of `u` | A | rotation action on the core (donors HBD20 to HBD32, **Q**) |
-| cells: finite partition in `xᵀx`, gradient `≤ C/\|x\|`, `B(y) ≥ −8√2\|y\|` for rank ≤ 2 | A | upstream `coreForm_ims`; explicit functions |
-| region away from the valley | A | `V ≥ e₀\|x\|⁴` there |
+| restriction, compression | **L** | |
+| operator inequality on slices | **L** | |
+| relations `[J_ab, J_cd]` on the smooth core; the frozen form commutes with rotations fixing `o` | A | finite algebra |
+| frozen bound for a whole type at one slice | A | the two rows above joined through `form_bound` |
+| other directions of `u`, other frozen colour vectors | A | rotation and gauge actions on the core (donors HBD20 to HBD32, **Q**) |
+| `T ≥ T_n`, `V ≥ V_n`, integration over `u` | A | Fubini |
+| cells: finite partition in `xᵀx`, gradient `≤ C/|x|`, `B(y) ≥ −8√2|y|` for rank ≤ 2 | A | upstream `coreForm_ims`; explicit functions |
+| region away from the valley | A | `V ≥ e₀|x|⁴` there |
 | **then:** positivity on type-λ core states | A | `NonsingletEscape` (**L**) |
 
-Representation theory, which I had listed as the main cost, is reduced to the first two rows. The analytical work in the middle rows is now the larger part.
+Representation theory, which I had listed as the main cost, is reduced to the first four rows. The analytical work in the middle rows is now the larger part.
 
-**Next:** the operator inequality of step 3 in Lean.
+**Next:** the relations of the generators on the core, and the frozen bound for a whole rotation type at one slice.
 
 **Not concluded:** Claim A itself, a gap, discreteness, or existence or uniqueness of any state. The restriction argument looks standard (it is the fact that
 `so(9)` is the sum of `so(8)` and a Borel subalgebra); no priority is claimed and the literature was not searched.

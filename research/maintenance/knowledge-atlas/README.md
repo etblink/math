@@ -84,6 +84,7 @@ The [unified network extension](../rska-pilot/network-extension.json) now indexe
 - T13 (2026-12-23): generalize-then-apply, dominating core functions, weak annihilation to group invariance (zero-mode theorem);
 - T14 (2026-12-23): estimates that close themselves, logarithmic cut-offs, uniformity over types from compactness (review assessment);
 - T15 (2026-12-23): restriction of rotation types without branching, bounds by compression (Claim A route);
+- T16 (2026-12-23): sharp quadratic fermion bounds without spectra, slices as a linear map (Claim A route);
 - N1: the negative results that go with them.
 
 These are technique and evidence pointers. They are not qualification claims, and the V7 atlas index is unchanged.

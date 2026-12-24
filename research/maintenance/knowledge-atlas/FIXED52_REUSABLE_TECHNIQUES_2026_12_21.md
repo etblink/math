@@ -180,6 +180,13 @@ expanding commutators. Contract `W0C2B3_LIE_BRACKET_CONTRACT_2026_12_22.md`; rec
 * **Bounds by compression.** To bound a symmetric operator on a finite-dimensional module it is enough to bound it on vectors of one weight, if every eigenspace must contain that weight. No spectral theory of the
   unbounded operator. `CompressionBound.lean` (L).
 
+## T16. Sharp quadratic fermion bounds without spectra (added 2026-12-23)
+
+* **`P − Pᵀ` certificates.** For Majoranas, `Σ (P − Pᵀ)_rs θ_r θ_s ≥ −tr P` whenever `P` is a sum of Hermitian projections. To bound a quadratic form with one-body matrix `A`, guess `P = A₊` as a product of commuting projections.
+  The bound is sharp and needs only matrix identities. `FrozenInequality.lean` (L).
+* **Slices as a linear map.** Restrict core functions to an affine subspace and take `L²` there. Operators of the full core stay symmetric with respect to that map, so abstract inequalities apply to each slice. `SliceBound.lean` (L).
+* **Diagnosing timeouts.** Replace the last step by `sorry` first. If the pieces pass, the declaration only needs a larger budget. `SliceBound.lean`.
+
 ## N1. Negative results recorded with these techniques
 
 - **Enclosure.** Enclosures do not reduce O5 cost: precision is not the bottleneck.

@@ -698,3 +698,11 @@ nonvanishing; W0C2B2 audit; preserve the superseded routes; reassess after quali
 - **New route** ([note](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md)) to `h ≥ √2 r (λ₂ + λ₃ − 2)`: no branching theorem, oscillator spectrum or level count. **L:** `WeightRestriction` (rotations fixing one axis generate a type from its highest-weight vector) and `CompressionBound` (a bound on weight-`N` vectors extends to the type). **C:** the fermion inequality is exact at −10.
 - **Claim A itself is still A.** The note lists the remaining steps. **Next:** the operator inequality `h ≥ √2 r (J₃₄ + J₅₆ − 2)` in Lean, bosonic and fermionic parts separately.
 - No gate is prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 54. Addendum (2026-12-23, night): the frozen operator inequality is proved in Lean
+
+- **New L** ([route note](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md)): `slice_frozen_bound`, `h ≥ √2 r (J_ab + J_a'b' − 2)` on every slice of the original smooth core, with modules `FrozenInequality`, `FrozenForm`, `FrozenSource`, `SliceBound`. Strict compile, `leanchecker` replay, standard axioms.
+- The fermion constant −10 is now proved for the original gamma matrices, no longer only computed.
+- **Claim A itself is still A.** Remaining rows are in the note. **Next:** `[J, J]` on the core and commutation of the frozen form, then the bound for a whole type at one slice.
+- Build note: `slice_frozen_bound` needs `maxHeartbeats 1600000` (about 80 s); everything else uses the default.
+- No gate is prepared or awaiting dispatch. Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
