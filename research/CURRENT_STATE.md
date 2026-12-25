@@ -32,11 +32,11 @@ about 0.00445. No uniqueness, spectral gap or physical conclusion is claimed any
 | **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity.** No hypotheses | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, same gate | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | Discrete spectrum on every multiplet `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | same |
-| Multiplets with `R = (ℓ,0,0,0)`, and zero energy | open | |
+| Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | same, section 4 |
 
 ## Next
 
-1. The multiplets with `R = (ℓ,0,0,0)`: decide what can be stated and proved.
+1. Prove in Lean that the spectrum of `H` is `[0, ∞)` (known since 1989, not in this repository): no gap, and the eigenvalues above are not isolated. [Scoping, section 4](claim-a-20261223/LIGHT_TYPES_2026_12_24.md).
 2. No gate is prepared. The next one that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 

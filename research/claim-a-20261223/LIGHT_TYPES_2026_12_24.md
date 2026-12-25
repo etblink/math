@@ -61,14 +61,40 @@ Let `G = |x|²/2`. Since `[Q_α, G]` is `c(x)_α` up to a factor of modulus one,
 
 Splitting the 2066 components by the type of the first pair gives 547, 555 and 964 for 44, 84 and 128 (C). This is a statement at a point `x`, not about eigenvectors.
 
+## 4. What can be stated for `R = (ℓ,0,0,0)`
+
+Scoping only. Nothing in this section is proved here; the two 2026 preprints were read in part, and neither has been checked by us.
+
+**The parity of `ℓ` matters.** The gauge transformation that exchanges the two particles sends `n → −n` and the free fermions to minus themselves. [arXiv:2611.14512](https://arxiv.org/abs/2611.14512), section 3.2, concludes that scattering states have `R = (ℓ,0,0,0)` with **even** `ℓ` only. Our earlier remark that this
+whole family should be continuous was too broad.
+
+| `R` | Expected spectrum | Basis |
+|---|---|---|
+| not `(ℓ,0,0,0)` | discrete | section 1, A |
+| `(ℓ,0,0,0)`, `ℓ` odd | no scattering channel, so eigenvectors only | the selection rule; that nothing else is left needs asymptotic completeness, claimed for the physical Hamiltonian in [arXiv:2611.31649](https://arxiv.org/abs/2611.31649) (preprint) |
+| `(ℓ,0,0,0)`, `ℓ` even | continuous, from 0 to infinity; embedded eigenvalues not excluded | the same |
+
+**The valley estimate does not reach odd `ℓ`.** Every type in `S ⊗ (ℓ,0,0,0)` has `N ≤ 2`, where the frozen bound is at most zero. The label `R` is defined through the charges and `H^(−1/2)`, so it is not a condition on functions near the valley. A local proof would need another idea.
+
+**First target: the spectrum of `H` is `[0, ∞)`.** De Wit, Lüscher and Nicolai proved this kind of statement in 1989 for these models. We found no Lean version in this repository. For the original operator it says:
+
+> for every `E ≥ 0` and `ε > 0` there is `ψ ∈ dom H` with `‖ψ‖ = 1` and `‖(H − E)ψ‖ < ε`.
+
+With `H ≥ 0` this gives the whole spectrum. It would settle two points now left open in every record: `H` has **no** spectral gap above zero, and the eigenvalues of CLA4 and CLA5 are not isolated points of the spectrum. It would not say whether zero is an eigenvalue.
+
+*Outline.* Far out in the valley, at distance `r`, take a slowly varying wave in `r`, times the ground state of the transverse oscillators (frequency of order `r`), times the lowest fermion state. By power counting the largest error is the coupling of the transverse coordinates (size `r^(−1/2)`) to
+the fermions, so the error tends to zero as `r → ∞` with no corrections to the wave function. The hard step is gauge invariance. Averaging a function near one colour direction over the group loses a power of `r` in the norm, more than the error gains. So the function must be built invariant, from the leading
+colour direction of `x`, defined up to sign. The cone charts of CLA2 (`ValleyChart`, `FrameField`) are the natural donors.
+
 ## Limits
 
 - The argument of section 3 is not in Lean and has not been read by anyone else; its conclusion is now proved in Lean another way. Its weakest points are the sign argument (tested only by the count) and smoothness of the splitting on the region of different singular values.
 - Nothing about the energies themselves. The published value 6.53 is neither used nor confirmed.
-- **Nothing about zero energy.** Partners of a zero-energy state vanish. No statement about a gap: multiplets with `R = (ℓ,0,0,0)` are untouched and are expected to fill `[0, ∞)`.
+- **Nothing about zero energy.** Partners of a zero-energy state vanish. No statement about a gap: multiplets with `R = (ℓ,0,0,0)` are untouched; those with even `ℓ` are expected to fill `[0, ∞)`, see section 4.
 
 ## Next
 
 1. ~~The witness in Lean~~ done, [record](ROTATION_INVARIANT_2026_12_24.md).
-2. Statement 1 (discrete spectrum on all multiplets with `R ≠ (ℓ,0,0,0)`) is still A.
-3. An independent reading of section 3 is no longer needed for existence.
+2. The spectrum of `H` is `[0, ∞)`, in Lean (section 4).
+3. Statement 1 (discrete spectrum on all multiplets with `R ≠ (ℓ,0,0,0)`) is still A.
+4. An independent reading of section 3 is no longer needed for existence.

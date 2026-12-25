@@ -85,8 +85,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 
 ## 9. CLA5 GREEN on attempt 2 (2026-12-24, sixth session)
 
-- **CLA5 is GREEN and assessed** from the job log ([receipt](../claim-a-20261223/CLA5_GREEN_2026_12_24.md), run 51672156549, attempt 2). Its ZIP is still to be preserved (expires 2027-03-24). The rotation-invariant bound states are **Q**.
+- **CLA5 is GREEN and assessed** from the job log ([receipt](../claim-a-20261223/CLA5_GREEN_2026_12_24.md), run 51672156549, attempt 2). Its ZIP is verified and stored. The rotation-invariant bound states are **Q**.
 - **Attempt 1 was RED by a runner shutdown** in the source build, as in FIXED52-BY R1. New measurement: one module of that build, `BFSSFixed52SeedRecords`, needs 10.3 GB, and six others above 4 GB can run beside it. Memory is the likely cause, not proved. The next qualifier that builds the BW targets should
   build that module alone first.
-- No gate is prepared or awaiting dispatch. **Next:** what can be stated for the multiplets with `R = (ℓ,0,0,0)`.
+- No gate is prepared or awaiting dispatch. **Next:** the spectrum of `H` is `[0, ∞)`, in Lean.
+- **Scoping of `R = (ℓ,0,0,0)`** ([note, section 4](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md)): published work allows scattering for even `ℓ` only, so our remark about the whole family was too broad and is corrected. The first provable statement is the 1989 theorem on the spectrum; the hard step is a gauge-invariant trial function.
 - Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
