@@ -76,7 +76,7 @@ whole family should be continuous was too broad.
 
 **The valley estimate does not reach odd `ℓ`.** Every type in `S ⊗ (ℓ,0,0,0)` has `N ≤ 2`, where the frozen bound is at most zero. The label `R` is defined through the charges and `H^(−1/2)`, so it is not a condition on functions near the valley. A local proof would need another idea.
 
-**First target: the spectrum of `H` is `[0, ∞)`. Done in Lean (L), [record](SPECTRUM_2026_12_24.md).** De Wit, Lüscher and Nicolai proved this kind of statement in 1989 for these models. For the original operator it says:
+**First target: the spectrum of `H` is `[0, ∞)`. Done (Q, [CLA6](CLA6_GREEN_2026_12_24.md)), [record](SPECTRUM_2026_12_24.md).** De Wit, Lüscher and Nicolai proved this kind of statement in 1989 for these models. For the original operator it says:
 
 > for every `E ≥ 0` and `ε > 0` there is `ψ ∈ dom H` with `‖ψ‖ = 1` and `‖(H − E)ψ‖ < ε`.
 

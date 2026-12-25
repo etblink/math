@@ -1,13 +1,13 @@
 # Current state
 
-**As of 2026-12-24, gate CLA6 prepared.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
+**As of 2026-12-24, after CLA6.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
 ## The question
 
 Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** An audited computer-assisted argument (A + C) gives a squared overlap of at least
-about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no spectral gap (L).
+about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no spectral gap (Q).
 
 ## Track 1: existence through the 52-term trial
 
@@ -30,14 +30,14 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors; the sector is not zero. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
 | **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Theorem of the October 5 manuscript (family 270); new is the machine-checked proof | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
 | **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity.** No hypotheses | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
-| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new is the machine-checked proof. Nothing about a zero-energy state | L, gate CLA6 | [record](claim-a-20261223/SPECTRUM_2026_12_24.md) |
+| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new is the machine-checked proof. Nothing about a zero-energy state | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, same gate | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | Discrete spectrum on every multiplet `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | same |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | same, section 4 |
 
 ## Next
 
-1. **CLA6 awaits the owner's dispatch** ([contract](claim-a-20261223/CLA6_CONTRACT_2026_12_24.md)). No successor gate before it is assessed.
+1. No gate is prepared. Target: in Lean, `H` has discrete spectrum on the smallest closed charge-stable space containing the heavy sector ([light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md), statement 1, now A).
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 
