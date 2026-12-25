@@ -19,13 +19,13 @@ No hypotheses may remain. M2 follows from M1, `H₀ ≥ 0`, self-adjointness, an
 | | Statement | Status | Where |
 |---|---|---|---|
 | S1 | on gauge-invariant core functions `H f = −½Δf + V f + Y f`, `Y` linear in `x`, with an explicit formula | **L**, for each single charge; compared with an independent exact expansion (C) | [`PointwiseHamiltonian`](lean/PointwiseHamiltonian.lean), [`CoreHamiltonian`](lean/CoreHamiltonian.lean) |
-| S2 | levels of a sum of commuting operators; the filter `p`; explicit defect and Lipschitz bounds | **L** in general form; to be applied to `Y` | [`Levels`](lean/Levels.lean), [`FilterBound`](lean/FilterBound.lean) |
+| S2 | levels of a sum of commuting operators; the filter `p`; explicit defect and Lipschitz bounds | **L**, also for the original `Y` at the anchor | [`Levels`](lean/Levels.lean), [`FilterBound`](lean/FilterBound.lean), [`PairLevels`](lean/PairLevels.lean), [`AnchorLevels`](lean/AnchorLevels.lean) |
 | S3 | **the channel exists**: the seed has a nonzero component on the lowest level at `e_(8,0)` | **L**: `p(Y)s ≠ 0` for the original `Y` and every `p` with `p(−8√2) ≠ 0` | [`SeedSum`](lean/SeedSum.lean), [`TreeFunctional`](lean/TreeFunctional.lean), [`Channel`](lean/Channel.lean) |
-| S4 | covariance of `Y` and `s`; hence levels and `z₀` are the same at every rank-one point | covariance of `p(Y)s` **L** (gauge group; planes `(i,8)`, every angle); transitivity on rank-one points open | [`FieldPowers`](lean/FieldPowers.lean) |
+| S4 | covariance of `Y` and `s`; hence levels and `z₀` are the same at every rank-one point | **L**: `rank_one_point`, every unit `n`, `q` | [`FieldPowers`](lean/FieldPowers.lean), [`Transport`](lean/Transport.lean), [`AnchorLevels`](lean/AnchorLevels.lean) |
 | S5 | distance to rank one `≤ 6√V/r²`, in space and colour together | **L** | [`RankOne`](lean/RankOne.lean) |
-| S6 | the scalar identities of section 3 and the derivatives of `G` | open; exact at sample points (C) | |
-| S7 | `‖Z‖`, `‖∇Z‖`, `‖ΔZ‖` bounded by explicit constants over `1, r, r²` | open | |
-| S8 | the pointwise estimate of section 4 with explicit `K` | open; needs S1 to S7 | |
+| S6 | the scalar identities of section 3 and the derivatives of `G` | **L**, exact at every `x`, including `0 ≤ det M ≤ V²/(3r²)` and the cancellation of `8√2 r` | [`LineCalc`](lean/LineCalc.lean), [`PotentialCalc`](lean/PotentialCalc.lean), [`PhaseCalc`](lean/PhaseCalc.lean) |
+| S7 | `‖Z‖`, `‖∇Z‖`, `‖ΔZ‖` bounded by explicit constants over `1, r, r²` | **L**, `near` and `filtered_calc`; cruder constants than PROOF | [`FieldBound`](lean/FieldBound.lean), [`FilterCalc`](lean/FilterCalc.lean) |
+| S8 | the pointwise estimate of section 4 with explicit `K` | **L** for any field with the bounds of S7 (`estimate`); to be bound to `Y` in S11 | [`PointEstimate`](lean/PointEstimate.lean) |
 | S9 | moments, lower bound and good shells | **L** in general form; to be applied to `G` | [`ShellMass`](lean/ShellMass.lean) |
 | S10 | `f` is in the gauge-invariant core and rotation invariant | open; the radial case is Q (CLA5) | |
 | S11 | assembly to M1 and M2 | open | |

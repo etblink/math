@@ -56,7 +56,7 @@ Mathematics Project Lead, 2026-12-25. Bounded audit requested by the owner. Stat
 
 ### Remaining open obligations
 
-S2 applied to `Y`; S4 transitivity; S6; S7; S8; S10; S11.
+At the time of the audit: S2 applied to `Y`; S4 transitivity; S6; S7; S8; S10; S11. For the current state see the [obligations](PROOF_OBLIGATION.md).
 
 ## S1 checked twice
 
