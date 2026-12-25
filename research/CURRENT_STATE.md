@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-24, gate CLA7 prepared.** One page, replaced in place at the end of every session. History belongs in dated records, not here.
+**As of 2026-12-24, gate CLA7 prepared.** One page, replaced in place each session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
