@@ -7,7 +7,7 @@ Mathematics Project Lead, 2026-12-24. Labels as usual: **L** local Lean, **A** a
 The valley estimate says nothing about light types. Supersymmetry does. Each charge commutes with `H`, so it carries heavy eigenvectors to partners with the same energy, and partners can be light. Write the positive-energy part as multiplets
 `S ⊗ R`, where `S = 44 + 84 + 128` is moved by the charges and `R` is a rotation type that they do not see.
 
-1. **(A)** On all multiplets with `R ≠ (ℓ,0,0,0)` together, `H` has purely discrete spectrum, with no eigenvalue below the lowest heavy one, finite multiplicities and complete eigenvectors.
+1. **(A)** On all multiplets with `R ≠ (ℓ,0,0,0)` together, `H` has purely discrete spectrum, with no eigenvalue below the lowest heavy one, finite multiplicities and complete eigenvectors. Discreteness is now proved in Lean (**L**) for the space that the charges generate from the heavy functions, [record](DISCRETE_PART_2026_12_24.md); that this space is the sum of these multiplets stays A.
 2. **(A)** So two parts of the spectrum are left open: multiplets with `R = (ℓ,0,0,0)`, and zero energy.
 3. **(Q, [CLA5](CLA5_GREEN_2026_12_24.md))** There are infinitely many **rotation-invariant** eigenvectors with positive energies tending to infinity. No ground state is assumed. [Record](ROTATION_INVARIANT_2026_12_24.md). The proof there is shorter than section 3 below and replaces it.
 4. **(Q, [CLA5](CLA5_GREEN_2026_12_24.md))** The transfer principle behind 1 and 3: `partner`, `partner_light`, `partner_singlet` in [Partners](lean/Partners.lean). They are implications; the record under 3 supplies the function they need.
@@ -96,5 +96,5 @@ colour direction of `x`, defined up to sign. The cone charts of CLA2 (`ValleyCha
 
 1. ~~The witness in Lean~~ done, [record](ROTATION_INVARIANT_2026_12_24.md).
 2. ~~The spectrum of `H` is `[0, ∞)`, in Lean~~ done, [record](SPECTRUM_2026_12_24.md).
-3. Statement 1 (discrete spectrum on all multiplets with `R ≠ (ℓ,0,0,0)`) is still A.
+3. ~~Statement 1 in Lean~~ done without the labels `R`, [record](DISCRETE_PART_2026_12_24.md).
 4. An independent reading of section 3 is no longer needed for existence.

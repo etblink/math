@@ -100,4 +100,12 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Lean notes:** state the whole argument for any space of test functions with a `Setting` structure, and only then bind it to `SmoothCore 2` (`ValleyNear`, `FullSpectrum`). Wrap long hypotheses about the concrete model in a named definition (`NearCore`, `Reached`); passing them unfolded times out. To identify `ColorIndex 2` with `Fin 3`, put the formula in a definition with the index type as a variable (`chargeGen`).
 - **Controls:** two first drafts failed only by a name mismatch and were replaced. A control should fail at a mathematical step.
 - **CLA6 is GREEN and assessed**, run 51712582034, first attempt ([receipt](../claim-a-20261223/CLA6_GREEN_2026_12_24.md)); ZIP and job log are stored. The result is **Q**. No gate is prepared.
-- **After that**, no target is fixed. Candidates: discreteness on all multiplets with `R ≠ (ℓ,0,0,0)` in Lean (now A), and zero energy, where O5 is the only open premise.
+- Candidates after that: discreteness on all multiplets with `R ≠ (ℓ,0,0,0)` in Lean (see section 11), and zero energy, where O5 is the only open premise.
+
+## 11. CLA6 GREEN; the discrete part of `H`; gate CLA7 prepared (2026-12-24, evening)
+
+- **CLA6 assessed GREEN** (run 51712582034): ZIP, job log, blobs, olean hashes and axiom reports all agree with the rehearsal ([receipt](../claim-a-20261223/CLA6_GREEN_2026_12_24.md)). The `has local changes` notices in the logs come from `lake` and also appear in CLA4 and CLA5.
+- **New L:** `DiscretePart.main_theorem` ([record](../claim-a-20261223/DISCRETE_PART_2026_12_24.md)). The smallest closed charge-stable space `K` containing the heavy functions reduces `H` and all charges; discrete positive spectrum on `K`; spectrum `[0, ∞)` on the complement; zero-energy states orthogonal to `K`. Three new modules, no earlier module changed.
+- **Reusable:** `Reduction.reduce` for any closed symmetric operator and any subspace on which `T ∓ i` can be solved.
+- **CLA7 awaits the owner's dispatch** ([contract](../claim-a-20261223/CLA7_CONTRACT_2026_12_24.md)). No successor gate before it is assessed.
+- **After that**, no target is fixed. What is left sits in the complement of `K`: zero energy (O5 is the only open premise of the conditional theorem), and the type of the spectrum there.
