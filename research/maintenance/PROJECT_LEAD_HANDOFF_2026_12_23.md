@@ -118,3 +118,12 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **L:** `ShellMass`, `Levels`, `FilterBound`, `RankOne`, `SeedSum`. The last evaluates the 256-term sum behind the channel: 896, not zero.
 - **Next:** S1, the pointwise formula for `H` on gauge-invariant core functions. Most parts are already Q (`literalSingleSpinor`, `normalOrder_apply`, `physicalSquareDifference`). Then S2 and S4 for the original `Y`, and the link in S3. The calculus S6 to S8 is long but elementary.
 - **Lean notes:** to evaluate stored seed blocks, write the block as a list of characters, prove it equal to the stored text by `rfl` with a high `maxRecDepth`, and use `decide +kernel` on the list. `aeval` into a noncommutative algebra has no `map_prod`; use induction with `map_mul`.
+
+## 13. Rotation-invariant spectrum proved locally (2026-12-25, second session)
+
+- **Directive of 2026-12-25 00:54:** reuse audit first, then S1 and the rest; no gate prematurely; contract unchanged. Done in that order. [Audit](../invariant-spectrum-20261225/REUSE_AUDIT_2026_12_25.md), [result](../invariant-spectrum-20261225/RESULT_2026_12_25.md).
+- **New L, no hypotheses:** `InvariantSpectrum.main` and `main_theorem`. All of S1 to S11 are met locally. 24 modules, clean rebuild, replay of each, standard axioms. **Not Q.**
+- **What the audit saved:** the Fixed52 files already had `Y(x)^p s` with gauge and rotation covariance. One new lemma, `field_eq`, connects them with the original fermion field.
+- **The channel** is proved through a linear functional that the original field multiplies by `−8√2`. No norm, no choice of phases. Existence only.
+- **Next:** the [review request](../invariant-spectrum-20261225/REVIEW_REQUEST_2026_12_25.md), routed by the owner. After that controls, contract and rehearsal for a gate. The gate imports Fixed52 diagnostics modules (`SeedKBinding`, `ActualCoreBinding`, `HaarBridge`, `ExponentialAudit`, `SpatialScalarsAudit`, `PackedSeedAudit`), as CLA5 does for part of them.
+- **Lean notes.** (1) Never state algebra on `Fermion 2 →L[ℝ] Fermion 2` directly: instance search evaluates `2^24` and runs out of memory. State it for a generic space, collect the facts in a structure (`Pack`, `Data`), and bind once. `Nontrivial (Fermion 2)` must be given by hand. (2) `maximum recursion depth` on two terms that print the same is usually `ColorIndex 2` against `Fin 3` inside a sum. Convert with a generic lemma (`sum_index`). (3) Second derivatives: `D2` in `LineCalc` handles products and compositions away from the origin.

@@ -1,6 +1,6 @@
 # Proof obligation and acceptance contract: spectrum on rotation-invariant states
 
-Mathematics Project Lead, 2026-12-25. Authorised by the owner on 2026-12-24 with six constraints, which this file implements. **No gate, workflow or qualifier exists for this target.** None will be prepared until every obligation below is met locally (L).
+Mathematics Project Lead, 2026-12-25. Authorised by the owner on 2026-12-24 with six constraints, which this file implements. **No gate, workflow or qualifier exists for this target.** All obligations below are now met locally (L); see the [result](RESULT_2026_12_25.md) for what is still missing before a gate.
 
 ## The statement to be proved
 
@@ -25,10 +25,10 @@ No hypotheses may remain. M2 follows from M1, `H₀ ≥ 0`, self-adjointness, an
 | S5 | distance to rank one `≤ 6√V/r²`, in space and colour together | **L** | [`RankOne`](lean/RankOne.lean) |
 | S6 | the scalar identities of section 3 and the derivatives of `G` | **L**, exact at every `x`, including `0 ≤ det M ≤ V²/(3r²)` and the cancellation of `8√2 r` | [`LineCalc`](lean/LineCalc.lean), [`PotentialCalc`](lean/PotentialCalc.lean), [`PhaseCalc`](lean/PhaseCalc.lean) |
 | S7 | `‖Z‖`, `‖∇Z‖`, `‖ΔZ‖` bounded by explicit constants over `1, r, r²` | **L**, `near` and `filtered_calc`; cruder constants than PROOF | [`FieldBound`](lean/FieldBound.lean), [`FilterCalc`](lean/FilterCalc.lean) |
-| S8 | the pointwise estimate of section 4 with explicit `K` | **L** for any field with the bounds of S7 (`estimate`); to be bound to `Y` in S11 | [`PointEstimate`](lean/PointEstimate.lean) |
-| S9 | moments, lower bound and good shells | **L** in general form; to be applied to `G` | [`ShellMass`](lean/ShellMass.lean) |
-| S10 | `f` is in the gauge-invariant core and rotation invariant | open; the radial case is Q (CLA5) | |
-| S11 | assembly to M1 and M2 | open | |
+| S8 | the pointwise estimate of section 4 with explicit `K` | **L**, `estimate`, `H_bound`: every `x` with `‖x‖ ≥ L/2`, constant `Q` | [`PointEstimate`](lean/PointEstimate.lean), [`Trial`](lean/Trial.lean) |
+| S9 | moments, lower bound and good shells | **L**, applied to `G`: `good_shell`, `upper`, `lower` | [`ShellMass`](lean/ShellMass.lean), [`Exponent`](lean/Exponent.lean) |
+| S10 | `f` is in the gauge-invariant core and rotation invariant | **L**: `Ψ_gauge`, `Ψ_plane`, `average_core_of_planes` | [`Invariance`](lean/Invariance.lean) |
+| S11 | assembly to M1 and M2 | **L**: `InvariantSpectrum.main`, `InvariantSpectrum.main_theorem`, no hypotheses | [`InvariantSpectrum`](lean/InvariantSpectrum.lean) |
 
 Section numbers refer to [PROOF](PROOF.md).
 

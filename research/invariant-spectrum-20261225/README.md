@@ -1,8 +1,10 @@
 # Spectrum of `H` on rotation-invariant states
 
-Started 2026-12-25. **Open.** Nothing in this folder is qualified, and no gate exists for it.
+Started 2026-12-25. **Proved in Lean locally (L), not qualified.** No gate exists for it.
 
-Read in this order:
+**Start with the [result](RESULT_2026_12_25.md).**
+
+Then:
 
 1. [Proof obligation and acceptance contract](PROOF_OBLIGATION.md): what must be proved, what is done, when a gate may be prepared.
 2. [Analytical proof](PROOF.md) (A), with explicit constants.

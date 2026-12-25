@@ -33,12 +33,13 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new is the machine-checked proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
+| The spectrum of `H` on rotation-invariant states is `[0, ∞)` | L | [result](invariant-spectrum-20261225/RESULT_2026_12_25.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. Active, no gate: the spectrum of `H` on rotation-invariant states is `[0, ∞)`. Proof A, parts L ([folder](invariant-spectrum-20261225/README.md)). S10, S11 open.
+1. Review of the rotation-invariant spectrum, then a gate.
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 

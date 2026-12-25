@@ -145,6 +145,15 @@ theorem close {x v : Boson 2} (hd : ‖‖x‖⁻¹ • x - v‖ ^ 2 ≤ 36 * Va
     rw [mul_pow, div_pow, Real.sq_sqrt (FCP.ColourNet.V_nonneg x), ← pow_mul]; ring
   exact (abs_le_of_sq_le_sq' (hd.trans h.ge) (mul_nonneg (by norm_num) (gap_nonneg x))).2
 
+/-- The properties of the field and the vector that the analysis uses. -/
+structure Pack {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (K : Fin 3 → Fin 9 → E →L[ℂ] E) (f : Boson 2 → E →L[ℝ] E) (s : E) (z e : ℝ) : Prop where
+  hK : ∀ a i v, ‖K a i v‖ ≤ 16 * ‖v‖
+  hf : ∀ x v, f x v = μ • ∑ a, ∑ i, x (i, a) • K a i v
+  hs : s ≠ 0
+  hz : 0 < z
+  he : e = -((16 : ℕ) * μ)
+  hr : ∀ (n : Fin 9 → ℝ) (q : Fin 3 → ℝ), ∑ i, n i ^ 2 = 1 → ∑ b, q b ^ 2 = 1 → ‖aeval (f (FrameField.valley 1 n q)) (Levels.filter μ 16) s‖ = z ∧ aeval (f (FrameField.valley 1 n q)) ((X - C e) * Levels.filter μ 16) s = 0
+
 /-- Near rank one, for any field with the package. -/
 theorem near_package {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {K : Fin 3 → Fin 9 → E →L[ℂ] E} (hK : ∀ a i v, ‖K a i v‖ ≤ 16 * ‖v‖) {f : Boson 2 → E →L[ℝ] E} (hf : ∀ x v, f x v = μ • ∑ a, ∑ i, x (i, a) • K a i v)
     {s : E} (hs : s ≠ 0) {z e : ℝ} (he : e = -((16 : ℕ) * μ))
@@ -212,7 +221,11 @@ theorem near (x : Boson 2) (hx : x ≠ 0) :
     z₀ - cL * gap x ≤ ‖Zp (‖x‖⁻¹ • x)‖ ∧ ‖Z ((X - C Channel.e₀) * P) (‖x‖⁻¹ • x)‖ ≤ cP * gap x :=
   near_package K_bound field_K FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero e₀_eq rank_one_point x hx
 
+/-- The original field and the invariant fermion vector have these properties. -/
+theorem pack : Pack KM Y s₀ z₀ Channel.e₀ := ⟨K_bound, field_K, FCP.BFSSFixed52Independent.original_fixed52_seed_ne_zero, z₀_pos, e₀_eq, rank_one_point⟩
+
 #print axioms Y_bound
+#print axioms pack
 #print axioms near
 end
 end FCP.FieldBound

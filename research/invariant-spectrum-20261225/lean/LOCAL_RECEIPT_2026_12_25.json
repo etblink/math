@@ -191,11 +191,12 @@
    ]
   },
   "FieldBound": {
-   "blob": "5a6a8d4a02f1ddb40d65ebdc4820f337266a9afd",
-   "olean_sha256": "9a1b6892c1dcf5c0f7189a2c8a745de7cb27014ac4df9f07dfed957c957ea14a",
+   "blob": "18e1e16fe17ed97208775d13e87dce27c5505b56",
+   "olean_sha256": "bfad55ef60846e540e75fcee8442fdfd1ec66a1fe7703dabb2c5c58f15ea8e10",
    "replay": "pass",
    "roots": [
     "FCP.FieldBound.Y_bound",
+    "FCP.FieldBound.pack",
     "FCP.FieldBound.near"
    ],
    "axioms": [
@@ -257,7 +258,7 @@
   },
   "FilterCalc": {
    "blob": "f5618f6f9486aafb961c903996b43d3c9aa266cc",
-   "olean_sha256": "aa0c9ba79ae9d4cf737d7447ccbbbf49bfffbc3176aecda6baec74fe47d12d13",
+   "olean_sha256": "830b2ace69e8b5476e6adc23addf3006a5fbc4097691f4116e31fdd1cd4f08d4",
    "replay": "pass",
    "roots": [
     "FCP.FilterCalc.T_calc",
@@ -272,11 +273,92 @@
   },
   "PointEstimate": {
    "blob": "4215395c25c7ff9b1d66fabeb4e77ad61f0d2d25",
-   "olean_sha256": "15c9c7d90109969fea8bfe0bd4d9ffb6a63adfc90b0b2c3abb9c63469df66a12",
+   "olean_sha256": "6ea2ca606b3d7cc50528a5d11b702a956d897332e3b3b4b5cc43508309261f2b",
    "replay": "pass",
    "roots": [
     "FCP.PointEstimate.scalar_bound",
     "FCP.PointEstimate.estimate"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "Exponent": {
+   "blob": "995db44558a98ded86f40fba642efabe9e7a4232",
+   "olean_sha256": "7e7ffab333c488852feb7d0c19d08eecb925d21f2f094ff6ec316c7234104d63",
+   "replay": "pass",
+   "roots": [
+    "FCP.Exponent.good_shell",
+    "FCP.Exponent.upper",
+    "FCP.Exponent.lower"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "Cutoff": {
+   "blob": "5cf5915664ca12e11efdd69d5af8ea0d94e0b914",
+   "olean_sha256": "8ccb794165d73c789f2d45837af2af1459d86c057a869e9dd4d37a3376a1f6d6",
+   "replay": "pass",
+   "roots": [
+    "FCP.Cutoff.\u03c7_bounds",
+    "FCP.Cutoff.c'_deriv",
+    "FCP.Cutoff.c''_le"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "Trial": {
+   "blob": "89cf994ef80d9234176025d7ab1d2168b567792c",
+   "olean_sha256": "75768500e4e89dce8575c8798fb638662a586013f299b82940e16f89600cc762",
+   "replay": "pass",
+   "roots": [
+    "FCP.Trial.\u03a6_smooth",
+    "FCP.Trial.H_bound",
+    "FCP.Trial.H_zero",
+    "FCP.Trial.trial_ratio",
+    "FCP.Trial.data_of",
+    "FCP.Trial.Data.of_pack"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "Invariance": {
+   "blob": "0a595295d78c3ddfb906f124367426bbd6b1bd6e",
+   "olean_sha256": "238c70954788e5a79b3ac8a8d295ae3645f58de7bd0ff9f8571aac0a07e1aab9",
+   "replay": "pass",
+   "roots": [
+    "FCP.Invariance.average_core_of_planes",
+    "FCP.Invariance.original_data",
+    "FCP.Invariance.\u03a8_gauge",
+    "FCP.Invariance.\u03a8_plane"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "InvariantSpectrum": {
+   "blob": "2ef43b8e034fb7d791ca24c49ff29eab8cdd2d08",
+   "olean_sha256": "9cfb37b41a4bccc8083bcf2574555cdc92df869e27b29cb0ce67a8ac1c363524",
+   "replay": "pass",
+   "roots": [
+    "FCP.InvariantSpectrum.square_value",
+    "FCP.InvariantSpectrum.core_point",
+    "FCP.InvariantSpectrum.near_core",
+    "FCP.InvariantSpectrum.main",
+    "FCP.InvariantSpectrum.main_theorem"
    ],
    "axioms": [
     "propext",
