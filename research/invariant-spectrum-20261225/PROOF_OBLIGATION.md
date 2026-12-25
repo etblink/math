@@ -18,10 +18,10 @@ No hypotheses may remain. M2 follows from M1, `H₀ ≥ 0`, self-adjointness, an
 
 | | Statement | Status | Where |
 |---|---|---|---|
-| S1 | on gauge-invariant core functions `H f = −½Δf + V f + Y f`, `Y` linear in `x`, with an explicit formula | open; most parts are Q (`literalSingleSpinor`, `normalOrder_apply`, `physicalSquareDifference`), the average over the 16 charges is to be done | |
+| S1 | on gauge-invariant core functions `H f = −½Δf + V f + Y f`, `Y` linear in `x`, with an explicit formula | **L**, for each single charge; compared with an independent exact expansion (C) | [`PointwiseHamiltonian`](lean/PointwiseHamiltonian.lean), [`CoreHamiltonian`](lean/CoreHamiltonian.lean) |
 | S2 | levels of a sum of commuting operators; the filter `p`; explicit defect and Lipschitz bounds | **L** in general form; to be applied to `Y` | [`Levels`](lean/Levels.lean), [`FilterBound`](lean/FilterBound.lean) |
-| S3 | **the channel exists**: the seed has a nonzero component on the lowest level at `e_(8,0)` | **integer sum L**: its value is 896, from the stored seed (`tree_value`). Open: the lemma that this sum is the component on the lowest level of `Y` | [`SeedSum`](lean/SeedSum.lean) |
-| S4 | covariance of `Y` and `s`; hence levels and `z₀` are the same at every rank-one point | open; the unitaries and the invariance of `s` are Q | |
+| S3 | **the channel exists**: the seed has a nonzero component on the lowest level at `e_(8,0)` | **L**: `p(Y)s ≠ 0` for the original `Y` and every `p` with `p(−8√2) ≠ 0` | [`SeedSum`](lean/SeedSum.lean), [`TreeFunctional`](lean/TreeFunctional.lean), [`Channel`](lean/Channel.lean) |
+| S4 | covariance of `Y` and `s`; hence levels and `z₀` are the same at every rank-one point | covariance of `p(Y)s` **L** (gauge group; planes `(i,8)`, every angle); transitivity on rank-one points open | [`FieldPowers`](lean/FieldPowers.lean) |
 | S5 | distance to rank one `≤ 6√V/r²`, in space and colour together | **L** | [`RankOne`](lean/RankOne.lean) |
 | S6 | the scalar identities of section 3 and the derivatives of `G` | open; exact at sample points (C) | |
 | S7 | `‖Z‖`, `‖∇Z‖`, `‖ΔZ‖` bounded by explicit constants over `1, r, r²` | open | |

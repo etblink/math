@@ -38,7 +38,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. Active, no gate: the spectrum of `H` on rotation-invariant states is `[0, ∞)`. Proof A, parts L ([folder](invariant-spectrum-20261225/README.md)). Next: obligation S1.
+1. Active, no gate: the spectrum of `H` on rotation-invariant states is `[0, ∞)`. Proof A, parts L ([folder](invariant-spectrum-20261225/README.md)). S1, S3 done.
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 

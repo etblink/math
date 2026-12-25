@@ -5,6 +5,7 @@ Numerical and exact finite checks used to choose the construction. **None of thi
 | Script | What it does | Result (2026-12-25) | Label |
 |---|---|---|---|
 | `seed_valley_overlap.py` | exact weight of the invariant fermion vector `s` on the lowest heavy level at the axis `e_(8,0)` | `4/1287`, for both signs of the axis | C |
+| `hamiltonian_identity.py` | squares each original charge symbolically over the Clifford algebra, integers only | equals `−½Δ + V + Y` plus gauge generators; signs and factors as in PROOF | C |
 | `dump_inputs.py` | Clifford relations; number of states of the 16 light fermions that are invariant under the SO(8) fixing axis 8 | one; none is invariant under SO(9) | numerical kernel dimension |
 | `scalars.py` | the identities for `V`, `∇V`, `ΔV` at three random rational points | hold | C, at those points |
 | `valley_projection.c` | `Z(x) = p(Y(x)/\|x\|) s` on the full `2²⁴`-dimensional space, single precision | table below | numerical |

@@ -10,7 +10,7 @@ CLA5, CLA6 and CLA7 are not used in the argument and are not changed by it.
 
 `x ∈ ℝ^{9×3}`, rows `x_i ∈ ℝ³` (colour), `r = |x|`, `M = xᵀx`. `V(x) = Σ_{i<j} |x_i × x_j|²`. On gauge-invariant core functions
 
-    H f = −½ Δf + V f + Y(x) f,    Y(x) = (i/√2) Σ ε_{ACD} x_j^D γ^j_{αβ} θ^A_α θ^C_β   (up to the sign convention of ε),
+    H f = −½ Δf + V f + Y(x) f,    Y(x) = (i/√2) Σ ε_{ACD} x_j^D γ^j_{αβ} θ^A_α θ^C_β   (**L**, `square_apply`, `field_apply`),
 
 linear in `x`, self-adjoint. `s` is the unit vector on the seed line: invariant under gauge transformations and rotations (Q).
 
@@ -27,7 +27,7 @@ linear in `x`, self-adjoint. `s` is the unit vector on the seed line: invariant 
 
 **Rank one.** Let `x = n ⊗ q`, `|n| = |q| = 1`. By covariance take `n` the axis 8 and `q` the first colour. There `Y` is a sum of 16 commuting operators `±√2 i θ¹_α θ²_α`, each with square `½`. So its levels are among `e_0, …, e_16` (**L**, `levels`), and `(Y − e_0) p(Y) = 0` (**L**, `filter_lowest`).
 
-**The channel.** `z₀² := ‖p(Y(n⊗q)) s‖² = 4/1287`, the same for all `n, q` by covariance. Exact finite computation (**C**, [script](experiments/seed_valley_overlap.py)); only `z₀ ≠ 0` is needed. For that one coefficient suffices: with all light modes empty it is a sum of 256 terms, equal to 896 before normalisation (**L**, `tree_value`; the link from this sum to the operator is still open).
+**The channel.** `z₀² := ‖p(Y(n⊗q)) s‖² = 4/1287`, the same for all `n, q` by covariance. Exact finite computation (**C**, [script](experiments/seed_valley_overlap.py)); only `z₀ ≠ 0` is needed. For that one coefficient suffices: with all light modes empty it is a sum of 256 terms, equal to 896 before normalisation (**L**, `tree_value`). The sum is a linear functional `ell` with `ell(Y v) = e_0 ell(v)` for every `v`, so `ell(p(Y)s) = 896/√8072064 ≠ 0` (**L**, `Channel.channel`).
 
 **Near rank one, in space and colour together.** For every `x ≠ 0` there are unit `n`, `q` with
 
