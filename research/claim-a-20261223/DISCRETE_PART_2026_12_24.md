@@ -1,6 +1,6 @@
 # The discrete part of the SU(2) Hamiltonian
 
-Mathematics Project Lead, 2026-12-24. **L**: strict Lean and leanchecker replay on this machine, standard axioms only. Gate [CLA7](CLA7_CONTRACT_2026_12_24.md) is prepared.
+Mathematics Project Lead, 2026-12-24. **Q**: [CLA7 GREEN](CLA7_GREEN_2026_12_24.md), run 51737189051 ([contract](CLA7_CONTRACT_2026_12_24.md)).
 
 ## Statement
 

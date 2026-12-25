@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-24, gate CLA7 prepared.** One page, replaced in place each session. History belongs in dated records, not here.
+**As of 2026-12-24, after CLA7.** One page, replaced in place each session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
@@ -32,13 +32,13 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new is the machine-checked proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
-| **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | L, gate CLA7 | [record](claim-a-20261223/DISCRETE_PART_2026_12_24.md) |
+| **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. **CLA7 awaits the owner's dispatch** ([contract](claim-a-20261223/CLA7_CONTRACT_2026_12_24.md)). No successor gate before it is assessed.
+1. No gate is prepared. Target: the spectrum of `H` on rotation-invariant states, expected `[0, ∞)` ([light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md), Next, item 5).
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 
