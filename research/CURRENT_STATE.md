@@ -39,7 +39,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. Review of the rotation-invariant spectrum, then a gate.
+1. Review that result, then a gate.
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 
