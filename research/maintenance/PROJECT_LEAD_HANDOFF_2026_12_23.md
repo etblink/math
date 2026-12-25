@@ -91,3 +91,13 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - No gate is prepared or awaiting dispatch. **Next:** the spectrum of `H` is `[0, ∞)`, in Lean.
 - **Scoping of `R = (ℓ,0,0,0)`** ([note, section 4](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md)): published work allows scattering for even `ℓ` only, so our remark about the whole family was too broad and is corrected. The first provable statement is the 1989 theorem on the spectrum; the hard step is a gauge-invariant trial function.
 - Boundary unchanged: no uniform gap, ground-state existence or uniqueness conclusion.
+
+## 10. The spectrum of `H` is `[0, ∞)`; gate CLA6 prepared (2026-12-24, seventh session)
+
+- **New L, no hypotheses:** `SpectrumIff.main_theorem`: for real `E`, `H − E` has a bounded inverse on the whole physical space if and only if `E < 0`. Thirteen new modules, `ApproxSpectrum` to `SpectrumIff`; no earlier module was changed. [Record](../claim-a-20261223/SPECTRUM_2026_12_24.md). Known since 1989; new is the machine-checked proof.
+- **What it changes:** the statement "no gap conclusion" in earlier records is now replaced by a theorem: there is **no** gap above zero. Existence and uniqueness of a ground state stay open.
+- **Simplifications against the plan:** the lowest fermion state is `exp(X(q))` applied to the Fock vacuum, smooth and covariant in the valley direction `q`, so no averaging and no cone charts; the approximate eigenvector is needed for one charge only; a change of variables replaces the Gaussian integrals.
+- **Lean notes:** state the whole argument for any space of test functions with a `Setting` structure, and only then bind it to `SmoothCore 2` (`ValleyNear`, `FullSpectrum`). Wrap long hypotheses about the concrete model in a named definition (`NearCore`, `Reached`); passing them unfolded times out. To identify `ColorIndex 2` with `Fin 3`, put the formula in a definition with the index type as a variable (`chargeGen`).
+- **Controls:** two first drafts failed only by a name mismatch and were replaced. A control should fail at a mathematical step.
+- **CLA6 awaits the owner's dispatch** ([contract](../claim-a-20261223/CLA6_CONTRACT_2026_12_24.md)). No successor gate before it is assessed.
+- **After that**, no target is fixed. Candidates: discreteness on all multiplets with `R ≠ (ℓ,0,0,0)` in Lean (now A), and zero energy, where O5 is the only open premise.
