@@ -98,7 +98,7 @@ colour direction of `x`, defined up to sign. The cone charts of CLA2 (`ValleyCha
 2. ~~The spectrum of `H` is `[0, ∞)`, in Lean~~ done, [record](SPECTRUM_2026_12_24.md).
 3. ~~Statement 1 in Lean~~ done without the labels `R`, [record](DISCRETE_PART_2026_12_24.md).
 4. An independent reading of section 3 is no longer needed for existence.
-5. **Next target (scoping, nothing proved): the spectrum of `H` on rotation-invariant states is `[0, ∞)`.** A zero-energy state is rotation invariant (ZMI1, Q) and orthogonal to `K` (CLA7, Q), so this is the sector that matters for Track 1. CLA6 and CLA7 do not decide it: their approximate eigenvectors have no fixed rotation type.
+5. **Next target: the spectrum of `H` on rotation-invariant states is `[0, ∞)`.** Work moved to its [own folder](../invariant-spectrum-20261225/README.md) on 2026-12-25; the construction found there is simpler than the outline below, which is kept as scoping. A zero-energy state is rotation invariant (ZMI1, Q) and orthogonal to `K` (CLA7, Q), so this is the sector that matters for Track 1. CLA6 and CLA7 do not decide it: their approximate eigenvectors have no fixed rotation type.
    - *Expected answer.* `S ⊗ R` contains a rotation-invariant vector only for `R` = 44, 84 or 128. Of these only 44 = `(2,0,0,0)` has the form `(ℓ,0,0,0)`, and `ℓ = 2` is even. So one scattering channel is expected. The same count from the valley: at direction `n` the light fermions must be in a state of `S` invariant under the
      SO(8) fixing `n`; 44 has one such state, 84 and 128 have none.
    - *What it would mean.* There would be no gap above zero even among rotation-invariant states, so no argument for Track 1 could assume one. It would not decide whether zero is an eigenvalue.

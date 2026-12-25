@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-24, after CLA7.** One page, replaced in place each session. History belongs in dated records, not here.
+**As of 2026-12-25, after CLA7.** One page, replaced in place each session. History belongs in dated records, not here.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q. A successful run without an assessed receipt does not.
 
@@ -38,14 +38,14 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. No gate is prepared. Target: the spectrum of `H` on rotation-invariant states, expected `[0, ∞)` ([light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md), Next, item 5).
+1. Active, no gate: the spectrum of `H` on rotation-invariant states is `[0, ∞)`. Proof A, parts L ([folder](invariant-spectrum-20261225/README.md)). Next: obligation S1.
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 452 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 453 records, by substring
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo

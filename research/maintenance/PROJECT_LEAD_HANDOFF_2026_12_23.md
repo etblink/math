@@ -109,3 +109,12 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Reusable:** `Reduction.reduce` for any closed symmetric operator and any subspace on which `T ∓ i` can be solved.
 - **CLA7 is GREEN and assessed**, run 51737189051, first attempt ([receipt](../claim-a-20261223/CLA7_GREEN_2026_12_24.md)); ZIP and job log are stored. The result is **Q**. No gate is prepared.
 - **Next target:** the spectrum of `H` on rotation-invariant states, expected `[0, ∞)`. Outline, meaning and the hard step are in the [light-types note](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md), Next, item 5. Scoping only. Zero energy itself stays with Track 1, where O5 is the only open premise.
+
+## 12. Rotation-invariant spectrum: construction found, obligations fixed (2026-12-25)
+
+- **Owner's constraints (2026-12-24 23:38):** keep CLA5, CLA6 and CLA7 as independent results; the single channel is a hypothesis to establish; explicit bounds, in space and colour together; failed approaches and experiments kept apart from qualified results; no gate before the obligation and the acceptance contract are clear. All are written into the [proof obligation](../invariant-spectrum-20261225/PROOF_OBLIGATION.md).
+- **Construction:** `f = e^{ikr} χ(r/L) exp(−V/(√2 r)) p(Y/r) s`, with `V` the potential, `Y` the fermion mass term, `p` a polynomial that keeps the lowest level, `s` the seed. Invariant by construction: no direction is chosen and nothing is averaged. [Proof](../invariant-spectrum-20261225/PROOF.md) (A), explicit constants.
+- **Norms need only scaling:** a shell that does not lose mass against the two before it occurs infinitely often, because the mass is bounded below by a power.
+- **L:** `ShellMass`, `Levels`, `FilterBound`, `RankOne`, `SeedSum`. The last evaluates the 256-term sum behind the channel: 896, not zero.
+- **Next:** S1, the pointwise formula for `H` on gauge-invariant core functions. Most parts are already Q (`literalSingleSpinor`, `normalOrder_apply`, `physicalSquareDifference`). Then S2 and S4 for the original `Y`, and the link in S3. The calculus S6 to S8 is long but elementary.
+- **Lean notes:** to evaluate stored seed blocks, write the block as a list of characters, prove it equal to the stored text by `rfl` with a high `maxRecDepth`, and use `decide +kernel` on the list. `aeval` into a noncommutative algebra has no `map_prod`; use induction with `map_mul`.
