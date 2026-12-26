@@ -74,6 +74,8 @@ whole family should be continuous was too broad.
 | `(ℓ,0,0,0)`, `ℓ` odd | no scattering channel, so eigenvectors only | the selection rule; that nothing else is left needs asymptotic completeness, claimed for the physical Hamiltonian in [arXiv:2611.31649](https://arxiv.org/abs/2611.31649) (preprint) |
 | `(ℓ,0,0,0)`, `ℓ` even | continuous, from 0 to infinity; embedded eigenvalues not excluded | the same |
 
+**Update, 2026-12-26.** For rotation types of *states* the even case is proved in Lean (L): on states of type `(2m,0,0,0)` the spectrum is `[0, ∞)` ([result](../partial-waves-20261226/RESULT_2026_12_26.md)). This is not the statement about the multiplet label `R` in the table.
+
 **The valley estimate does not reach odd `ℓ`.** Every type in `S ⊗ (ℓ,0,0,0)` has `N ≤ 2`, where the frozen bound is at most zero. The label `R` is defined through the charges and `H^(−1/2)`, so it is not a condition on functions near the valley. A local proof would need another idea.
 
 **First target: the spectrum of `H` is `[0, ∞)`. Done (Q, [CLA6](CLA6_GREEN_2026_12_24.md)), [record](SPECTRUM_2026_12_24.md).** De Wit, Lüscher and Nicolai proved this kind of statement in 1989 for these models. For the original operator it says:

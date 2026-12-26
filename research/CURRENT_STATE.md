@@ -34,19 +34,20 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
+| The same in every even partial wave `ℓ = 2m` | L | [result](partial-waves-20261226/RESULT_2026_12_26.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. No gate is prepared. The next target is not chosen; open: the last row above.
-2. Gates that build the BW targets build the large modules one at a time first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)); see `qualify_ris1.py`.
+1. No gate is prepared. The L result above needs a reader, then a contract. Open: the last row above.
+2. A new gate that builds the BW targets follows `qualify_ris1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 453 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 454 records, by substring
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo

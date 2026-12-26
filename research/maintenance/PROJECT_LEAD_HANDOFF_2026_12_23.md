@@ -153,3 +153,11 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **CI cost:** 1 h 48 min. Building the large upstream modules one at a time worked; that step took 38 minutes. `P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance` with its imports took 18 of them.
 - **No gate is prepared and no next target is chosen.** Open in this line: multiplets with `R = (ℓ,0,0,0)`, uniqueness of the channel, zero energy.
 - **Archive 17327040900 expires on 2027-03-19.** RIS1 no longer needs it. A later gate that imports Fixed52 modules would.
+
+## 17. Even partial waves (2026-12-26, fourth session)
+
+- **New, L, unreviewed:** on the states that rotate like `(Σ_A (x_{0A} + i x_{1A})²)^m` the spectrum of the original SU(2) Hamiltonian is `[0, ∞)`, for every `m`; these spaces are orthogonal. [Result](../partial-waves-20261226/RESULT_2026_12_26.md), seven modules, compiled and replayed. RIS1 is the case `m = 0`.
+- **No gate prepared.** Next step is a reader outside the Claude family, then a contract for the owner.
+- **RWE coordination:** their RIS1 residual experiment (`8c96cd5c`) does not overlap. The owner got a short answer with references. We have no evaluator of the residual; do not build one here.
+- **Lean lessons.** (1) An `abbrev` for a function in the core can stop the unifier on `Fermion 2` and exhaust memory; a `local notation` does not. (2) Do estimates in an abstract Hilbert space with a structure (`PartialWaves.Trial`) and bind the model once. (3) For a rotation type, define the space by the linear relations of one function; no representation theory is needed. (4) Remove your own old compiled files before a final build.
+- **Untried ideas:** the same trick with other gauge-invariant functions of `x xᵀ` gives other types only if the function does not vanish on rank one, so only `(2m,0,0,0)` this way. Other light types need the charges applied to `W_m`.
