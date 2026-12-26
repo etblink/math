@@ -39,8 +39,8 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. The L result above: owner decides on the [contract amendment](invariant-spectrum-20261225/CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md), one outside review, then a gate before 2027-03-19.
-2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
+1. The L result above: gate [RIS1](invariant-spectrum-20261225/RIS1_CONTRACT_2026_12_26.md) is prepared; the owner dispatches it. L until the receipt is assessed.
+2. Gates that build the BW targets build the large modules one at a time first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)); see `qualify_ris1.py`.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything

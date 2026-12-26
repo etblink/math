@@ -1,6 +1,6 @@
 # Spectrum of `H` on rotation-invariant states
 
-Started 2026-12-25. **Proved in Lean locally (L), not qualified.** No gate exists for it.
+Started 2026-12-25. **Proved in Lean locally (L), not qualified.** The gate [RIS1](RIS1_CONTRACT_2026_12_26.md) is prepared and waits for dispatch.
 
 **Start with the [result](RESULT_2026_12_25.md).**
 
@@ -12,7 +12,7 @@ Then:
 4. [Lean modules](lean/) with their [local receipt](lean/LOCAL_RECEIPT_2026_12_26.json) (L).
 5. [Supplement](supplement/README.md): from the theorems to the spectrum, and controls (L).
 6. [Where the compiled inputs come from](DEPENDENCY_PROVENANCE_2026_12_26.md).
-7. Waiting for the owner: [contract amendment](CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md), [review request](REVIEW_REQUEST_SUPPLEMENT_2026_12_26.md). [Report to RWE](REPORT_TO_RWE_2026_12_26.md).
+7. [Gate contract RIS1](RIS1_CONTRACT_2026_12_26.md), from the approved [amendment](CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md); [independent review](INDEPENDENT_REVIEW_SUPPLEMENT_2026_12_26.md) by Grok. [Report to RWE](REPORT_TO_RWE_2026_12_26.md).
 8. [Experiments](experiments/README.md): numerical and finite checks, not evidence for the theorem.
 9. [Approaches not used](FAILED_APPROACHES.md).
 

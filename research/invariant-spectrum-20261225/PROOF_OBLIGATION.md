@@ -2,6 +2,8 @@
 
 Mathematics Project Lead, 2026-12-25. Authorised by the owner on 2026-12-24 with six constraints, which this file implements. **No gate, workflow or qualifier exists for this target.** All obligations below are now met locally (L); see the [result](RESULT_2026_12_25.md) for what is still missing before a gate.
 
+> **Amended on 2026-12-26 with the owner's approval** (A1 to A6 of the [amendment](CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md)). The text below is the original contract, unchanged. The combined contract that the gate implements is [RIS1](RIS1_CONTRACT_2026_12_26.md).
+
 ## The statement to be proved
 
 `H₀ = originalMinimalPhysicalNormalizedHamiltonian pairedAlgebraData pairedGaugeData`; `Inv` is the space of `Ψ` in the physical space fixed by `pairedRotationHaarProjection`, the rotation average used in CLA5.

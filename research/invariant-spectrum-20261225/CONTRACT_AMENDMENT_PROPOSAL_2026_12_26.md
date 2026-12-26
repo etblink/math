@@ -1,6 +1,6 @@
 # Proposed amendment to the acceptance contract
 
-Mathematics Project Lead, 2026-12-26. **Proposal. Not in force until the owner approves it.** The [contract](PROOF_OBLIGATION.md) is unchanged. No gate, qualifier or workflow has been written.
+Mathematics Project Lead, 2026-12-26. **Approved by the owner on 2026-12-26, A1 to A6, at commit `653f7eb8e795fe08c4b4e345472c643dc9740288`.** Implemented in the [RIS1 contract](RIS1_CONTRACT_2026_12_26.md). The text below is the proposal as approved.
 
 ## Why change it
 

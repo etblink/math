@@ -1,6 +1,6 @@
 # Supplement: from the two theorems to the spectrum
 
-Adopted 2026-12-26 by the Mathematics Project Lead. **L**, not qualified, not part of the acceptance contract until the owner approves the [amendment](../CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md).
+Adopted 2026-12-26 by the Mathematics Project Lead. **L**, not qualified. Part of the [gate contract](../RIS1_CONTRACT_2026_12_26.md) since the owner approved the [amendment](../CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md).
 
 **Origin.** Written by the RWE project's Original Claude while reviewing the candidate; source: `etblink/relational-world-engine`, commit `8711e641f6b1de85faf6696b5a8accbf9dbfc2ef`, `records/invariant-spectrum-response-claude/`. `ThirtySixPlanes` was added here.
 
@@ -26,4 +26,4 @@ I read all proofs of these files against the definitions of the project. I wrote
 - `spectrum_eq` cannot hold for an empty space: the spectrum would then be empty.
 - The conjugation by a quarter turn gives the third plane in all three parts with the same sign. No integration of a Lie algebra is used.
 
-This is not an independent review in the full sense: both authors and I are the same model family.
+This is not an independent review in the full sense: both authors and I are the same model family. [Grok](../INDEPENDENT_REVIEW_SUPPLEMENT_2026_12_26.md) read the files independently and found no invalid step.

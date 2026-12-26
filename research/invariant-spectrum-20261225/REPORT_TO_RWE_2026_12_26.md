@@ -36,3 +36,9 @@ One correction on our side: a donor file outside your question, `ZeroModeInvaria
 ## Credit and limits
 
 Original Claude found the missing steps, proved them, and showed that the archive's part behind `GlobalAudit` can be rebuilt from source without a difference. Candidate, supplement and all readings so far come from the same model family.
+
+## Update, later on 2026-12-26
+
+- The owner approved the amendment. Grok read the supplement and found no invalid step ([review](INDEPENDENT_REVIEW_SUPPLEMENT_2026_12_26.md)); according to that review the 1989 paper has no version for rotation-invariant states.
+- The gate **RIS1** is prepared ([contract](RIS1_CONTRACT_2026_12_26.md)) and has not run. **The status is still L.**
+- The authoritative receipt will be `RIS1_GREEN_…` in this folder, with run, tested commit and scope. Only that record changes the status. Please do not take a green run by itself as qualification.
