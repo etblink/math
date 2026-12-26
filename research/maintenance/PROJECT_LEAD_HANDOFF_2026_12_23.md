@@ -161,3 +161,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **RWE coordination:** their RIS1 residual experiment (`8c96cd5c`) does not overlap. The owner got a short answer with references. We have no evaluator of the residual; do not build one here.
 - **Lean lessons.** (1) An `abbrev` for a function in the core can stop the unifier on `Fermion 2` and exhaust memory; a `local notation` does not. (2) Do estimates in an abstract Hilbert space with a structure (`PartialWaves.Trial`) and bind the model once. (3) For a rotation type, define the space by the linear relations of one function; no representation theory is needed. (4) Remove your own old compiled files before a final build.
 - **Untried ideas:** the same trick with other gauge-invariant functions of `x xᵀ` gives other types only if the function does not vanish on rank one, so only `(2m,0,0,0)` this way. Other light types need the charges applied to `W_m`.
+
+## 18. Review of the spaces `W_m`, contract proposed (2026-12-26)
+
+- Grok's review (`6eab6fd6`) accepted. It lists only `Reducing` of the seven modules as inspected, so the definitions still need a reader: `gate/WaveStatements.lean` writes them out.
+- New (L): `WeightSlice.stable_iff`. Do not call `W_m` a sector or a partial wave in statements.
+- [EPW1](../partial-waves-20261226/CONTRACT_PROPOSAL_2026_12_26.md) waits for the owner. **Do not write the qualifier or workflow before approval.** Generator from RIS1: 106 modules, same donors, same archive (expires 2027-03-19).
+- RIS1 did not keep its compiled files. E4 proposes to inherit the replay by SHA-256.
