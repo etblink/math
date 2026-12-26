@@ -168,3 +168,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - New (L): `WeightSlice.stable_iff`. Do not call `W_m` a sector or a partial wave in statements.
 - [EPW1](../partial-waves-20261226/CONTRACT_PROPOSAL_2026_12_26.md) waits for the owner. **Do not write the qualifier or workflow before approval.** Generator from RIS1: 106 modules, same donors, same archive (expires 2027-03-19).
 - RIS1 did not keep its compiled files. E4 proposes to inherit the replay by SHA-256.
+
+## 19. Gate EPW1 prepared (2026-12-26)
+
+- Owner approved E1 to E6 at `5aff7fa7`. [Contract](../partial-waves-20261226/EPW1_CONTRACT_2026_12_26.md), qualifier and workflow exist; rehearsed in full, 9 own replays and 106 inherited. **Not run. The result stays L.**
+- Before dispatch: the [reading of two files](../partial-waves-20261226/REVIEW_REQUEST_DEFINITIONS_2026_12_26.md). If a statement must change, a new approval and a new rehearsal are needed.
+- The preflight fails if `lean/` changes on `main` before the run (E4). Do not touch `lean/` until then.
+- In the receipt, say that the replay evidence for inherited modules is that of RIS1.

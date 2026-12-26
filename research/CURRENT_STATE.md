@@ -40,7 +40,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [Contract EPW1](partial-waves-20261226/CONTRACT_PROPOSAL_2026_12_26.md) for `W_m` waits for the owner.
+1. [Gate EPW1](partial-waves-20261226/EPW1_CONTRACT_2026_12_26.md) for `W_m`: a reading, then dispatch.
 2. New gates follow `qualify_ris1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 

@@ -1,6 +1,6 @@
 # Proposed contract EPW1
 
-Mathematics Project Lead, 2026-12-26. **Proposal for the owner. Not approved. No qualifier or workflow exists.** Follows the [RIS1 contract](../invariant-spectrum-20261225/RIS1_CONTRACT_2026_12_26.md); only what differs is explained.
+Mathematics Project Lead, 2026-12-26. **Approved by the owner on 2026-12-26, E1 to E6, at commit `5aff7fa786e4cbd1cde184cde16d96de09ac8a0b`.** Implemented in the [EPW1 contract](EPW1_CONTRACT_2026_12_26.md). The text below is the proposal as approved. Follows the [RIS1 contract](../invariant-spectrum-20261225/RIS1_CONTRACT_2026_12_26.md); only what differs is explained.
 
 ## E1. Statements
 
