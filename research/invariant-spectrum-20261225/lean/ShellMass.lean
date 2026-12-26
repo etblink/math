@@ -4,7 +4,7 @@ import Mathlib
 
 `g ≥ 0` is a continuous function on a finite-dimensional space with `g (2 x) = 8 g x`. `mass j` is the integral of `exp (-2 g)` over the shell `2^j ≤ |x| < 2^(j+1)`.
 If `mass j ≥ c ρ^j`, then for arbitrarily large `j` the two previous shells together carry at most `C` times the mass of shell `j`, with `C = 4 / ρ²`.
-Integrals of `(1 + g)^4 exp (-2 g)` over shell `j + 1` are at most `13 · 2^d` times the mass of shell `j`. -/
+Integrals of `(1 + g)^4 exp (-2 g)` over shell `j + 1` are at most `16 · 2^d` times the mass of shell `j`. -/
 set_option autoImplicit false
 
 namespace FCP.ShellMass

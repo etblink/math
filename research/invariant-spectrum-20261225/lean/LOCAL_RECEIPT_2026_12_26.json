@@ -1,0 +1,887 @@
+{
+ "evidence": "L (local strict compile and leanchecker replay, not CI)",
+ "date": "2026-12-26",
+ "toolchain": "Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "flags": "-DElab.async=false -DautoImplicit=false -DwarningAsError=true",
+ "archive": {
+  "run": 50520343201,
+  "artifact": 17327040900,
+  "sha256": "be88ab591dcae427270ee570f88312e7a6c5bda02ed1d45e3f3439d94efccafc",
+  "modules_used": 6158
+ },
+ "source_built": {
+  "table": "../data_source_built.tsv",
+  "modules": 687
+ },
+ "note": "Replaces LOCAL_RECEIPT_2026_12_25.json, which stays unchanged. Against it only ShellMass differs: one number in its header comment.",
+ "modules": {
+  "LineCalc": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "1d7a6122e268f44d311d57e695ec21d78283053f",
+   "olean_sha256": "616df3b9914c159811c0c9da7cd8cf569d8fa80a19707886add041a3843f6f2d",
+   "replay": "pass",
+   "roots": [
+    "FCP.LineCalc.D2.bilin",
+    "FCP.LineCalc.D2.comp",
+    "FCP.LineCalc.radial",
+    "FCP.LineCalc.fderiv_eq"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PotentialCalc": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "05233804107fff6c3325cf5eba60088fddc03046",
+   "olean_sha256": "bd53ae151db46b53f84208d6efd165bbed725d41ef0765b653a3c5bab29c46aa",
+   "replay": "pass",
+   "roots": [
+    "FCP.PotentialCalc.V_eq",
+    "FCP.PotentialCalc.V_D2",
+    "FCP.PotentialCalc.euler",
+    "FCP.PotentialCalc.laplace",
+    "FCP.PotentialCalc.gradient",
+    "FCP.PotentialCalc.dt_nonneg",
+    "FCP.PotentialCalc.dt_le"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Levels": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "113d08c16bd1f75c2b52a4d5ba178eb300ccab1e",
+   "olean_sha256": "fe1b0e193de3e3e2842ba638e3cfe1c4d4e1865339c7856a7f65b6e0a37b7380",
+   "replay": "pass",
+   "roots": [
+    "FCP.Levels.levels",
+    "FCP.Levels.filter_lowest",
+    "FCP.Levels.filter_eval"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PairLevels": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "05e5bc37e0cf1a4875da42452f862c3c3f1c5876",
+   "olean_sha256": "52d3746789914e42ad89573b89e30019235d3bf4edfd441a63815c57f7e8c4af",
+   "replay": "pass",
+   "roots": [
+    "FCP.PairLevels.levels",
+    "FCP.PairLevels.lowest"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PhaseCalc": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "f3f66be9650f94639baed162315fb3f5a084e860",
+   "olean_sha256": "2c7186e7ef42a4230b2f29527dadad262875f18b6ed88c409a72978f7fe40c92",
+   "replay": "pass",
+   "roots": [
+    "FCP.PhaseCalc.G_D2",
+    "FCP.PhaseCalc.ρ_bound",
+    "FCP.PhaseCalc.u_D2",
+    "FCP.PhaseCalc.scalar_identity"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PointwiseHamiltonian": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "4ca6f0e231a014f8c8438460b5d176c534d0cd7b",
+   "olean_sha256": "67f3126295fa6755aca55a01cfa153b136fadc498f775dfe305fe81814f9ea01",
+   "replay": "pass",
+   "roots": [
+    "FCP.PointwiseHamiltonian.averaged_square"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "ZeroModeInvariance": {
+   "part": "donor",
+   "dir": "research/zero-modes-20261223/lean",
+   "blob": "868566680eb8e2bc2b3121bd3d2860ac812a61c0",
+   "olean_sha256": "308301558c357fbd347542e68faad3242de84966f5d1d0bc2333024842077afb",
+   "replay": "pass",
+   "roots": [
+    "FCP.ZeroModeInvariance.generator_eq",
+    "FCP.ZeroModeInvariance.group_fixed",
+    "FCP.ZeroModeInvariance.zero_mode_graph",
+    "FCP.ZeroModeInvariance.zero_mode_rotation_invariant"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Approximation": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "b823d4c1236233271811d46f045e7f8c9cc6ef8e",
+   "olean_sha256": "4d55665b57c0ff00bf25fc1a4b72aace70691bc607fcd5f6cd06734d3c601ae9",
+   "replay": "pass",
+   "roots": [
+    "FCP.Approximation.graph_tendsto_zero",
+    "FCP.Approximation.exists_approximation"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "HeavySplit": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "c87a5de04041f738e6f5339beab396cea471c1e6",
+   "olean_sha256": "b9fc0b5d2aea7ec16e3e3698222cba8c319873c1173793ecd7b9f6f97f78ff06",
+   "replay": "pass",
+   "roots": [
+    "FCP.HeavySplit.split",
+    "FCP.HeavySplit.rot_invariant",
+    "FCP.HeavySplit.heavy_map",
+    "FCP.HeavySplit.heavy_split"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "OriginalEigenvectors": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "5b424656601355810ebce8454b9b5ec72a1a5d35",
+   "olean_sha256": "1372157088a2ae88adc416bb8b9325a77c6a4f7798a099649bfdea7a0be42c25",
+   "replay": "pass",
+   "roots": [
+    "FCP.OriginalEigenvectors.eig_le",
+    "FCP.OriginalEigenvectors.eig_iff_hamiltonian"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PhysicalNonzero": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "50428b80ab91be8bc271f75f6b71314c9af3a6e0",
+   "olean_sha256": "2292cba0687904f59fdf9226d5a6dce4ef4707e475e2324c0563565965160f51",
+   "replay": "pass",
+   "roots": [
+    "FCP.PhysicalNonzero.physical_ne_bot",
+    "FCP.PhysicalNonzero.physical_infinite"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PhysicalSpectrum": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "6d02fef933317f8f1b4b10cdce278a87715c74bf",
+   "olean_sha256": "1c25a4418f45d12945f9d6523cbdb43e09259fad63c3d150bca3018c79bae1a9",
+   "replay": "pass",
+   "roots": [
+    "FCP.PhysicalSpectrum.eig_eq",
+    "FCP.PhysicalSpectrum.physical_spectrum",
+    "FCP.PhysicalSpectrum.exists_eigenvectors"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Partners": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "15fe53473056a8ab9dbf8a24cd55a27161d52ae5",
+   "olean_sha256": "93c3eadfc3739d85ff913a1db6c37203d45607cef0965e849463028d14777f98",
+   "replay": "pass",
+   "roots": [
+    "FCP.Partners.charge_step",
+    "FCP.Partners.partner",
+    "FCP.Partners.partner_light",
+    "FCP.Partners.partner_singlet"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "SingletWitness": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "a0f77e88aa2bb40bc4c56ad2f09369f33fb4fe14",
+   "olean_sha256": "577b9b6f0e9e316536624c099784a007f9e4d2aa0c41e4b47792af983116170d",
+   "replay": "pass",
+   "roots": [
+    "FCP.SingletWitness.repeated",
+    "FCP.SingletWitness.square_eq",
+    "FCP.SingletWitness.five_physical"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "CoreHamiltonian": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "cd337cae9aad1029865b26f46cea5e91a43bfa1e",
+   "olean_sha256": "c35a34329e6447f9a7b252d01268b3c50e1d41cef0e0fbab466b3311a52eb9d7",
+   "replay": "pass",
+   "roots": [
+    "FCP.CoreHamiltonian.square_apply",
+    "FCP.CoreHamiltonian.field_apply"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FieldPowers": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "7945d0739a0313f61be1e921d96a0382058f90f1",
+   "olean_sha256": "4a1b2e472bfc6b39cca4f8e3c08442cd915d2ad816455571dd81dc4b25dfc8f2",
+   "replay": "pass",
+   "roots": [
+    "FCP.FieldPowers.field_eq",
+    "FCP.FieldPowers.Z_gauge",
+    "FCP.FieldPowers.Z_plane"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "SeedSum": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "3aab6d05d31a791cfd9e33827472c5d9a53b8049",
+   "olean_sha256": "d293991fe3a756ef518532660f657617384ed33a07558dcf7de0e61a3c8184c4",
+   "replay": "pass",
+   "roots": [
+    "FCP.SeedSum.tree_value"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "TreeFunctional": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "7833ddd415e25f5649a1161fe09c26d69c489a68",
+   "olean_sha256": "84631b0fc7c4ac5cfeb124b755a5f85dcdaed72e9ea110a232d3a91e83c1ec3d",
+   "replay": "pass",
+   "roots": [
+    "FCP.TreeFunctional.turned",
+    "FCP.TreeFunctional.pair_even",
+    "FCP.TreeFunctional.pair_odd",
+    "FCP.TreeFunctional.L_tree"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "SingletShells": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "f6e34cdf5d49ff1cff6aa578f4b3a3a861263257",
+   "olean_sha256": "6d8edd36e26089ae9c61fa97162a51e9a155c6f582cdb7909195e5e08cc59b10",
+   "replay": "pass",
+   "roots": [
+    "FCP.SingletShells.exists_power",
+    "FCP.SingletShells.exists_shell"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "SeedWitness": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "b36de77cb6b53a6717714d25c4c3ae68b28236f0",
+   "olean_sha256": "6efeb570a84011c983b2da270f65628de374292ca0641b323c4e130644dc58ca",
+   "replay": "pass",
+   "roots": [
+    "FCP.SeedWitness.seed_coordinate",
+    "FCP.SeedWitness.seed_five",
+    "FCP.SeedWitness.planes_of_star",
+    "FCP.SeedWitness.suitable_of"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Channel": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "39846fd538f461fedf104867c8ab8595d06e9054",
+   "olean_sha256": "83e1f9b7124bb1089d246ecd01078a2c10891598a9ec33c80106f63be7fac91e",
+   "replay": "pass",
+   "roots": [
+    "FCP.Channel.ell_field",
+    "FCP.Channel.ell_seed",
+    "FCP.Channel.channel"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "RankOne": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "92c9f1acfc6556b2c915cb2f0008ee50d8b17bd5",
+   "olean_sha256": "78a628102628a45471b83495da85c8298165847da4fed58bb4fe5bee7b1501f3",
+   "replay": "pass",
+   "roots": [
+    "FCP.RankOne.exists_direction",
+    "FCP.RankOne.rank_one"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Transport": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "45dd1e63155760dd21a64dffde7e339dc7f3be29",
+   "olean_sha256": "d51ef22fbc58413afe6b1011b569544e7b3392e2900c6d05fbcdf9a71b410c70",
+   "replay": "pass",
+   "roots": [
+    "FCP.Transport.same_anchor"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "AnchorLevels": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "9d83173993329191a28edebfbec4fed36de981b7",
+   "olean_sha256": "9d194b9f1a04332e694e7ecf01c567e2362e272822f34cfd2ed403c00b27d0e0",
+   "replay": "pass",
+   "roots": [
+    "FCP.AnchorLevels.anchor_levels",
+    "FCP.AnchorLevels.z₀_pos",
+    "FCP.AnchorLevels.rank_one_point"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FilterBound": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "0c157f7a2ca58200e29952b8228c42863b26cd9e",
+   "olean_sha256": "c01b419fe38b395d67c713d325ee553363ae305db128a5588dd27110b4c02c84",
+   "replay": "pass",
+   "roots": [
+    "FCP.Levels.ladder_lipschitz",
+    "FCP.Levels.filter_defect",
+    "FCP.Levels.filter_lipschitz"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FieldBound": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "18e1e16fe17ed97208775d13e87dce27c5505b56",
+   "olean_sha256": "bfad55ef60846e540e75fcee8442fdfd1ec66a1fe7703dabb2c5c58f15ea8e10",
+   "replay": "pass",
+   "roots": [
+    "FCP.FieldBound.Y_bound",
+    "FCP.FieldBound.pack",
+    "FCP.FieldBound.near"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FilterCalc": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "f5618f6f9486aafb961c903996b43d3c9aa266cc",
+   "olean_sha256": "830b2ace69e8b5476e6adc23addf3006a5fbc4097691f4116e31fdd1cd4f08d4",
+   "replay": "pass",
+   "roots": [
+    "FCP.FilterCalc.T_calc",
+    "FCP.FilterCalc.ladder_calc",
+    "FCP.FilterCalc.filtered_calc"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "PointEstimate": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "4215395c25c7ff9b1d66fabeb4e77ad61f0d2d25",
+   "olean_sha256": "6ea2ca606b3d7cc50528a5d11b702a956d897332e3b3b4b5cc43508309261f2b",
+   "replay": "pass",
+   "roots": [
+    "FCP.PointEstimate.scalar_bound",
+    "FCP.PointEstimate.estimate"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "ShellMass": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "708274e7a444fb67c7d4bc9a0f17c685bd57b86b",
+   "olean_sha256": "0e092019315f65af58654f06692d87303b1c78fa01862b48b72b1a08906037ef",
+   "replay": "pass",
+   "roots": [
+    "FCP.ShellMass.good_index",
+    "FCP.ShellMass.moment_le",
+    "FCP.ShellMass.mass_lower"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Exponent": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "995db44558a98ded86f40fba642efabe9e7a4232",
+   "olean_sha256": "7e7ffab333c488852feb7d0c19d08eecb925d21f2f094ff6ec316c7234104d63",
+   "replay": "pass",
+   "roots": [
+    "FCP.Exponent.good_shell",
+    "FCP.Exponent.upper",
+    "FCP.Exponent.lower"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Cutoff": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "5cf5915664ca12e11efdd69d5af8ea0d94e0b914",
+   "olean_sha256": "8ccb794165d73c789f2d45837af2af1459d86c057a869e9dd4d37a3376a1f6d6",
+   "replay": "pass",
+   "roots": [
+    "FCP.Cutoff.χ_bounds",
+    "_deriv",
+    "_le"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Trial": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "89cf994ef80d9234176025d7ab1d2168b567792c",
+   "olean_sha256": "75768500e4e89dce8575c8798fb638662a586013f299b82940e16f89600cc762",
+   "replay": "pass",
+   "roots": [
+    "FCP.Trial.Φ_smooth",
+    "FCP.Trial.H_bound",
+    "FCP.Trial.H_zero",
+    "FCP.Trial.trial_ratio",
+    "FCP.Trial.data_of",
+    "FCP.Trial.Data.of_pack"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Invariance": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "0a595295d78c3ddfb906f124367426bbd6b1bd6e",
+   "olean_sha256": "238c70954788e5a79b3ac8a8d295ae3645f58de7bd0ff9f8571aac0a07e1aab9",
+   "replay": "pass",
+   "roots": [
+    "FCP.Invariance.average_core_of_planes",
+    "FCP.Invariance.original_data",
+    "FCP.Invariance.Ψ_gauge",
+    "FCP.Invariance.Ψ_plane"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "SpectrumCriterion": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "d20c96defc057f8b2e6bb791f81b383c3c7f5fed",
+   "olean_sha256": "7d49f93931af92b3c5f5c710a09703245818fed3b04d099ac216083dbd95af0e",
+   "replay": "pass",
+   "roots": [
+    "FCP.SpectrumCriterion.criterion",
+    "FCP.SpectrumCriterion.hamiltonian_criterion"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FullSpectrum": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "f2b82a2a448b1c3c7375636042dd522e3d8e5d22",
+   "olean_sha256": "3b75ca54e25ab32d66a7e4f445da80f4925715bc6707b66a1083b674a3cf3053",
+   "replay": "pass",
+   "roots": [
+    "FCP.FullSpectrum.original_near",
+    "FCP.FullSpectrum.main_theorem"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "SpectrumIff": {
+   "part": "donor",
+   "dir": "research/claim-a-20261223/lean",
+   "blob": "2b5ba98ad6d82654f42916a2d5f04ae2d74068f8",
+   "olean_sha256": "32bebf4d32b7dd6c0fad30e8738cea13a9586641019a7d6cb19dbe7152d5aa31",
+   "replay": "pass",
+   "roots": [
+    "FCP.SpectrumIff.regular_iff",
+    "FCP.SpectrumIff.main_theorem"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "InvariantSpectrum": {
+   "part": "candidate",
+   "dir": "research/invariant-spectrum-20261225/lean",
+   "blob": "2ef43b8e034fb7d791ca24c49ff29eab8cdd2d08",
+   "olean_sha256": "9cfb37b41a4bccc8083bcf2574555cdc92df869e27b29cb0ce67a8ac1c363524",
+   "replay": "pass",
+   "roots": [
+    "FCP.InvariantSpectrum.square_value",
+    "FCP.InvariantSpectrum.core_point",
+    "FCP.InvariantSpectrum.near_core",
+    "FCP.InvariantSpectrum.main",
+    "FCP.InvariantSpectrum.main_theorem"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "QuarterTurn": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "ab9b6f5f0535066af092eea1a80b051c783cd0cb",
+   "olean_sha256": "6c89e987e846546a5f8a07937c211e5d7dd741bbb6e91158880cf908afc9d5b1",
+   "replay": "pass",
+   "roots": [
+    "FCP.QuarterTurn.quarter",
+    "FCP.QuarterTurn.commutator_quad",
+    "FCP.QuarterTurn.commutator_quadR",
+    "FCP.QuarterTurn.G_bracket",
+    "FCP.QuarterTurn.S_bracket",
+    "FCP.QuarterTurn.G_disjoint",
+    "FCP.QuarterTurn.S_disjoint",
+    "FCP.QuarterTurn.exp_square"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Onto": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "1a386761b3be20f70d408f625bb9ccfbfb9d52d5",
+   "olean_sha256": "f0d15ea422927f7c4b9229a0e8ea2c62cc7819f3d1198b385bb52b1b194d80ba",
+   "replay": "pass",
+   "roots": [
+    "FCP.Onto.all_of_transitive",
+    "FCP.Onto.exp_G",
+    "FCP.Onto.iso_injective",
+    "FCP.Onto.flipU_conj",
+    "FCP.Onto.det_one",
+    "FCP.Onto.iso_flip",
+    "FCP.Onto.iso_gen",
+    "FCP.Onto.transitive",
+    "FCP.Onto.generate"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FermionAlgebra": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "6a51d931f0f0f391bdcfde17e9d1f7868a6c3849",
+   "olean_sha256": "3f39b9dca70fd9f26bd933b6330acc7d057fb305b27031d9ccc2759d527ba942",
+   "replay": "pass",
+   "roots": [
+    "FCP.FermionAlgebra.K_bracket",
+    "FCP.FermionAlgebra.spin_bracket",
+    "FCP.FermionAlgebra.spin_disjoint",
+    "FCP.FermionAlgebra.fermion_bracket",
+    "FCP.FermionAlgebra.fermion_disjoint",
+    "FCP.FermionAlgebra.K_flip",
+    "FCP.FermionAlgebra.fermion_turn",
+    "FCP.FermionAlgebra.fermion_sign"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "ReducedSpectrum": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "1a26c02934f6e26e50a4ff5605279a602cfbd044",
+   "olean_sha256": "08dc535408474789b5a28c9d08e7b8fc4067ba6efff764d875d1753c4efcba43",
+   "replay": "pass",
+   "roots": [
+    "FCP.ReducedSpectrum.inResolventSet_iff",
+    "FCP.ReducedSpectrum.nonreal",
+    "FCP.ReducedSpectrum.part_selfAdjoint",
+    "FCP.ReducedSpectrum.regularOn_iff_resolvent",
+    "FCP.ReducedSpectrum.spectrum_part",
+    "FCP.ReducedSpectrum.spectrum_onSub",
+    "FCP.ReducedSpectrum.selfAdjoint_onSub"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FullRotations": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "cfb2df3b4010575a1df6c647642772df9277020a",
+   "olean_sha256": "62b4a2c29ad76c3b83dd20180d513f5d05f430cd685eff628bc2643024c063d0",
+   "replay": "pass",
+   "roots": [
+    "FCP.FullRotations.space_onto",
+    "FCP.FullRotations.full_turn",
+    "FCP.FullRotations.all_planes",
+    "FCP.FullRotations.fixed_iff",
+    "FCP.FullRotations.Hinv_selfAdjoint",
+    "FCP.FullRotations.spectrum_of_main_theorem"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "WholeSpectrum": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "e38cf2da112dea3df81a1762e28b9fde8dc0becd",
+   "olean_sha256": "f829269a66a8498b04c3b571aca9a74f832bb7c5cdb74103664cb707d72ca3d3",
+   "replay": "pass",
+   "roots": [
+    "FCP.WholeSpectrum.spectrum_eq",
+    "FCP.WholeSpectrum.wrong_range_is_false",
+    "FCP.WholeSpectrum.wrong_level_is_false",
+    "FCP.InvariantSpectrum.main",
+    "FCP.InvariantSpectrum.main_theorem"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "ThirtySixPlanes": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "3529159adb661b4f886d76ed83237cbc0bbfd68b",
+   "olean_sha256": "fb25b9e574259892fe4c802b71214c721d8da7ccc501d3b2a3936a316ec6a6b4",
+   "replay": "pass",
+   "roots": [
+    "FCP.ThirtySixPlanes.existsUnique_plane",
+    "FCP.ThirtySixPlanes.invariant_iff_planes"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "ControlColour": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "52517a055b262518f5570909a28b6345e43b4d1b",
+   "olean_sha256": "96a41c32d631dc258eca3c5f3a588e74c16d1b4d37da170b9e64a47cbb8b0f93",
+   "replay": "pass",
+   "roots": [
+    "FCP.ControlColour.fixed_colour_is_false"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "ControlPhase": {
+   "part": "supplement",
+   "dir": "research/invariant-spectrum-20261225/supplement",
+   "blob": "52a86866333519faf6104ddcf9fffe635d61a07c",
+   "olean_sha256": "00fd35f387f3b9ddda0e7561675fc32e870d16233769d1a7c9640517190d0da1",
+   "replay": "pass",
+   "roots": [
+    "FCP.ControlPhase.leftover",
+    "FCP.ControlPhase.wrong_coefficient_is_false",
+    "FCP.ControlPhase.wrong_level_in_identity_is_false"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "donors_not_rebuilt_equal_to_receipts": {
+  "AngularCutoff": "402bcb2c3824fa988760892fce45f7c820f02f7c9260410c61ab85098af0c38c",
+  "ApproxSpectrum": "10bdec3fa7b4b754dc46ae842dd644e39768dc93240df1353636846cd10b46cc",
+  "CellBound": "bfba061f994bb0b5bdc8956f3645380ec49a948a3209499844654be7b1090b30",
+  "ChargeSymbol": "1c10d36fcecbdc7027255d248c630ef608ce060dda487db482233890779caa36",
+  "ClaimA": "6a2e78a785a9f637bad593996098f2dfee27f7c92cac62299c889d2aa42c552a",
+  "ClassBound": "bc0942d9499a5a73033f13fc1b35c38740b6736b2cf4f88af615782baaa57809",
+  "CliffordDimension": "107aa7d75554ecc08bf276172141933b6d7e109ce81281a5d188e0ba0e51691b",
+  "ClosedMultiplet": "9d9c06a5d4d50ab01e4c2f9d5a196075ed806b2872725bc599d9e20feb3dffa6",
+  "ColourNet": "d75da77bd414f261a8201820c9c5e50c093b4bbc659452b8483119442c2c1c8b",
+  "ColourPartition": "d01c8dffa55d02741470dadc57b10be829f33f3cc25bf60ff08e4c4641d4046a",
+  "CompressionBound": "ef129246eb43564280be1f9d1ebf16e941e0f2e718556fd9accdcdb0cab2270a",
+  "CoreEstimate": "51bed65aa95db0ff068e113d16b3352cd4b1f63251d02075fb777e2dda7d9942",
+  "CoreRotation": "ce283626bcc2b61aeace1c894b2a26c87f3507e3660eb4e1a994dd3e835184f4",
+  "CutoffIdentity": "2b8a1e341b21d7688f407c1be4ee69ef4fb667c241f2c5e4acef9cd18b4dbbe8",
+  "FiniteCore": "b950e865ab95a2846b0546310b83b199fceb7224a386939e4d8d3ae62aebf7af",
+  "FiveCharges": "dd362800de8b32fb0fa3843b978fccf16c317bd28cfb58d9eefe5a2982538ced",
+  "FormSpectrum": "5c529cfed5095978693050e80311b6a14194ad9cf89b6f05a7a6b98c865c766c",
+  "FrameChange": "e082fdd5e1ca7bf514f02f6a5662f18bb4ec7a094d3ceacf98fe09d191d70e0b",
+  "FrameExp": "a4e182ebdbad92f1e0bf882899d35c71c06682c138b6f48f9c9d29390bc1bef3",
+  "FrameField": "0f5a6e38326ed78a6af7f9beddf58217bb9a64d7ee00cde6bbe310fa94d4ea32",
+  "FrameSlice": "cfa82d9837006c7fc07e81247745321dea647e4e75899f9cb551a692fe554aa0",
+  "FrameWeights": "3cca5d23ba4d06b7a359ee90fc0d531d6306a9cea8c5d2c84ec0a913eefaef2d",
+  "FrozenForm": "1c1ab393d062cea0ed0c51a8f1bc360f5fda5561d9a0ddb03b83235b5ae2100f",
+  "FrozenInequality": "48db7bbbb35b581a0fa1670f3b805eb981e2ee8f3dde1028cbd9091446c74433",
+  "FrozenSource": "c454c9974421ec96c44587d6d55d95ddb0500a96127bddab318e6e0f4e98e9f3",
+  "GeneratorRelations": "d582ebe26ffacaaeeba4892297bd47b135535bd52d5355a4ad26c23b05681881",
+  "HeavyNonzero": "a9fdab2a0a67a780dd3f568a323a22f2c0f33973859a9d65dfc84e24deb4b05a",
+  "HeavyPositivity": "180512e1454e45779ae5d73620fe598fca612ac67073d792a9ced51187f1247b",
+  "HeavyRaise": "d54f9975f94009a5d5560560b489d36e1d23a2dbc8cb0bbde7890c2eec87508f",
+  "HeavySector": "c7c2dca91163fb0786d8354ee3bb65b0fba99da20eddb94990cf5d9a89eeb008",
+  "HeavySpace": "224bcbb38aa40985854435edf1f2777773c5a281920d9ce474899e1c949976ff",
+  "HeavySpectrum": "f7f6452d2ab75b7ae9012e7476d6ef79833020fbff807a2d631bd4fc4232444b",
+  "KernelSmoothing": "1f5a780ef02eafc009704b3285871c9ead12a25a73b0d6e2d1ea8fabde07bf39",
+  "LocalAngularDomain": "1bd86e95d939f279467a3234faabfdff528ac5382907e9a5918ced257b0ae992",
+  "LowEnergy": "499d222e2058e10996e18f03d01000d412a6a7b7b14a89cc8670792840e2f2ea",
+  "MixedAnticommutators": "a274326f20c53dac377218b80ea89e106808259cddd4f1e4ba24e772e9a27c33",
+  "MixedTypes": "d542b147ad0935265bdae363e34bcdd387641ab84832f48f826a1b5fd45ff672",
+  "MultiplierSize": "c31a3389f0393d26f3736142e59bb66473db1897fe656e22bcc970cda025d75c",
+  "PairingDerivative": "518ad6d5a96d5752332977407c05f5db3e261d4c2ddeff7f65b5bb1115fdfb44",
+  "RotationAlgebra": "99cc76da3bf0f1a2f830416d1189670e5fd097b0e5514a333be96e643cf659e6",
+  "RotationMultiplier": "e80ca14c74f53d9b13c02db212dde917c394a70f01fa84bcf2bbc9e25d64e2a1",
+  "RotationalEnergyBound": "af05a31e2c470148b800b3c2a37ade7b19f3a74e4f1514f6607b71f8d00b2cca",
+  "RotationalSourceBinding": "ac3da8ed32649f797af0b8fb3d397662c124bc03a26299a5dbf38b9c907ef393",
+  "SliceBound": "9533a1086a267cc331a65b358d52151baa613b30326ce1db19ca28537e1fa483",
+  "SliceField": "f04b228b2c1beb5ecf6375429674192879f0d2c34a94966c5897c2ec022a5f60",
+  "SliceTypeBound": "2f3a1bdff4b0a43bbb84a71cb10393b6855536c506f6aa467f53ffcf418f92ea",
+  "TypeBound": "a27ccb9d314c82aae7b5b58d0bbec9afd32e9cb277789c95059ed2f242f693bc",
+  "TypeStates": "6606c888e20ed15240c2f0ce0cc11de4d3263f36506e3fbbcbc1a77dd4458110",
+  "ValleyAlgebra": "1172c486d0e845779e3f75421c8cf57e8dd0917f01b400864cc206b37f41d8fc",
+  "ValleyBound": "c071c67d26461c92924e7e19e24c5a326a01f41caa73a0457327ca10a70d645b",
+  "ValleyCharge": "d4b33f0ca04a87a98bddc733150cfa8a8e798ea878ea8405607cd067a19f714c",
+  "ValleyChart": "7bededa3b905b60c72ff5953cd759ef982b2934c8a577c17404c7ba2bc892e3f",
+  "ValleyDeriv": "78ab67fe8c930782c7bc65b81cc3be717abea8b7c5dcee402b93886d60594f7d",
+  "ValleyEstimate": "16534d93d11a61fbf2fb22e59490a6f600d544672868dc1a8d2e243abe8b819f",
+  "ValleyForm": "99984c1e5d7117ddf3155df15ac557925fdecc020483e2fb4939501ef0674c19",
+  "ValleyNear": "b3b2513dc8ba07a3a8652c07860bbd055fe5708895ce1ef9ae0b72c015f971f8",
+  "ValleyProfile": "31ea33b82aea8f57c3bec16b917a6421ee50164e749b87b0b2ff96cfa83ab95a",
+  "ValleyScaling": "2f28994f79c1fa96169cb151b7ee7e5fd75eb27cb1f286ddc3cd3cefc2492e24",
+  "ValleyTrial": "3328644d8f61c154a2dcfaba964f09e4bba2fb2567f4dbf255e41a26db6bfef4",
+  "ValleyVector": "e07b407c5ea9688d88c4ee987cef8953d33821a7b04d4395bab661391e1a9c3e",
+  "WeakRotation": "af914d87e322ce0f644bc6891128eeae913bcf652f7d3bf78740df182ba6abd3",
+  "WeightRestriction": "c49746b090e5e23ce1d1b9e145f888b5fb5142c908476f11ab04b8b0daf6b14c"
+ }
+}

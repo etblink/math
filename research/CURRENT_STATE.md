@@ -1,8 +1,8 @@
 # Current state
 
-**As of 2026-12-25, after CLA7.** One page, replaced in place each session. History belongs in dated records, not here.
+**As of 2026-12-26.** One page, replaced in place. History belongs in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
-Only a receipt confers Q. A successful run without an assessed receipt does not.
+Only an assessed receipt confers Q.
 
 ## The question
 
@@ -28,9 +28,9 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
-| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270); new is the machine-checked proof | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
+| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270); new: the Lean proof | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
 | **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
-| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new is the machine-checked proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
+| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new: the Lean proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | The spectrum of `H` on rotation-invariant states is `[0, ∞)` | L | [result](invariant-spectrum-20261225/RESULT_2026_12_25.md) |
@@ -39,7 +39,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. Review that result, then a gate.
+1. The L result above: owner decides on the [contract amendment](invariant-spectrum-20261225/CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md), one outside review, then a gate before 2027-03-19.
 2. Next gate that builds the BW targets compiles `BFSSFixed52SeedRecords` alone first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)).
 3. O5 stays deferred.
 
@@ -52,7 +52,7 @@ node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # faile
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo
 ```
 
-Also search `preprints/` and [foundations](foundations/README.md). At least two results were derived again in December because the earlier record was not found.
+Also search `preprints/` and [foundations](foundations/README.md). In December two results were derived twice.
 
 **Do not repeat:** enclosures, packed integers or degenerate fixtures as shortcuts to O5 ([record](computational/python-first-20261124/bfss-physical-implication/FIXED52_PACKED_BENCHMARK_AND_STRUCTURAL_INQUIRIES_2026_12_21.md)) ·
 gauge-invariant cut-offs for fixed-colour cells · the centrality-first W0C2B2 proof · G18HBD42 as one composite proof ([diagnosis](computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)).

@@ -19,7 +19,7 @@ linear in `x`, self-adjoint. `s` is the unit vector on the seed line: invariant 
     p(t) = ∏_{j=1}^{16} (t − e_j)/(e_0 − e_j),    G = V/(√2 r),    Z(x) = p(T(x)) s,
     f(x) = e^{ikr} χ(r/L) e^{−G(x)} Z(x),    k = √(2E).
 
-`χ` is smooth, `0 ≤ χ ≤ 1`, supported in `[½, 4]`, equal to 1 on `[1, 2]`, `|χ'| ≤ c₁`, `|χ''| ≤ c₂`.
+`χ` is smooth, `0 ≤ χ ≤ 1`, supported in `[½, 4]`, equal to 1 on `[1, 3]`, `|χ'| ≤ c₁`, `|χ''| ≤ c₂`.
 
 `f` is smooth with compact support away from 0. Every ingredient is built from `r`, `V`, `Y` and `s`. So `f` is gauge invariant and rotation invariant. **No direction in space or colour is chosen**, and there is no averaging.
 
