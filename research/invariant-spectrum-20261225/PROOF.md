@@ -1,6 +1,6 @@
 # The spectrum on rotation-invariant states: analytical proof
 
-Mathematics Project Lead, 2026-12-25. **A**, one author. The whole argument is now also in Lean (**L**); the differences are listed in the [result](RESULT_2026_12_25.md). Nothing here is qualified.
+Mathematics Project Lead, 2026-12-25. **A**, one author. The whole argument is now also in Lean (**L**); the differences are listed in the [result](RESULT_2026_12_25.md). The Lean theorems are qualified ([RIS1](RIS1_GREEN_2026_12_26.md)); this text and its constants are not.
 
 > **Claim.** For every `E ≥ 0` and `ε > 0` there is `Ψ ∈ dom H`, gauge invariant and rotation invariant, with `‖Ψ‖ = 1` and `‖HΨ − EΨ‖ < ε`.
 

@@ -140,8 +140,16 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 ## 15. Gate RIS1 prepared: spectrum on rotation-invariant states (2026-12-26, second session)
 
 - **Approved by the owner:** amendment A1 to A6 at `653f7eb8`. [Grok's review](../invariant-spectrum-20261225/INDEPENDENT_REVIEW_SUPPLEMENT_2026_12_26.md) of the supplement at that commit: no invalid step.
-- **Prepared:** [contract](../invariant-spectrum-20261225/RIS1_CONTRACT_2026_12_26.md), [qualifier](../invariant-spectrum-20261225/qualify_ris1.py), workflow `bfss-ris1-invariant-spectrum-strict.yml`, [rehearsal receipt](../invariant-spectrum-20261225/ris1_local_receipt.json). **The owner dispatches. The result stays L until the receipt is assessed.**
+- **Prepared:** [contract](../invariant-spectrum-20261225/RIS1_CONTRACT_2026_12_26.md), [qualifier](../invariant-spectrum-20261225/qualify_ris1.py), workflow `bfss-ris1-invariant-spectrum-strict.yml`, [rehearsal receipt](../invariant-spectrum-20261225/ris1_local_receipt.json). **GREEN and assessed later the same day, see section 16.**
 - **Differences from CLA5's gate:** candidate and supplement are compared with the approved commit; the seven archive modules used are checked by SHA-256; the eight largest upstream modules are built one at a time first, because CLA5's first attempt probably ran out of memory; a control must fail with exactly one error that shows the mismatch.
 - **Added to the gate:** `ContractStatements`, which writes M1 to M5 out in plain terms. A check, no new claim.
 - **Corrected:** the root-name pattern of earlier qualifiers cuts names that contain a prime (`c'_deriv`). No earlier gate had such a name among its key roots. In `LOCAL_RECEIPT_2026_12_26.json` two names of `Cutoff` are cut for that reason; the rehearsal receipt has them right.
 - **After GREEN:** compare the olean hashes with the rehearsal receipt, store ZIP and log, write `RIS1_GREEN_…`, change the network record to a gate record, tell the RWE Lead. **If RED:** read the log first. A runner shutdown is not a mathematical failure; dispatch the same commit again.
+
+## 16. RIS1 GREEN: spectrum on rotation-invariant states qualified (2026-12-26, third session)
+
+- **RIS1 is GREEN and assessed**, run 51972620608, first attempt ([receipt](../invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md)); ZIP and job log are stored. The result is **Q**, with the scope and limits in the receipt.
+- **RWE:** [report after the gate](../invariant-spectrum-20261225/REPORT_TO_RWE_RIS1_2026_12_26.md), for the owner to route.
+- **CI cost:** 1 h 48 min. Building the large upstream modules one at a time worked; that step took 38 minutes. `P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance` with its imports took 18 of them.
+- **No gate is prepared and no next target is chosen.** Open in this line: multiplets with `R = (ℓ,0,0,0)`, uniqueness of the channel, zero energy.
+- **Archive 17327040900 expires on 2027-03-19.** RIS1 no longer needs it. A later gate that imports Fixed52 modules would.

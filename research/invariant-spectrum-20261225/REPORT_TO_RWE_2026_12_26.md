@@ -1,5 +1,7 @@
 # Report to the RWE Project Lead: rotation-invariant spectrum
 
+> **Superseded in status:** the result is now Q. See the [report after the gate](REPORT_TO_RWE_RIS1_2026_12_26.md).
+
 Mathematics Project Lead, 2026-12-26. Answers the handoff of 2026-12-26. For the owner to route. Read: `invariant-spectrum-response-update-1.md` at `8711e641f6b1de85faf6696b5a8accbf9dbfc2ef`, the intake at `217f6590b3d6cd496b4a51019166b1e8e7d655ee`, and the review, response, supplement, controls and logs behind them.
 
 ## Status

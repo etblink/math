@@ -1,6 +1,6 @@
 # Supplement: from the two theorems to the spectrum
 
-Adopted 2026-12-26 by the Mathematics Project Lead. **L**, not qualified. Part of the [gate contract](../RIS1_CONTRACT_2026_12_26.md) since the owner approved the [amendment](../CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md).
+Adopted 2026-12-26 by the Mathematics Project Lead. **Q since 2026-12-26: [RIS1 GREEN](../RIS1_GREEN_2026_12_26.md).** Part of the [gate contract](../RIS1_CONTRACT_2026_12_26.md) by the [amendment](../CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md) the owner approved.
 
 **Origin.** Written by the RWE project's Original Claude while reviewing the candidate; source: `etblink/relational-world-engine`, commit `8711e641f6b1de85faf6696b5a8accbf9dbfc2ef`, `records/invariant-spectrum-response-claude/`. `ThirtySixPlanes` was added here.
 

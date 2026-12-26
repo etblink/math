@@ -33,13 +33,13 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new: the Lean proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
-| The spectrum of `H` on rotation-invariant states is `[0, ∞)` | L | [result](invariant-spectrum-20261225/RESULT_2026_12_25.md) |
+| **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. The L result above: gate [RIS1](invariant-spectrum-20261225/RIS1_CONTRACT_2026_12_26.md) is prepared; the owner dispatches it. L until the receipt is assessed.
+1. No gate is prepared. The next target is not chosen; open: the last row above.
 2. Gates that build the BW targets build the large modules one at a time first ([why](claim-a-20261223/CLA5_GREEN_2026_12_24.md)); see `qualify_ris1.py`.
 3. O5 stays deferred.
 

@@ -2,7 +2,7 @@
 
 **The spectrum of the relative SU(2) BFSS Hamiltonian on gauge-invariant, rotation-invariant states is `[0, ∞)`.**
 
-**Status: prepared, not dispatched, not qualified.** The result stays **L** until a run of the workflow below is GREEN and its receipt has been assessed. One job. Sentinel `BFSS_RIS1_STRICT_PASS`, 109 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
+**Status: GREEN and assessed, run 51972620608 ([receipt](RIS1_GREEN_2026_12_26.md)). The result is Q.** One job. Sentinel `BFSS_RIS1_STRICT_PASS`, 109 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines. The text below is the contract as tested.
 
 This is the [acceptance contract](PROOF_OBLIGATION.md) with the [amendment](CONTRACT_AMENDMENT_PROPOSAL_2026_12_26.md) A1 to A6, which the owner approved on 2026-12-26 at commit `653f7eb8e795fe08c4b4e345472c643dc9740288`.
 
