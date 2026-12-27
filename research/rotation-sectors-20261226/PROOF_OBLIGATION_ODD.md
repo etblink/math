@@ -1,6 +1,6 @@
 # Odd `ℓ`: proof obligation
 
-Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D1 to D4 and D7 are proved in Lean (L), for a coordinate colour axis; D5 and D6 are not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. All obligations D1 to D7 and the target O1 are now proved in Lean (L): [result](RESULT_ODD_2026_12_26.md). O2 stays A.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
 
 ## Target
 
@@ -53,12 +53,12 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 | D2 | the three SO(7) invariants in `S`, by the original gamma matrices | | **done (L)**, [record](LOWEST_LEVEL_2026_12_26.md): only the weights are needed, not the count |
 | D3 | `τ` on functions, and `τ v = (−1)^ℓ v` | | **done (L)**, [record](ODD_BOUND_2026_12_26.md) |
 | D4 | the sign in step 3 | | **done (L)**, same record |
-| D5 | cut-offs: the raw cone functions times a constant, and one extra cut-off whose energy is dropped ([assessment](reviews/ASSESSMENT_ODD_HANDOFF_2026_12_26.md)); transport to other colour axes. Replaces the sphere integral above | `ColourPartition`, `coreForm_ims`, `coreForm_nonneg`, `ClassBound` | low to medium. First missing lemma: rotation generators commute with the gauge action on all core functions |
-| D6 | from the slice bound to discrete spectrum | `ValleyBound` to `ClaimA` (CLA2), CLA3, CLA4 with constant 1 for `N − 2` | low, if their interfaces take the slice bound as input |
+| D5 | cut-offs: the raw cone functions times a constant, and one extra cut-off whose energy is dropped; other colour axes by moving the cut-off | | **done (L)**, [record](RESULT_ODD_2026_12_26.md) |
+| D6 | from the slice bound to discrete spectrum | CLA2 to CLA4 | **done (L)**, same record |
 | D7 | other directions than axis 8 | | **done (L)**, same record, by moving the function |
 
-**Order.** D5 next, then D6.
+**All done.** What is left: a formal witness that the space is not zero.
 
 **A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there. *Done this way.*
 
-**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D5 or D6 failing for a reason not seen here.
+**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. 

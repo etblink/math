@@ -25,30 +25,31 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Every zero mode is rotation invariant | Q | [ZMI1](zero-modes-20261223/ZMI1_GREEN_2026_12_23.md) |
 | Closed charges anticommute; compactness from a linear moment | Q | [CELL1](colour-cell-20261223/CELL1_GREEN_2026_12_23.md) |
 | Low-energy non-singlet states leave every ball | L | [assessment](zero-modes-20261223/GEMINI_ROTATION_REVIEW_ASSESSMENT_2026_12_23.md) |
-| Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
+| Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
 | **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270) | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
-| **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
-| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new: the Lean proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
+| **Infinitely many rotation-invariant bound states of `H`, energies tending to infinity** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
+| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989 | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | The same on the spaces `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | The same on rotation-stable spaces `V_m ⊇ W_m` | L | [record](rotation-sectors-20261226/RESULT_EVEN_2026_12_26.md) |
+| **Discrete positive spectrum on types `(ℓ,0,0,0)`, `ℓ` odd.** Space nonzero: C + A only | L | [record](rotation-sectors-20261226/RESULT_ODD_2026_12_26.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
-| Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
+| Multiplets with `R = (ℓ,0,0,0)`, and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. No gate prepared. Target: discrete spectrum for odd `ℓ` ([plan](rotation-sectors-20261226/PROOF_OBLIGATION_ODD.md), A).
+1. No gate prepared. Odd `ℓ`: formal witness, then outside reading.
 2. New gates follow `qualify_epw1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 459 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 460 records, by substring
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo

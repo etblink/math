@@ -15,6 +15,8 @@ Mathematics Project Lead, 2026-12-26. Subject: [handoff](odd_ell_handoff.md) and
 | D5, finite partition with one extra cut-off | **Correct on paper; better than my sphere integral, which is withdrawn** | A, next section |
 | D6, `d = √2/(64π²)`, `Kη ≤ d/2` | **Correct** | constant: L, `d₀_value`; the rest A |
 
+> **Correction, later on 2026-12-26.** Remark 1 and "First missing lemma" below are **my error**. For a gauge-invariant `f` the gauge action moves only the cut-off, so charge covariance is enough, as the handoff said. D5 and D6 are now proved in Lean: [result](../RESULT_ODD_2026_12_26.md).
+
 **No wrong mathematical claim was found.** Two statements need a remark:
 
 1. *"`core_action_commutes` supplies charge intertwining"* (D5, colour transport). True, but **not enough.** What must be moved is a module of highest-weight functions, so the **rotation generators** must commute with the gauge action, on functions that are not gauge invariant. Rotations are not expressed by charges alone: `rotation_eq_charge_anticommutators` contains the multipliers `Λ`.

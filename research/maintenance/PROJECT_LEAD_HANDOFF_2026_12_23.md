@@ -227,3 +227,11 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Next: D5.** Start with the missing lemma: `g (J_ij f) = J_ij (g f)` for gauge `g` and every core `f`. Then the cone at every `n_j`, the finite partition, and D6 with an abstract coefficient in place of `√2 (N − 2)`.
 - **Work is pushed at every compiled step** (owner's advice after a restart). Scripts are in `rotation-sectors-20261226/tools`.
 - **Lean lesson.** Prefer statements for every `N` (`AlgebraData N`, `SmoothCore N`); the same proof at `N = 2` with the paired algebra often exhausts memory. If a theorem hangs at a numeral, make the numeral a variable (`o` instead of `8`).
+
+## 28. Odd `ℓ`: D5, D6 and the target (2026-12-26, night)
+
+- New (L): `GaugeCut`, `ExtraCut`, `OddClass`, `OddSpace`, `OddSpectrum`, [result](../rotation-sectors-20261226/RESULT_ODD_2026_12_26.md). **O1 is proved: discrete positive spectrum on odd types.** No gate prepared.
+- **My error, corrected:** the "first missing lemma" of the assessment (section 27) is not needed.
+- **Next: a formal witness that `oddPhysical` is not zero.** Candidate: `v = Σ_a (x_7a ± i x_8a) L_a (φ(|x|) Y(x) s)`, `L_a` the fermion colour generator, `Y` the field, `s` the seed. It is gauge invariant, of type `ℓ = 1`, and at `x = e_8⊗e_0 + e_0⊗e_1` equals a multiple of `K_{0,2} s`. To prove: `L_a` commutes with rotations, `K_{0,2} s ≠ 0`, and the cyclic module meets the equations (as `HeavyRaise.cyclic_meets`). Infinite dimension follows by varying `φ`.
+- Then an outside reading, then a contract for the owner.
+- **Lean lesson.** Scalar multiplication on `SmoothCore 2` through an abstract module and through its own instance may not unify. State the conversion for `SmoothCore N`, then specialise.
