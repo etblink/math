@@ -86,7 +86,7 @@ theorem odd_map (T : Module.End ℂ (SmoothCore 2)) (hT : ∀ c d f, T (rot M c 
   map_mem coreToL2_injective rot_symmetric (equations_comm (rot M) T hT) hT _ odd_iff hf
 
 /-- **Gauge-invariant core functions of odd type.** -/
-def physical : Submodule ℂ (SmoothCore 2) := odd ⊓ (G).invariantCore
+def oddPhysical : Submodule ℂ (SmoothCore 2) := odd ⊓ (G).invariantCore
 
 theorem hw_eigen {N : ℕ} {J : Fin 9 → Fin 9 → Module.End ℂ (SmoothCore N)} {v : SmoothCore N} (h : OddHW J v) : ∃ ℓ : ℤ, Odd ℓ ∧ J 8 7 v = (ℓ : ℂ) • v := let ⟨ℓ, a, b, _⟩ := h; ⟨ℓ, a, b⟩
 theorem hw_raise {N : ℕ} {J : Fin 9 → Fin 9 → Module.End ℂ (SmoothCore N)} {v : SmoothCore N} (h : OddHW J v) : ∀ k, k ≠ 8 → k ≠ 7 → J 8 k v = (-Complex.I) • J 7 k v := let ⟨_, _, _, c, _⟩ := h; c
@@ -110,7 +110,7 @@ theorem one_vector {c C : ℝ} (hc : 0 < c) (h : ∀ X : Set (SmoothCore 2), (�
   linarith
 
 /-- **The linear bound on the whole space.** -/
-theorem space_bound : ∃ c C : ℝ, 0 < c ∧ 0 ≤ C ∧ ∀ f ∈ physical, c * (∫ x, ‖x‖ * ‖f x‖ ^ 2) ≤ (M).coreForm f + C * ∫ x, ‖f x‖ ^ 2 := by
+theorem space_bound : ∃ c C : ℝ, 0 < c ∧ 0 ≤ C ∧ ∀ f ∈ oddPhysical, c * (∫ x, ‖x‖ * ‖f x‖ ^ 2) ≤ (M).coreForm f + C * ∫ x, ‖f x‖ ^ 2 := by
   obtain ⟨c, C, hc, hC, h⟩ := FCP.OddClass.odd_class_bound
   refine ⟨c, C + c, hc, by positivity, fun f ⟨⟨W₀, hfin₀, hW₀, hL₀, hf₀⟩, hfG⟩ => ?_⟩
   let W : Submodule ℂ (SmoothCore 2) := W₀ ⊓ (G).invariantCore
@@ -132,9 +132,9 @@ theorem space_bound : ∃ c C : ℝ, 0 < c ∧ 0 ≤ C ∧ ∀ f ∈ physical, c
   linarith
 
 /-- **Compactness at bounded energy.** -/
-theorem totallyBounded (E B : ℝ) : TotallyBounded (coreToL2 '' {f : SmoothCore 2 | f ∈ physical ∧ (M).coreForm f ≤ E ∧ ∫ x, ‖f x‖ ^ 2 ≤ B ^ 2}) := by
+theorem totallyBounded (E B : ℝ) : TotallyBounded (coreToL2 '' {f : SmoothCore 2 | f ∈ oddPhysical ∧ (M).coreForm f ≤ E ∧ ∫ x, ‖f x‖ ^ 2 ≤ B ^ 2}) := by
   obtain ⟨c, C, hc, hC, h⟩ := space_bound
-  let S := {f : SmoothCore 2 | f ∈ physical ∧ (M).coreForm f ≤ E ∧ ∫ x, ‖f x‖ ^ 2 ≤ B ^ 2}
+  let S := {f : SmoothCore 2 | f ∈ oddPhysical ∧ (M).coreForm f ≤ E ∧ ∫ x, ‖f x‖ ^ 2 ≤ B ^ 2}
   have hm : ∀ f : S, ∫ x, ‖x‖ * ‖(f : SmoothCore 2) x‖ ^ 2 ≤ |E + C * B ^ 2| / c := fun f => by
     have h7 := h f f.2.1
     have h8 := mul_le_mul_of_nonneg_left f.2.2.2 hC
