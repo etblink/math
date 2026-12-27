@@ -29,8 +29,8 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
 | **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270) | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
-| **Infinitely many rotation-invariant bound states of `H`, energies tending to infinity** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
-| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989 | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
+| **Infinitely many rotation-invariant bound states of `H`, energies unbounded** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
+| **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known (1989) | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in types with `λ₂ + λ₃ ≤ 2` | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
