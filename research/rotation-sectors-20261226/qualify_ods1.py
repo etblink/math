@@ -1,6 +1,6 @@
-"""ODS1 qualifier: for odd l the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span S_l of the core functions of type (l,0,0,0).
+"""ODS1 qualifier: for every odd l > 0 the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span S_l of the gauge-invariant core functions of type (l,0,0,0).
 
-That S_l is the whole rotation sector uses, besides T2 and T3, the Peter-Weyl theorem, which is not part of this gate.
+That S_l is the whole rotation sector uses, besides T2 and T3, the Peter-Weyl theorem and that J generates the rotations; this is not part of this gate.
 
 Modes (each ends with one marker line BFSS_ODS1_<MODE>_PASS):
   preflight OUT  pins all modules (111 of EPW1, 3 of CLA7, 34 new), the OAI donors and the BW qualifier by Git blob; the new files must equal

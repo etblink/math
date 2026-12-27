@@ -266,3 +266,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **After approval:** edit the contract and the two headers, run `preflight`, give the owner the SHA of `main`. No new rehearsal: no tested file changes.
 - New supplements (L): `OddBridge.negative`, `TurnDerivative.generator`.
 - **Lean lesson.** `gen i f = i J_{i8} f` exhausts memory in a file that imports `OddStatements`; it works in a file that imports only `ZeroModeInvariance`, with the same `open` lines and nothing else.
+
+## 33. ODS1 ready for manual dispatch (2026-12-27)
+
+- The owner approved W1 to W6. Contract and the two headers changed, no code, no Lean file. Preflight passed again.
+- **Nothing may be pushed to `main` between giving the owner the SHA and his dispatch:** the workflow accepts only the head of `main`.
+- After the run: check the receipt as for EPW1, store ZIP and job log, write the GREEN record.

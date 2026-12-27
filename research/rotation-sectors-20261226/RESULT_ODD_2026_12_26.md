@@ -74,4 +74,4 @@ Two short searches on 2026-12-26, not exhaustive. **No claim of priority.**
 
 ## Before a gate
 
-[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. The [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md) is done and found no wrong Lean statement. Open: the owner's decision on the [wording](ODS1_AMENDMENT_PROPOSAL_2026_12_27.md), then manual dispatch.
+[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. The [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md) is done and found no wrong Lean statement. The [wording](ODS1_AMENDMENT_PROPOSAL_2026_12_27.md) is amended. Open: manual dispatch by the owner.

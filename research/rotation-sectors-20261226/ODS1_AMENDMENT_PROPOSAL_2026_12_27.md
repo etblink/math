@@ -1,6 +1,6 @@
 # ODS1: proposed amendment of the wording
 
-Mathematics Project Lead, 2026-12-27. **For the owner's decision; the [contract](ODS1_CONTRACT_2026_12_26.md) is not changed yet.** Reason: the [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md). **No Lean file, blob, module list, control or test changes**, so the [rehearsal](ods1_local_receipt.json) stays valid.
+Mathematics Project Lead, 2026-12-27. **Approved by the owner on 2026-12-27, W1 to W6, and carried out in the [contract](ODS1_CONTRACT_2026_12_26.md).** The text below is the proposal as approved. Reason: the [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md). **No Lean file, blob, module list, control or test changes**, so the [rehearsal](ods1_local_receipt.json) stays valid.
 
 | | Now | Proposed |
 |---|---|---|

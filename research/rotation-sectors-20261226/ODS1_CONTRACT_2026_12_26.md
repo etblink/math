@@ -1,14 +1,14 @@
 # ODS1 candidate contract (2026-12-26)
 
-**For odd `ℓ` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the core functions of type `(ℓ,0,0,0)`.**
+**For every odd `ℓ > 0` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the gauge-invariant core functions of type `(ℓ,0,0,0)`.**
 
-**Status: not dispatched. Before dispatch the reading of F4 is required.** One job. Sentinel `BFSS_ODS1_STRICT_PASS`, 148 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
+**Status: ready for manual dispatch, not dispatched.** One job. Sentinel `BFSS_ODS1_STRICT_PASS`, 148 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
 
-This is the [proposal](CONTRACT_PROPOSAL_ODD_2026_12_26.md) that the owner approved on 2026-12-26 at commit `4488190380a1c8baf99cb417b5df55afda5e14f1`. F1 to F5 are unchanged in substance; module count, donors, receipts and controls are now exact.
+This is the [proposal](CONTRACT_PROPOSAL_ODD_2026_12_26.md) that the owner approved on 2026-12-26 at commit `4488190380a1c8baf99cb417b5df55afda5e14f1`. F1 to F5 are unchanged in substance; module count, donors, receipts and controls are now exact. The wording was amended on 2026-12-27, W1 to W6 of the [amendment](ODS1_AMENDMENT_PROPOSAL_2026_12_27.md), approved by the owner. No Lean file, module, control or test changed.
 
 ## F1. Statements
 
-`H₀` is the original relative SU(2) Hamiltonian on the gauge-invariant states, as in RIS1 and EPW1. `D_ℓ` and `S_ℓ` are defined in the [result](RESULT_ODD_2026_12_26.md). All statements are for every odd `ℓ`; T1 and T6 need `ℓ > 0`. No other hypothesis.
+`H₀` is the original relative SU(2) Hamiltonian on the gauge-invariant states, as in RIS1 and EPW1. `D_ℓ` and `S_ℓ` are defined in the [result](RESULT_ODD_2026_12_26.md). All statements are for every odd `ℓ`; T1 and T6 need `ℓ > 0`. No other hypothesis. For `ℓ < 0`, `S_ℓ = 0`, and T2 to T5 and T7 are empty.
 
 | | Statement | Declaration |
 |---|---|---|
@@ -20,9 +20,11 @@ This is the [proposal](CONTRACT_PROPOSAL_ODD_2026_12_26.md) that the owner appro
 | T6 | **its spectrum, as a set of complex numbers, is the set of its eigenvalues: infinite, finite below any bound, all at least some `ε > 0`** | `OddTarget.Hodd_spectrum`, `F_infinite`, `F_discrete`, `F_positive` |
 | T7 | finite multiplicities; the eigenvectors span a dense subspace of `S_ℓ` | `OddTarget.F_finite`, `span_eq` |
 
-[`OddStatements`](gate/OddStatements.lean) writes the definitions and T1 to T7 out. It compiles and adds no mathematics.
+"Purely discrete, positive" is T5, T6 and T7 together. The heading of T6 in the file is short for this; T6 alone does not give finite multiplicity.
 
-**Title:** "For odd `ℓ` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the core functions of type `(ℓ,0,0,0)`." The word "sector" only with the remark that `S_ℓ` is the whole sector by T2, T3 and Peter–Weyl (A).
+[`OddStatements`](gate/OddStatements.lean) writes out `D_ℓ`, `S_ℓ` and T1 to T7. It compiles and adds no mathematics. The restriction and its spectrum are defined in `OddTarget` and `ReducedSpectrum`, eigenvectors in `PhysicalSpectrum`, `H₀`, `J` and the rotations upstream, as in RIS1 and EPW1.
+
+**Title:** "For every odd `ℓ > 0` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the gauge-invariant core functions of type `(ℓ,0,0,0)`." The word "sector" only with this remark: that `S_ℓ` is the whole sector is **A**. It uses T2, T3, Peter–Weyl, and that `J` generates the rotations (`TurnDerivative.generator`, L, not in the gate).
 
 ## F2. What is built
 
@@ -42,7 +44,7 @@ As E4 of EPW1: a module whose compiled file has the SHA-256 of a file replayed i
 ## F4. Independent reading
 
 - Done: Gemini, on the first version ([report](reviews/BFSS_Odd-Sector_Formalization_Audit.pdf), [assessment](reviews/ASSESSMENT_GEMINI_ODD_2026_12_26.md)).
-- **Required before dispatch:** someone who did not write it reads `gate/OddStatements.lean` and answers: do `mem_core`, `mem_space` and T1 to T7 say what F1 says?
+- Done, as required before dispatch: Gemini read `gate/OddStatements.lean` (blob `22897c975ea7a6f69ece1b4f7da7218472b5c30d`, the one tested) and answered whether `mem_core`, `mem_space` and T1 to T7 say what F1 says. No Lean statement was found wrong; the wording of this contract was amended. [Report](reviews/Critical_Audit_of_OddStatements.lean.pdf), [assessment with its limits](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md). Accepted by the owner on 2026-12-27.
 
 ## F5. Controls
 
@@ -58,7 +60,7 @@ Each changes one statement in a copy of [`OddStatements`](gate/OddStatements.lea
 
 - a gap of `H₀`, whose spectrum is `[0, ∞)`; a value for `ε`;
 - anything about even `ℓ`, zero-energy states, or the multiplet label `R`;
-- that `S_ℓ` is the whole isotypic sector: this uses Peter–Weyl (A);
+- that `S_ℓ` is the whole isotypic sector: this is A, see the remark in F1;
 - novelty: [arXiv:2611.31649](https://arxiv.org/abs/2611.31649) would imply part of it, if correct;
 - `SU(N)` for `N > 2`, the centre of mass, physical validity.
 

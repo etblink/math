@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [ODS1](rotation-sectors-20261226/ODS1_CONTRACT_2026_12_26.md) (odd `ℓ`): wording, then dispatch.
+1. [ODS1](rotation-sectors-20261226/ODS1_CONTRACT_2026_12_26.md) (odd `ℓ`): ready for dispatch.
 2. New gates follow `qualify_epw1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
