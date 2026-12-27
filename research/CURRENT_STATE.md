@@ -34,14 +34,14 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
-| The same on the spaces `W_m` (states that rotate like one function; not a full sector) | L | [result](partial-waves-20261226/RESULT_2026_12_26.md) |
+| The same on the spaces `W_m` (states that rotate like one function; not a full sector) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. [Gate EPW1](partial-waves-20261226/EPW1_RUN_2026_12_26.md) for `W_m`: GREEN; owner decides on E5.
-2. New gates follow `qualify_ris1.py`: large modules first, one at a time.
+1. No gate is prepared. Next target: see the last row above.
+2. New gates follow `qualify_epw1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything

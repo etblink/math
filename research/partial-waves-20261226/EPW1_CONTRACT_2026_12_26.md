@@ -2,7 +2,7 @@
 
 **The spectrum of the relative SU(2) BFSS Hamiltonian on each of the spaces `W_m` is `[0, ∞)`.**
 
-**Status: candidate, not run, not qualified.** Dispatch waits for the reading in E5. One job. Sentinel `BFSS_EPW1_STRICT_PASS`, 115 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
+**Status: passed, see the [GREEN record](EPW1_GREEN_2026_12_26.md).** The text below is as tested, except this line and the note in E5. One job. Sentinel `BFSS_EPW1_STRICT_PASS`, 115 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
 
 This is the [proposal](CONTRACT_PROPOSAL_2026_12_26.md) that the owner approved on 2026-12-26 at commit `5aff7fa786e4cbd1cde184cde16d96de09ac8a0b`. E1 to E6 are unchanged in substance.
 
@@ -61,7 +61,7 @@ Replay was 46% of the time per module in a local sample of nine, so this saves a
 ## E5. Independent reading
 
 - Done: [Grok](REVIEW_GROK_2026_12_26.md), on statements, argument and `Reducing`. [Disposition](REVIEW_DISPOSITION_2026_12_26.md).
-- **Required before dispatch:** someone who did not write them reads `gate/WaveStatements.lean` and `supplement/WeightSlice.lean` (about 210 lines together) and answers: does `mem_space` say what E1 says, and do S1 to S7 say what the table says? [Request](REVIEW_REQUEST_DEFINITIONS_2026_12_26.md). **Open.**
+- **Required before dispatch:** someone who did not write them reads `gate/WaveStatements.lean` and `supplement/WeightSlice.lean` (about 210 lines together) and answers: does `mem_space` say what E1 says, and do S1 to S7 say what the table says? [Request](REVIEW_REQUEST_DEFINITIONS_2026_12_26.md). *Changed with the owner's approval on 2026-12-26: the [reading](REVIEW_DEFINITIONS_GROK_2026_12_26.md) at `c769ed10`, made after run 52016781890, counts.*
 
 ## E6. Controls
 

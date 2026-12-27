@@ -20,4 +20,4 @@ Opened: the two files, the contract and `PartialWaves`. Not opened: `Wave`, `Rot
 
 ## What remains
 
-The reading came after the run. E5 says "before dispatch". Accepting it is a change of the contract and **waits for the owner's approval.** Until then the result is **L**.
+The reading came after the run. E5 says "before dispatch". Accepting it is a change of the contract. **The owner approved it on 2026-12-26;** the result is [Q](EPW1_GREEN_2026_12_26.md).

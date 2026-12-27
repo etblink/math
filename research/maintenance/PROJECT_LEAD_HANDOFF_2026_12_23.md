@@ -186,3 +186,8 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 
 - Grok: pass with one remark (`c769ed10`), on the rotation convention. Settled by `Convention.action_ae` (L, outside the gate). [Disposition](../partial-waves-20261226/REVIEW_DISPOSITION_DEFINITIONS_2026_12_26.md).
 - **Only the owner's approval of a reading after the run is open.** Then do what section 20 says.
+
+## 22. EPW1 qualified (2026-12-26)
+
+- Owner approved the change of E5. [GREEN record](../partial-waves-20261226/EPW1_GREEN_2026_12_26.md), [report to RWE](../partial-waves-20261226/REPORT_TO_RWE_EPW1_2026_12_26.md).
+- **Lesson.** When a contract has a condition that must hold before dispatch, give the owner the prompt for the reader together with the commit, not after the run.
