@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-26.** One page, replaced in place. History belongs in dated records.
+**As of 2026-12-27.** One page, replaced in place. History belongs in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q.
 
@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [ODS1](rotation-sectors-20261226/ODS1_CONTRACT_2026_12_26.md) (odd `ℓ`): rehearsed; outside reading, then dispatch.
+1. [ODS1](rotation-sectors-20261226/ODS1_CONTRACT_2026_12_26.md) (odd `ℓ`): outside reading, then dispatch.
 2. New gates follow `qualify_epw1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
