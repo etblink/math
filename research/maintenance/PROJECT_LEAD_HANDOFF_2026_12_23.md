@@ -212,3 +212,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - New (L): `GaussianGap`, `FrozenGap`, `HeavyModes`, [record](../rotation-sectors-20261226/ENERGY_GAP_2026_12_26.md). D1 is split: abstract gap done, **D1c** and **D1b** open. No gate proposed.
 - **D1c, how to start.** `empty_comm` needs `B` and its adjoint to commute with `Σ n_α = 8 − ½ Σ s_α a_α b_α`. For the generators use that `γ_i γ_j` commutes with `γ_8`. For the half-turn treat the pairs `u, u+8`: each factor exchanges `a_u b_u` and `−a_{u+8} b_{u+8}`; `CliffordWords.word_eq` does the signs.
 - **Lean lessons.** Prove pair integrals as `lintegral` (no integrability in `θ`), convert at the end. Real inner products on a complex space need `attribute [local instance] InnerProductSpace.complexToReal`.
+
+## 26. Odd `ℓ`: gap for the original frozen energy (2026-12-26)
+
+- New (L): `LevelSymmetry`, `FibreGap`, `SliceGap`, `TurnedLevel`, [record](../rotation-sectors-20261226/SLICE_GAP_2026_12_26.md). D1 closed for direction 8. No gate proposed.
+- **Omission in the plan, repaired:** the half-turn moves the slice coordinate `s`; use the colour axis perpendicular to `s`. `odd_component_turned` is the version to use in D3.
+- **Next: D3 with D7.** Target statement: for gauge-invariant `v` with `J_{8i} v = ℓ v`, `J_{ab} v = 0`, `ℓ` odd, the vector `∫ exp(−√2 r|z|²/2) v(z, s) dz` satisfies the two hypotheses of `odd_component_turned`. Donors: `QuarterTurn`, `FermionAlgebra`, `Onto` (RIS1).
+- **Lean lesson.** With the concrete `pairedAlgebraData` even `rfl` between equal-looking terms on `Fermion 2` exhausts memory. Keep the algebra a variable, state what is needed of it (`Γ⁸`, structure constants) as hypotheses, and insert the concrete algebra in the last line. Split the binding into named lemmas.

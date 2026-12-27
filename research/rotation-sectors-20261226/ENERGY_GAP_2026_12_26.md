@@ -24,7 +24,9 @@ This is the standard rotation argument for Gaussian measures, not a new inequali
 
 **Controls.** Without the hypothesis `P ∫ g f = 0`, or with the other sign of the coupling, the files do not compile. Both changed statements are false.
 
-## Still open in D1
+## Still open in D1 when this was written
+
+**Both items are now done (L):** [third step](SLICE_GAP_2026_12_26.md).
 
 - **D1b.** Identify the right side with the frozen energy of the original core on a slice. The slice has 18 coordinates; the oscillator acts on 16, the two along the frozen direction are parameters.
 - **D1c.** Show that the invariance conditions pass from `f` to `P ∫ g f`. The tool is `empty_comm`; what is missing is that the rotation generators and the combined half-turn commute with the number operator.

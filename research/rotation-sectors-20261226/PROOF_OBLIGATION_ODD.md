@@ -1,6 +1,6 @@
 # Odd `ℓ`: proof obligation
 
-Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D2, D4 and the analytic part of D1 are proved in Lean (L), the rest is not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D1, D2 and D4 are proved in Lean (L), for the frozen direction 8; the rest is not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
 
 ## Target
 
@@ -17,7 +17,7 @@ CLA1 gives frozen energy at least `√2 r (λ₂ + λ₃ − 2)`, which is negat
 Slice at `x_c = r e_o`. Let `v` be a highest-weight vector, `J_{oi} v = ℓ v`, `J_{ab} v = 0` for `a, b ∉ {o, i}`.
 
 1. **Rotations.** `Π` commutes with rotations fixing `e_o`. So `Π v` is invariant under the SO(7) fixing `e_o` and `e_i`. In `S` these invariants are three-dimensional and lie in `44`: `e_o e_o`, `e_o e_i`, `e_i e_i`, up to a trace. `84 = Λ³` and `128` have none.
-2. **One combined half-turn.** Let `τ` be the rotation by `π` in the plane `(o,i)` followed by a colour half-turn that reverses colour `c`. It maps the slice to itself and commutes with `Π`. On `v`: the rotation gives `(−1)^ℓ`, the colour half-turn gives `1` because `v` is gauge invariant. So `τ v = (−1)^ℓ v`.
+2. **One combined half-turn.** Let `τ` be the rotation by `π` in the plane `(o,i)` followed by a colour half-turn that reverses colour `c`. It maps the slice to itself and commutes with `Π`. On `v`: the rotation gives `(−1)^ℓ`, the colour half-turn gives `1` because `v` is gauge invariant. So `τ v = (−1)^ℓ v`. *Correction, 2026-12-26: `τ` maps the slice to itself but moves the two coordinates `s` along `e_o`. For each `s` the half-turn about the colour axis perpendicular to `s` is needed; the lowest level does not depend on that axis ([record](SLICE_GAP_2026_12_26.md)).*
 3. **On the three vectors `τ = +1`.** The rotation acts as `+1` on all three. The colour half-turn changes the sign of the light fermions, so it is one number on all of `44`; so is its action on the heavy state. The product of these numbers is `+1` (**C**, next section).
 4. For odd `ℓ`, `Π v = −Π v = 0`. Rotations fixing `e_o` generate the slices of the whole type from such `v` (CLA1, step 1), so `Π = 0` on all of it, and the frozen energy is at least **`√2 r`**, the same constant as for `N = 3`.
 
@@ -49,7 +49,7 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 
 | | Content | Donors | Risk |
 |---|---|---|---|
-| D1 | frozen energy `≥ √2 r (1 − Π)` on slices | `FrozenInequality`, `SliceBound` (CLA1); `Levels` (RIS1) for the heavy fermions | **gap in abstract form done (L)**, [record](ENERGY_GAP_2026_12_26.md). Open: D1b, the original energy on a slice; D1c, the conditions pass to the lowest component. Low |
+| D1 | frozen energy `≥ √2 r (1 − Π)` on slices | `FrozenInequality`, `SliceBound` (CLA1); `Levels` (RIS1) for the heavy fermions | **done (L)** for direction 8, constant not sharp, [abstract form](ENERGY_GAP_2026_12_26.md), [original energy](SLICE_GAP_2026_12_26.md) |
 | D2 | the three SO(7) invariants in `S`, by the original gamma matrices | | **done (L)**, [record](LOWEST_LEVEL_2026_12_26.md): only the weights are needed, not the count |
 | D3 | `τ` on functions, and `τ v = (−1)^ℓ v` | `QuarterTurn`, `FermionAlgebra`, `Onto` (RIS1); the gauge action | medium |
 | D4 | the sign in step 3 | | **done (L)**, same record |
@@ -57,8 +57,8 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 | D6 | from the slice bound to discrete spectrum | `ValleyBound` to `ClaimA` (CLA2), CLA3, CLA4 with constant 1 for `N − 2` | low, if their interfaces take the slice bound as input |
 | D7 | **new:** other directions than axis 8. D2 and D4 use the explicit matrices, and CLA1 turns frames without turning the spinor index, which gives other matrices | `FullRotations.space_onto` (RIS1): move the state by a group element instead of the frame | medium |
 
-**Order.** D1c and D1b next, then D3 with D7, D5, D6.
+**Order.** D3 with D7 next, then D5, D6.
 
 **A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there. *Done this way.*
 
-**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D1, D5 or D7 failing for a reason not seen here.
+**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D3, D5 or D7 failing for a reason not seen here.
