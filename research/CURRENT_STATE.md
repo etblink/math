@@ -36,13 +36,13 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | The same on the spaces `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | The same on rotation-stable spaces `V_m ⊇ W_m` | L | [record](rotation-sectors-20261226/RESULT_EVEN_2026_12_26.md) |
-| **Discrete positive spectrum on types `(ℓ,0,0,0)`, `ℓ` odd.** Space nonzero: C + A | L | [record](rotation-sectors-20261226/RESULT_ODD_2026_12_26.md) |
+| **Discrete positive spectrum on types `(ℓ,0,0,0)`, `ℓ` odd;** infinitely many levels | L | [record](rotation-sectors-20261226/RESULT_ODD_2026_12_26.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)`, and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. Odd `ℓ`: formal witness, then outside reading. No gate prepared.
+1. Odd `ℓ`: outside reading, then a contract. No gate prepared.
 2. New gates follow `qualify_epw1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 

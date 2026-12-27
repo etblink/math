@@ -235,3 +235,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Next: a formal witness that `oddPhysical` is not zero.** Candidate: `v = Σ_a (x_7a ± i x_8a) L_a (φ(|x|) Y(x) s)`, `L_a` the fermion colour generator, `Y` the field, `s` the seed. It is gauge invariant, of type `ℓ = 1`, and at `x = e_8⊗e_0 + e_0⊗e_1` equals a multiple of `K_{0,2} s`. To prove: `L_a` commutes with rotations, `K_{0,2} s ≠ 0`, and the cyclic module meets the equations (as `HeavyRaise.cyclic_meets`). Infinite dimension follows by varying `φ`.
 - Then an outside reading, then a contract for the owner.
 - **Lean lesson.** Scalar multiplication on `SmoothCore 2` through an abstract module and through its own instance may not unify. State the conversion for `SmoothCore N`, then specialise.
+
+## 29. Odd `ℓ`: the witness (2026-12-26, late)
+
+- New (L): `VectorFamily`, `OddFamily`, `OddTurn`, `OddNonzero`, [result](../rotation-sectors-20261226/RESULT_ODD_2026_12_26.md). `odd_ne_bot`, `odd_infinite`, `odd_levels`: the odd space is infinite-dimensional and carries infinitely many eigenvalues. Only `ℓ = 1` is exhibited.
+- The candidate of section 28 was replaced by `φ(|x|) Y(x_k × x) s`: its covariance follows from what is qualified for `Y`, so no fact about the fermion colour generators is needed.
+- **Next: an outside reading** ([prompt](../rotation-sectors-20261226/reviews/PROMPT_ODD_OUTSIDE_READING.md)), then a contract for the owner. No gate prepared.
+- **Reusable:** `VectorFamily.isVec_of_planes` (the planes through one axis suffice), `VectorFamily.generated_meets` (one vector satisfying the equations gives a member of the space), `OddNonzero.infinite_of_free`.

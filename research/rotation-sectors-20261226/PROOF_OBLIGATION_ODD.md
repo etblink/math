@@ -8,7 +8,7 @@ Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. A
 
 > **O2 (consequence, A).** The multiplets `S ⊗ R` with `R = (ℓ,0,0,0)`, `ℓ` odd, have discrete spectrum. Reason: `44 ⊗ (ℓ,0,0,0)` contains `(ℓ,0,0,0)`, so O1 bounds the operator on the multiplet space, as in the [light types](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md) note, section 1.
 
-With CLA7 and EPW1 this would settle, up to the A-level identification of labels, which part of the spectrum is discrete: only `R = (ℓ,0,0,0)` with `ℓ` **even** would be left. The answer is expected from asymptotic states ([arXiv:2611.14512](https://arxiv.org/abs/2611.14512)). It would say nothing about zero-energy states, which have `ℓ = 0`. No literature search for a rigorous proof has been made yet.
+With CLA7 and EPW1 this would settle, up to the A-level identification of labels, which part of the spectrum is discrete: only `R = (ℓ,0,0,0)` with `ℓ` **even** would be left. The answer is expected from asymptotic states ([arXiv:2611.14512](https://arxiv.org/abs/2611.14512)). It would say nothing about zero-energy states, which have `ℓ = 0`. A short literature search is recorded in the [result](RESULT_ODD_2026_12_26.md).
 
 ## Why the old bound does not help, and what replaces it
 
@@ -57,7 +57,7 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 | D6 | from the slice bound to discrete spectrum | CLA2 to CLA4 | **done (L)**, same record |
 | D7 | other directions than axis 8 | | **done (L)**, same record, by moving the function |
 
-**All done.** What is left: a formal witness that the space is not zero.
+**All done.** The space is not zero and infinite-dimensional (`OddNonzero`, L).
 
 **A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there. *Done this way.*
 
