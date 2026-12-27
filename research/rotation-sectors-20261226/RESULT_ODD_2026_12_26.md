@@ -1,6 +1,6 @@
 # Odd `ℓ`: discrete spectrum
 
-Mathematics Project Lead, 2026-12-26. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Not qualified, no outside reading yet.** Target O1 of the [plan](PROOF_OBLIGATION_ODD.md). [Receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
+Mathematics Project Lead, 2026-12-26. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Not qualified.** [Outside reading](reviews/BFSS_Odd-Sector_Formalization_Audit.pdf) (Gemini, 2026-12-26). A step towards target O1 of the [plan](PROOF_OBLIGATION_ODD.md), weaker than O1: it concerns all odd `ℓ` together, and the closure of core functions. [Receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
 
 ## Statement
 

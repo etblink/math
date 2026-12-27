@@ -1,6 +1,6 @@
 # Odd `ℓ`: proof obligation
 
-Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. All obligations D1 to D7 and the target O1 are now proved in Lean (L): [result](RESULT_ODD_2026_12_26.md). O2 stays A.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. The obligations D1 to D7 are proved in Lean (L): [result](RESULT_ODD_2026_12_26.md). **Corrected after an outside reading: the target O1 as stated below is not.** Lean has the closure of the core functions of all odd `ℓ` together; O1 speaks of each `ℓ` and of all gauge-invariant states of that type. O2 stays A.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
 
 ## Target
 
