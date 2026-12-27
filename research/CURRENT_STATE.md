@@ -2,12 +2,12 @@
 
 **As of 2026-12-26.** One page, replaced in place. History belongs in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
-Only an assessed receipt confers Q.
+Only a receipt confers Q.
 
 ## The question
 
 Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** An audited computer-assisted argument (A + C) gives a squared overlap of at least
-about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no spectral gap (Q).
+about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no gap (Q).
 
 ## Track 1: existence through the 52-term trial
 
@@ -28,32 +28,33 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Frozen energy at least `√2 r (λ₂ + λ₃ − 2)` for whole rotation types, on slices along one axis | Q | [CLA1](claim-a-20261223/CLA1_GREEN_2026_12_23.md) |
 | **Claim A inequality:** `c∫\|x\|\|f\|² ≤ q(f) + C∫\|f\|²` for rotation types with `λ₂ + λ₃ ≥ 3` ("heavy"), on the smooth core; compactness; `q(f) ≥ ε‖f‖²` with one `ε > 0` | Q | [CLA2](claim-a-20261223/CLA2_GREEN_2026_12_24.md) |
 | **Heavy sector:** the charge form closed from the heavy core functions has discrete spectrum, a smallest eigenvalue `l₀ > 0` and complete eigenvectors. Not a gap of `H` | Q | [CLA3](claim-a-20261223/CLA3_GREEN_2026_12_24.md) |
-| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270); new: the Lean proof | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
+| **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270) | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
 | **Infinitely many rotation-invariant bound states of `H`, energies positive and tending to infinity** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known since 1989; new: the Lean proof | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also in light types (`λ₂ + λ₃ ≤ 2`) | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
-| The same on the spaces `W_m` (states that rotate like one function; not a full sector) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
+| The same on the spaces `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
+| The same on rotation-stable spaces `V_m ⊇ W_m` | L | [record](rotation-sectors-20261226/RESULT_EVEN_2026_12_26.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)` (scattering expected for even `ℓ` only), and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. No gate is prepared. Next target: see the last row above.
+1. No gate prepared. Target: discrete spectrum for odd `ℓ` ([plan](rotation-sectors-20261226/PROOF_OBLIGATION_ODD.md), A).
 2. New gates follow `qualify_epw1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 454 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 455 records, by substring
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo
 ```
 
-Also search `preprints/` and [foundations](foundations/README.md). In December two results were derived twice.
+Also search `preprints/` and [foundations](foundations/README.md).
 
 **Do not repeat:** enclosures, packed integers or degenerate fixtures as shortcuts to O5 ([record](computational/python-first-20261124/bfss-physical-implication/FIXED52_PACKED_BENCHMARK_AND_STRUCTURAL_INQUIRIES_2026_12_21.md)) ·
 gauge-invariant cut-offs for fixed-colour cells · the centrality-first W0C2B2 proof · G18HBD42 as one composite proof ([diagnosis](computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)).
@@ -63,6 +64,6 @@ gauge-invariant cut-offs for fixed-colour cells · the centrality-first W0C2B2 p
 | You want | Read |
 |---|---|
 | to run a session, dispatch a gate or write a receipt | [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) |
-| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_23.md), newest section last; [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
+| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_23.md); [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
 | the receipt, commit, sources or failures behind a result | [qualification ledger](maintenance/housekeeping-20261223/README.md) |
 | Hopf, quantum information, Standard Model or other tracks | [research library](README.md) |

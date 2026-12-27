@@ -191,3 +191,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 
 - Owner approved the change of E5. [GREEN record](../partial-waves-20261226/EPW1_GREEN_2026_12_26.md), [report to RWE](../partial-waves-20261226/REPORT_TO_RWE_EPW1_2026_12_26.md).
 - **Lesson.** When a contract has a condition that must hold before dispatch, give the owner the prompt for the reader together with the commit, not after the run.
+
+## 23. Rotation sectors, even and odd (2026-12-26)
+
+- New (L): [`RotationSector`](../rotation-sectors-20261226/RESULT_EVEN_2026_12_26.md), spectrum `[0, ∞)` on rotation-stable spaces. No separate gate proposed.
+- **Next target: odd `ℓ`**, [plan](../rotation-sectors-20261226/PROOF_OBLIGATION_ODD.md). The sign D4 and the count D2 are computed and favourable (C). Start with D2 in Lean.
+- **Negative finding:** `ColourPartition.cell` is not invariant under the colour half-turn that reverses its own direction. The plan proposes other cells.
+- **Lean lesson.** Rewriting with group associativity inside sums over `PairedRotationGroup` runs out of time; `congrArg` with an explicit function works.
