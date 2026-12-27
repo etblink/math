@@ -252,7 +252,7 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Lesson:** before writing "target proved", compare the quantifiers of the target with the Lean statement, word by word.
 - **Reusable:** `EigenSplit.spectrum_eq` (any self-adjoint operator, closed span of eigenvectors), `OddTarget.weak_mem` (pattern for completeness without characters).
 
-## 31. ODS1 approved and rehearsed (2026-12-27)
+## 31. ODS1 approved and rehearsed (2026-12-26, late night)
 
 - The owner approved F1 to F5 at `4488190380a1c8baf99cb417b5df55afda5e14f1`. [Contract](../rotation-sectors-20261226/ODS1_CONTRACT_2026_12_26.md), [qualifier](../rotation-sectors-20261226/qualify_ods1.py), dispatch-only workflow. Full local rehearsal passed, [receipt](../rotation-sectors-20261226/ods1_local_receipt.json).
 - **Do not dispatch before the reading of `gate/OddStatements.lean` (F4) is recorded in the repository.** For EPW1 it came after the run and needed a change of the contract. When it is in, give the owner the then current SHA of `main`.

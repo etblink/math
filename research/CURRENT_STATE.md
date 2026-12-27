@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-27.** One page, replaced in place. History belongs in dated records.
+**As of 2026-12-26.** One page, replaced in place. History belongs in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q.
 
