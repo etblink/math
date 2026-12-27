@@ -1,6 +1,6 @@
 # Odd `ℓ`: proof obligation
 
-Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D2 and D4 are proved in Lean (L), the rest is not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D2, D4 and the analytic part of D1 are proved in Lean (L), the rest is not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
 
 ## Target
 
@@ -49,7 +49,7 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 
 | | Content | Donors | Risk |
 |---|---|---|---|
-| D1 | frozen energy `≥ √2 r (1 − Π)` on slices | `FrozenInequality`, `SliceBound` (CLA1); `Levels` (RIS1) for the heavy fermions | medium: gap above the lowest level, not only its bottom |
+| D1 | frozen energy `≥ √2 r (1 − Π)` on slices | `FrozenInequality`, `SliceBound` (CLA1); `Levels` (RIS1) for the heavy fermions | **gap in abstract form done (L)**, [record](ENERGY_GAP_2026_12_26.md). Open: D1b, the original energy on a slice; D1c, the conditions pass to the lowest component. Low |
 | D2 | the three SO(7) invariants in `S`, by the original gamma matrices | | **done (L)**, [record](LOWEST_LEVEL_2026_12_26.md): only the weights are needed, not the count |
 | D3 | `τ` on functions, and `τ v = (−1)^ℓ v` | `QuarterTurn`, `FermionAlgebra`, `Onto` (RIS1); the gauge action | medium |
 | D4 | the sign in step 3 | | **done (L)**, same record |
@@ -57,8 +57,8 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 | D6 | from the slice bound to discrete spectrum | `ValleyBound` to `ClaimA` (CLA2), CLA3, CLA4 with constant 1 for `N − 2` | low, if their interfaces take the slice bound as input |
 | D7 | **new:** other directions than axis 8. D2 and D4 use the explicit matrices, and CLA1 turns frames without turning the spinor index, which gives other matrices | `FullRotations.space_onto` (RIS1): move the state by a group element instead of the frame | medium |
 
-**Order.** D1 next, then D3 with D7, D5, D6.
+**Order.** D1c and D1b next, then D3 with D7, D5, D6.
 
-**A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there.
+**A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there. *Done this way.*
 
 **What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D1, D5 or D7 failing for a reason not seen here.

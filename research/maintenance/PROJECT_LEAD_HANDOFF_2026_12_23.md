@@ -206,3 +206,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Next: D1**, with a gap that need not be sharp. New obligation D7: directions other than axis 8.
 - **Reusable:** `CliffordWords.word_eq` proves any reordering of anticommuting words by `decide` on lists; `joint` reduces statements to joint eigenvectors of commuting operators with square `-1`.
 - **Lean lesson.** `decide` on products of 16x16 integer matrices over all planes exhausts memory; use the Clifford relations, or one plane at a time.
+
+## 25. Odd `ℓ`: gap above the lowest level (2026-12-26)
+
+- New (L): `GaussianGap`, `FrozenGap`, `HeavyModes`, [record](../rotation-sectors-20261226/ENERGY_GAP_2026_12_26.md). D1 is split: abstract gap done, **D1c** and **D1b** open. No gate proposed.
+- **D1c, how to start.** `empty_comm` needs `B` and its adjoint to commute with `Σ n_α = 8 − ½ Σ s_α a_α b_α`. For the generators use that `γ_i γ_j` commutes with `γ_8`. For the half-turn treat the pairs `u, u+8`: each factor exchanges `a_u b_u` and `−a_{u+8} b_{u+8}`; `CliffordWords.word_eq` does the signs.
+- **Lean lessons.** Prove pair integrals as `lintegral` (no integrability in `θ`), convert at the end. Real inner products on a complex space need `attribute [local instance] InnerProductSpace.complexToReal`.
