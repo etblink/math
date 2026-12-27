@@ -107,27 +107,64 @@ theorem powers {f : SmoothCore 2} (hf : avg (coreToL2 f) = coreToL2 f) (hG : f �
       rw [sq_core hXx, h6, smoothMultiplier_apply, smoothMultiplier_apply, poly_wave, smul_smul]
       unfold Wave.h; rw [pow_succ']
 
-/-- **E4.** -/
+/-! A combination of rotated copies of `h_m` that vanishes near one point vanishes. -/
+
+theorem wave_analytic (m : ℕ) (g : PairedRotationGroup) (x : Boson 2) : AnalyticAt ℝ (fun x => wave m (turn (space g) x)) x := by
+  let P : Fin 9 → Fin 3 → Boson 2 →L[ℝ] ℂ := fun l A => Complex.ofRealCLM.comp (EuclideanSpace.proj (l, A))
+  have h1 : (fun x => wave m (turn (space g) x)) = fun x => (∑ A : Fin 3, ((∑ l : Fin 9, (space g l 0 : ℂ) * P l A x) + Complex.I * ∑ l : Fin 9, (space g l 1 : ℂ) * P l A x) ^ 2) ^ m := funext fun x => by
+    unfold wave Wave.h Wave.p Wave.w
+    refine congrArg (· ^ m) (Finset.sum_congr rfl fun A _ => ?_)
+    have h2 : ∀ k : Fin 9, ((turn (space g) x (k, A) : ℝ) : ℂ) = ∑ l : Fin 9, (space g l k : ℂ) * P l A x := fun k => by
+      rw [show turn (space g) x (k, A) = ∑ l : Fin 9, space g l k * x (l, A) from turn_apply _ x k A]
+      push_cast; rfl
+    rw [h2, h2]
+  rw [h1]
+  have h3 : ∀ k A, AnalyticAt ℝ (fun x : Boson 2 => ∑ l : Fin 9, (space g l k : ℂ) * P l A x) x := fun k A => Finset.analyticAt_fun_sum _ fun l _ => analyticAt_const.mul ((P l A).analyticAt x)
+  exact (Finset.analyticAt_fun_sum _ fun A _ => ((h3 0 A).add (analyticAt_const.mul (h3 1 A))).pow 2).pow m
+
+theorem analytic_zero (m : ℕ) {n : ℕ} (c : Fin n → ℂ) (g : Fin n → PairedRotationGroup) {y : Boson 2} (h : ∀ᶠ x in nhds y, ∑ j, c j * wave m (turn (space (g j)) x) = 0) (x : Boson 2) : ∑ j, c j * wave m (turn (space (g j)) x) = 0 := by
+  have h1 : AnalyticOnNhd ℝ (fun x => ∑ j, c j * wave m (turn (space (g j)) x)) Set.univ := fun x _ => Finset.analyticAt_fun_sum _ fun j _ => analyticAt_const.mul (wave_analytic m (g j) x)
+  exact h1.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ (Set.mem_univ y) h (Set.mem_univ x)
+
+/-- **E4.** The reference vector satisfies every relation of `V (wave m)`, and only those. -/
 theorem exists_reference (m : ℕ) : ∃ (p : SmoothCore 2) (F : Submodule ℂ (SmoothCore 2)), FiniteDimensional ℂ F ∧ Stable (rot M) (fun _ => True) F ∧ p ∈ F ∧ p ∈ pairedGaugeData.invariantCore ∧ HW (rot M) (2 * m : ℂ) p ∧ p ≠ 0 ∧
-    ∀ r : FullRelation (wave m), ∑ j, r.c j • act (r.g j) (coreToL2 p) = 0 := by
+    (∀ r : FullRelation (wave m), ∑ j, r.c j • act (r.g j) (coreToL2 p) = 0) ∧
+    ∀ (n : ℕ) (g : Fin n → PairedRotationGroup) (c : Fin n → ℂ), (∀ a, ∑ j, c j • act (g j * a) (coreToL2 p) = 0) → ∀ (k : PairedRotationGroup) (x : Boson 2), ∑ j, c j * wave m (turn (space (g j * k)) x) = 0 := by
   obtain ⟨L, -, hL, f, hG, hf, hpos, hz, -⟩ := far_energy (le_refl (0 : ℝ)) 0 one_pos
   obtain ⟨p, F, h1, h2, h3, h4, h5, h6⟩ := powers hf hG m
-  refine ⟨p, F, h1, h2, h3, h4, h5, fun h0 => ?_, fun r => ?_⟩
+  obtain ⟨g₀, hg⟩ := exact_turn
+  have turned : ∀ (g : PairedRotationGroup) (x : Boson 2), Wave.h 8 7 m (turn (space g) x) = wave m (turn (space (g * g₀)) x) := fun g x => by
+    rw [WeightSlice.turn_mul]; unfold wave Wave.h; rw [hg]
+  -- a combination of rotated copies of `p` is the same combination of rotated copies of the function, times `f`
+  have comb : ∀ (n : ℕ) (g : Fin n → PairedRotationGroup) (c : Fin n → ℂ), ∃ q : SmoothCore 2, ∑ j, c j • act (g j) (coreToL2 p) = coreToL2 q ∧ ∀ x, q x = (∑ j, c j * wave m (turn (space (g j * g₀)) x)) • f x := fun n g c => by
+    refine ⟨∑ j, c j • smoothMultiplier (fun x => Wave.h 8 7 m (turn (space (g j)) x)) ((h_smooth 8 7 m).comp (turn_smooth _)) f, ?_, fun x => ?_⟩
+    · rw [h6, Finset.sum_congr rfl fun j _ => by rw [act_mul (g j) (h_smooth 8 7 m) (fixed_all hf (g j)), ← map_smul], ← map_sum]
+    · have h1 : (∑ j, c j • smoothMultiplier (fun x => Wave.h 8 7 m (turn (space (g j)) x)) ((h_smooth 8 7 m).comp (turn_smooth _)) f) x = ∑ j, c j • smoothMultiplier (fun x => Wave.h 8 7 m (turn (space (g j)) x)) ((h_smooth 8 7 m).comp (turn_smooth _)) f x := by
+        rw [_root_.sum_apply]; rfl
+      rw [h1, Finset.sum_congr rfl fun j _ => by rw [smoothMultiplier_apply, smul_smul, turned (g j)], ← Finset.sum_smul]
+  refine ⟨p, F, h1, h2, h3, h4, h5, fun h0 => ?_, fun r => ?_, fun n g c h k => ?_⟩
   · have k1 := Estimate.lower m hf (by positivity : 0 ≤ L / 2) fun x hx => hz x (Or.inl hx)
     rw [← Estimate.norm_pair (show (8 : Fin 9) ≠ 7 by decide) m hf, ← h6, h0, map_zero, norm_zero] at k1
     have k2 : 0 < (((L / 2) ^ 2 / 9) ^ m) ^ 2 * ‖coreToL2 f‖ ^ 2 := by positivity
     norm_num at k1
     exact absurd k1 (not_le.mpr k2)
-  · obtain ⟨g₀, hg⟩ := exact_turn
-    rw [h6, Finset.sum_congr rfl fun j _ => by rw [act_mul (r.g j) (h_smooth 8 7 m) (fixed_all hf (r.g j)), ← map_smul], ← map_sum]
-    have h0 : ∑ j, r.c j • smoothMultiplier (fun x => Wave.h 8 7 m (turn (space (r.g j)) x)) ((h_smooth 8 7 m).comp (turn_smooth _)) f = 0 := by
-      ext x : 1
-      have h1 : (∑ j, r.c j • smoothMultiplier (fun x => Wave.h 8 7 m (turn (space (r.g j)) x)) ((h_smooth 8 7 m).comp (turn_smooth _)) f) x = ∑ j, r.c j • smoothMultiplier (fun x => Wave.h 8 7 m (turn (space (r.g j)) x)) ((h_smooth 8 7 m).comp (turn_smooth _)) f x := by
-        rw [_root_.sum_apply]; rfl
-      have h7 : ∀ j, Wave.h 8 7 m (turn (space (r.g j)) x) = wave m (turn (space (r.g j * g₀)) x) := fun j => by
-        rw [WeightSlice.turn_mul]; unfold wave Wave.h; rw [hg]
-      rw [h1, Finset.sum_congr rfl fun j _ => by rw [smoothMultiplier_apply, smul_smul, h7 j], ← Finset.sum_smul, r.zero g₀ x, zero_smul]; rfl
-    rw [h0, map_zero]
+  · obtain ⟨q, q1, q2⟩ := comb r.n r.g r.c
+    have : q = 0 := DFunLike.ext _ _ fun x => by rw [q2, r.zero g₀ x, zero_smul]; rfl
+    rw [q1, this, map_zero]
+  · obtain ⟨q, q1, q2⟩ := comb n (fun j => g j * (k * g₀⁻¹)) c
+    rw [h] at q1
+    have q0 : q = 0 := FCP.TypeStates.coreToL2_injective (q1.symm.trans (map_zero _).symm)
+    obtain ⟨y, hy⟩ : ∃ y, f y ≠ 0 := by
+      by_contra hc
+      push Not at hc
+      have : f = 0 := DFunLike.ext _ _ hc
+      rw [this, map_zero, norm_zero] at hpos; exact lt_irrefl _ hpos
+    refine analytic_zero m c (fun j => g j * k) (y := y) ?_
+    filter_upwards [f.continuous.continuousAt.eventually_ne hy] with x hx
+    have h7 := q2 x
+    rw [q0] at h7
+    have h8 := (smul_eq_zero.mp h7.symm).resolve_right hx
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using h8
 
 #print axioms exact_turn
 #print axioms rot_fixed

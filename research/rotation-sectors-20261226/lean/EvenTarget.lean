@@ -18,7 +18,7 @@ attribute [local irreducible] FCP.CoreRotation.rotation
 /-- **E5.** A gauge-invariant core function with the highest-weight equations of `(2m,0,0,0)`, in a finite-dimensional stable space, satisfies every relation. -/
 theorem core_relations (m : ℕ) {v : SmoothCore 2} (hv : HW (rot M) (2 * m : ℂ) v) {F : Submodule ℂ (SmoothCore 2)} (hf : FiniteDimensional ℂ F) (hs : Stable (rot M) (fun _ => True) F) (h : v ∈ F) (r : FullRelation (wave m)) :
     ∑ j, r.c j • act (r.g j) (coreToL2 v) = 0 := by
-  obtain ⟨p, F₁, h1, h2, h3, -, h5, h6, h7⟩ := FCP.EvenReference.exists_reference m
+  obtain ⟨p, F₁, h1, h2, h3, -, h5, h6, h7, -⟩ := FCP.EvenReference.exists_reference m
   exact FCP.PairAction.relation h5 hv h6 h1 hf h2 hs h3 h r.g r.c (h7 r)
 
 theorem core_mem (m : ℕ) {v : P₀} {f : SmoothCore 2} (e : (v : FullL2 2) = coreToL2 f) (hv : HW (rot M) (2 * m : ℂ) f) {F : Submodule ℂ (SmoothCore 2)} (hf : FiniteDimensional ℂ F) (hs : Stable (rot M) (fun _ => True) F) (h : f ∈ F) : v ∈ V (wave m) := by

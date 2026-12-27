@@ -2,7 +2,7 @@
 
 Started 2026-12-26, after [EPW1](../partial-waves-20261226/EPW1_GREEN_2026_12_26.md).
 
-1. [Even `ℓ`](RESULT_EVEN_2026_12_26.md): the spectrum on a space stable under all rotations is `[0, ∞)`. **L**, not qualified, not reviewed.
+1. [Even `ℓ`](RESULT_EVEN_2026_12_26.md): the spectrum on a space stable under all rotations is `[0, ∞)`. **L**, not qualified, not reviewed. **[`V_m` is exactly the space of type `(2m,0,0,0)`](RESULT_EVEN_COMPLETE_2026_12_27.md)**: **L**, with its [obligation](PROOF_OBLIGATION_EVEN.md) and the [assessment](reviews/ASSESSMENT_ASSISTANT_EVEN_2026_12_27.md) of the assistant's proposal.
 2. [Odd `ℓ`](PROOF_OBLIGATION_ODD.md): the plan, all obligations closed.
 3. [Odd `ℓ`, first step](LOWEST_LEVEL_2026_12_26.md): the lowest fermion level has no odd part. **L**, on fermions only.
 4. [Odd `ℓ`, second step](ENERGY_GAP_2026_12_26.md): a gap above the lowest level. **L**, abstract form.

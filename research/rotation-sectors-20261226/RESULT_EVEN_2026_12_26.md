@@ -15,6 +15,8 @@ EPW1 is about spaces `W_m` that are not mapped into themselves by rotations. Thi
 
 **Proof.** The criterion behind EPW1 (`not_regular_wave`) holds for every space that contains `W_m`. Stability is algebra: moving a relation by a rotation gives a relation.
 
-**Reading (A).** The rotated copies of `h_m` span the irreducible representation of type `(2m,0,0,0)`. By standard representation theory `V_m` is then the **full sector** of that type. Irreducibility is not in Lean, so the Lean statement is about `V_m` as defined.
+**Update, 2026-12-27 (L):** that `V_m` is the closed span of the functions of type `(2m,0,0,0)` and that `V_m ⟂ V_n` are now [proved](RESULT_EVEN_COMPLETE_2026_12_27.md).
+
+**Reading (A), as of 2026-12-26.** The rotated copies of `h_m` span the irreducible representation of type `(2m,0,0,0)`. By standard representation theory `V_m` is then the **full sector** of that type. Irreducibility is not in Lean, so the Lean statement is about `V_m` as defined.
 
 **Not covered:** that `V_m ⟂ V_n` for `m ≠ n` (needs irreducibility); odd `ℓ`; the multiplet label `R`; number of channels; absolute continuity; zero energy; SU(N) for `N > 2`; priority or physics. It is a short corollary of EPW1. I do not propose a gate of its own; it can go into the next one.

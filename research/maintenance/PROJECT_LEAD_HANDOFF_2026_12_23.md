@@ -279,3 +279,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - My time estimate was 90 minutes: the donor build took 46 and the module build with replays 74.
 - **Next, by preference:** even `ℓ`. `RotationSector.spectrum_eq` gives `[0, ∞)` on the rotation-stable spaces `V_m` (L, unreviewed). Missing is the counterpart of `OddTarget.weak_mem`: that `V_m` contains every weak highest-weight state of type `(2m,0,0,0)`. State the obligation first; no gate before that.
 - arXiv:2611.31649 deserves a proper reading by someone who can judge scattering theory. Until then no claim of priority.
+
+## 35. Even `ℓ` complete, locally (2026-12-27)
+
+- The owner passed on a route by the Mathematics Assistant. The obligation was written first, then proved, and F1 and F2 beyond it. [Result](../rotation-sectors-20261226/RESULT_EVEN_COMPLETE_2026_12_27.md), [assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_ASSISTANT_EVEN_2026_12_27.md). All **L**.
+- Twelve new modules in `rotation-sectors-20261226/lean`, replayed, five controls: `tools/replay_even.py`. Compile order is the order in that script; `TurnRot` needs the supplement `TurnDerivative`.
+- **Next:** an outside reading of the statements (`EvenTarget.weak_mem`, `EvenSpan.V_eq`, `V_orthogonal`, `RotationSector.spectrum_eq`). A gate only after a proposal that the owner approves. After that the open mathematics is the multiplets with `R = (ℓ,0,0,0)` and zero energy.
+- Lean: with concrete `N = 2` types state orbit and derivative arguments abstractly; see the assessment.
