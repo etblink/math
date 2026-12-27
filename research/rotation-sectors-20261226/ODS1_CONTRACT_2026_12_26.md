@@ -61,3 +61,15 @@ Each changes one statement in a copy of [`OddStatements`](gate/OddStatements.lea
 - that `S_ℓ` is the whole isotypic sector: this uses Peter–Weyl (A);
 - novelty: [arXiv:2611.31649](https://arxiv.org/abs/2611.31649) would imply part of it, if correct;
 - `SU(N)` for `N > 2`, the centre of mass, physical validity.
+
+RIS1, EPW1 and CLA5 to CLA7 stay independent results.
+
+## Local evidence (L)
+
+[Rehearsal receipt](ods1_local_receipt.json): the exact [qualifier](qualify_ods1.py), all five modes. Workflow: [`bfss-ods1-odd-types-strict.yml`](../../.github/workflows/bfss-ods1-odd-types-strict.yml), dispatch-only, main-only.
+
+- 148 modules compiled, 500 axiom reports, standard axioms only; three controls rejected with one error each. Build 66 minutes on two cores; about 90 minutes expected for the CI job, from the times of EPW1.
+- Replay: 34 own, 114 inherited. All 114 compiled files equal those replayed in RIS1, EPW1 or CLA7. The 34 new files equal the [earlier receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
+- The preflight was given twelve wrong inputs and refused each: a changed new file, a changed EPW1 file, an approved commit without the files, a wrong receipt digest, the receipt of another run, a missing receipt, a new module not marked as new, a missing root, an unlisted donor, a changed donor, an unlisted archive import, a wrong module order.
+- The Fixed52 archive 17327040900 is present with the pinned digest and expires on 2027-03-19.
+- Not covered locally: the source build from scratch. `lake` reused an existing build of the same sources. CI does it, as in EPW1.

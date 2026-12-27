@@ -67,10 +67,10 @@ The [assessment](reviews/ASSESSMENT_ODD_HANDOFF_2026_12_26.md) named as missing 
 Two short searches on 2026-12-26, not exhaustive. **No claim of priority.**
 
 - [arXiv:2611.14512](https://arxiv.org/abs/2611.14512) (Bajaj, Lin): scattering multiplets `S ⊗ (ℓ,0,0,0)` for even `ℓ` only, by representation theory of asymptotic states; numerical bound states.
-- **[arXiv:2611.31649](https://arxiv.org/abs/2611.31649) (Qi)** claims asymptotic completeness for every fixed `N`, so no singular continuous spectrum. *If its theorem is correct, then together with the even-`ℓ` rule the odd sectors have no continuous spectrum (A, my inference).* I read an excerpt of the main text, not the appendices with the proofs, and have not checked them. What our theorem adds in that case: no accumulation of eigenvalues at zero, a common lower bound `ε`, finite multiplicity, and a machine-checked proof that does not use scattering theory.
+- **[arXiv:2611.31649](https://arxiv.org/abs/2611.31649) (Qi)** claims asymptotic completeness for every fixed `N`, so no singular continuous spectrum. It also states that for `N = 2` eigenvalues can accumulate only at zero. *If this is correct, then together with the even-`ℓ` rule the odd sectors have no continuous spectrum, and eigenvalues of finite multiplicity that can accumulate only at zero (A, my inference; the paper makes no statement about sectors).* I know the text through machine summaries of all its pages, which call several steps sketched, and have not checked the proofs. What our theorem adds in that case: **no accumulation at zero**, a common lower bound `ε`, and a machine-checked proof that does not use scattering theory.
 - [arXiv:2612.26176](https://arxiv.org/abs/2612.26176) (Luo) quotes both. Seen in excerpts only.
 - [arXiv:1408.2655](https://arxiv.org/abs/1408.2655): the same pattern in the four-dimensional SU(2) model with two fermions, numerically up to `j = 6`. Seen in excerpts only.
 
 ## Before a gate
 
-[Contract proposal ODS1](CONTRACT_PROPOSAL_ODD_2026_12_26.md), for the owner's decision.
+[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. Open: the outside reading of [`OddStatements`](gate/OddStatements.lean) (F4), then manual dispatch.
