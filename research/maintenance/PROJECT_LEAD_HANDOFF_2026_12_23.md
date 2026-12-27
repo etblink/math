@@ -272,3 +272,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - The owner approved W1 to W6. Contract and the two headers changed, no code, no Lean file. Preflight passed again.
 - **Nothing may be pushed to `main` between giving the owner the SHA and his dispatch:** the workflow accepts only the head of `main`.
 - After the run: check the receipt as for EPW1, store ZIP and job log, write the GREEN record.
+
+## 34. ODS1 GREEN (2026-12-27)
+
+- Run 52081288842, first attempt, 125 minutes. [Qualification record](../rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md), ZIP and job log stored. [Report for RWE](../rotation-sectors-20261226/REPORT_TO_RWE_ODS1_2026_12_27.md), for the owner to route.
+- My time estimate was 90 minutes: the donor build took 46 and the module build with replays 74.
+- **Next, by preference:** even `ℓ`. `RotationSector.spectrum_eq` gives `[0, ∞)` on the rotation-stable spaces `V_m` (L, unreviewed). Missing is the counterpart of `OddTarget.weak_mem`: that `V_m` contains every weak highest-weight state of type `(2m,0,0,0)`. State the obligation first; no gate before that.
+- arXiv:2611.31649 deserves a proper reading by someone who can judge scattering theory. Until then no claim of priority.

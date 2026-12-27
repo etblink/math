@@ -1,8 +1,8 @@
 # Odd `ℓ`: discrete spectrum
 
-Mathematics Project Lead, 2026-12-26, second version. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Not qualified.** Target O1 of the [plan](PROOF_OBLIGATION_ODD.md). [Receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
+Mathematics Project Lead, 2026-12-26, second version. **Q: gate ODS1, [run 52081288842](ODS1_GREEN_2026_12_27.md), 2026-12-27.** The record states exactly what is qualified; this page explains it. Target O1 of the [plan](PROOF_OBLIGATION_ODD.md). [Receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
 
-The first version claimed O1 while Lean had less. An [outside reading](reviews/BFSS_Odd-Sector_Formalization_Audit.pdf) (Gemini) found this; [assessment](reviews/ASSESSMENT_GEMINI_ODD_2026_12_26.md). The gaps are now closed in Lean. The new files have not been read by anyone else.
+The first version claimed O1 while Lean had less. An [outside reading](reviews/BFSS_Odd-Sector_Formalization_Audit.pdf) (Gemini) found this; [assessment](reviews/ASSESSMENT_GEMINI_ODD_2026_12_26.md). The gaps were then closed in Lean. The statement file, not the proofs, has been [read again](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md).
 
 ## Statement
 
@@ -72,6 +72,6 @@ Two short searches on 2026-12-26, not exhaustive. **No claim of priority.**
 - [arXiv:2612.26176](https://arxiv.org/abs/2612.26176) (Luo) quotes both. Seen in excerpts only.
 - [arXiv:1408.2655](https://arxiv.org/abs/1408.2655): the same pattern in the four-dimensional SU(2) model with two fermions, numerically up to `j = 6`. Seen in excerpts only.
 
-## Before a gate
+## The gate
 
-[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. The [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md) is done and found no wrong Lean statement. The [wording](ODS1_AMENDMENT_PROPOSAL_2026_12_27.md) is amended. Open: manual dispatch by the owner.
+[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. The [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md) is done and found no wrong Lean statement. The gate is [GREEN](ODS1_GREEN_2026_12_27.md).

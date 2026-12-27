@@ -2,7 +2,7 @@
 
 **For every odd `ℓ > 0` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the gauge-invariant core functions of type `(ℓ,0,0,0)`.**
 
-**Status: ready for manual dispatch, not dispatched.** One job. Sentinel `BFSS_ODS1_STRICT_PASS`, 148 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
+**Status: GREEN, run 52081288842, 2026-12-27: [qualification record](ODS1_GREEN_2026_12_27.md).** The tested version of this file is that of commit `d80c173ef9072392bb57aa3b4293ee07b06b7571`; only this status line was changed since. One job. Sentinel `BFSS_ODS1_STRICT_PASS`, 148 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
 
 This is the [proposal](CONTRACT_PROPOSAL_ODD_2026_12_26.md) that the owner approved on 2026-12-26 at commit `4488190380a1c8baf99cb417b5df55afda5e14f1`. F1 to F5 are unchanged in substance; module count, donors, receipts and controls are now exact. The wording was amended on 2026-12-27, W1 to W6 of the [amendment](ODS1_AMENDMENT_PROPOSAL_2026_12_27.md), approved by the owner. No Lean file, module, control or test changed.
 
