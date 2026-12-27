@@ -255,6 +255,24 @@ theorem odd_average {f : B → F} (hf : ContDiff ℝ 1 f) (hs : HasCompactSuppor
   have h8 : i ≠ 8 ∧ j ≠ 8 := by clear * - hij; revert i j; decide
   exact killed r c ω hf hs h8.1 h8.2 (kill i j hij) s
 
+omit [FiniteDimensional ℂ F] in
+theorem avg_add (ω : ℝ) {φ ψ : B → F} (h : Continuous φ) (hs : HasCompactSupport φ) (k : Continuous ψ) (ks : HasCompactSupport ψ) (s : Par act) : avg r c ω (fun x => φ x + ψ x) s = avg r c ω φ s + avg r c ω ψ s := by
+  unfold avg
+  rw [← integral_add (avg_integrable r c ω h hs s) (avg_integrable r c ω k ks s)]
+  exact integral_congr_ae (Filter.Eventually.of_forall fun z => smul_add _ _ _)
+
+omit [FiniteDimensional ℂ F] in
+theorem avg_smul (ω : ℝ) (t : ℂ) (φ : B → F) (s : Par act) : avg r c ω (fun x => t • φ x) s = t • avg r c ω φ s := by
+  unfold avg
+  rw [← integral_smul]
+  exact integral_congr_ae (Filter.Eventually.of_forall fun z => smul_comm (g ω z) t _)
+
+omit [FiniteDimensional ℂ F] in
+theorem low_add (y z : F) : low θ c (y + z) = low θ c y + low θ c z := map_add _ _ _
+
+include car sa in
+theorem low_smul (t : ℂ) (y : F) : low θ c (t • y) = t • low θ c y := low_comm car sa c (T := t • (1 : Module.End ℂ F)) (by rw [smul_mul_assoc, one_mul, mul_smul_comm, mul_one]) y
+
 #print axioms stable
 #print axioms avg_gen
 #print axioms odd_average
