@@ -36,7 +36,7 @@ Irreducibility is not used as a theorem anywhere.
 
 ## Limits
 
-- That `K_ℓ` is the whole sector in the usual sense stays **A** (E, stability under rotations, Peter–Weyl).
+- That `K_ℓ` is the whole sector in the usual sense is proved in the later [sector result](RESULT_SECTOR_2026_12_27.md) (**L**).
 - Nothing about types other than `(ℓ,0,0,0)`, the multiplet label `R`, zero energy, the number of channels, absolute continuity, or eigenvalues inside `[0, ∞)`.
 - SU(2), relative Hamiltonian. No claim of priority or physical validity.
 

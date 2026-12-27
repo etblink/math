@@ -35,21 +35,21 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | The same on the spaces `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
-| The same on `V_m`, exactly type `(2m,0,0,0)`; `V_m ⟂ V_n` | L | [record](rotation-sectors-20261226/RESULT_EVEN_COMPLETE_2026_12_27.md) |
+| Same on type `(ℓ,0,0,0)`, even `ℓ`. All `ℓ`: whole sectors, orthogonal | L | [record](rotation-sectors-20261226/RESULT_SECTOR_2026_12_27.md) |
 | **Discrete positive spectrum on `S_ℓ`, type `(ℓ,0,0,0)`, each odd `ℓ > 0`** | Q | [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | Multiplets with `R = (ℓ,0,0,0)`, and zero energy | open | light types, section 4 |
 
 ## Next
 
-1. Even `ℓ`: outside reading of the statements.
+1. Outside reading of `SectorStatements`.
 2. New gates follow `qualify_ods1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 461 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 462 records, by substring
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo

@@ -286,3 +286,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - Twelve new modules in `rotation-sectors-20261226/lean`, replayed, five controls: `tools/replay_even.py`. Compile order is the order in that script; `TurnRot` needs the supplement `TurnDerivative`.
 - **Next:** an outside reading of the statements (`EvenTarget.weak_mem`, `EvenSpan.V_eq`, `V_orthogonal`, `RotationSector.spectrum_eq`). A gate only after a proposal that the owner approves. After that the open mathematics is the multiplets with `R = (ℓ,0,0,0)` and zero energy.
 - Lean: with concrete `N = 2` types state orbit and derivative arguments abstractly; see the assessment.
+
+## 36. Sectors in the usual sense (2026-12-27)
+
+- Two questions of the Mathematics Assistant led to [the sector result](../rotation-sectors-20261226/RESULT_SECTOR_2026_12_27.md): `SectorAlgebra`, `Sector`, `SectorStatements`; replay and controls in `tools/replay_sector.py`. All **L**. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_ASSISTANT_RESPONSE_2026_12_27.md).
+- The Lean files read by an outside reader should be `SectorStatements` and the definitions it unfolds. A gate proposal, if any, comes after that reading and would cover S1 to S7 at once.
+- Then: multiplets with `R = (ℓ,0,0,0)` and zero energy.

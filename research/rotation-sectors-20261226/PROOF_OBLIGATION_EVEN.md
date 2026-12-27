@@ -1,6 +1,6 @@
 # Even `ℓ`: completeness of `V_m` (obligation)
 
-Mathematics Project Lead, 2026-12-27. Written before the proof (commit `6e0e5d84a47e0fbebfe51952e300eb15b32bf9e3`). **Status, same day: E1 to E6, F1 and F2 are proved locally (L)**, see the [result](RESULT_EVEN_COMPLETE_2026_12_27.md). F3 stays A. No gate is prepared.
+Mathematics Project Lead, 2026-12-27. Written before the proof (commit `6e0e5d84a47e0fbebfe51952e300eb15b32bf9e3`). **Status, same day: E1 to E6, F1 and F2 are proved locally (L)**, see the [result](RESULT_EVEN_COMPLETE_2026_12_27.md). F3 is now also **L**, in the [sector result](RESULT_SECTOR_2026_12_27.md). No gate is prepared.
 
 **Setting.** `H₀`, the gauge-invariant space `P₀`, the paired rotations `actP g` of space, spin and fermions, and the generators `rot M a b` on core functions are those of ODS1. `V_m` is `RotationSector.V (wave m)`: the states in `P₀` that satisfy every linear relation between rotations that holds for all rotated copies of `h_m = (Σ_A (x_{0A} + i x_{1A})²)^m`.
 
