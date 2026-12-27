@@ -181,3 +181,8 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - [Run record](../partial-waves-20261226/EPW1_RUN_2026_12_26.md): run 52016781890, receipt and job log stored, all checks passed.
 - **E5 is open.** No reading of `WaveStatements` and `WeightSlice` is on record. When it is, write `EPW1_GREEN_…`, set the row in the state page to Q, change the network record to a qualified one, and report to the RWE Project Lead. The report must say that 106 replays are inherited.
 - The restriction on `lean/` from section 19 is lifted.
+
+## 21. Reading of the definitions done (2026-12-26)
+
+- Grok: pass with one remark (`c769ed10`), on the rotation convention. Settled by `Convention.action_ae` (L, outside the gate). [Disposition](../partial-waves-20261226/REVIEW_DISPOSITION_DEFINITIONS_2026_12_26.md).
+- **Only the owner's approval of a reading after the run is open.** Then do what section 20 says.

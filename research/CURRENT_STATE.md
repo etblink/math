@@ -40,7 +40,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [Gate EPW1](partial-waves-20261226/EPW1_RUN_2026_12_26.md) for `W_m`: GREEN; a reading is open.
+1. [Gate EPW1](partial-waves-20261226/EPW1_RUN_2026_12_26.md) for `W_m`: GREEN; owner decides on E5.
 2. New gates follow `qualify_ris1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 
