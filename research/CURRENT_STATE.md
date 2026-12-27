@@ -34,7 +34,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Superpartners of heavy eigenvectors are eigenvectors, also in types with `λ₂ + λ₃ ≤ 2` | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
-| The same on the spaces `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
+| Same on `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | Same on type `(ℓ,0,0,0)`, even `ℓ`. All `ℓ`: whole sectors, orthogonal | L | [record](rotation-sectors-20261226/RESULT_SECTOR_2026_12_27.md) |
 | **Discrete positive spectrum on `S_ℓ`, type `(ℓ,0,0,0)`, each odd `ℓ > 0`** | Q | [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
@@ -43,7 +43,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 ## Next
 
 1. [SEC1](rotation-sectors-20261226/SEC1_CONTRACT_2026_12_27.md): ready for dispatch.
-2. New gates follow `qualify_ods1.py`: large modules first, one at a time.
+2. New gates follow `qualify_sec1.py`.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
