@@ -1,6 +1,6 @@
 # Proposed contract SEC1
 
-Mathematics Project Lead, 2026-12-27. **Proposal. Not approved. No qualifier, no workflow.** It follows the [ODS1 contract](ODS1_CONTRACT_2026_12_26.md); only what differs is explained.
+Mathematics Project Lead, 2026-12-27. **Approved by the owner on 2026-12-27, F1 to F5, at commit `d0326a2a3dd5189d0003c7f34f2c1b81abb5e6eb`.** Implemented in the [SEC1 contract](SEC1_CONTRACT_2026_12_27.md). The text below is the proposal as approved. It follows the [ODS1 contract](ODS1_CONTRACT_2026_12_26.md); only what differs is explained.
 
 ## F1. Statements
 
