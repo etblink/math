@@ -175,3 +175,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - Before dispatch: the [reading of two files](../partial-waves-20261226/REVIEW_REQUEST_DEFINITIONS_2026_12_26.md). If a statement must change, a new approval and a new rehearsal are needed.
 - The preflight fails if `lean/` changes on `main` before the run (E4). Do not touch `lean/` until then.
 - In the receipt, say that the replay evidence for inherited modules is that of RIS1.
+
+## 20. EPW1 ran GREEN, not yet qualified (2026-12-26)
+
+- [Run record](../partial-waves-20261226/EPW1_RUN_2026_12_26.md): run 52016781890, receipt and job log stored, all checks passed.
+- **E5 is open.** No reading of `WaveStatements` and `WeightSlice` is on record. When it is, write `EPW1_GREEN_…`, set the row in the state page to Q, change the network record to a qualified one, and report to the RWE Project Lead. The report must say that 106 replays are inherited.
+- The restriction on `lean/` from section 19 is lifted.
