@@ -219,3 +219,11 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Omission in the plan, repaired:** the half-turn moves the slice coordinate `s`; use the colour axis perpendicular to `s`. `odd_component_turned` is the version to use in D3.
 - **Next: D3 with D7.** Target statement: for gauge-invariant `v` with `J_{8i} v = ℓ v`, `J_{ab} v = 0`, `ℓ` odd, the vector `∫ exp(−√2 r|z|²/2) v(z, s) dz` satisfies the two hypotheses of `odd_component_turned`. Donors: `QuarterTurn`, `FermionAlgebra`, `Onto` (RIS1).
 - **Lean lesson.** With the concrete `pairedAlgebraData` even `rfl` between equal-looking terms on `Fermion 2` exhausts memory. Keep the algebra a variable, state what is needed of it (`Γ⁸`, structure constants) as hypotheses, and insert the concrete algebra in the last line. Split the binding into named lemmas.
+
+## 27. Odd `ℓ`: D3 and D7 (2026-12-26, evening)
+
+- The owner forwarded an independent reuse investigation. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_ODD_HANDOFF_2026_12_26.md): no wrong claim found; phase argument, `generated_eq`, transport and the finite D5 adopted.
+- New (L), eleven modules, [record](../rotation-sectors-20261226/ODD_BOUND_2026_12_26.md): `odd_bound`. No gate proposed.
+- **Next: D5.** Start with the missing lemma: `g (J_ij f) = J_ij (g f)` for gauge `g` and every core `f`. Then the cone at every `n_j`, the finite partition, and D6 with an abstract coefficient in place of `√2 (N − 2)`.
+- **Work is pushed at every compiled step** (owner's advice after a restart). Scripts are in `rotation-sectors-20261226/tools`.
+- **Lean lesson.** Prefer statements for every `N` (`AlgebraData N`, `SmoothCore N`); the same proof at `N = 2` with the paired algebra often exhausts memory. If a theorem hangs at a numeral, make the numeral a variable (`o` instead of `8`).

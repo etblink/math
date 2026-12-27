@@ -1,6 +1,6 @@
 # Odd `ℓ`: proof obligation
 
-Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D1, D2 and D4 are proved in Lean (L), for the frozen direction 8; the rest is not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D1 to D4 and D7 are proved in Lean (L), for a coordinate colour axis; D5 and D6 are not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
 
 ## Target
 
@@ -37,7 +37,7 @@ Slice at `x_c = r e_o`. Let `v` be a highest-weight vector, `J_{oi} v = ℓ v`, 
 
 Step 2 needs the cut-off state `χ v` instead of `v`, and `χ v` is no longer gauge invariant. It is enough that `χ` is unchanged by the colour half-turn that reverses the colour direction of its cell. **The cells of `ColourPartition` are not:** `weight` divides by `total`, which depends on all directions of the net.
 
-*Proposed replacement.* Let `Ĝ = xᵀx/(1 + |x|²)`, `φ` a step function, and
+*Proposed replacement, **withdrawn 2026-12-26** in favour of a finite one, see D5 below.* Let `Ĝ = xᵀx/(1 + |x|²)`, `φ` a step function, and
 
     χ_n(x)² = φ(n·Ĝn)² / Z(Ĝ),   Z = ∫_{S²} φ(n·Ĝn)² dn + ψ(Ĝ)²,   χ_0² = ψ² / Z,
 
@@ -51,14 +51,14 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 |---|---|---|---|
 | D1 | frozen energy `≥ √2 r (1 − Π)` on slices | `FrozenInequality`, `SliceBound` (CLA1); `Levels` (RIS1) for the heavy fermions | **done (L)** for direction 8, constant not sharp, [abstract form](ENERGY_GAP_2026_12_26.md), [original energy](SLICE_GAP_2026_12_26.md) |
 | D2 | the three SO(7) invariants in `S`, by the original gamma matrices | | **done (L)**, [record](LOWEST_LEVEL_2026_12_26.md): only the weights are needed, not the count |
-| D3 | `τ` on functions, and `τ v = (−1)^ℓ v` | `QuarterTurn`, `FermionAlgebra`, `Onto` (RIS1); the gauge action | medium |
+| D3 | `τ` on functions, and `τ v = (−1)^ℓ v` | | **done (L)**, [record](ODD_BOUND_2026_12_26.md) |
 | D4 | the sign in step 3 | | **done (L)**, same record |
-| D5 | the new cells and the localisation formula | `AngularCutoff.angular_gram`, `ColourPartition.gradient_bounded` | medium |
+| D5 | cut-offs: the raw cone functions times a constant, and one extra cut-off whose energy is dropped ([assessment](reviews/ASSESSMENT_ODD_HANDOFF_2026_12_26.md)); transport to other colour axes. Replaces the sphere integral above | `ColourPartition`, `coreForm_ims`, `coreForm_nonneg`, `ClassBound` | low to medium. First missing lemma: rotation generators commute with the gauge action on all core functions |
 | D6 | from the slice bound to discrete spectrum | `ValleyBound` to `ClaimA` (CLA2), CLA3, CLA4 with constant 1 for `N − 2` | low, if their interfaces take the slice bound as input |
-| D7 | **new:** other directions than axis 8. D2 and D4 use the explicit matrices, and CLA1 turns frames without turning the spinor index, which gives other matrices | `FullRotations.space_onto` (RIS1): move the state by a group element instead of the frame | medium |
+| D7 | other directions than axis 8 | | **done (L)**, same record, by moving the function |
 
-**Order.** D3 with D7 next, then D5, D6.
+**Order.** D5 next, then D6.
 
 **A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there. *Done this way.*
 
-**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D3, D5 or D7 failing for a reason not seen here.
+**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D5 or D6 failing for a reason not seen here.
