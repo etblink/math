@@ -25,11 +25,12 @@ For even `ℓ` the spectrum is `[0, ∞)` on the spaces of [this record](RESULT_
 
 ## Is `S_ℓ` the whole sector?
 
-By 1, yes, with one standard step that is **A**: a gauge-invariant state of type `(ℓ,0,0,0)` is a limit of sums of rotated highest-weight states (Peter–Weyl). These lie in `S_ℓ` by 1. Conversely `S_ℓ` contains only limits of functions of this type.
+By 1, yes, with one standard step that is **A**: a gauge-invariant state of type `(ℓ,0,0,0)` is a limit of sums of rotated highest-weight states (Peter–Weyl, and that the `J_ij` generate the rotations: [`TurnDerivative.generator`](supplement/TurnDerivative.lean), L). These lie in `S_ℓ` by 1. Conversely `S_ℓ` contains only limits of functions of this type.
 
 ## What it does not say
 
-- `ε` depends on nothing but is not computed (the same `ε` serves all odd `ℓ`). It is **not a gap of `H₀`**, whose spectrum is `[0, ∞)`.
+- `ε` depends on nothing but is not computed (the same `ε` serves all odd `ℓ`, by `OddSpectrum.odd_positive`; `target` states it for each `ℓ`). It is **not a gap of `H₀`**, whose spectrum is `[0, ∞)`.
+- For odd `ℓ < 0` the space is zero ([`OddBridge.negative`](supplement/OddBridge.lean), L).
 - Nothing about even `ℓ`, or about zero-energy states, which have `ℓ = 0`.
 - O2 of the plan (the multiplets `S ⊗ (ℓ,0,0,0)`) stays **A**.
 - No physical validity, nothing for `SU(N)`, `N > 2`.
@@ -73,4 +74,4 @@ Two short searches on 2026-12-26, not exhaustive. **No claim of priority.**
 
 ## Before a gate
 
-[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. Open: the outside reading of [`OddStatements`](gate/OddStatements.lean) (F4), then manual dispatch.
+[ODS1 contract](ODS1_CONTRACT_2026_12_26.md), approved by the owner. The [reading of `OddStatements`](reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md) is done and found no wrong Lean statement. Open: the owner's decision on the [wording](ODS1_AMENDMENT_PROPOSAL_2026_12_27.md), then manual dispatch.

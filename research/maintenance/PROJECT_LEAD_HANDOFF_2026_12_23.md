@@ -259,3 +259,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - If the reader finds a wrong statement, `OddStatements` changes, and so do its blob, the approved commit and the rehearsal.
 - Prior work: arXiv:2611.31649 also says that for `N = 2` eigenvalues accumulate only at zero. Read through machine summaries only.
 - **Reusable:** `replayed()` in the qualifier takes replays from several earlier receipts.
+
+## 32. ODS1: the reading of the statements (2026-12-27)
+
+- Gemini read `gate/OddStatements.lean`. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_GEMINI_STATEMENTS_2026_12_27.md): no wrong Lean statement, four places of too broad wording. [Amendment W1 to W6](../rotation-sectors-20261226/ODS1_AMENDMENT_PROPOSAL_2026_12_27.md), wording only, waits for the owner.
+- **After approval:** edit the contract and the two headers, run `preflight`, give the owner the SHA of `main`. No new rehearsal: no tested file changes.
+- New supplements (L): `OddBridge.negative`, `TurnDerivative.generator`.
+- **Lean lesson.** `gen i f = i J_{i8} f` exhausts memory in a file that imports `OddStatements`; it works in a file that imports only `ZeroModeInvariance`, with the same `open` lines and nothing else.
