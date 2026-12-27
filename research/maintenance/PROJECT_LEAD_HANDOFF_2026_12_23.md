@@ -297,3 +297,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 
 - Grok found that `S7` did not state the claim. Fixed, and the same kind of gap in `S6`. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_GROK_SECTOR_2026_12_27.md). Lesson, again: compare each statement with the claim word by word; what stands only in a comment is not stated.
 - [SEC1 proposal](../rotation-sectors-20261226/CONTRACT_PROPOSAL_SECTOR_2026_12_27.md): waits for the owner. Nothing else is prepared. Before dispatch S6a to S7d need an outside reading.
+
+## 38. SEC1 approved and rehearsed (2026-12-27)
+
+- The owner approved F1 to F5 at `d0326a2a3dd5189d0003c7f34f2c1b81abb5e6eb`. [Contract](../rotation-sectors-20261226/SEC1_CONTRACT_2026_12_27.md), `qualify_sec1.py`, dispatch-only workflow, [rehearsal receipt](../rotation-sectors-20261226/sec1_local_receipt.json). Waiting for manual dispatch.
+- F4 was met before dispatch: Grok for S1 to S5, the Mathematics Assistant for S6a to S7d. The assistant suggested part of the route; the contract says so.
+- **After the run:** check the receipt as for ODS1 (digest, blobs, olean hashes against `sec1_local_receipt.json`, 17 own replays, controls, job log), store ZIP and job log, write `SEC1_GREEN_…`, change the contract status, and turn `LOC-SECTOR` and `LOC-EVEN-COMPLETE` into a gate record. Until then the even result stays **L**.

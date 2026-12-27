@@ -2,7 +2,7 @@
 
 **On the rotation sector of type `(ℓ,0,0,0)` the spectrum of the relative SU(2) BFSS Hamiltonian is the set `[0, ∞)` for even `ℓ`, and purely discrete and positive for odd `ℓ`; these sectors are mutually orthogonal.**
 
-**Status: rehearsal running, not dispatched.** One job. Sentinel `BFSS_SEC1_STRICT_PASS`, 168 `MODULE … PASS` lines, 4 `CONTROL … REJECTED as expected` lines.
+**Status: ready for manual dispatch, not dispatched.** One job. Sentinel `BFSS_SEC1_STRICT_PASS`, 168 `MODULE … PASS` lines, 4 `CONTROL … REJECTED as expected` lines.
 
 This is the [proposal](CONTRACT_PROPOSAL_SECTOR_2026_12_27.md) that the owner approved on 2026-12-27 at commit `d0326a2a3dd5189d0003c7f34f2c1b81abb5e6eb`. F1 to F5 are unchanged in substance.
 
@@ -67,3 +67,13 @@ Each changes one statement in a copy, which must then fail with **exactly one er
 - `SU(N)` for `N > 2`, the centre of mass, physical validity.
 
 RIS1, EPW1, ODS1 and CLA1 to CLA7 stay independent results.
+
+## Local evidence (L)
+
+[Rehearsal receipt](sec1_local_receipt.json): the exact [qualifier](qualify_sec1.py), all five modes. Workflow: [`bfss-sec1-sectors-strict.yml`](../../.github/workflows/bfss-sec1-sectors-strict.yml), dispatch-only, main-only.
+
+- 168 modules compiled, 572 axiom reports, standard axioms only; four controls rejected with one error each. Build 69 minutes on two cores. About 130 minutes expected for the CI job, from the times of ODS1.
+- Replay: 17 own, 151 inherited (106 from RIS1, 8 from EPW1, 3 from CLA7, 34 from ODS1). The compiled files of the 148 ODS1 modules equal those of the ODS1 run; the 17 new ones equal the earlier receipts ([even](lean/LOCAL_RECEIPT_EVEN_2026_12_27.json), [sector](lean/LOCAL_RECEIPT_SECTOR_2026_12_27.json), [first](lean/LOCAL_RECEIPT_2026_12_26.json)).
+- The preflight was given [14 wrong inputs](tools/preflight_wrong_inputs_sec1.py) and refused each, among them the first version of the statements and a changed ODS1 receipt.
+- The Fixed52 archive 17327040900 is present with the pinned digest and expires on 2027-03-19.
+- Not covered locally: the source build from scratch. `lake` reused an existing build of the same sources. CI does it, as in ODS1.
