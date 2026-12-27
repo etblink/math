@@ -20,7 +20,7 @@ With the last line, one definition serves for even and odd: `K_ℓ` is the close
 - `ℓ > 0` odd: the spectrum of `H₀` on `K_ℓ` is purely discrete and positive (**Q** for the space of ODS1; that it is `K_ℓ` is **L**);
 - `ℓ ≥ 0` even: the spectrum of `H₀` on `K_ℓ` is `[0, ∞)` (**L**: `RotationSector.spectrum_eq` and F1).
 
-So whether continuous spectrum is present on type `(ℓ,0,0,0)` depends only on the parity of `ℓ`.
+So the parity of `ℓ` decides whether the spectrum on type `(ℓ,0,0,0)` fills `[0, ∞)` or is discrete. For even `ℓ` this is a statement about the spectrum as a set; it does not say that the spectrum is continuous.
 
 ## Proof
 
