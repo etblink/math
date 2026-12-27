@@ -1,0 +1,63 @@
+# ODS1 candidate contract (2026-12-26)
+
+**For odd `ℓ` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the core functions of type `(ℓ,0,0,0)`.**
+
+**Status: not dispatched. Before dispatch the reading of F4 is required.** One job. Sentinel `BFSS_ODS1_STRICT_PASS`, 148 `MODULE … PASS` lines, 3 `CONTROL … REJECTED as expected` lines.
+
+This is the [proposal](CONTRACT_PROPOSAL_ODD_2026_12_26.md) that the owner approved on 2026-12-26 at commit `4488190380a1c8baf99cb417b5df55afda5e14f1`. F1 to F5 are unchanged in substance; module count, donors, receipts and controls are now exact.
+
+## F1. Statements
+
+`H₀` is the original relative SU(2) Hamiltonian on the gauge-invariant states, as in RIS1 and EPW1. `D_ℓ` and `S_ℓ` are defined in the [result](RESULT_ODD_2026_12_26.md). All statements are for every odd `ℓ`; T1 and T6 need `ℓ > 0`. No other hypothesis.
+
+| | Statement | Declaration |
+|---|---|---|
+| T1 | `D_ℓ` is infinite-dimensional | `OddLevel.phys_infinite` |
+| T2 | every gauge-invariant state that satisfies the highest-weight equations of `(ℓ,0,0,0)` weakly is in `S_ℓ` | `OddTarget.weak_mem` |
+| T3 | `S_ℓ` is stable under all rotations | `OddTarget.S_rotation` |
+| T4 | `S_ℓ` is the range of an orthogonal projection that commutes with `H₀` | `OddTarget.proj_commutes` |
+| T5 | the restriction of `H₀` is self-adjoint | `OddTarget.Hodd_selfAdjoint` |
+| T6 | **its spectrum, as a set of complex numbers, is the set of its eigenvalues: infinite, finite below any bound, all at least some `ε > 0`** | `OddTarget.Hodd_spectrum`, `F_infinite`, `F_discrete`, `F_positive` |
+| T7 | finite multiplicities; the eigenvectors span a dense subspace of `S_ℓ` | `OddTarget.F_finite`, `span_eq` |
+
+[`OddStatements`](gate/OddStatements.lean) writes the definitions and T1 to T7 out. It compiles and adds no mathematics.
+
+**Title:** "For odd `ℓ` the relative SU(2) BFSS Hamiltonian has purely discrete, positive spectrum on the closed span `S_ℓ` of the core functions of type `(ℓ,0,0,0)`." The word "sector" only with the remark that `S_ℓ` is the whole sector by T2, T3 and Peter–Weyl (A).
+
+## F2. What is built
+
+| Part | Modules | Pinned by |
+|---|---|---|
+| Modules also in EPW1 | 111, from source (the proposal said 108; three modules in `rwe-crosswalk-20261223` had been missed in the count) | the blob in the EPW1 qualifier |
+| Modules also in CLA7 | 3 (`Reduction`, `ChargeClosure`, `DiscretePart`) | the blob in the CLA7 qualifier |
+| New | 34, from source, about 6,000 lines | blob; equal to the approved commit |
+| Donors in `lean/`, Fixed52 archive | as in EPW1, and three more donors, checked: `P3AuxHardyG18HBD62RotationFactorDerivatives`, `BFSSUGC1FullCoreGaugeAction`, `SU2RealGammaProbe` | blob; the archive as in EPW1 |
+
+Axioms, forbidden words, strict flags, one job: as in EPW1. Large modules first, one at a time.
+
+## F3. Replay
+
+As E4 of EPW1: a module whose compiled file has the SHA-256 of a file replayed in an earlier GREEN run inherits that replay, if all modules of this list that it imports inherit too. The hashes are read from the stored receipts of RIS1 (run 51972620608), EPW1 (52016781890) and CLA7 (51737189051), whose own SHA-256 are the ones GitHub recorded. `lean/` is the same Git tree in all three tested commits and here. The 34 new modules are always replayed. **For up to 114 modules the replay evidence is that of the earlier runs.**
+
+## F4. Independent reading
+
+- Done: Gemini, on the first version ([report](reviews/BFSS_Odd-Sector_Formalization_Audit.pdf), [assessment](reviews/ASSESSMENT_GEMINI_ODD_2026_12_26.md)).
+- **Required before dispatch:** someone who did not write it reads `gate/OddStatements.lean` and answers: do `mem_core`, `mem_space` and T1 to T7 say what F1 says?
+
+## F5. Controls
+
+Each changes one statement in a copy of [`OddStatements`](gate/OddStatements.lean), which must then fail with **exactly one error** that shows the mismatch.
+
+| Control | Change | Expected |
+|---|---|---|
+| `no_so7` | T2 without the condition on `J_ij` | the trivial identity is given where `= 0` is needed |
+| `negative_l` | `ℓ < 0` for `0 < ℓ` in T1 | `ℓ < 0` is given where `0 < ℓ` is needed |
+| `finite_levels` | "finite" for "infinite" in T6 | type mismatch between the two statements |
+
+## What GREEN would not give
+
+- a gap of `H₀`, whose spectrum is `[0, ∞)`; a value for `ε`;
+- anything about even `ℓ`, zero-energy states, or the multiplet label `R`;
+- that `S_ℓ` is the whole isotypic sector: this uses Peter–Weyl (A);
+- novelty: [arXiv:2611.31649](https://arxiv.org/abs/2611.31649) would imply part of it, if correct;
+- `SU(N)` for `N > 2`, the centre of mass, physical validity.

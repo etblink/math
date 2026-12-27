@@ -1,6 +1,6 @@
 # Proposed contract ODS1
 
-Mathematics Project Lead, 2026-12-26. **A proposal for the owner's decision. Not approved, nothing prepared, no run requested.** It follows the [EPW1 contract](../partial-waves-20261226/EPW1_CONTRACT_2026_12_26.md); only what differs is explained.
+Mathematics Project Lead, 2026-12-26. **Approved by the owner on 2026-12-26, F1 to F5, at commit `4488190380a1c8baf99cb417b5df55afda5e14f1`.** Implemented in the [ODS1 contract](ODS1_CONTRACT_2026_12_26.md). The text below is the proposal as approved. It follows the [EPW1 contract](../partial-waves-20261226/EPW1_CONTRACT_2026_12_26.md); only what differs is explained.
 
 ## F1. Statements
 
