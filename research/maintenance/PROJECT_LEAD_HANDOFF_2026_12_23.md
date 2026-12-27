@@ -292,3 +292,8 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - Two questions of the Mathematics Assistant led to [the sector result](../rotation-sectors-20261226/RESULT_SECTOR_2026_12_27.md): `SectorAlgebra`, `Sector`, `SectorStatements`; replay and controls in `tools/replay_sector.py`. All **L**. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_ASSISTANT_RESPONSE_2026_12_27.md).
 - The Lean files read by an outside reader should be `SectorStatements` and the definitions it unfolds. A gate proposal, if any, comes after that reading and would cover S1 to S7 at once.
 - Then: multiplets with `R = (ℓ,0,0,0)` and zero energy.
+
+## 37. Grok's reading, SEC1 proposed (2026-12-27)
+
+- Grok found that `S7` did not state the claim. Fixed, and the same kind of gap in `S6`. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_GROK_SECTOR_2026_12_27.md). Lesson, again: compare each statement with the claim word by word; what stands only in a comment is not stated.
+- [SEC1 proposal](../rotation-sectors-20261226/CONTRACT_PROPOSAL_SECTOR_2026_12_27.md): waits for the owner. Nothing else is prepared. Before dispatch S6a to S7d need an outside reading.

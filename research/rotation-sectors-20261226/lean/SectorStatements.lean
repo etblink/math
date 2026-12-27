@@ -1,4 +1,5 @@
 import Sector
+import OddStatements
 
 /-! LOCAL CANDIDATE, not qualified. The statements about the rotation sectors `(ℓ,0,0,0)` with their definitions written out, for reading. No mathematics is added.
 
@@ -15,6 +16,7 @@ open FCP.Sector (K Top ρ state)
 
 local notation "G" => FCP.BFSSSU2GaugeG4J.pairedGaugeData
 local notation "P₀" => FCP.BFSSSU2GaugeG4J.pairedGaugeData.physicalSpace
+local notation "H₀" => originalMinimalPhysicalNormalizedHamiltonian FCP.BFSSSU2GaugeG1A.pairedAlgebraData FCP.BFSSSU2GaugeG4J.pairedGaugeData
 local notation "J" => FCP.SliceTypeBound.rot FCP.BFSSSU2GaugeG1A.pairedAlgebraData
 local notation "toL2" => coreToL2 (N := 2)
 
@@ -38,6 +40,15 @@ theorem like_iff {K P : Type*} [Group K] [AddCommGroup P] [Module ℂ P] (σ : K
     (∀ g, ∀ u ∈ F, σ g u ∈ F) ∧ ∃ φ : F ≃ₗ[ℂ] F', ∀ (g : K) (u v : F), (v : P) = σ g u → (φ v : P) = σ g (φ u) := Iff.rfl
 theorem weak_iff {V E : Type*} [AddCommGroup V] [Module ℂ V] [NormedAddCommGroup E] [InnerProductSpace ℂ E] (T : Fin 9 → Fin 9 → Module.End ℂ V) (e : V →ₗ[ℂ] E) (w : ℂ) (u : E) : FCP.OddTarget.WeakHW T e w u ↔ (∀ φ, inner ℂ (e (T 8 7 φ)) u = w * inner ℂ (e φ) u) ∧
     (∀ k, k ≠ 8 → k ≠ 7 → ∀ φ, inner ℂ (e (T 8 k φ)) u = (-Complex.I) * inner ℂ (e (T 7 k φ)) u) ∧ ∀ i j, i ≠ 8 → i ≠ 7 → j ≠ 8 → j ≠ 7 → ∀ φ, inner ℂ (e (T i j φ)) u = 0 := Iff.rfl
+
+/-- The spectrum: the complex numbers `z` for which `A - z` has no everywhere defined bounded two-sided inverse. -/
+theorem spectrum_iff {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] (A : K →ₗ.[ℂ] K) (z : ℂ) : z ∈ spectrumSet A ↔
+    ¬ ∃ B : K →L[ℂ] K, (∀ y, ∃ u : A.domain, (u : K) = B y ∧ A u - z • (u : K) = y) ∧ ∀ u : A.domain, B (A u - z • (u : K)) = u := Iff.rfl
+
+/-- `part H P h` acts on the vectors `u` with `P u = u`. Its domain is the part of the domain of `H` there, and it acts as `H`. -/
+theorem part_iff {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] {H : K →ₗ.[ℂ] K} {P : K →L[ℂ] K} (h : Commutes H P) :
+    (∀ u : K, u ∈ fixed P ↔ P u = u) ∧ (∀ u : fixed P, u ∈ (part H P h).domain ↔ (u : K) ∈ H.domain) ∧ ∀ u : (part H P h).domain, ((part H P h u : fixed P) : K) = H ⟨((u : fixed P) : K), u.2⟩ :=
+  ⟨fun _ => Iff.rfl, fun _ => Iff.rfl, fun _ => rfl⟩
 end Unfold
 
 /-- `ρ g` is the original rotation. -/
@@ -70,13 +81,58 @@ theorem S4 (ℓ : ℕ) (u : P₀) (h1 : ∀ φ, inner ℂ (toL2 (J 8 7 φ)) (u :
 /-- **S5.** Different sectors are orthogonal. -/
 theorem S5 {ℓ ℓ' : ℕ} (h : ℓ ≠ ℓ') {u v : P₀} (hu : u ∈ K ℓ) (hv : v ∈ K ℓ') : inner ℂ u v = (0 : ℂ) := Sector.K_orthogonal h hu hv
 
-/-- **S6. Even types.** `RotationSector.Hsector m` is the part of `H₀` in the range of the orthogonal projection `RotationSector.proj m`, which commutes with `H₀`. The range is `K (2m)`, and the spectrum of the part, as a set of complex numbers, is `[0, ∞)`. -/
-theorem S6 (m : ℕ) : (∀ u, RotationSector.proj m u = u ↔ u ∈ K (2 * m)) ∧ spectrumSet (RotationSector.Hsector m) = {z : ℂ | z.im = 0 ∧ 0 ≤ z.re} :=
-  ⟨fun u => (RotationSector.proj_iff m u).trans (by rw [Sector.K_even]), RotationSector.spectrum_eq m⟩
+/-! ### The Hamiltonian on the sectors.
 
-/-- **S7. Odd types.** `K ℓ` is the space of ODS1. -/
-theorem S7 (ℓ : {ℓ : ℤ // Odd ℓ}) (n : ℕ) (h : (ℓ : ℤ) = n) : K n = OddTarget.S ℓ := Sector.K_odd ℓ n h
+`EvenPart m` and `OddPart n` are `part H₀ p`: the operator `H₀` with domain `dom H₀ ∩ K` on the range `K` of an orthogonal projection `p` that commutes with `H₀`. -/
 
+/-- The projection for `ℓ = 2m`. -/
+abbrev evenProj (m : ℕ) : P₀ →L[ℂ] P₀ := RotationSector.proj m
+/-- `H₀` on its range. -/
+abbrev EvenPart (m : ℕ) := RotationSector.Hsector m
+
+/-- An odd natural number, in the form used in ODS1. -/
+abbrev toOdd {n : ℕ} (hn : Odd n) : {ℓ : ℤ // Odd ℓ} := ⟨(n : ℤ), (Int.odd_coe_nat n).mpr hn⟩
+/-- The projection for odd `ℓ = n`. -/
+abbrev oddProj {n : ℕ} (hn : Odd n) : P₀ →L[ℂ] P₀ := OddTarget.proj (toOdd hn)
+/-- `H₀` on its range. -/
+abbrev OddPart {n : ℕ} (hn : Odd n) := OddTarget.Hodd (toOdd hn)
+
+/-- **S6a. Even types.** `K (2m)` is the range of an orthogonal projection that commutes with `H₀`. -/
+theorem S6a (m : ℕ) : (∀ u, evenProj m u = u ↔ u ∈ K (2 * m)) ∧ (∀ u, evenProj m (evenProj m u) = evenProj m u) ∧ (∀ u w, inner ℂ (evenProj m u) w = inner ℂ u (evenProj m w)) ∧
+    ∀ u : (H₀).domain, ∃ w : (H₀).domain, (w : P₀) = evenProj m u ∧ H₀ w = evenProj m (H₀ u) :=
+  ⟨fun u => (RotationSector.proj_iff m u).trans (by rw [Sector.K_even]), RotationSector.proj_idem m, RotationSector.proj_symm m, RotationSector.proj_commutes m⟩
+
+/-- **S6b.** The part of `H₀` in `K (2m)` is self-adjoint. -/
+theorem S6b (m : ℕ) : have := FCP.FullRotations.physical_complete
+    have : CompleteSpace (fixed (evenProj m)) := (fixed_closed _).isComplete.completeSpace_coe
+    IsSelfAdjoint (EvenPart m) := RotationSector.Hsector_selfAdjoint m
+
+/-- **S6c.** Its spectrum, as a set of complex numbers, is `[0, ∞)`. -/
+theorem S6c (m : ℕ) : spectrumSet (EvenPart m) = {z : ℂ | z.im = 0 ∧ 0 ≤ z.re} := RotationSector.spectrum_eq m
+
+/-- **S7a. Odd types.** `K n` is the range of an orthogonal projection that commutes with `H₀`. -/
+theorem S7a {n : ℕ} (hn : Odd n) : (∀ u, oddProj hn u = u ↔ u ∈ K n) ∧ (∀ u, oddProj hn (oddProj hn u) = oddProj hn u) ∧ (∀ u w, inner ℂ (oddProj hn u) w = inner ℂ u (oddProj hn w)) ∧
+    ∀ u : (H₀).domain, ∃ w : (H₀).domain, (w : P₀) = oddProj hn u ∧ H₀ w = oddProj hn (H₀ u) :=
+  ⟨fun u => by rw [Sector.K_odd (toOdd hn) n rfl]; exact OddTarget.proj_iff _ u, FCP.EigenSplit.pr_idem, OddTarget.proj_symm _, OddTarget.proj_commutes _⟩
+
+/-- **S7b.** The part of `H₀` in `K n` is self-adjoint. -/
+theorem S7b {n : ℕ} (hn : Odd n) : IsSelfAdjoint (OddPart hn) := OddTarget.Hodd_selfAdjoint _
+
+/-- **S7c. Purely discrete, positive.** Its spectrum, as a set of complex numbers, is the set `Λ` of the eigenvalues of `H₀` with an eigenvector in `K n`. `Λ` is infinite, has finitely many elements below any bound, and is bounded below by some `ε > 0`. -/
+theorem S7c {n : ℕ} (hn : Odd n) : ∃ Λ : Set ℝ, (∀ l, l ∈ Λ ↔ ∃ u ∈ K n, u ≠ 0 ∧ PhysicalSpectrum.IsEigen l (u : FullL2 2)) ∧ spectrumSet (OddPart hn) = {z : ℂ | ∃ l ∈ Λ, z = (l : ℝ)} ∧ Λ.Infinite ∧ (∀ L, {l ∈ Λ | l ≤ L}.Finite) ∧ ∃ ε > 0, ∀ l ∈ Λ, ε ≤ l := by
+  rw [Sector.K_odd (toOdd hn) n rfl]
+  exact OddStatements.T6 (toOdd hn) (Int.natCast_pos.mpr hn.pos)
+
+/-- **S7d.** Finite multiplicities, and the eigenvectors span a dense subspace of `K n`. -/
+theorem S7d {n : ℕ} (hn : Odd n) : ∃ E : ℝ → Submodule ℂ P₀, (∀ l u, u ∈ E l ↔ PhysicalSpectrum.IsEigen l (u : FullL2 2) ∧ u ∈ K n) ∧ (∀ l, FiniteDimensional ℂ (E l)) ∧ (⨆ l, E l).topologicalClosure = K n := by
+  rw [Sector.K_odd (toOdd hn) n rfl]
+  exact OddStatements.T7 (toOdd hn)
+
+/-- `IsEigen l u`: `u` is in the domain of `H₀` and `H₀ u = l u`. -/
+theorem isEigen_iff (l : ℝ) (u : FullL2 2) : PhysicalSpectrum.IsEigen l u ↔ ∃ x : (H₀).domain, ((x : P₀) : FullL2 2) = u ∧ H₀ x = (l : ℂ) • (x : P₀) := Iff.rfl
+
+#print axioms spectrum_iff
+#print axioms part_iff
 #print axioms rho_eq
 #print axioms K_eq
 #print axioms top_iff
@@ -85,7 +141,13 @@ theorem S7 (ℓ : {ℓ : ℤ // Odd ℓ}) (n : ℕ) (h : (ℓ : ℤ) = n) : K n 
 #print axioms S3
 #print axioms S4
 #print axioms S5
-#print axioms S6
-#print axioms S7
+#print axioms S6a
+#print axioms S6b
+#print axioms S6c
+#print axioms S7a
+#print axioms S7b
+#print axioms S7c
+#print axioms S7d
+#print axioms isEigen_iff
 end
 end FCP.SectorStatements

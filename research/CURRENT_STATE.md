@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. Outside reading of `SectorStatements`.
+1. Gate SEC1 (sectors): proposed, undecided.
 2. New gates follow `qualify_ods1.py`: large modules first, one at a time.
 3. O5 stays deferred.
 

@@ -16,6 +16,8 @@ for n,m,a,b in [
  ('sector_of_another_weight','Sector','theorem isotypic (h : Top ℓ p) : K ℓ =','theorem isotypic (h : Top ℓ p) : K (ℓ + 1) ='),
  ('irreducible_without_nonzero','SectorAlgebra','(h0 : U ≠ ⊥) : U = cyc J p','(h0 : True) : U = cyc J p'),
  ('same_weight_orthogonal','Sector','theorem K_orthogonal {ℓ ℓ\' : ℕ} (hne : ℓ ≠ ℓ\')','theorem K_orthogonal {ℓ ℓ\' : ℕ} (hne : True)'),
+ ('even_without_zero','SectorStatements','{z : ℂ | z.im = 0 ∧ 0 ≤ z.re}','{z : ℂ | z.im = 0 ∧ 0 < z.re}'),
+ ('finitely_many_odd_levels','SectorStatements','∃ l ∈ Λ, z = (l : ℝ)} ∧ Λ.Infinite','∃ l ∈ Λ, z = (l : ℝ)} ∧ Λ.Finite'),
  ('one_direction_of_relations','SectorAlgebra','(h : ∀ c, total ρ v c = 0 ↔ total ρ p c = 0)','(h : ∀ c, total ρ v c = 0 → total ρ p c = 0)')]:
     s=open(B+m+'.lean').read(); assert s.count(a)==1,(n,s.count(a)); d=tempfile.mkdtemp(); open(f'{d}/C.lean','w').write(s.replace(a,b)); rc,x=lean(f'{d}/C.lean',d,f'{d}/C.olean')
     e=re.findall(r'C\.lean:\d+:\d+: error.*',x); j['controls_number_of_errors'][n]=len(e); print('CONTROL',n,rc,len(e),e[:2],flush=True); assert rc
