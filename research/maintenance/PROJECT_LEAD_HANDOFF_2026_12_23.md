@@ -198,3 +198,11 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - **Next target: odd `ℓ`**, [plan](../rotation-sectors-20261226/PROOF_OBLIGATION_ODD.md). The sign D4 and the count D2 are computed and favourable (C). Start with D2 in Lean.
 - **Negative finding:** `ColourPartition.cell` is not invariant under the colour half-turn that reverses its own direction. The plan proposes other cells.
 - **Lean lesson.** Rewriting with group associativity inside sums over `PairedRotationGroup` runs out of time; `congrArg` with an explicit function works.
+
+## 24. Odd `ℓ`: fermion part done (2026-12-26)
+
+- RWE accepted EPW1. Reminder given: EPW1 builds on RIS1, so the two are not independent evidence.
+- New (L): `CliffordWords`, `LightInvariants`, `LowestLevel`, [record](../rotation-sectors-20261226/LOWEST_LEVEL_2026_12_26.md). D2 and D4 closed. No gate proposed: it is a step, not a result.
+- **Next: D1**, with a gap that need not be sharp. New obligation D7: directions other than axis 8.
+- **Reusable:** `CliffordWords.word_eq` proves any reordering of anticommuting words by `decide` on lists; `joint` reduces statements to joint eigenvectors of commuting operators with square `-1`.
+- **Lean lesson.** `decide` on products of 16x16 integer matrices over all planes exhausts memory; use the Clifford relations, or one plane at a time.

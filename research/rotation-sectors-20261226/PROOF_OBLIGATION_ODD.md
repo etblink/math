@@ -1,6 +1,6 @@
 # Odd `ℓ`: proof obligation
 
-Mathematics Project Lead, 2026-12-26. **A, a plan by one author. Nothing here is proved in Lean or reviewed.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
+Mathematics Project Lead, 2026-12-26. **A, a plan by one author, not reviewed. D2 and D4 are proved in Lean (L), the rest is not.** Units as in the [Claim A route](../claim-a-20261223/CLAIM_A_ROUTE_2026_12_23.md).
 
 ## Target
 
@@ -50,12 +50,15 @@ This is not the item "gauge-invariant cut-offs for fixed-colour cells" of the do
 | | Content | Donors | Risk |
 |---|---|---|---|
 | D1 | frozen energy `≥ √2 r (1 − Π)` on slices | `FrozenInequality`, `SliceBound` (CLA1); `Levels` (RIS1) for the heavy fermions | medium: gap above the lowest level, not only its bottom |
-| D2 | the three SO(7) invariants in `S`, by the original gamma matrices. *Computed (C); open in Lean* | uniqueness of the seed (BY) as a pattern | **high:** 16 light fermions; must not become a 256-dimensional kernel computation |
+| D2 | the three SO(7) invariants in `S`, by the original gamma matrices | | **done (L)**, [record](LOWEST_LEVEL_2026_12_26.md): only the weights are needed, not the count |
 | D3 | `τ` on functions, and `τ v = (−1)^ℓ v` | `QuarterTurn`, `FermionAlgebra`, `Onto` (RIS1); the gauge action | medium |
-| D4 | the sign in step 3. *Computed (C): `+1`; open in Lean* | the pair structure of the heavy state | medium |
+| D4 | the sign in step 3 | | **done (L)**, same record |
 | D5 | the new cells and the localisation formula | `AngularCutoff.angular_gram`, `ColourPartition.gradient_bounded` | medium |
 | D6 | from the slice bound to discrete spectrum | `ValleyBound` to `ClaimA` (CLA2), CLA3, CLA4 with constant 1 for `N − 2` | low, if their interfaces take the slice bound as input |
+| D7 | **new:** other directions than axis 8. D2 and D4 use the explicit matrices, and CLA1 turns frames without turning the spinor index, which gives other matrices | `FullRotations.space_onto` (RIS1): move the state by a group element instead of the frame | medium |
 
-**Order.** D2 in Lean first, looking for an argument with annihilation operators instead of matrices. Then D4, D1, D3, D5, D6.
+**Order.** D1 next, then D3 with D7, D5, D6.
 
-**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D1 or D5 failing for a reason not seen here.
+**A simplification of D1.** The gap need not be sharp: any `c√2 r` with `c > 0` serves D6. For the fermions, commuting projections `n_j` satisfy `Σ n_j ≥ 1 − ∏(1 − n_j)`. For the 16 oscillators it is a Poincaré inequality for the Gaussian measure with any constant. The argument that turns `(X, Y)` into `(X cos θ + Y sin θ, …)` and integrates over `θ` gives one in all dimensions at once. Mathlib has the standard Gaussian (`stdGaussian`); I found no Poincaré inequality for it there.
+
+**What would have refuted the plan** and did not occur: a sign `−1`; or a fourth SO(7) invariant with `τ = −1`. **What still can:** D1, D5 or D7 failing for a reason not seen here.
