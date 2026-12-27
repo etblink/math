@@ -258,6 +258,13 @@ theorem S_rotation (g : FCP.BFSSP3AuxHardyG18HBD33.PairedRotationGroup) {u : P�
 #print axioms weak_mem
 #print axioms S_rotation
 
+/-- The eigenvectors in `F` are those of `H₀` that lie in `S ℓ`. -/
+theorem mem_F (l : ℝ) (u : P₀) : u ∈ F ℓ l ↔ IsEigen l (u : FullL2 2) ∧ u ∈ S ℓ := by
+  rw [mem_S, ← FCP.Partners.mem_eigenvectors]
+  have h := eig_eq (compact ℓ) (level_eig_le ℓ) l
+  change (u : FullL2 2) ∈ eig (coreToL2 (N := 2)) charges (phys ℓ) l ↔ _
+  rw [h]; exact Iff.rfl
+
 /-- **Target O1.** Let `ℓ > 0` be odd. There is a closed subspace `K` of the physical space such that
 1. `K` is stable under rotations, and contains every gauge-invariant `L²` state that satisfies the highest-weight equations of `(ℓ,0,0,0)` weakly;
 2. `K` is the closure of the gauge-invariant core functions of type `(ℓ,0,0,0)`, and these exist;
@@ -274,10 +281,7 @@ theorem target (hp : 0 < (ℓ : ℤ)) : ∃ (p : P₀ →L[ℂ] P₀) (hc : Comm
     (∀ l, FiniteDimensional ℂ (E l)) ∧ {l | E l ≠ ⊥}.Infinite ∧ (∀ L : ℝ, {l | l ≤ L ∧ E l ≠ ⊥}.Finite) ∧ ∃ ε > 0, ∀ l, E l ≠ ⊥ → ε ≤ l := by
   refine ⟨proj ℓ, proj_commutes ℓ, F ℓ, fun g u hu => (proj_iff ℓ _).mpr (S_rotation ℓ g ((proj_iff ℓ u).mp hu)), fun u hu => (proj_iff ℓ u).mpr (weak_mem ℓ u hu), proj_iff ℓ, phys_ne_bot ℓ hp, pr_idem, proj_symm ℓ,
     Hodd_selfAdjoint ℓ, Hodd_spectrum ℓ, fun l u => ?_, F_finite ℓ, F_infinite ℓ hp, F_discrete ℓ, F_positive ℓ⟩
-  rw [proj_iff, mem_S, ← FCP.Partners.mem_eigenvectors]
-  have h := eig_eq (compact ℓ) (level_eig_le ℓ) l
-  change (u : FullL2 2) ∈ eig (coreToL2 (N := 2)) charges (phys ℓ) l ↔ _
-  rw [h]; exact Iff.rfl
+  rw [proj_iff]; exact mem_F ℓ l u
 
 #print axioms target
 end

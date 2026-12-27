@@ -8,4 +8,4 @@ Started 2026-12-26, after [EPW1](../partial-waves-20261226/EPW1_GREEN_2026_12_26
 4. [Odd `ℓ`, second step](ENERGY_GAP_2026_12_26.md): a gap above the lowest level. **L**, abstract form.
 5. [Odd `ℓ`, third step](SLICE_GAP_2026_12_26.md): the gap for the original frozen energy on slices along axis 8, under a hypothesis that the fourth step supplies. **L**.
 6. [Odd `ℓ`, fourth step](ODD_BOUND_2026_12_26.md): the bound for actual functions of odd type, every direction, one colour axis. **L**. With an [assessment](reviews/ASSESSMENT_ODD_HANDOFF_2026_12_26.md) of an independent reuse investigation.
-7. **[Odd `ℓ`: discrete spectrum](RESULT_ODD_2026_12_26.md)**: the target O1. **L**, no outside reading yet. The space is not zero and has infinitely many eigenvalues (L).
+7. **[Odd `ℓ`: discrete spectrum](RESULT_ODD_2026_12_26.md)**: the target O1. **L**, for each odd `ℓ`, with completeness (L). [Outside reading](reviews/ASSESSMENT_GEMINI_ODD_2026_12_26.md) of the first version; [contract proposal ODS1](CONTRACT_PROPOSAL_ODD_2026_12_26.md), not approved.

@@ -242,3 +242,12 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - The candidate of section 28 was replaced by `φ(|x|) Y(x_k × x) s`: its covariance follows from what is qualified for `Y`, so no fact about the fermion colour generators is needed.
 - **Next: an outside reading** ([prompt](../rotation-sectors-20261226/reviews/PROMPT_ODD_OUTSIDE_READING.md)), then a contract for the owner. No gate prepared.
 - **Reusable:** `VectorFamily.isVec_of_planes` (the planes through one axis suffice), `VectorFamily.generated_meets` (one vector satisfying the equations gives a member of the space), `OddNonzero.infinite_of_free`.
+
+## 30. Odd `ℓ`: outside reading, and O1 for each `ℓ` (2026-12-26, night)
+
+- The owner forwarded a Gemini audit. [Assessment](../rotation-sectors-20261226/reviews/ASSESSMENT_GEMINI_ODD_2026_12_26.md). **My error:** the plan said O1 was proved; Lean had less.
+- New (L): `EigenSplit`, `OddLevel`, `OddTarget`, and the draft `gate/OddStatements`. O1 holds for each odd `ℓ > 0`, with reduction, spectrum and completeness.
+- **Prior work to weigh:** [arXiv:2611.31649](https://arxiv.org/abs/2611.31649) claims asymptotic completeness; if correct it implies that odd sectors have no continuous spectrum. Its proofs were not read. No claim of priority.
+- **Next: the owner's decision on [ODS1](../rotation-sectors-20261226/CONTRACT_PROPOSAL_ODD_2026_12_26.md).** Do not build a qualifier before that.
+- **Lesson:** before writing "target proved", compare the quantifiers of the target with the Lean statement, word by word.
+- **Reusable:** `EigenSplit.spectrum_eq` (any self-adjoint operator, closed span of eigenvectors), `OddTarget.weak_mem` (pattern for completeness without characters).
