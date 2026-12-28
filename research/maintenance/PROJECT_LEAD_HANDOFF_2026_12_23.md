@@ -329,3 +329,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - [Assessment](../multiplets-20261227/reviews/ASSESSMENT_GROK_DPO1_2026_12_28.md). D1 to D9 stand; F4 of DPO1 is met as long as `PartStatements` and `PartSpectrum` do not change. The note on labels is completed; its main missing step, that rotations commute with `H`, was already qualified (`PartialWaves.actP_commutes`). Lesson: before writing "follows from covariance", search for the commutation theorem and cite it.
 - DPO1 still waits for the owner's explicit approval. No qualifier or workflow exists.
 - **Next, for the even multiplets:** section 6 of the [note](../multiplets-20261227/MULTIPLET_LABELS_2026_12_28.md) gives three labels at a time. To separate them: the type `(ℓ,1,0,0)` belongs to one even label only (section 7, exact for `ℓ ≤ 10`). Prove that for all even `ℓ ≥ 2`, then find trial functions of this type, perhaps by letting two charges act on those of RIS1. Obligation first.
+
+## 43. DPO1 approved; isolation proved for all positive even labels (2026-12-28)
+
+- The owner approved F1 to F5 at `05a446190df0a58daeedd46b896372ce97c429e5`. [Contract](../multiplets-20261227/DPO1_CONTRACT_2026_12_28.md), `qualify_dpo1.py`, dispatch-only workflow `bfss-dpo1-discrete-part-strict.yml`. **Do not change `PartStatements` or `PartSpectrum`**: F4 rests on the read version.
+- The Mathematics Assistant proved the isolation of section 7 for every even `ℓ ≥ 2`; [checked](../multiplets-20261227/reviews/ASSESSMENT_ASSISTANT_ISOLATION_2026_12_28.md) and used in the note. It is not part of DPO1.
+- **Open:** (1) gauge-invariant trial functions of type `(ℓ,1,0,0)`, even `ℓ ≥ 4`, with energies near every `E ≥ 0`; (2) the label 0. Write the obligation first.

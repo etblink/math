@@ -1,6 +1,6 @@
 # Which multiplets make up `K⁺`: a complete argument
 
-Mathematics Project Lead, 2026-12-28. **A**: analytical, not in Lean. [Read by Grok](reviews/ASSESSMENT_GROK_DPO1_2026_12_28.md), who found the theorem sound and several steps too short; they are written out in this second version. Section 6 is his. It replaces the short proof in the [result](RESULT_2026_12_27.md), which Grok [rightly found insufficient](reviews/REVIEW_GROK_MULTIPLETS_2026_12_28.md): it treated states of positive energy as if they were sums of eigenvectors, and it left identifications unstated.
+Mathematics Project Lead, 2026-12-28. **A**: analytical, not in Lean. [Read by Grok](reviews/ASSESSMENT_GROK_DPO1_2026_12_28.md), who found the theorem sound and several steps too short; they are written out in this second version. Section 6 is his; section 7 is the Mathematics Assistant's and was added after his reading. It replaces the short proof in the [result](RESULT_2026_12_27.md), which Grok [rightly found insufficient](reviews/REVIEW_GROK_MULTIPLETS_2026_12_28.md): it treated states of positive energy as if they were sums of eigenvectors, and it left identifications unstated.
 
 `P₀`: gauge-invariant states. `H`: the relative SU(2) Hamiltonian on `P₀`. `Q_α`, `α = 1…16`: its closed charges. `U(g)`, `g ∈ Spin(9)`: the rotations. `T_ℓ = (ℓ,0,0,0)`: symmetric traceless tensors. `S = 44 + 84 + 128` with 44 = `T₂`, 84 = `Λ³ℝ⁹ = (1,1,1,0)`. *Heavy* types: `λ₂ + λ₃ ≥ 3`. `K⁺`: the smallest closed subspace of `P₀` that contains the heavy core functions and those of odd type `T_n`, and is stable under the charges.
 
@@ -105,17 +105,31 @@ This consequence is Grok's. Write `σ_ℓ` for the spectrum of `h_R` with `R = T
 - **It does not say which label of the three occurs, or that any single `σ_ℓ`, `ℓ ≠ 2`, is `[0, ∞)`.** Three closed sets can share the half-line.
 - In the same way, infinitely many labels other than the even `T_ℓ` occur: by I8 every odd sector is nonzero, its states lie in `K⁺`, and one finite-dimensional `S ⊗ R` meets only finitely many of them. This does not show that an **odd** `T_ℓ` occurs.
 
-## 7. How to separate the even labels (a plan, not a result)
+## 7. One rotation type for each even label
 
-By [exact computation](checks/isolating_types.py) for even `ℓ` from 2 to 10 (**C**), the type `(ℓ,1,0,0)` occurs once in `S ⊗ T_ℓ` and in no `S ⊗ T_k` with another even `k`. The general case is not proved. So, by the argument of section 5,
+The proposition and its proof are the Mathematics Assistant's ([note](reviews/ASSISTANT_ISOLATING_EVEN_LABELS_2026_12_28.md), [assessment](reviews/ASSESSMENT_ASSISTANT_ISOLATION_2026_12_28.md)). It replaces a computation for `ℓ ≤ 10`.
 
-> for these `ℓ`: if the rotation type `(ℓ,1,0,0)` has spectrum `[0, ∞)`, then `σ_ℓ = [0, ∞)`; and conversely.
+> **Proposition.** For even `ℓ ≥ 2` and even `k ≥ 0`, the type `(ℓ,1,0,0)` occurs in `S ⊗ T_k` once if `k = ℓ`, and not at all if `k ≠ ℓ`.
 
-What is missing is trial functions of that type with energies near every `E ≥ 0`. The label `ℓ = 0` cannot be isolated in this way: every type in `S` occurs for `ℓ = 2` as well.
+*Proof.* `(ℓ,1,0,0)` is the space of traceless tensors with `ℓ + 1` slots that are symmetric in the first `ℓ` and have total symmetrization zero. All types here are self-dual, so the multiplicity is the dimension of the invariant forms on the triple product. Such a form extends to all tensors, so by the first fundamental theorem for SO(9) (see [Lehrer and Zhang](https://arxiv.org/abs/1612.03998)) it is a combination of complete contractions, with at most one volume tensor of nine slots.
+- **128.** Excluded by the element `−1` of `Spin(9)`.
+- **44.** There are `2 + k + ℓ + 1` slots, an odd number, so a volume tensor is needed. It takes at most one slot from each symmetric block and the last slot: four, not nine. No form.
+- **84.** There are `3 + k + ℓ + 1` slots, an even number: only pairings. Pairings within one factor vanish. The three slots of `Λ³` go one to each symmetric block and one to the last slot, by antisymmetry. The other `k − 1` and `ℓ − 1` slots pair with each other. So `k = ℓ`, and there is one form up to a factor.
+- **It is not zero.** Take `x, z` isotropic with `x·z ≠ 0`, `w` orthogonal to both, `A ∈ Λ³` with `A(x,z,w) ≠ 0`, the tensor `x^ℓ`, and `z^ℓ ⊗ w − Sym(z^{ℓ−1} ⊗ w) ⊗ z` of type `(ℓ,1,0,0)`. The form has the value `(1 + 1/ℓ) A(x,z,w) (x·z)^{ℓ−1}`. ∎
+
+[Exact tests](checks/isolation_all_degrees.py) agree for even `ℓ ≤ 60`, and for the tensor itself for `ℓ ≤ 5`.
+
+**What it gives.** States of type `(ℓ,1,0,0)` have positive energy (I4). By sections 3 and 4 they lie in `K⁺` or in the multiplets of `T_ℓ`. So the spectrum of `H` on this type contains `σ_ℓ` and is contained in `σ_ℓ ∪ D`. As in section 5:
+
+> For every even `ℓ ≥ 2`: `σ_ℓ = [0, ∞)` **if and only if** the rotation type `(ℓ,1,0,0)` has spectrum `[0, ∞)`.
+
+- For `ℓ = 2` both hold, by section 5. So the type `(2,1,0,0)` has spectrum `[0, ∞)`.
+- **For `ℓ ≥ 4` the spectral question is open.** What is missing are gauge-invariant trial functions of type `(ℓ,1,0,0)` with energies near every `E ≥ 0`. Nothing here shows that they exist.
+- **The label `ℓ = 0` stays open.** Every type in `S ⊗ T₀ = S` occurs in `S ⊗ T₂` as well ([computation](checks/isolating_types.py)), so no single type isolates it.
 
 ## Limits
 
-- Sections 1 to 6 are not in Lean. A gate on `K⁺` would not qualify them.
+- Sections 1 to 7 are not in Lean. A gate on `K⁺` would not qualify them.
 - "Spectrum" is a set. Nothing here says that it is absolutely continuous, or that there are no eigenvalues in it. `0` in the spectrum of `h₄₄` is not a zero-energy state.
 - Apart from `T₂`, no single `𝓜_R` is shown to be nonzero. So whether `K⁺` is larger than the space of CLA7, that is, whether some `𝓜_{T_ℓ}` with `ℓ` odd is nonzero, stays open.
-- For the even labels other than 2, section 6 is all that is known here. `σ₀` is open.
+- For the even labels other than 2, sections 6 and 7 are all that is known here. `σ₀` is open.

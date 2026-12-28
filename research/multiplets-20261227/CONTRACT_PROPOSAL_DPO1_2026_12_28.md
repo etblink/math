@@ -1,6 +1,6 @@
 # Proposed contract DPO1
 
-Mathematics Project Lead, 2026-12-28. **Proposal, waits for the owner. No qualifier or workflow exists.** It follows the [SEC1 contract](../rotation-sectors-20261226/SEC1_CONTRACT_2026_12_27.md); only what differs is explained.
+Mathematics Project Lead, 2026-12-28. **Approved by the owner on 2026-12-28 at commit `05a446190df0a58daeedd46b896372ce97c429e5`; the [contract](DPO1_CONTRACT_2026_12_28.md) is authoritative.** It follows the [SEC1 contract](../rotation-sectors-20261226/SEC1_CONTRACT_2026_12_27.md); only what differs is explained.
 
 ## F1. Statements
 
