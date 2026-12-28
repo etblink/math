@@ -32,7 +32,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **Infinitely many rotation-invariant bound states of `H`, energies unbounded** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known (1989) | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also of light type | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
-| **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
+| **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement `[0, ∞)`; zero modes are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | Same on `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. The open row: test step E1d first.
+1. The open row: step E1d.
 2. New gates follow `qualify_dpo1.py`.
 3. O5 stays deferred.
 
