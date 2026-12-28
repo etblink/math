@@ -1,9 +1,9 @@
 import ExtendedPart
 import SpinSplit
 
-/-! LOCAL CANDIDATE, not qualified. The energies in the odd sectors `(n,0,0,0)` grow with `n`: with constants `a > 0`, `C`, `s` that do not depend on `n`, every eigenvalue `l` in the sector `n` satisfies `a (n - s)² ≤ (l + C)³`.
+/-! LOCAL CANDIDATE, not qualified. The energies in the odd sectors `(n,0,0,0)` grow with `n`: with constants `a > 0`, `C`, `s` that do not depend on `n`, every eigenvalue `l` in the sector `n` satisfies `a max(n - s, 0)² ≤ (l + C)³`.
 
-The argument is that of the Mathematics Assistant (`ANGULAR_GROWTH`, branch `research/triangular-structure-20261227`): the linear moment and the kinetic energy are both bounded by the energy on odd functions, and a highest-weight function of weight `n` has kinetic energy at least `(n - s)² / |x|²`. -/
+The argument is that of the Mathematics Assistant (`ANGULAR_GROWTH`, branch `research/triangular-structure-20261227`): the linear moment and the kinetic energy are both bounded by the energy on odd functions, and a highest-weight function `f` of weight `n` has kinetic energy density at least `max(n - s, 0)² |f|² / |x|²`. For `n < s` this says nothing. -/
 set_option autoImplicit false
 
 namespace FCP.AngularGrowth

@@ -76,7 +76,7 @@ whole family should be continuous was too broad.
 
 **Update, 2026-12-26.** For rotation types of *states* the even case is proved in Lean: the spectrum is `[0, ∞)` on the spaces `W_m` (**Q**, [EPW1](../partial-waves-20261226/EPW1_GREEN_2026_12_26.md)) and on larger spaces `V_m` that are stable under rotations (L, [record](../rotation-sectors-20261226/RESULT_EVEN_2026_12_26.md)). A [plan for odd `ℓ`](../rotation-sectors-20261226/PROOF_OBLIGATION_ODD.md) exists. This is not the statement about the multiplet label `R` in the table.
 
-**Update, 2026-12-27.** Odd `ℓ` is settled: `S ⊗ (ℓ,0,0,0)` contains the sector `(ℓ+2,0,0,0)`, where ODS1 gives discrete spectrum ([record](../multiplets-20261227/RESULT_2026_12_27.md); L for the subspace, A for the labels). The next paragraph is the state of 2026-12-24.
+**Update, 2026-12-27.** Odd `ℓ` is settled: `S ⊗ (ℓ,0,0,0)` contains the sector `(ℓ+2,0,0,0)`, where ODS1 gives discrete spectrum ([record](../multiplets-20261227/RESULT_2026_12_27.md); L for the subspace, A for the labels). A complete argument for the labels `R`, without eigenvectors, is in [this note](../multiplets-20261227/MULTIPLET_LABELS_2026_12_28.md); it replaces the sketch in section 1. The next paragraph is the state of 2026-12-24.
 
 **The valley estimate does not reach odd `ℓ`.** Every type in `S ⊗ (ℓ,0,0,0)` has `N ≤ 2`, where the frozen bound is at most zero. The label `R` is defined through the charges and `H^(−1/2)`, so it is not a condition on functions near the valley. A local proof would need another idea.
 

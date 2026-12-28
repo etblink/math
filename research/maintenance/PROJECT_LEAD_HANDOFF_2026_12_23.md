@@ -316,3 +316,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - The Mathematics Assistant works on a branch of its own, `research/triangular-structure-20261227`. Its three notes on odd-sector counting are [assessed](../multiplets-20261227/reviews/ASSESSMENT_ASSISTANT_ODD_COUNTING_2026_12_27.md): two are now in Lean, the Weyl law stays **A**. Do not merge or write to that branch.
 - Lean, again: with concrete `N = 2` types, `rot M 8 7 f = w f` and pointwise formulas must be prepared in a small file (`SpinSplit`), numbers such as the norm of a fermion operator hidden behind a definition, and `by simp` on `coreToL2` avoided.
 - **Next:** an outside reading of `ExtendedPart.main_theorem` and `AngularGrowth.growth`; then the even multiplets. For `R = (2,0,0,0)` the spectrum `[0, ∞)` follows from RIS1 (A).
+
+## 41. Grok's reading of `K⁺`, DPO1 proposed (2026-12-28)
+
+- [Assessment](../multiplets-20261227/reviews/ASSESSMENT_GROK_MULTIPLETS_2026_12_28.md). M1 to M5 stand. Fixed: the spectra are now stated (`PartSpectrum`, which works for any `DiscretePart`); the axis condition; a file header; and my proof about multiplet labels, now [written in full](../multiplets-20261227/MULTIPLET_LABELS_2026_12_28.md). Lesson: at positive energy the spectrum may be continuous, so argue on spectral windows of `H`, not with eigenvectors.
+- [DPO1 proposal](../multiplets-20261227/CONTRACT_PROPOSAL_DPO1_2026_12_28.md): waits for the owner. No qualifier. Before dispatch, D1 to D9 need an outside reading.
+- Lean: `lean -M 9000` is too small for modules that import `ExtendedPart`; peak memory is 9.0 GB, mostly mapped files. Use 13000. After a restart of the container read all `.olean` files once in parallel (20 s), otherwise the first import takes minutes.
+- **Next:** the even multiplets, obligation first.

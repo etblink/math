@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-27.** One page, replaced in place. History belongs in dated records.
+**As of 2026-12-28.** One page, replaced in place. History belongs in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q.
 
@@ -16,7 +16,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Zero-energy vector exists **if** seven finite identities ("O5") hold for the seed | Q | [FIXED52-BW](computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) |
 | Weakest endpoint: `66·literalA < 25·literalMass` suffices | Q | [FIXED52-BX](computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md) |
 | The seed is the unique invariant fermion vector, up to scale | Q | [FIXED52-BY](computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md) |
-| **O5 itself** | A + C, not native Lean. **The only open premise.** Deferred for kernel cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
+| **O5 itself** | A + C, not native Lean. **The only open premise.** Deferred: cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
 
 ## Track 2: rotation sectors (active)
 
@@ -31,18 +31,18 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **`H` has infinitely many positive eigenvalues, tending to infinity, with normalizable eigenvectors.** Known (family 270) | Q | [CLA4](claim-a-20261223/CLA4_GREEN_2026_12_24.md) |
 | **Infinitely many rotation-invariant bound states of `H`, energies unbounded** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known (1989) | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
-| Superpartners of heavy eigenvectors are eigenvectors, also in types with `λ₂ + λ₃ ≤ 2` | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
+| Superpartners of heavy eigenvectors are eigenvectors, also of light type | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | Same on `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
-| `K⁺`: `K` and the odd sectors: still discrete | L | [record](multiplets-20261227/RESULT_2026_12_27.md) |
+| `K⁺`: `K` and the odd sectors: still discrete | L | [record](multiplets-20261227/README.md) |
 | Multiplets with `R = (ℓ,0,0,0)`, even `ℓ`, and zero energy | open | same |
 
 ## Next
 
-1. Outside reading of `K⁺`; then the open row.
+1. [DPO1](multiplets-20261227/CONTRACT_PROPOSAL_DPO1_2026_12_28.md) (owner); then the open row.
 2. New gates follow `qualify_sec1.py`.
 3. O5 stays deferred.
 

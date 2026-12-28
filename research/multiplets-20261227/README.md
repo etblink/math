@@ -4,6 +4,8 @@ Started 2026-12-27, after [SEC1](../rotation-sectors-20261226/SEC1_GREEN_2026_12
 
 1. [Obligation](PROOF_OBLIGATION.md), then the [result](RESULT_2026_12_27.md): the discrete part of CLA7 with the odd sectors added, one gap for all odd sectors, growth of their energies. **L.**
 2. [Assessment](reviews/ASSESSMENT_ASSISTANT_ODD_COUNTING_2026_12_27.md) of the Mathematics Assistant's notes on odd-sector counting, with the angular multiplicities.
-3. [Exact checks](checks/representation_checks.py) of the tensor products and multiplicities; [replay and controls](tools/replay_and_controls.py) (paths of the working container).
+3. [Grok's reading, assessed](reviews/ASSESSMENT_GROK_MULTIPLETS_2026_12_28.md); after it, the [complete argument for the multiplet labels](MULTIPLET_LABELS_2026_12_28.md) (**A**) and the [statement file](lean/PartStatements.lean).
+4. [DPO1 proposal](CONTRACT_PROPOSAL_DPO1_2026_12_28.md), waiting for the owner.
+5. [Exact checks](checks/representation_checks.py) of the tensor products and multiplicities; [replay and controls](tools/replay_and_controls_2.py) (paths of the working container).
 
-Lean files compile in the order `SpinSplit`, `ExtendedPart`, `AngularGrowth`.
+Lean files compile in the order `SpinSplit`, `ExtendedPart`, `AngularGrowth`, `PartSpectrum`, `PartStatements`.
