@@ -309,3 +309,10 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - Run 52167894368, first attempt, 122 minutes. [Qualification record](../rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md), ZIP and job log stored. [Report for RWE](../rotation-sectors-20261226/REPORT_TO_RWE_SEC1_2026_12_27.md), for the owner to route: it lifts the caution about "whole sector" in the ODS1 report.
 - The types `(ℓ,0,0,0)` are finished as far as the spectrum as a set is concerned. For even `ℓ` nothing is known about the kind of spectrum.
 - **Next:** the multiplets with `R = (ℓ,0,0,0)` and zero energy ([light types](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md), section 4). First compare exactly with CLA5 and CLA7, then state the obligation. No gate before that.
+
+## 40. The discrete part with the odd sectors (2026-12-27)
+
+- [Result](../multiplets-20261227/RESULT_2026_12_27.md), all **L**. `ChargeClosure.Setting` is generic in the family of eigenvectors, so heavy and odd types go in together. The odd multiplets, thought to need a new idea on 2026-12-24, are settled by a tensor product.
+- The Mathematics Assistant works on a branch of its own, `research/triangular-structure-20261227`. Its three notes on odd-sector counting are [assessed](../multiplets-20261227/reviews/ASSESSMENT_ASSISTANT_ODD_COUNTING_2026_12_27.md): two are now in Lean, the Weyl law stays **A**. Do not merge or write to that branch.
+- Lean, again: with concrete `N = 2` types, `rot M 8 7 f = w f` and pointwise formulas must be prepared in a small file (`SpinSplit`), numbers such as the norm of a fermion operator hidden behind a definition, and `by simp` on `coreToL2` avoided.
+- **Next:** an outside reading of `ExtendedPart.main_theorem` and `AngularGrowth.growth`; then the even multiplets. For `R = (2,0,0,0)` the spectrum `[0, ∞)` follows from RIS1 (A).

@@ -1,6 +1,6 @@
 # The discrete part, with the odd sectors (obligation)
 
-Mathematics Project Lead, 2026-12-27. Written before the proof. No gate is prepared.
+Mathematics Project Lead, 2026-12-27. Written before the proof (commit `8d6ed2da4ec301e9b8f60c9e6e74a95f75eda075`). **Status, same day: M1 to M4 are proved locally (L)**, see the [result](RESULT_2026_12_27.md). No gate is prepared.
 
 **Comparison with what is qualified.** CLA7 gives the smallest closed charge-stable space `K` that contains the *heavy* functions; on it the spectrum of `H` is discrete and positive. By the [light-types note](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md) (A), its complement holds the multiplets `S ⊗ R` with `R = (ℓ,0,0,0)` and the zero-energy states. That note expected a new idea for odd `ℓ`. ODS1 and SEC1 have since given discrete spectrum on the *sectors* `(n,0,0,0)`, `n` odd. Not yet compared: what the charges make of these sectors.
 
