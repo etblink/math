@@ -334,4 +334,4 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 
 - The owner approved F1 to F5 at `05a446190df0a58daeedd46b896372ce97c429e5`. [Contract](../multiplets-20261227/DPO1_CONTRACT_2026_12_28.md), `qualify_dpo1.py`, dispatch-only workflow `bfss-dpo1-discrete-part-strict.yml`. **Do not change `PartStatements` or `PartSpectrum`**: F4 rests on the read version.
 - The Mathematics Assistant proved the isolation of section 7 for every even `ℓ ≥ 2`; [checked](../multiplets-20261227/reviews/ASSESSMENT_ASSISTANT_ISOLATION_2026_12_28.md) and used in the note. It is not part of DPO1.
-- **Open:** (1) gauge-invariant trial functions of type `(ℓ,1,0,0)`, even `ℓ ≥ 4`, with energies near every `E ≥ 0`; (2) the label 0. Write the obligation first.
+- **Open:** (1) gauge-invariant trial functions of type `(ℓ,1,0,0)`, even `ℓ ≥ 4`, with energies near every `E ≥ 0`; (2) the label 0. [Obligation](../multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md): project the trial functions of EPW1 on one label; expected shares computed, step E1d open. Test E1d at one point of the valley before any Lean.

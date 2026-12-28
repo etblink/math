@@ -126,6 +126,7 @@ The proposition and its proof are the Mathematics Assistant's ([note](reviews/AS
 - For `ℓ = 2` both hold, by section 5. So the type `(2,1,0,0)` has spectrum `[0, ∞)`.
 - **For `ℓ ≥ 4` the spectral question is open.** What is missing are gauge-invariant trial functions of type `(ℓ,1,0,0)` with energies near every `E ≥ 0`. Nothing here shows that they exist.
 - **The label `ℓ = 0` stays open.** Every type in `S ⊗ T₀ = S` occurs in `S ⊗ T₂` as well ([computation](checks/isolating_types.py)), so no single type isolates it.
+- A second route, which would reach the label 0 too, is in the [obligation for the even labels](PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md). Its main step is not proved.
 
 ## Limits
 
