@@ -44,3 +44,25 @@ cmp "$root/estimate_check.json" "$scratch/estimates.json"
 ```
 
 The tests check algebra and rational samples. They neither prove the infinite-dimensional estimates nor establish a new qualification. The next useful issue is the counting rate at fixed odd degree and the three singular values of the configuration matrix.
+
+## Checkpoint 3
+
+[Fixed-degree counting](FIXED_DEGREE_COUNTING.md) contains the proposed Weyl asymptotic, including both bracketing directions, the uniform cell estimate for the far valley, and the exact leading integral. **Analytical proof draft, independent review needed.** The angular dimension \(r_n\) has not yet been computed. See the [dated handoff](HANDOFF_2026_12_27.md) for reuse and remaining obligations.
+
+Replay the finite geometric and grid controls:
+
+```sh
+python3 -I "$root/check_counting.py" > "$scratch/counting.json"
+cmp "$root/counting_check.json" "$scratch/counting.json"
+```
+
+To check every exact Lean source pin in the same clone:
+
+```sh
+tested=6e3d86f95d620e869c58d1ec48b11ed7c3f5a68e
+while IFS="$(printf '\t')" read -r path blob; do
+    test "$(git rev-parse "$tested:$path")" = "$blob"
+done < "$root/SOURCES.tsv"
+```
+
+The source checks reference blobs at the tested commit, not the branch tip. The journal's scope is the original relative SU(2) model.
