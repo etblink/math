@@ -43,7 +43,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 ## Next
 
 1. The open row: step E1d.
-2. New gates follow `qualify_dpo1.py`.
+2. New gates: `qualify_dpo1.py`.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
