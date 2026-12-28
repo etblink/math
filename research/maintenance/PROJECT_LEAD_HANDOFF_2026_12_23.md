@@ -323,3 +323,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - [DPO1 proposal](../multiplets-20261227/CONTRACT_PROPOSAL_DPO1_2026_12_28.md): waits for the owner. No qualifier. Before dispatch, D1 to D9 need an outside reading.
 - Lean: `lean -M 9000` is too small for modules that import `ExtendedPart`; peak memory is 9.0 GB, mostly mapped files. Use 13000. After a restart of the container read all `.olean` files once in parallel (20 s), otherwise the first import takes minutes.
 - **Next:** the even multiplets, obligation first.
+
+## 42. Second reading (2026-12-28)
+
+- [Assessment](../multiplets-20261227/reviews/ASSESSMENT_GROK_DPO1_2026_12_28.md). D1 to D9 stand; F4 of DPO1 is met as long as `PartStatements` and `PartSpectrum` do not change. The note on labels is completed; its main missing step, that rotations commute with `H`, was already qualified (`PartialWaves.actP_commutes`). Lesson: before writing "follows from covariance", search for the commutation theorem and cite it.
+- DPO1 still waits for the owner's explicit approval. No qualifier or workflow exists.
+- **Next, for the even multiplets:** section 6 of the [note](../multiplets-20261227/MULTIPLET_LABELS_2026_12_28.md) gives three labels at a time. To separate them, look for a rotation type that only one even label contains, with its own trial functions. Obligation first.

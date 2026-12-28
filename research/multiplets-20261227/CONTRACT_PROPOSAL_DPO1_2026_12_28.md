@@ -4,7 +4,7 @@ Mathematics Project Lead, 2026-12-28. **Proposal, waits for the owner. No qualif
 
 ## F1. Statements
 
-Written out in [`PartStatements`](lean/PartStatements.lean), with every definition. `K⁺` is the smallest closed subspace of the gauge-invariant states that contains the heavy core functions (`λ₂ + λ₃ ≥ 3`) and the core functions of odd type, and is stable under the sixteen charges. Six different axes fix the rotation labels. D7 to D9 have no hypotheses.
+Written out in [`PartStatements`](lean/PartStatements.lean), with every definition. `K⁺` is the smallest closed subspace of the gauge-invariant states that contains the heavy core functions (`λ₂ + λ₃ ≥ 3`) and the core functions of odd type, and is stable under the sixteen charges. Six different axes fix the rotation labels. D7 to D9 need no axes; D9 is for every odd `n`.
 
 | | Statement |
 |---|---|
@@ -17,6 +17,8 @@ Written out in [`PartStatements`](lean/PartStatements.lean), with every definiti
 | D7 | **one `ε > 0` for all odd sectors**; below any bound only finitely many of them have an eigenvalue |
 | D8 | **growth:** `a·max(n − s, 0)² ≤ (E + C)³` for all eigenvalues `E` in the sector `n`, constants the same for all odd `n` |
 | D9 | every odd sector has infinitely many eigenvalues, so D7 and D8 are not empty |
+
+**What the words rest on.** In Lean the heavy and the odd functions are defined by equations for the rotation generators (`heavy_iff`, `odd_iff`). That these are the functions of types with `λ₂ + λ₃ ≥ 3`, and of type `(ℓ,0,0,0)` with `ℓ` odd, is the theorem of the highest weight (**A**), as in SEC1. "Grow like `n^(2/3)`" is D8 with the cube root taken. That the spectrum in an odd sector consists of the eigenvalues in D7 and D8 is SEC1, S7c.
 
 **Title:** "The heavy and the odd rotation types of the relative SU(2) BFSS Hamiltonian generate, under the supercharges, a reducing subspace with purely discrete positive spectrum; on its complement the spectrum is the set `[0, ∞)`. All odd sectors `(n,0,0,0)` share one positive lower bound, and their energies grow at least like `n^(2/3)`."
 
@@ -31,7 +33,8 @@ As in SEC1, with the stored SEC1 receipt (run 52167894368) as a further source. 
 ## F4. Independent reading
 
 - Done: Grok, on M1 to M5 ([answer](reviews/REVIEW_GROK_MULTIPLETS_2026_12_28.md), [assessment](reviews/ASSESSMENT_GROK_MULTIPLETS_2026_12_28.md)). No false statement.
-- **Required before dispatch:** someone who did not write them reads `PartStatements` and `PartSpectrum`, and says whether D1 to D9 state the title. The Mathematics Assistant suggested D7 and D8, so it cannot be the only reader.
+- Done: Grok, on `PartStatements` and `PartSpectrum` ([extract](reviews/REVIEW_GROK_DPO1_2026_12_28.md), [assessment](reviews/ASSESSMENT_GROK_DPO1_2026_12_28.md)). D1 to D9 state the title, with the qualifications now written under F1. No Lean file has changed since. He did not run Lean.
+- If `PartStatements` or `PartSpectrum` changes before dispatch, the changed statements are read again.
 
 ## F5. Controls
 
@@ -47,7 +50,7 @@ Each changes one statement in a copy of `PartStatements`, which must fail with e
 
 ## What GREEN would not give
 
-- **the multiplet labels.** That `K⁺` consists of all multiplets except `R = (ℓ,0,0,0)`, `ℓ` even, stays analytical ([note](MULTIPLET_LABELS_2026_12_28.md));
+- **the multiplet labels.** That `K⁺` consists of all multiplets except `R = (ℓ,0,0,0)`, `ℓ` even, stays analytical ([note](MULTIPLET_LABELS_2026_12_28.md)), and so does everything there about single labels;
 - that `K⁺` is larger than the space of CLA7;
 - a gap of `H₀`, a value for `ε`, `a`, `C` or `s`, an upper bound for the growth;
 - continuous spectrum or absence of eigenvalues on the complement; existence of a zero-energy state;
@@ -61,4 +64,4 @@ SEC1 took 122 minutes for 168 modules with 17 replays. This run has 5 more modul
 
 ## Decision needed
 
-Approve F1 to F5, or change them. After approval: qualifier, workflow, full local rehearsal, then the exact commit for manual dispatch, once F4 is done.
+Approve F1 to F5, or change them. After approval: qualifier, workflow, full local rehearsal, then the exact commit for manual dispatch.
