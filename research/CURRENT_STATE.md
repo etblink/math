@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [DPO1](multiplets-20261227/DPO1_CONTRACT_2026_12_28.md): rehearsal; then the open row.
+1. [DPO1](multiplets-20261227/DPO1_CONTRACT_2026_12_28.md): dispatch; then the open row.
 2. New gates follow `qualify_sec1.py`.
 3. O5 stays deferred.
 

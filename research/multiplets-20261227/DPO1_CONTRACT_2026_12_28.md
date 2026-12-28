@@ -2,7 +2,7 @@
 
 **The heavy and the odd rotation types of the relative SU(2) BFSS Hamiltonian generate, under the supercharges, a reducing subspace with purely discrete positive spectrum; on its complement the spectrum is the set `[0, ∞)`. All odd sectors `(n,0,0,0)` share one positive lower bound, and their energies grow at least like `n^(2/3)`.**
 
-**Status: approved, local rehearsal running, not dispatched.** One job. Sentinel `BFSS_DPO1_STRICT_PASS`, 173 `MODULE … PASS` lines, 5 `CONTROL … REJECTED as expected` lines.
+**Status: approved, rehearsed locally, ready for manual dispatch. Not qualified.** One job. Sentinel `BFSS_DPO1_STRICT_PASS`, 173 `MODULE … PASS` lines, 5 `CONTROL … REJECTED as expected` lines.
 
 This is the [proposal](CONTRACT_PROPOSAL_DPO1_2026_12_28.md) that the owner approved on 2026-12-28 at commit `05a446190df0a58daeedd46b896372ce97c429e5`. F1 to F5 are unchanged in substance.
 
@@ -66,4 +66,11 @@ CLA1 to CLA7, RIS1, EPW1, ODS1 and SEC1 stay independent results.
 
 ## Local evidence (L)
 
-The rehearsal is running. This section is completed before dispatch.
+[Rehearsal receipt](dpo1_local_receipt.json): the exact [qualifier](qualify_dpo1.py), all five modes, on 2026-12-28. Workflow: [`bfss-dpo1-discrete-part-strict.yml`](../../.github/workflows/bfss-dpo1-discrete-part-strict.yml), dispatch-only, main-only.
+
+- 173 modules compiled, 611 axiom reports, all with exactly the three standard axioms; five controls rejected with one error each. Build 53 minutes on two cores. About two hours expected for the CI job; SEC1 took 122 minutes.
+- Replay: 5 own, 168 inherited (106 from RIS1, 34 from ODS1, 17 from SEC1, 8 from EPW1, 3 from CLA7). The compiled files of all 168 SEC1 modules equal those of the SEC1 run on GitHub; the 5 new ones equal the [earlier local receipt](lean/LOCAL_RECEIPT_2026_12_28.json).
+- The preflight was given [16 wrong inputs](tools/preflight_wrong_inputs_dpo1.py) and refused each, among them changed statements, an earlier version of a new file with its own pin, and a changed SEC1 receipt.
+- The Fixed52 archive 17327040900 is present with the pinned digest and expires on 2027-03-19.
+- Lean gave no warning. The local logs contain messages of `lake` about local changes in dependency packages that this work does not import; Mathlib is clean and at the pinned commit. CI starts from a fresh checkout.
+- Not covered locally: the source build of the donors from scratch. `lake` reused an existing build of the same sources. CI does it, as in SEC1.
