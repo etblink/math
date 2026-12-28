@@ -1,6 +1,6 @@
 # The even labels one at a time: proof obligation
 
-Mathematics Project Lead, 2026-12-28. **A plan. Nothing here is proved unless it says so. No gate; separate from DPO1.** Notation of the [multiplet note](MULTIPLET_LABELS_2026_12_28.md): `σ_k` is the spectrum of `H` on the multiplets with `R = T_k = (k,0,0,0)`.
+Mathematics Project Lead, 2026-12-28. **Carried out analytically on the same day: [proof](EVEN_LABELS_PROOF_2026_12_28.md) (A, unread), with a [numerical test](experiments/README.md) of step E1d. The text below is the original plan.** No gate; separate from DPO1. Notation of the [multiplet note](MULTIPLET_LABELS_2026_12_28.md): `σ_k` is the spectrum of `H` on the multiplets with `R = T_k = (k,0,0,0)`.
 
 ## Statement to prove
 

@@ -341,3 +341,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - Run 52367252743, attempt 1, 142 minutes. [Record](../multiplets-20261227/DPO1_GREEN_2026_12_28.md); ZIP and job log stored; [report for RWE](../multiplets-20261227/REPORT_TO_RWE_DPO1_2026_12_28.md) for the owner to route.
 - Every file is byte-identical to the rehearsal. New gates can be generated from `qualify_dpo1.py`; add this receipt to its list of replay sources.
 - **Next:** test step E1d of the [obligation for the even labels](../multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md) numerically, before any Lean. No gate is prepared.
+
+## 45. Every even label, analytically (2026-12-28)
+
+- [Proof](../multiplets-20261227/EVEN_LABELS_PROOF_2026_12_28.md) (**A**, one author, unread) of the [obligation](../multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md), label 0 included. Main idea: `N_β = Σ x_i^A(γ^iθ^A)_β/r` is an exact Clifford algebra at every `x`, and `Q_β(Wf) = kN_βWf + O(1/L)`. Only first commutators with one charge occur.
+- [Numerical test](../multiplets-20261227/experiments/README.md): the error is `const/r`, the control grows.
+- **Next:** outside reading (request in `reviews/`). Then Lean, starting with Lemma 1: `ValleyVector`, `RankOne`, `AnchorLevels`, `FieldBound` are donors. Step 4 (labels) needs `U_S` as a polynomial in the charges and is the harder part. For the types `(ℓ,1,0,0)` alone it may be avoided. No gate is prepared.

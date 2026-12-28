@@ -38,11 +38,11 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
 | **`K⁺`, `K` with all odd sectors: same, one bound** | Q | [DPO1](multiplets-20261227/DPO1_GREEN_2026_12_28.md) |
-| Multiplets with `R = (ℓ,0,0,0)`, even `ℓ`, and zero energy | open | [plan](multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md) |
+| Multiplets `R = (ℓ,0,0,0)`, each even `ℓ ≥ 0`: `[0, ∞)` | A, unread | [proof](multiplets-20261227/EVEN_LABELS_PROOF_2026_12_28.md) |
 
 ## Next
 
-1. The open row: step E1d.
+1. Outside reading of the last row.
 2. New gates: `qualify_dpo1.py`.
 3. O5 stays deferred.
 

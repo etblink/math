@@ -124,6 +124,7 @@ The proposition and its proof are the Mathematics Assistant's ([note](reviews/AS
 > For every even `ℓ ≥ 2`: `σ_ℓ = [0, ∞)` **if and only if** the rotation type `(ℓ,1,0,0)` has spectrum `[0, ∞)`.
 
 - For `ℓ = 2` both hold, by section 5. So the type `(2,1,0,0)` has spectrum `[0, ∞)`.
+- **Update, same day:** an [analytical proof](EVEN_LABELS_PROOF_2026_12_28.md) (**A**, unread) gives `σ_ℓ = [0, ∞)` for every even `ℓ ≥ 0`, by another route. The next three points describe the state before it.
 - **For `ℓ ≥ 4` the spectral question is open.** What is missing are gauge-invariant trial functions of type `(ℓ,1,0,0)` with energies near every `E ≥ 0`. Nothing here shows that they exist.
 - **The label `ℓ = 0` stays open.** Every type in `S ⊗ T₀ = S` occurs in `S ⊗ T₂` as well ([computation](checks/isolating_types.py)), so no single type isolates it.
 - A second route, which would reach the label 0 too, is in the [obligation for the even labels](PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md). Its main step is not proved.
@@ -133,4 +134,4 @@ The proposition and its proof are the Mathematics Assistant's ([note](reviews/AS
 - Sections 1 to 7 are not in Lean. A gate on `K⁺` would not qualify them.
 - "Spectrum" is a set. Nothing here says that it is absolutely continuous, or that there are no eigenvalues in it. `0` in the spectrum of `h₄₄` is not a zero-energy state.
 - Apart from `T₂`, no single `𝓜_R` is shown to be nonzero. So whether `K⁺` is larger than the space of CLA7, that is, whether some `𝓜_{T_ℓ}` with `ℓ` odd is nonzero, stays open.
-- For the even labels other than 2, sections 6 and 7 are all that is known here. `σ₀` is open.
+- For the even labels other than 2, sections 6 and 7 are all that is shown in this note; the [separate proof](EVEN_LABELS_PROOF_2026_12_28.md) covers all of them.
