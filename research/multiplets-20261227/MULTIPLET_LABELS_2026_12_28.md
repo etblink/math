@@ -105,6 +105,14 @@ This consequence is Grok's. Write `σ_ℓ` for the spectrum of `h_R` with `R = T
 - **It does not say which label of the three occurs, or that any single `σ_ℓ`, `ℓ ≠ 2`, is `[0, ∞)`.** Three closed sets can share the half-line.
 - In the same way, infinitely many labels other than the even `T_ℓ` occur: by I8 every odd sector is nonzero, its states lie in `K⁺`, and one finite-dimensional `S ⊗ R` meets only finitely many of them. This does not show that an **odd** `T_ℓ` occurs.
 
+## 7. How to separate the even labels (a plan, not a result)
+
+By [exact computation](checks/isolating_types.py) for even `ℓ` from 2 to 10 (**C**), the type `(ℓ,1,0,0)` occurs once in `S ⊗ T_ℓ` and in no `S ⊗ T_k` with another even `k`. The general case is not proved. So, by the argument of section 5,
+
+> for these `ℓ`: if the rotation type `(ℓ,1,0,0)` has spectrum `[0, ∞)`, then `σ_ℓ = [0, ∞)`; and conversely.
+
+What is missing is trial functions of that type with energies near every `E ≥ 0`. The label `ℓ = 0` cannot be isolated in this way: every type in `S` occurs for `ℓ = 2` as well.
+
 ## Limits
 
 - Sections 1 to 6 are not in Lean. A gate on `K⁺` would not qualify them.
