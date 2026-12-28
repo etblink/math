@@ -35,9 +35,9 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | Same on `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
-| **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); odd `ℓ` also [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
+| **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
-| `K⁺`: `K` with the odd sectors; still discrete and positive. Odd energies grow | L | [record](multiplets-20261227/RESULT_2026_12_27.md) |
+| `K⁺`: `K` and the odd sectors: still discrete | L | [record](multiplets-20261227/RESULT_2026_12_27.md) |
 | Multiplets with `R = (ℓ,0,0,0)`, even `ℓ`, and zero energy | open | same |
 
 ## Next
