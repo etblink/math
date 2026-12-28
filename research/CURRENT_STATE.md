@@ -32,12 +32,12 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | **Infinitely many rotation-invariant bound states of `H`, energies unbounded** | Q | [CLA5](claim-a-20261223/CLA5_GREEN_2026_12_24.md) |
 | **The spectrum of `H` is `[0, ∞)`**, so no gap above zero. Known (1989) | Q | [CLA6](claim-a-20261223/CLA6_GREEN_2026_12_24.md) |
 | Superpartners of heavy eigenvectors are eigenvectors, also of light type | Q, CLA5 | [light types](claim-a-20261223/LIGHT_TYPES_2026_12_24.md) |
-| **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement still `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
+| **The discrete part `K`:** the closed space generated from the heavy functions by the charges. On `K` the spectrum is discrete and positive, on its complement `[0, ∞)`; zero-energy states are orthogonal to `K` | Q | [CLA7](claim-a-20261223/CLA7_GREEN_2026_12_24.md) |
 | **The spectrum of `H` on rotation-invariant states is `[0, ∞)`** | Q | [RIS1](invariant-spectrum-20261225/RIS1_GREEN_2026_12_26.md) |
 | Same on `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
-| **`K⁺`: `K` with all odd sectors: still discrete and positive, one bound; rest `[0, ∞)`** | Q | [DPO1](multiplets-20261227/DPO1_GREEN_2026_12_28.md) |
+| **`K⁺`, `K` with all odd sectors: same, one bound** | Q | [DPO1](multiplets-20261227/DPO1_GREEN_2026_12_28.md) |
 | Multiplets with `R = (ℓ,0,0,0)`, even `ℓ`, and zero energy | open | [plan](multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md) |
 
 ## Next
@@ -49,7 +49,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 463 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 464 records, by substring
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo
