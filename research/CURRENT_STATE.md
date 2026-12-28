@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. Outside reading of `K⁺`; then the open row above.
+1. Outside reading of `K⁺`; then the open row.
 2. New gates follow `qualify_sec1.py`.
 3. O5 stays deferred.
 
