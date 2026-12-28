@@ -31,3 +31,16 @@ Python 3.12.16 in the research environment, standard library only, assertions en
 ## Handoff
 
 The odd-space result is already stronger than the per-degree quantifiers in the SEC1 headline. Reuse the common form and the existing sector identities. No new valley analysis or proof of compactness is necessary for the deduction. Main, its qualification ledger, workflows and the original triangular atlas are unchanged. The next investigation uses the existing linear-moment and kinetic bounds to get an explicit growth exponent. No claim about zero modes, even-sector spectral type, chaos or a connection to the Fano plane follows.
+
+## Checkpoint 2
+
+[Angular growth](ANGULAR_GROWTH.md) gives the analytical bound \(a_n+C\ge A(n-s)_+^{2/3}\) with universal \(A>0,C,s\ge0\) on the specified odd sectors. Its proof uses the existing common linear moment, kinetic inequality, original rotation formula, finite-dimensional transfer lemma, and existing eigenspace transfer. No new Lean run.
+
+Replay the bounded arithmetic controls (from the repository root):
+
+```sh
+python3 -I "$root/check_estimates.py" > "$scratch/estimates.json"
+cmp "$root/estimate_check.json" "$scratch/estimates.json"
+```
+
+The tests check algebra and rational samples. They neither prove the infinite-dimensional estimates nor establish a new qualification. The next useful issue is the counting rate at fixed odd degree and the three singular values of the configuration matrix.
