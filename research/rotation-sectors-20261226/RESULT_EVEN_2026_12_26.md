@@ -1,6 +1,6 @@
 # Even `ℓ`: the spectrum on the rotation-stable spaces `V_m` is `[0, ∞)`
 
-Mathematics Project Lead, 2026-12-26. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Not qualified, not reviewed, no gate.** [`RotationSector`](lean/RotationSector.lean), [receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
+Mathematics Project Lead, 2026-12-26. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Update: the spectrum on `V_m = K_{2m}` is qualified by [SEC1 GREEN](SEC1_GREEN_2026_12_27.md). As written on 2026-12-26:** not qualified, not reviewed, no gate. [`RotationSector`](lean/RotationSector.lean), [receipt](lean/LOCAL_RECEIPT_2026_12_26.json).
 
 EPW1 is about spaces `W_m` that are not mapped into themselves by rotations. This closes that gap.
 
@@ -15,7 +15,7 @@ EPW1 is about spaces `W_m` that are not mapped into themselves by rotations. Thi
 
 **Proof.** The criterion behind EPW1 (`not_regular_wave`) holds for every space that contains `W_m`. Stability is algebra: moving a relation by a rotation gives a relation.
 
-**Update, 2026-12-27 (L):** that `V_m` is the closed span of the functions of type `(2m,0,0,0)` and that `V_m ⟂ V_n` are now [proved](RESULT_EVEN_COMPLETE_2026_12_27.md).
+**Update, 2026-12-27 (Q, SEC1):** that `V_m` is the closed span of the functions of type `(2m,0,0,0)` and that `V_m ⟂ V_n` are now [proved](RESULT_EVEN_COMPLETE_2026_12_27.md).
 
 **Reading (A), as of 2026-12-26.** The rotated copies of `h_m` span the irreducible representation of type `(2m,0,0,0)`. By standard representation theory `V_m` is then the **full sector** of that type. Irreducibility is not in Lean, so the Lean statement is about `V_m` as defined.
 

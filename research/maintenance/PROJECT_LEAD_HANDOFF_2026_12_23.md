@@ -303,3 +303,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - The owner approved F1 to F5 at `d0326a2a3dd5189d0003c7f34f2c1b81abb5e6eb`. [Contract](../rotation-sectors-20261226/SEC1_CONTRACT_2026_12_27.md), `qualify_sec1.py`, dispatch-only workflow, [rehearsal receipt](../rotation-sectors-20261226/sec1_local_receipt.json). Waiting for manual dispatch.
 - F4 was met before dispatch: Grok for S1 to S5, the Mathematics Assistant for S6a to S7d. The assistant suggested part of the route; the contract says so.
 - **After the run:** check the receipt as for ODS1 (digest, blobs, olean hashes against `sec1_local_receipt.json`, 17 own replays, controls, job log), store ZIP and job log, write `SEC1_GREEN_…`, change the contract status, and turn `LOC-SECTOR` and `LOC-EVEN-COMPLETE` into a gate record. Until then the even result stays **L**.
+
+## 39. SEC1 GREEN (2026-12-27)
+
+- Run 52167894368, first attempt, 122 minutes. [Qualification record](../rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md), ZIP and job log stored. [Report for RWE](../rotation-sectors-20261226/REPORT_TO_RWE_SEC1_2026_12_27.md), for the owner to route: it lifts the caution about "whole sector" in the ODS1 report.
+- The types `(ℓ,0,0,0)` are finished as far as the spectrum as a set is concerned. For even `ℓ` nothing is known about the kind of spectrum.
+- **Next:** the multiplets with `R = (ℓ,0,0,0)` and zero energy ([light types](../claim-a-20261223/LIGHT_TYPES_2026_12_24.md), section 4). First compare exactly with CLA5 and CLA7, then state the obligation. No gate before that.

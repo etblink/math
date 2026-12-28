@@ -1,6 +1,6 @@
 # Even `ℓ`: `V_m` is exactly the space of type `(2m,0,0,0)`
 
-Mathematics Project Lead, 2026-12-27. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Not qualified, not read by anyone else, no gate.** [Obligation](PROOF_OBLIGATION_EVEN.md), written before the proof; [receipt](lean/LOCAL_RECEIPT_EVEN_2026_12_27.json) with five altered copies that Lean rejects.
+Mathematics Project Lead, 2026-12-27. **L**: strict local compile and `leanchecker` replay, axioms exactly `propext`, `Classical.choice`, `Quot.sound`. **Update: the content is qualified by [SEC1 GREEN](SEC1_GREEN_2026_12_27.md), S4 to S6, in terms of `K_ℓ`. As written on 2026-12-27, before the gate:** [Obligation](PROOF_OBLIGATION_EVEN.md), written before the proof; [receipt](lean/LOCAL_RECEIPT_EVEN_2026_12_27.json) with five altered copies that Lean rejects.
 
 `H₀`, the gauge-invariant space `P₀`, the rotations of space, spin and fermions together, and their generators `J_ab` are the original ones of ODS1. `V_m` is the space of the [even result](RESULT_EVEN_2026_12_26.md): the states that satisfy every linear relation between rotations that holds for all rotated copies of `h_m = (Σ_A (x_{0A} + i x_{1A})²)^m`.
 
@@ -36,7 +36,7 @@ Irreducibility is not used as a theorem anywhere.
 
 ## Limits
 
-- That `K_ℓ` is the whole sector in the usual sense is proved in the later [sector result](RESULT_SECTOR_2026_12_27.md) (**L**).
+- That `K_ℓ` is the whole sector in the usual sense is proved in the later [sector result](RESULT_SECTOR_2026_12_27.md) (**Q**, SEC1).
 - Nothing about types other than `(ℓ,0,0,0)`, the multiplet label `R`, zero energy, the number of channels, absolute continuity, or eigenvalues inside `[0, ∞)`.
 - SU(2), relative Hamiltonian. No claim of priority or physical validity.
 

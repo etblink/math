@@ -2,7 +2,7 @@
 
 **On the rotation sector of type `(ℓ,0,0,0)` the spectrum of the relative SU(2) BFSS Hamiltonian is the set `[0, ∞)` for even `ℓ`, and purely discrete and positive for odd `ℓ`; these sectors are mutually orthogonal.**
 
-**Status: ready for manual dispatch, not dispatched.** One job. Sentinel `BFSS_SEC1_STRICT_PASS`, 168 `MODULE … PASS` lines, 4 `CONTROL … REJECTED as expected` lines.
+**Status: GREEN, run 52167894368, 2026-12-27: [qualification record](SEC1_GREEN_2026_12_27.md).** The tested version of this file is that of commit `6e3d86f95d620e869c58d1ec48b11ed7c3f5a68e`; only this status line was changed since. One job. Sentinel `BFSS_SEC1_STRICT_PASS`, 168 `MODULE … PASS` lines, 4 `CONTROL … REJECTED as expected` lines.
 
 This is the [proposal](CONTRACT_PROPOSAL_SECTOR_2026_12_27.md) that the owner approved on 2026-12-27 at commit `d0326a2a3dd5189d0003c7f34f2c1b81abb5e6eb`. F1 to F5 are unchanged in substance.
 
