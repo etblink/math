@@ -335,3 +335,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - The owner approved F1 to F5 at `05a446190df0a58daeedd46b896372ce97c429e5`. [Contract](../multiplets-20261227/DPO1_CONTRACT_2026_12_28.md), `qualify_dpo1.py`, dispatch-only workflow `bfss-dpo1-discrete-part-strict.yml`. Rehearsal passed; waiting for manual dispatch. After the run: check the receipt as for SEC1 against `dpo1_local_receipt.json`, 5 own replays, store ZIP and job log, write `DPO1_GREEN_…`. **Do not change `PartStatements` or `PartSpectrum`**: F4 rests on the read version.
 - The Mathematics Assistant proved the isolation of section 7 for every even `ℓ ≥ 2`; [checked](../multiplets-20261227/reviews/ASSESSMENT_ASSISTANT_ISOLATION_2026_12_28.md) and used in the note. It is not part of DPO1.
 - **Open:** (1) gauge-invariant trial functions of type `(ℓ,1,0,0)`, even `ℓ ≥ 4`, with energies near every `E ≥ 0`; (2) the label 0. [Obligation](../multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md): project the trial functions of EPW1 on one label; expected shares computed, step E1d open. Test E1d at one point of the valley before any Lean.
+
+## 44. DPO1 GREEN (2026-12-28)
+
+- Run 52367252743, attempt 1, 142 minutes. [Record](../multiplets-20261227/DPO1_GREEN_2026_12_28.md); ZIP and job log stored; [report for RWE](../multiplets-20261227/REPORT_TO_RWE_DPO1_2026_12_28.md) for the owner to route.
+- Every file is byte-identical to the rehearsal. New gates can be generated from `qualify_dpo1.py`; add this receipt to its list of replay sources.
+- **Next:** test step E1d of the [obligation for the even labels](../multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md) numerically, before any Lean. No gate is prepared.

@@ -1,0 +1,1363 @@
+﻿2026-12-28T19:19:52.1678523Z Current runner version: '2.338.2'
+2026-12-28T19:19:52.1702956Z ##[group]Runner Image Provisioner
+2026-12-28T19:19:52.1703938Z Hosted Compute Agent
+2026-12-28T19:19:52.1704852Z Version: 20261207.648
+2026-12-28T19:19:52.1705671Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T19:19:52.1706607Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T19:19:52.1707319Z Worker ID: {3fd65b05-3954-4d2b-bb53-d88ffcc9c23f}
+2026-12-28T19:19:52.1708098Z Region: westus
+2026-12-28T19:19:52.1708704Z Cloud: Azure
+2026-12-28T19:19:52.1709242Z ##[endgroup]
+2026-12-28T19:19:52.1710795Z ##[group]Operating System
+2026-12-28T19:19:52.1711468Z Ubuntu
+2026-12-28T19:19:52.1712068Z 26.04.1
+2026-12-28T19:19:52.1712644Z LTS
+2026-12-28T19:19:52.1713165Z ##[endgroup]
+2026-12-28T19:19:52.1714200Z ##[group]Runner Image
+2026-12-28T19:19:52.1715139Z Image: ubuntu-26.04
+2026-12-28T19:19:52.1715795Z Version: 20261214.36.1
+2026-12-28T19:19:52.1717153Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T19:19:52.1718759Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T19:19:52.1719736Z ##[endgroup]
+2026-12-28T19:19:52.1721002Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T19:19:52.1723156Z Actions: read
+2026-12-28T19:19:52.1723926Z Contents: read
+2026-12-28T19:19:52.1724751Z Metadata: read
+2026-12-28T19:19:52.1725516Z ##[endgroup]
+2026-12-28T19:19:52.1727742Z Secret source: Actions
+2026-12-28T19:19:52.1728742Z Cache mode: write
+2026-12-28T19:19:52.1729532Z Prepare workflow directory
+2026-12-28T19:19:52.2133053Z Prepare all required actions
+2026-12-28T19:19:52.2204362Z Getting action download info
+2026-12-28T19:19:52.6600199Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T19:19:52.8059871Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-28T19:19:52.9841625Z Complete job name: dpo1
+2026-12-28T19:19:53.0718088Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-28T19:19:53.0719167Z with:
+2026-12-28T19:19:53.0719674Z   ref: 427767b269d67f477b724666c0060c1cc83701de
+2026-12-28T19:19:53.0720308Z   persist-credentials: false
+2026-12-28T19:19:53.0720834Z   fetch-depth: 0
+2026-12-28T19:19:53.0721315Z   repository: etblink/math
+2026-12-28T19:19:53.0725046Z   token: ***
+2026-12-28T19:19:53.0725526Z   ssh-strict: true
+2026-12-28T19:19:53.0725988Z   ssh-user: git
+2026-12-28T19:19:53.0726439Z   clean: true
+2026-12-28T19:19:53.0726915Z   sparse-checkout-cone-mode: true
+2026-12-28T19:19:53.0727476Z   fetch-tags: false
+2026-12-28T19:19:53.0727961Z   show-progress: true
+2026-12-28T19:19:53.0728443Z   lfs: false
+2026-12-28T19:19:53.0728887Z   submodules: false
+2026-12-28T19:19:53.0729374Z   set-safe-directory: true
+2026-12-28T19:19:53.0729908Z   allow-unsafe-pr-checkout: false
+2026-12-28T19:19:53.0730706Z env:
+2026-12-28T19:19:53.0731196Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T19:19:53.0731838Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T19:19:53.0732458Z ##[endgroup]
+2026-12-28T19:19:53.1788836Z Syncing repository: etblink/math
+2026-12-28T19:19:53.1791355Z ##[group]Getting Git version info
+2026-12-28T19:19:53.1792434Z Working directory is '/home/runner/work/math/math'
+2026-12-28T19:19:53.1794026Z [command]/usr/bin/git version
+2026-12-28T19:19:53.1858155Z git version 2.56.1
+2026-12-28T19:19:53.1889676Z ##[endgroup]
+2026-12-28T19:19:53.1897661Z Temporarily overriding HOME='/home/runner/work/_temp/3f5a2a93-d599-492e-83c0-43be6d660f7a' before making global git config changes
+2026-12-28T19:19:53.1900012Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T19:19:53.1902662Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-28T19:19:53.1995735Z Deleting the contents of '/home/runner/work/math/math'
+2026-12-28T19:19:53.1998048Z ##[group]Initializing the repository
+2026-12-28T19:19:53.2002998Z [command]/usr/bin/git init /home/runner/work/math/math
+2026-12-28T19:19:53.2133383Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T19:19:53.2135622Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T19:19:53.2137620Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T19:19:53.2138971Z hint: call:
+2026-12-28T19:19:53.2139619Z hint:
+2026-12-28T19:19:53.2140440Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T19:19:53.2141489Z hint:
+2026-12-28T19:19:53.2142531Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T19:19:53.2144107Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T19:19:53.2145575Z hint:
+2026-12-28T19:19:53.2146237Z hint: 	git branch -m <name>
+2026-12-28T19:19:53.2147072Z hint:
+2026-12-28T19:19:53.2148204Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T19:19:53.2149801Z Initialized empty Git repository in /home/runner/work/math/math/.git/
+2026-12-28T19:19:53.2172244Z [command]/usr/bin/git remote add origin https://github.com/etblink/math
+2026-12-28T19:19:53.2244302Z ##[endgroup]
+2026-12-28T19:19:53.2247546Z ##[group]Disabling automatic garbage collection
+2026-12-28T19:19:53.2248924Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T19:19:53.2310843Z ##[endgroup]
+2026-12-28T19:19:53.2312681Z ##[group]Setting up auth
+2026-12-28T19:19:53.2355719Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T19:19:53.2396838Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T19:19:53.2944157Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T19:19:53.2994804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T19:19:53.3273277Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T19:19:53.3308703Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T19:19:53.3582148Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T19:19:53.3622312Z ##[endgroup]
+2026-12-28T19:19:53.3623910Z ##[group]Fetching the repository
+2026-12-28T19:19:53.3634010Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-28T19:20:27.7285429Z From https://github.com/etblink/math
+2026-12-28T19:20:27.7287088Z  * [new branch]          archive/pre-consolidation-main-20261128 -> origin/archive/pre-consolidation-main-20261128
+2026-12-28T19:20:27.7289542Z  * [new branch]          archive/pre-consolidation-research-20261128 -> origin/archive/pre-consolidation-research-20261128
+2026-12-28T19:20:27.7291781Z  * [new branch]          archive/pre-gc-evidence-20261128 -> origin/archive/pre-gc-evidence-20261128
+2026-12-28T19:20:27.7293554Z  * [new branch]          consolidation/fpq-1t-20261207 -> origin/consolidation/fpq-1t-20261207
+2026-12-28T19:20:27.7295407Z  * [new branch]          contrib/kotler-bfss-consolidated-prep -> origin/contrib/kotler-bfss-consolidated-prep
+2026-12-28T19:20:27.7297599Z  * [new branch]          contrib/kotler-bfss-spin-plane-covariance -> origin/contrib/kotler-bfss-spin-plane-covariance
+2026-12-28T19:20:27.7299212Z  * [new branch]          contribution/bfss-lean-v040-20261105 -> origin/contribution/bfss-lean-v040-20261105
+2026-12-28T19:20:27.7300785Z  * [new branch]          contribution/bfss-v040-follow-up-20261105 -> origin/contribution/bfss-v040-follow-up-20261105
+2026-12-28T19:20:27.7302965Z  * [new branch]          docs/bfss-internal-research-monograph-20261111 -> origin/docs/bfss-internal-research-monograph-20261111
+2026-12-28T19:20:27.7305183Z  * [new branch]          housekeeping/research-audit-20261223 -> origin/housekeeping/research-audit-20261223
+2026-12-28T19:20:27.7307376Z  * [new branch]          integration/bfss-ibi-qualified-candidate-20261115 -> origin/integration/bfss-ibi-qualified-candidate-20261115
+2026-12-28T19:20:27.7309496Z  * [new branch]          integration/bfss-unified-massless14-candidate-20261122 -> origin/integration/bfss-unified-massless14-candidate-20261122
+2026-12-28T19:20:27.7311389Z  * [new branch]          integration/bfss-unified-r3-target-strict-guard-20261122 -> origin/integration/bfss-unified-r3-target-strict-guard-20261122
+2026-12-28T19:20:27.7313151Z  * [new branch]          integration/bfss-unified-research-20261108 -> origin/integration/bfss-unified-research-20261108
+2026-12-28T19:20:27.7314829Z  * [new branch]          integration/community-20261027-bfss -> origin/integration/community-20261027-bfss
+2026-12-28T19:20:27.7316269Z  * [new branch]          integration/fcp-k1d2-pbw-20261027 -> origin/integration/fcp-k1d2-pbw-20261027
+2026-12-28T19:20:27.7317346Z  * [new branch]          main       -> origin/main
+2026-12-28T19:20:27.7318086Z  * [new branch]          research/bfss-hopfion-gut-counterfactuals-20261121 -> origin/research/bfss-hopfion-gut-counterfactuals-20261121
+2026-12-28T19:20:27.7319158Z  * [new branch]          research/bfss-ibi-p3-potential-consumer-20261115 -> origin/research/bfss-ibi-p3-potential-consumer-20261115
+2026-12-28T19:20:27.7320173Z  * [new branch]          research/bfss-incidence-before-identity-20261111 -> origin/research/bfss-incidence-before-identity-20261111
+2026-12-28T19:20:27.7321120Z  * [new branch]          research/bfss-incidence-unified-20261114 -> origin/research/bfss-incidence-unified-20261114
+2026-12-28T19:20:27.7322312Z  * [new branch]          research/bfss-massless-gauge-domain-boundary-20261122 -> origin/research/bfss-massless-gauge-domain-boundary-20261122
+2026-12-28T19:20:27.7323327Z  * [new branch]          research/bfss-norm0d-d0-continuity-20261111 -> origin/research/bfss-norm0d-d0-continuity-20261111
+2026-12-28T19:20:27.7325291Z  * [new branch]          research/bfss-original-gamma-faithfulness-20261107 -> origin/research/bfss-original-gamma-faithfulness-20261107
+2026-12-28T19:20:27.7326785Z  * [new branch]          research/bfss-p2-original-field-20261111 -> origin/research/bfss-p2-original-field-20261111
+2026-12-28T19:20:27.7327792Z  * [new branch]          research/bfss-spectral-confinement-roadmap-20261106 -> origin/research/bfss-spectral-confinement-roadmap-20261106
+2026-12-28T19:20:27.7328823Z  * [new branch]          research/bfss-spin9-structural-outline-20261115 -> origin/research/bfss-spin9-structural-outline-20261115
+2026-12-28T19:20:27.7329734Z  * [new branch]          research/evidence-led-unification-20261123 -> origin/research/evidence-led-unification-20261123
+2026-12-28T19:20:27.7330718Z  * [new branch]          research/exotic-hopf-persistence-20261205 -> origin/research/exotic-hopf-persistence-20261205
+2026-12-28T19:20:27.7331641Z  * [new branch]          research/fcp-k1d10-negative-action-20261027 -> origin/research/fcp-k1d10-negative-action-20261027
+2026-12-28T19:20:27.7332508Z  * [new branch]          research/fcp-k1d11-exact-kernel-20261027 -> origin/research/fcp-k1d11-exact-kernel-20261027
+2026-12-28T19:20:27.7333317Z  * [new branch]          research/fcp-k1d12-action-laws-20261027 -> origin/research/fcp-k1d12-action-laws-20261027
+2026-12-28T19:20:27.7334215Z  * [new branch]          research/fcp-k1d13-linear-representation-20261027 -> origin/research/fcp-k1d13-linear-representation-20261027
+2026-12-28T19:20:27.7335777Z  * [new branch]          research/fcp-k1d14-gl-kernel-20261027 -> origin/research/fcp-k1d14-gl-kernel-20261027
+2026-12-28T19:20:27.7337279Z  * [new branch]          research/fcp-k1d15-source-quadratic-20261027 -> origin/research/fcp-k1d15-source-quadratic-20261027
+2026-12-28T19:20:27.7338644Z  * [new branch]          research/fcp-k1d16-source-isometry-20261027 -> origin/research/fcp-k1d16-source-isometry-20261027
+2026-12-28T19:20:27.7340508Z  * [new branch]          research/fcp-k1d17-ancestor-cache-pilot-20261028 -> origin/research/fcp-k1d17-ancestor-cache-pilot-20261028
+2026-12-28T19:20:27.7342342Z  * [new branch]          research/fcp-k1d17-isometry-laws-20261028 -> origin/research/fcp-k1d17-isometry-laws-20261028
+2026-12-28T19:20:27.7344103Z  * [new branch]          research/fcp-k1d18-spin48-orientation-20261028 -> origin/research/fcp-k1d18-spin48-orientation-20261028
+2026-12-28T19:20:27.7346075Z  * [new branch]          research/fcp-k1d3-scalar-kernel-20261027 -> origin/research/fcp-k1d3-scalar-kernel-20261027
+2026-12-28T19:20:27.7347804Z  * [new branch]          research/fcp-k1d5-clifford-scalar-20261027 -> origin/research/fcp-k1d5-clifford-scalar-20261027
+2026-12-28T19:20:27.7349608Z  * [new branch]          research/fcp-k1d6-spin48-scalar-norm-20261027 -> origin/research/fcp-k1d6-spin48-scalar-norm-20261027
+2026-12-28T19:20:27.7351455Z  * [new branch]          research/fcp-k1d7-scalar-coeff-20261027 -> origin/research/fcp-k1d7-scalar-coeff-20261027
+2026-12-28T19:20:27.7352677Z  * [new branch]          research/fcp-k1d8-two-sign-upper-bound-20261027 -> origin/research/fcp-k1d8-two-sign-upper-bound-20261027
+2026-12-28T19:20:27.7353594Z  * [new branch]          research/fcp-k1d9-negative-spin-20261027 -> origin/research/fcp-k1d9-negative-spin-20261027
+2026-12-28T19:20:27.7354487Z  * [new branch]          research/fixed52-h-structural-repair-20261207 -> origin/research/fixed52-h-structural-repair-20261207
+2026-12-28T19:20:27.7356287Z  * [new branch]          research/formal-papers-qualification-20261206 -> origin/research/formal-papers-qualification-20261206
+2026-12-28T19:20:27.7357398Z  * [new branch]          research/hopf-persistence-conjecture-20261203 -> origin/research/hopf-persistence-conjecture-20261203
+2026-12-28T19:20:27.7358527Z  * [new branch]          research/provenance-gc-pilot-20261128 -> origin/research/provenance-gc-pilot-20261128
+2026-12-28T19:20:27.7359283Z  * [new branch]          research/rska-pilot-20261128 -> origin/research/rska-pilot-20261128
+2026-12-28T19:20:27.7360020Z  * [new branch]          research/triangular-structure-20261227 -> origin/research/triangular-structure-20261227
+2026-12-28T19:20:27.7360836Z  * [new branch]          review/epw1-definitions-grok-20261226 -> origin/review/epw1-definitions-grok-20261226
+2026-12-28T19:20:27.7361652Z  * [new branch]          review/even-partial-waves-grok-20261226 -> origin/review/even-partial-waves-grok-20261226
+2026-12-28T19:20:27.7363283Z [command]/usr/bin/git rev-parse --verify --quiet 427767b269d67f477b724666c0060c1cc83701de^{object}
+2026-12-28T19:20:27.7364135Z 427767b269d67f477b724666c0060c1cc83701de
+2026-12-28T19:20:27.7365656Z ##[endgroup]
+2026-12-28T19:20:27.7366280Z ##[group]Determining the checkout info
+2026-12-28T19:20:27.7366855Z ##[endgroup]
+2026-12-28T19:20:27.7367317Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T19:20:27.7411884Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T19:20:27.7443370Z ##[group]Checking out the ref
+2026-12-28T19:20:27.7447372Z [command]/usr/bin/git checkout --progress --force 427767b269d67f477b724666c0060c1cc83701de
+2026-12-28T19:20:28.9305015Z Updating files:   9% (17395/185155)
+2026-12-28T19:20:29.0265761Z Updating files:  10% (18516/185155)
+2026-12-28T19:20:29.1331739Z Updating files:  11% (20368/185155)
+2026-12-28T19:20:29.2365708Z Updating files:  12% (22219/185155)
+2026-12-28T19:20:29.3319425Z Updating files:  13% (24071/185155)
+2026-12-28T19:20:29.4349559Z Updating files:  14% (25922/185155)
+2026-12-28T19:20:29.5536637Z Updating files:  15% (27774/185155)
+2026-12-28T19:20:29.6708123Z Updating files:  16% (29625/185155)
+2026-12-28T19:20:29.8146799Z Updating files:  17% (31477/185155)
+2026-12-28T19:20:29.8730741Z Updating files:  18% (33328/185155)
+2026-12-28T19:20:29.9316959Z Updating files:  18% (34168/185155)
+2026-12-28T19:20:30.0440148Z Updating files:  19% (35180/185155)
+2026-12-28T19:20:30.1450270Z Updating files:  20% (37031/185155)
+2026-12-28T19:20:30.2589559Z Updating files:  21% (38883/185155)
+2026-12-28T19:20:30.3756463Z Updating files:  22% (40735/185155)
+2026-12-28T19:20:30.4912576Z Updating files:  23% (42586/185155)
+2026-12-28T19:20:30.5969774Z Updating files:  24% (44438/185155)
+2026-12-28T19:20:30.6979441Z Updating files:  25% (46289/185155)
+2026-12-28T19:20:30.8199592Z Updating files:  26% (48141/185155)
+2026-12-28T19:20:30.8730609Z Updating files:  27% (49992/185155)
+2026-12-28T19:20:30.9291948Z Updating files:  27% (50935/185155)
+2026-12-28T19:20:31.0789450Z Updating files:  28% (51844/185155)
+2026-12-28T19:20:31.4945298Z Updating files:  29% (53695/185155)
+2026-12-28T19:20:31.6538931Z Updating files:  30% (55547/185155)
+2026-12-28T19:20:31.8786374Z Updating files:  31% (57399/185155)
+2026-12-28T19:20:32.1687374Z Updating files:  31% (58960/185155)
+2026-12-28T19:20:32.2939764Z Updating files:  32% (59250/185155)
+2026-12-28T19:20:32.4458037Z Updating files:  33% (61102/185155)
+2026-12-28T19:20:32.5710295Z Updating files:  34% (62953/185155)
+2026-12-28T19:20:32.6834234Z Updating files:  35% (64805/185155)
+2026-12-28T19:20:32.8011939Z Updating files:  36% (66656/185155)
+2026-12-28T19:20:32.8730989Z Updating files:  37% (68508/185155)
+2026-12-28T19:20:32.9395892Z Updating files:  37% (69170/185155)
+2026-12-28T19:20:33.0689844Z Updating files:  38% (70359/185155)
+2026-12-28T19:20:33.2163205Z Updating files:  39% (72211/185155)
+2026-12-28T19:20:33.3499729Z Updating files:  40% (74062/185155)
+2026-12-28T19:20:33.8730819Z Updating files:  41% (75914/185155)
+2026-12-28T19:20:33.8933794Z Updating files:  41% (77426/185155)
+2026-12-28T19:20:34.0283245Z Updating files:  42% (77766/185155)
+2026-12-28T19:20:34.1586767Z Updating files:  43% (79617/185155)
+2026-12-28T19:20:34.3262116Z Updating files:  44% (81469/185155)
+2026-12-28T19:20:34.4668517Z Updating files:  45% (83320/185155)
+2026-12-28T19:20:34.6407087Z Updating files:  46% (85172/185155)
+2026-12-28T19:20:34.7840476Z Updating files:  47% (87023/185155)
+2026-12-28T19:20:34.8730493Z Updating files:  48% (88875/185155)
+2026-12-28T19:20:34.9160424Z Updating files:  48% (90001/185155)
+2026-12-28T19:20:35.0267814Z Updating files:  49% (90726/185155)
+2026-12-28T19:20:35.1483996Z Updating files:  50% (92578/185155)
+2026-12-28T19:20:35.2689556Z Updating files:  51% (94430/185155)
+2026-12-28T19:20:35.3978201Z Updating files:  52% (96281/185155)
+2026-12-28T19:20:35.5029704Z Updating files:  53% (98133/185155)
+2026-12-28T19:20:35.6410157Z Updating files:  54% (99984/185155)
+2026-12-28T19:20:35.7485787Z Updating files:  55% (101836/185155)
+2026-12-28T19:20:35.8725569Z Updating files:  56% (103687/185155)
+2026-12-28T19:20:35.8736245Z Updating files:  57% (105539/185155)
+2026-12-28T19:20:36.0223813Z Updating files:  57% (105545/185155)
+2026-12-28T19:20:36.1593484Z Updating files:  58% (107390/185155)
+2026-12-28T19:20:36.2629153Z Updating files:  59% (109242/185155)
+2026-12-28T19:20:36.3671651Z Updating files:  60% (111093/185155)
+2026-12-28T19:20:36.7736878Z Updating files:  61% (112945/185155)
+2026-12-28T19:20:36.8729886Z Updating files:  62% (114797/185155)
+2026-12-28T19:20:36.8833771Z Updating files:  62% (116494/185155)
+2026-12-28T19:20:37.0176554Z Updating files:  63% (116648/185155)
+2026-12-28T19:20:37.1541841Z Updating files:  64% (118500/185155)
+2026-12-28T19:20:37.2544433Z Updating files:  65% (120351/185155)
+2026-12-28T19:20:37.3621332Z Updating files:  66% (122203/185155)
+2026-12-28T19:20:37.4934105Z Updating files:  67% (124054/185155)
+2026-12-28T19:20:37.6056532Z Updating files:  68% (125906/185155)
+2026-12-28T19:20:37.7122737Z Updating files:  69% (127757/185155)
+2026-12-28T19:20:37.8121456Z Updating files:  70% (129609/185155)
+2026-12-28T19:20:37.8730885Z Updating files:  71% (131461/185155)
+2026-12-28T19:20:37.9201139Z Updating files:  71% (132534/185155)
+2026-12-28T19:20:38.0303158Z Updating files:  72% (133312/185155)
+2026-12-28T19:20:38.1344472Z Updating files:  73% (135164/185155)
+2026-12-28T19:20:38.2326064Z Updating files:  74% (137015/185155)
+2026-12-28T19:20:38.3282137Z Updating files:  75% (138867/185155)
+2026-12-28T19:20:38.4232722Z Updating files:  76% (140718/185155)
+2026-12-28T19:20:38.5376398Z Updating files:  77% (142570/185155)
+2026-12-28T19:20:38.6478417Z Updating files:  78% (144421/185155)
+2026-12-28T19:20:38.7773660Z Updating files:  79% (146273/185155)
+2026-12-28T19:20:38.8734746Z Updating files:  80% (148124/185155)
+2026-12-28T19:20:38.9385354Z Updating files:  80% (149155/185155)
+2026-12-28T19:20:39.0571309Z Updating files:  81% (149976/185155)
+2026-12-28T19:20:39.1741285Z Updating files:  82% (151828/185155)
+2026-12-28T19:20:39.3072988Z Updating files:  83% (153679/185155)
+2026-12-28T19:20:39.4342876Z Updating files:  84% (155531/185155)
+2026-12-28T19:20:39.7727272Z Updating files:  85% (157382/185155)
+2026-12-28T19:20:39.8730390Z Updating files:  86% (159234/185155)
+2026-12-28T19:20:39.9135176Z Updating files:  86% (160541/185155)
+2026-12-28T19:20:40.0541538Z Updating files:  87% (161085/185155)
+2026-12-28T19:20:40.2036504Z Updating files:  88% (162937/185155)
+2026-12-28T19:20:40.3219324Z Updating files:  89% (164788/185155)
+2026-12-28T19:20:40.6007012Z Updating files:  90% (166640/185155)
+2026-12-28T19:20:40.8730789Z Updating files:  91% (168492/185155)
+2026-12-28T19:20:41.0280934Z Updating files:  91% (169711/185155)
+2026-12-28T19:20:41.5600040Z Updating files:  92% (170343/185155)
+2026-12-28T19:20:41.8752840Z Updating files:  93% (172195/185155)
+2026-12-28T19:20:41.9897978Z Updating files:  93% (173536/185155)
+2026-12-28T19:20:42.4440338Z Updating files:  94% (174046/185155)
+2026-12-28T19:20:42.8746939Z Updating files:  95% (175898/185155)
+2026-12-28T19:20:43.1926818Z Updating files:  95% (177279/185155)
+2026-12-28T19:20:43.5730631Z Updating files:  96% (177749/185155)
+2026-12-28T19:20:43.8730543Z Updating files:  97% (179601/185155)
+2026-12-28T19:20:43.8840250Z Updating files:  97% (181330/185155)
+2026-12-28T19:20:44.0928382Z Updating files:  98% (181452/185155)
+2026-12-28T19:20:44.2692024Z Updating files:  99% (183304/185155)
+2026-12-28T19:20:44.2692924Z Updating files: 100% (185155/185155)
+2026-12-28T19:20:44.2693384Z Updating files: 100% (185155/185155), done.
+2026-12-28T19:20:44.4503619Z Note: switching to '427767b269d67f477b724666c0060c1cc83701de'.
+2026-12-28T19:20:44.4504127Z 
+2026-12-28T19:20:44.4504467Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-28T19:20:44.4505547Z changes and commit them, and you can discard any commits you make in this
+2026-12-28T19:20:44.4506357Z state without impacting any branches by switching back to a branch.
+2026-12-28T19:20:44.4506833Z 
+2026-12-28T19:20:44.4507176Z If you want to create a new branch to retain commits you create, you may
+2026-12-28T19:20:44.4507942Z do so (now or later) by using -c with the switch command. Example:
+2026-12-28T19:20:44.4508376Z 
+2026-12-28T19:20:44.4508549Z   git switch -c <new-branch-name>
+2026-12-28T19:20:44.4508871Z 
+2026-12-28T19:20:44.4509053Z Or undo this operation with:
+2026-12-28T19:20:44.4509328Z 
+2026-12-28T19:20:44.4509468Z   git switch -
+2026-12-28T19:20:44.4509675Z 
+2026-12-28T19:20:44.4510030Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-28T19:20:44.4510571Z 
+2026-12-28T19:20:44.4510760Z HEAD is now at 427767b26 Regenerate network V7
+2026-12-28T19:20:44.4791433Z ##[endgroup]
+2026-12-28T19:20:44.4860389Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T19:20:44.4872109Z 427767b269d67f477b724666c0060c1cc83701de
+2026-12-28T19:20:44.4882818Z ##[group]Removing auth
+2026-12-28T19:20:44.4887057Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T19:20:44.4920834Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T19:20:44.5442370Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T19:20:44.5467121Z http.https://github.com/.extraheader
+2026-12-28T19:20:44.5478652Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T19:20:44.5516191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T19:20:44.6041468Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T19:20:44.6103960Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T19:20:44.6631317Z ##[endgroup]
+2026-12-28T19:20:44.6834934Z ##[group]Run set -euo pipefail
+2026-12-28T19:20:44.6835357Z [36;1mset -euo pipefail[0m
+2026-12-28T19:20:44.6835636Z [36;1mWD="$RUNNER_TEMP/bfss-dpo1"[0m
+2026-12-28T19:20:44.6835936Z [36;1mmkdir -p "$WD"[0m
+2026-12-28T19:20:44.6836168Z [36;1m{[0m
+2026-12-28T19:20:44.6836411Z [36;1m  test "$GITHUB_REF" = refs/heads/main[0m
+2026-12-28T19:20:44.6836752Z [36;1m  [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-28T19:20:44.6837080Z [36;1m  test "$APPROVED_SHA" = "$GITHUB_SHA"[0m
+2026-12-28T19:20:44.6837458Z [36;1m  git rev-parse HEAD | tee "$WD/tested-sha.txt"[0m
+2026-12-28T19:20:44.6837831Z [36;1m  test "$(git rev-parse HEAD)" = "$APPROVED_SHA"[0m
+2026-12-28T19:20:44.6838484Z [36;1m  test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/bfss-dpo1-discrete-part-strict.yml@refs/heads/main"[0m
+2026-12-28T19:20:44.6839105Z [36;1m  test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"[0m
+2026-12-28T19:20:44.6839735Z [36;1m  printf 'workflow_ref=%s\nworkflow_sha=%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" > "$WD/workflow-identity.txt"[0m
+2026-12-28T19:20:44.6840404Z [36;1m  test "$(cat lean/lean-toolchain)" = "leanprover/lean4:v4.34.1"[0m
+2026-12-28T19:20:44.6840786Z [36;1m  python3 - <<'PY'[0m
+2026-12-28T19:20:44.6841030Z [36;1mimport json[0m
+2026-12-28T19:20:44.6841260Z [36;1mfrom pathlib import Path[0m
+2026-12-28T19:20:44.6841670Z [36;1mpackages = json.loads(Path("lean/lake-manifest.json").read_text())["packages"][0m
+2026-12-28T19:20:44.6842324Z [36;1massert next(p["rev"] for p in packages if p["name"] == "mathlib") == "d13f23b723b8a846827a245b89c10fc7d3f11612"[0m
+2026-12-28T19:20:44.6842811Z [36;1mPY[0m
+2026-12-28T19:20:44.6843482Z [36;1m  git ls-tree HEAD -- "$Q" .github/workflows/bfss-dpo1-discrete-part-strict.yml research/multiplets-20261227/DPO1_CONTRACT_2026_12_28.md > "$WD/dpo1-tested-blobs.txt"[0m
+2026-12-28T19:20:44.6844271Z [36;1m  test "$(wc -l < "$WD/dpo1-tested-blobs.txt")" -eq 3[0m
+2026-12-28T19:20:44.6844827Z [36;1m  python3 -m py_compile "$Q"[0m
+2026-12-28T19:20:44.6845302Z [36;1m  sha256sum lean/lean-toolchain lean/lake-manifest.json > "$WD/environment-sha256.txt"[0m
+2026-12-28T19:20:44.6845789Z [36;1m  python3 -I "$Q" preflight "$WD"[0m
+2026-12-28T19:20:44.6846092Z [36;1m} 2>&1 | tee "$WD/preflight.log"[0m
+2026-12-28T19:20:44.6846438Z [36;1mgrep -qx BFSS_DPO1_PREFLIGHT_PASS "$WD/preflight.log"[0m
+2026-12-28T19:20:44.6887591Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T19:20:44.6887947Z env:
+2026-12-28T19:20:44.6888161Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T19:20:44.6888463Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T19:20:44.6888825Z   APPROVED_SHA: 427767b269d67f477b724666c0060c1cc83701de
+2026-12-28T19:20:44.6889128Z ##[endgroup]
+2026-12-28T19:20:44.7035286Z 427767b269d67f477b724666c0060c1cc83701de
+2026-12-28T19:20:45.0688708Z BFSS_DPO1_PREFLIGHT_PASS
+2026-12-28T19:20:45.0836415Z ##[group]Run set -euo pipefail
+2026-12-28T19:20:45.0836747Z [36;1mset -euo pipefail[0m
+2026-12-28T19:20:45.0837011Z [36;1mWD="$RUNNER_TEMP/bfss-dpo1"[0m
+2026-12-28T19:20:45.0837836Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+2026-12-28T19:20:45.0838821Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-28T19:20:45.0839074Z [36;1mcd lean[0m
+2026-12-28T19:20:45.0839403Z [36;1mtimeout 1800s lake exe cache get 2>&1 | tail -n 20 | tee "$WD/cache.log"[0m
+2026-12-28T19:20:45.0839863Z [36;1mlake env lean --version | tee "$WD/lean-version.txt"[0m
+2026-12-28T19:20:45.0840275Z [36;1mtest "$(grep -oF '4.34.1' "$WD/lean-version.txt")" = 4.34.1[0m
+2026-12-28T19:20:45.0840840Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612[0m
+2026-12-28T19:20:45.0877582Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T19:20:45.0877927Z env:
+2026-12-28T19:20:45.0878144Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T19:20:45.0878447Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T19:20:45.0878761Z ##[endgroup]
+2026-12-28T19:20:45.2330529Z info: downloading installer
+2026-12-28T19:25:22.2199549Z ✔ [29/42] Built Cache.Upload.Curl:c.o (442ms)
+2026-12-28T19:25:22.2200254Z ✔ [30/42] Built Cache.Warning (1.4s)
+2026-12-28T19:25:22.2200975Z ✔ [31/42] Built Cache.Warning:c.o (474ms)
+2026-12-28T19:25:22.2201735Z ✔ [32/42] Built Cache.Upload.Azure (1.2s)
+2026-12-28T19:25:22.2202578Z ✔ [33/42] Built Cache.Upload.Azure:c.o (197ms)
+2026-12-28T19:25:22.2203406Z ✔ [34/42] Built Cache.Upload.S3 (1.4s)
+2026-12-28T19:25:22.2204040Z ✔ [35/42] Built Cache.Upload.S3:c.o (375ms)
+2026-12-28T19:25:22.2204992Z ✔ [36/42] Built Cache.Upload.Defs (930ms)
+2026-12-28T19:25:22.2205688Z ✔ [37/42] Built Cache.Upload.Defs:c.o (204ms)
+2026-12-28T19:25:22.2206366Z ✔ [38/42] Built Cache.Upload (882ms)
+2026-12-28T19:25:22.2207344Z ✔ [39/42] Built Cache.Upload:c.o (166ms)
+2026-12-28T19:25:22.2208208Z ✔ [40/42] Built Cache.Main (1.5s)
+2026-12-28T19:25:22.2209034Z ✔ [41/42] Built Cache.Main:c.o (984ms)
+2026-12-28T19:25:22.2209902Z ✔ [42/42] Built cache:exe (797ms)
+2026-12-28T19:25:22.2210634Z Current branch: HEAD
+2026-12-28T19:25:22.2211327Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-28T19:25:22.2212536Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-28T19:25:22.2213549Z 
+2026-12-28T19:25:22.2213938Z Downloaded: 1 file(s) [attempted 1/8908 = 0%, 144 KB/s], Decompressed: 0
+2026-12-28T19:25:22.2215247Z Downloaded: 96 file(s) [attempted 96/8908 = 1%, 956 KB/s], Decompressed: 5
+2026-12-28T19:25:22.2216287Z Downloaded: 199 file(s) [attempted 199/8908 = 2%, 303 KB/s], Decompressed: 53
+2026-12-28T19:25:22.2217427Z Downloaded: 298 file(s) [attempted 298/8908 = 3%, 3270 KB/s], Decompressed: 53
+2026-12-28T19:25:22.2218357Z Downloaded: 401 file(s) [attempted 401/8908 = 4%, 184 KB/s], Decompressed: 53
+2026-12-28T19:25:22.2219249Z Downloaded: 513 file(s) [attempted 513/8908 = 5%, 2769 KB/s], Decompressed: 53
+2026-12-28T19:25:22.2221670Z Downloaded: 602 file(s) [attempted 602/8908 = 6%, 281 KB/s], Decompressed: 53
+2026-12-28T19:25:22.2222269Z Downloaded: 701 file(s) [attempted 701/8908 = 7%, 224 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2222841Z Downloaded: 785 file(s) [attempted 785/8908 = 8%, 859 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2223420Z Downloaded: 870 file(s) [attempted 870/8908 = 9%, 718 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2225486Z Downloaded: 962 file(s) [attempted 962/8908 = 10%, 1155 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2226015Z Downloaded: 1039 file(s) [attempted 1039/8908 = 11%, 964 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2227772Z Downloaded: 1124 file(s) [attempted 1124/8908 = 12%, 336 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2228585Z Downloaded: 1183 file(s) [attempted 1183/8908 = 13%, 319 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2229102Z Downloaded: 1245 file(s) [attempted 1245/8908 = 13%, 1170 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2229734Z Downloaded: 1321 file(s) [attempted 1321/8908 = 14%, 230 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2230225Z Downloaded: 1417 file(s) [attempted 1417/8908 = 15%, 673 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2230883Z Downloaded: 1513 file(s) [attempted 1513/8908 = 16%, 157 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2231369Z Downloaded: 1611 file(s) [attempted 1611/8908 = 18%, 795 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2231955Z Downloaded: 1705 file(s) [attempted 1705/8908 = 19%, 90 KB/s], Decompressed: 192
+2026-12-28T19:25:22.2232493Z Downloaded: 1789 file(s) [attempted 1789/8908 = 20%, 2360 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2232989Z Downloaded: 1874 file(s) [attempted 1874/8908 = 21%, 863 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2233476Z Downloaded: 1943 file(s) [attempted 1943/8908 = 21%, 55 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2233967Z Downloaded: 2023 file(s) [attempted 2023/8908 = 22%, 1008 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2234465Z Downloaded: 2116 file(s) [attempted 2116/8908 = 23%, 1886 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2235256Z Downloaded: 2178 file(s) [attempted 2178/8908 = 24%, 1298 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2235759Z Downloaded: 2235 file(s) [attempted 2235/8908 = 25%, 1010 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2236250Z Downloaded: 2290 file(s) [attempted 2290/8908 = 25%, 696 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2236899Z Downloaded: 2366 file(s) [attempted 2366/8908 = 26%, 1430 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2237387Z Downloaded: 2450 file(s) [attempted 2450/8908 = 27%, 2138 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2237872Z Downloaded: 2537 file(s) [attempted 2537/8908 = 28%, 531 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2238354Z Downloaded: 2677 file(s) [attempted 2677/8908 = 30%, 260 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2238843Z Downloaded: 2783 file(s) [attempted 2783/8908 = 31%, 719 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2239409Z Downloaded: 2921 file(s) [attempted 2921/8908 = 32%, 2166 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2239994Z Downloaded: 3072 file(s) [attempted 3072/8908 = 34%, 288 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2240560Z Downloaded: 3239 file(s) [attempted 3239/8908 = 36%, 1677 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2241074Z Downloaded: 3376 file(s) [attempted 3376/8908 = 37%, 10439 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2241570Z Downloaded: 3520 file(s) [attempted 3520/8908 = 39%, 395 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2242053Z Downloaded: 3671 file(s) [attempted 3671/8908 = 41%, 2049 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2242539Z Downloaded: 3780 file(s) [attempted 3780/8908 = 42%, 406 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2243024Z Downloaded: 3962 file(s) [attempted 3962/8908 = 44%, 461 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2243514Z Downloaded: 4091 file(s) [attempted 4091/8908 = 45%, 271 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2244018Z Downloaded: 4200 file(s) [attempted 4200/8908 = 47%, 2701 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2244504Z Downloaded: 4348 file(s) [attempted 4348/8908 = 48%, 1368 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2245251Z Downloaded: 4465 file(s) [attempted 4465/8908 = 50%, 1353 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2245735Z Downloaded: 4587 file(s) [attempted 4587/8908 = 51%, 758 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2246242Z Downloaded: 4725 file(s) [attempted 4725/8908 = 53%, 1495 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2246734Z Downloaded: 4862 file(s) [attempted 4862/8908 = 54%, 1039 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2247242Z Downloaded: 4961 file(s) [attempted 4961/8908 = 55%, 4310 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2247808Z Downloaded: 5096 file(s) [attempted 5096/8908 = 57%, 2977 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2248470Z Downloaded: 5244 file(s) [attempted 5244/8908 = 58%, 462 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2248986Z Downloaded: 5365 file(s) [attempted 5365/8908 = 60%, 984 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2249485Z Downloaded: 5498 file(s) [attempted 5498/8908 = 61%, 316 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2250122Z Downloaded: 5619 file(s) [attempted 5619/8908 = 63%, 334 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2250629Z Downloaded: 5752 file(s) [attempted 5752/8908 = 64%, 419 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2251113Z Downloaded: 5898 file(s) [attempted 5898/8908 = 66%, 4412 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2251600Z Downloaded: 6031 file(s) [attempted 6031/8908 = 67%, 6447 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2252191Z Downloaded: 6170 file(s) [attempted 6170/8908 = 69%, 179 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2252674Z Downloaded: 6259 file(s) [attempted 6259/8908 = 70%, 2312 KB/s], Decompressed: 618
+2026-12-28T19:25:22.2253215Z Downloaded: 6407 file(s) [attempted 6407/8908 = 71%, 527 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2253728Z Downloaded: 6511 file(s) [attempted 6511/8908 = 73%, 378 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2254276Z Downloaded: 6660 file(s) [attempted 6660/8908 = 74%, 2721 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2255205Z Downloaded: 6817 file(s) [attempted 6817/8908 = 76%, 2895 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2256373Z Downloaded: 6980 file(s) [attempted 6980/8908 = 78%, 1105 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2257342Z Downloaded: 7117 file(s) [attempted 7117/8908 = 79%, 820 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2258009Z Downloaded: 7228 file(s) [attempted 7228/8908 = 81%, 828 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2258511Z Downloaded: 7313 file(s) [attempted 7313/8908 = 82%, 450 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2259052Z Downloaded: 7394 file(s) [attempted 7394/8908 = 83%, 536 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2259560Z Downloaded: 7455 file(s) [attempted 7455/8908 = 83%, 100 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2260056Z Downloaded: 7478 file(s) [attempted 7478/8908 = 83%, 1707 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2260711Z Downloaded: 7574 file(s) [attempted 7574/8908 = 85%, 38 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2261242Z Downloaded: 7730 file(s) [attempted 7730/8908 = 86%, 3863 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2261791Z Downloaded: 7883 file(s) [attempted 7883/8908 = 88%, 1070 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2262274Z Downloaded: 8050 file(s) [attempted 8050/8908 = 90%, 1799 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2262826Z Downloaded: 8194 file(s) [attempted 8194/8908 = 91%, 1235 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2263316Z Downloaded: 8311 file(s) [attempted 8311/8908 = 93%, 4932 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2263814Z Downloaded: 8448 file(s) [attempted 8448/8908 = 94%, 329 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2264304Z Downloaded: 8601 file(s) [attempted 8601/8908 = 96%, 110 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2265317Z Downloaded: 8736 file(s) [attempted 8736/8908 = 98%, 202 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2265824Z Downloaded: 8845 file(s) [attempted 8845/8908 = 99%, 2409 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2266319Z Downloaded: 8907 file(s) [attempted 8907/8908 = 99%, 1572 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2266822Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 1572 KB/s], Decompressed: 1757
+2026-12-28T19:25:22.2267221Z Decompressed 8908 file(s)
+2026-12-28T19:25:22.2267471Z Already decompressed 8908 file(s)
+2026-12-28T19:25:24.4340067Z warning: belyi: repository '/home/runner/work/math/math/lean/.lake/packages/belyi' has local changes
+2026-12-28T19:25:24.5220898Z warning: formal-schemes: repository '/home/runner/work/math/math/lean/.lake/packages/formal-schemes' has local changes
+2026-12-28T19:25:24.6415899Z warning: elliptic-curves: repository '/home/runner/work/math/math/lean/.lake/packages/elliptic-curves' has local changes
+2026-12-28T19:25:24.7306926Z warning: tempered-fundamental-groups: repository '/home/runner/work/math/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+2026-12-28T19:25:24.8761730Z warning: oka: repository '/home/runner/work/math/math/lean/.lake/packages/oka' has local changes
+2026-12-28T19:25:24.9721837Z warning: orbicurve-cores: repository '/home/runner/work/math/math/lean/.lake/packages/orbicurve-cores' has local changes
+2026-12-28T19:25:25.0652175Z warning: pi1: repository '/home/runner/work/math/math/lean/.lake/packages/pi1' has local changes
+2026-12-28T19:25:25.1593211Z warning: heights: repository '/home/runner/work/math/math/lean/.lake/packages/heights' has local changes
+2026-12-28T19:25:25.2487828Z warning: genl: repository '/home/runner/work/math/math/lean/.lake/packages/genl' has local changes
+2026-12-28T19:25:25.3416392Z warning: tate-curves-theta: repository '/home/runner/work/math/math/lean/.lake/packages/tate-curves-theta' has local changes
+2026-12-28T19:25:25.4446392Z warning: iut: repository '/home/runner/work/math/math/lean/.lake/packages/iut' has local changes
+2026-12-28T19:25:28.0668869Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-28T19:25:28.1817246Z ##[group]Run set -euo pipefail
+2026-12-28T19:25:28.1817626Z [36;1mset -euo pipefail[0m
+2026-12-28T19:25:28.1817923Z [36;1mWD="$RUNNER_TEMP/bfss-dpo1"[0m
+2026-12-28T19:25:28.1818232Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-28T19:25:28.1818580Z [36;1mpython3 -I "$Q" oai "$WD" 2>&1 | tee "$WD/oai.log"[0m
+2026-12-28T19:25:28.1819003Z [36;1mtest "$(tail -n1 "$WD/oai.log")" = BFSS_DPO1_OAI_PASS[0m
+2026-12-28T19:25:28.2225879Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T19:25:28.2226424Z env:
+2026-12-28T19:25:28.2226740Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T19:25:28.2227183Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T19:25:28.2227642Z ##[endgroup]
+2026-12-28T19:38:49.7015835Z BUILT BFSSFixed52SeedRecords secs=801
+2026-12-28T19:39:06.1588753Z BUILT P3AuxHardyG18GFermionRotation secs=16
+2026-12-28T20:07:19.6633068Z BUILT P3AuxHardyG18HBD66CInfinitesimalNonStarCovariance secs=1693
+2026-12-28T20:07:34.8961792Z BUILT BFSSCSQE0OriginalCoreEnergy secs=15
+2026-12-28T20:07:45.2957565Z BUILT BFSSLOC6BOriginalHaarGraphTransfer secs=10
+2026-12-28T20:07:55.7023339Z BUILT BFSSCSQE0aOriginalBasisSelector secs=10
+2026-12-28T20:10:18.5263297Z BUILT P3AuxHardyG18HBD67BHighestSpinorCoreGenerator secs=143
+2026-12-28T20:10:29.2465370Z BUILT P3AuxHardyG18HBD64MovingFockDerivative secs=11
+2026-12-28T20:23:54.7206346Z BUILT 79 secs=805
+2026-12-28T20:23:54.7789895Z BFSS_DPO1_OAI_PASS
+2026-12-28T20:23:54.9643455Z ##[group]Run set -euo pipefail
+2026-12-28T20:23:54.9643822Z [36;1mset -euo pipefail[0m
+2026-12-28T20:23:54.9644099Z [36;1mWD="$RUNNER_TEMP/bfss-dpo1"[0m
+2026-12-28T20:23:54.9644479Z [36;1mpython3 -I "$Q" restore "$WD" 2>&1 | tee "$WD/restore.log"[0m
+2026-12-28T20:23:54.9645160Z [36;1mtest "$(tail -n1 "$WD/restore.log")" = BFSS_DPO1_RESTORE_PASS[0m
+2026-12-28T20:23:55.0225180Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T20:23:55.0225800Z env:
+2026-12-28T20:23:55.0226098Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T20:23:55.0226511Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T20:23:55.0263425Z   GH_TOKEN: ***
+2026-12-28T20:23:55.0263784Z ##[endgroup]
+2026-12-28T20:25:04.8485659Z merged root entries: 7614
+2026-12-28T20:25:04.8488714Z BFSS_FIXED52_BW_RESTORE_PASS
+2026-12-28T20:25:04.8491918Z ARCHIVE diagnostics.BFSSFixed52ExponentialAudit 779ae3a5a2d7d69ac7d0b26da30a7095a2b7d15aa2b3f80e446dbe0d0c1592b6
+2026-12-28T20:25:04.8504778Z ARCHIVE diagnostics.BFSSFixed52HaarBridge 4799af9a89a64ceec85816d290779ff35703e18182d1dd84fba75b789dcfe93a
+2026-12-28T20:25:04.8508530Z ARCHIVE diagnostics.BFSSFixed52PackedSeedAudit df8a035ecdf9c01cbaf98ca6938e0dacda2b9944eb2034370051fcdb1a6164c1
+2026-12-28T20:25:04.8516279Z ARCHIVE diagnostics.BFSSFixed52SpatialScalarsAudit ccd57737c52bf35df32d0757434de5c74c5900ca1954251db142143b163b25f9
+2026-12-28T20:25:04.8523700Z ARCHIVE diagnostics.Fixed52ExchangeChunks.ActualCoreBinding c60e29227c20c35e8500e1962d0244322426d5b0103883fc2c453bfc7e378dba
+2026-12-28T20:25:04.8529223Z ARCHIVE diagnostics.Fixed52ExchangeChunks.SeedKBinding 40e202c03c4167f3e864de948300a084362ea0ab9c546ad3b8beb592b70ccce3
+2026-12-28T20:25:04.8535106Z ARCHIVE diagnostics.BFSSFixed52GlobalAudit fa92c0b479a534996cd0e1810305d4a6da0c7c24f9c1feb871eab54941a71855
+2026-12-28T20:25:04.8539654Z BFSS_DPO1_RESTORE_PASS
+2026-12-28T20:25:04.8836651Z ##[group]Run set -euo pipefail
+2026-12-28T20:25:04.8839818Z [36;1mset -euo pipefail[0m
+2026-12-28T20:25:04.8844135Z [36;1mWD="$RUNNER_TEMP/bfss-dpo1"[0m
+2026-12-28T20:25:04.8850014Z [36;1msource "$HOME/.elan/env"[0m
+2026-12-28T20:25:04.8854794Z [36;1mpython3 -I "$Q" build "$WD" 2>&1 | tee "$WD/build.log"[0m
+2026-12-28T20:25:04.8859649Z [36;1mtest "$(tail -n1 "$WD/build.log")" = BFSS_DPO1_BUILD_PASS[0m
+2026-12-28T20:25:04.8865664Z [36;1mtest "$(grep -c '^MODULE .* PASS ' "$WD/build.log")" -eq 173[0m
+2026-12-28T20:25:04.8870881Z [36;1mtest "$(grep -cE '^MODULE (PartSpectrum|ExtendedPart|SpinSplit|AngularGrowth|PartStatements) PASS .* replay=own$' "$WD/build.log")" -eq 5[0m
+2026-12-28T20:25:04.8875748Z [36;1mpython3 -I "$Q" controls "$WD" 2>&1 | tee "$WD/controls.log"[0m
+2026-12-28T20:25:04.8881120Z [36;1mtest "$(tail -n1 "$WD/controls.log")" = BFSS_DPO1_CONTROLS_PASS[0m
+2026-12-28T20:25:04.8889614Z [36;1mtest "$(grep -c '^CONTROL .* REJECTED as expected$' "$WD/controls.log")" -eq 5[0m
+2026-12-28T20:25:04.8892804Z [36;1mecho BFSS_DPO1_STRICT_PASS | tee "$WD/result.txt"[0m
+2026-12-28T20:25:04.8942467Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T20:25:04.8943024Z env:
+2026-12-28T20:25:04.8948181Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T20:25:04.8950833Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T20:25:04.8953434Z ##[endgroup]
+2026-12-28T20:25:25.2631984Z AXIOMS FCP.LineCalc.D2.bilin: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:25.2633082Z AXIOMS FCP.LineCalc.D2.comp: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:25.2633853Z AXIOMS FCP.LineCalc.fderiv_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:25.2634912Z AXIOMS FCP.LineCalc.radial: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:25.2635995Z MODULE LineCalc PASS secs=20 roots=4 replay=inherited
+2026-12-28T20:25:42.3484461Z AXIOMS FCP.FrozenInequality.OneBody.P_trace: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:42.3485478Z AXIOMS FCP.FrozenInequality.coordinate_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:42.3486124Z AXIOMS FCP.FrozenInequality.fermion_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:42.3486731Z AXIOMS FCP.FrozenInequality.plane_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:42.3487363Z AXIOMS FCP.FrozenInequality.quad_antisymmetric_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:42.3518805Z AXIOMS FCP.FrozenInequality.quad_projection_nonneg: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:42.3519756Z MODULE FrozenInequality PASS secs=17 roots=6 replay=inherited
+2026-12-28T20:25:53.2931089Z AXIOMS FCP.FrozenForm.colour_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:53.2931995Z AXIOMS FCP.FrozenForm.frozen_form_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:25:53.2932767Z MODULE FrozenForm PASS secs=11 roots=2 replay=inherited
+2026-12-28T20:26:14.6966026Z AXIOMS FCP.FrozenSource.fermionField_rankOne: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:14.6967075Z AXIOMS FCP.FrozenSource.oneBody: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:14.6968150Z AXIOMS FCP.FrozenSource.oneBody_trace: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:14.6969083Z AXIOMS FCP.FrozenSource.paired_structureConstant: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:14.6970274Z MODULE FrozenSource PASS secs=21 roots=4 replay=inherited
+2026-12-28T20:26:34.5477102Z AXIOMS FCP.RotationMultiplier.contraction: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:34.5478185Z AXIOMS FCP.RotationMultiplier.multiplier_first: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:34.5479068Z AXIOMS FCP.RotationMultiplier.multiplier_other: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:34.5479931Z AXIOMS FCP.RotationMultiplier.multiplier_second: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:34.5481101Z AXIOMS FCP.RotationMultiplier.trace_kinetic: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:34.5482161Z AXIOMS FCP.RotationMultiplier.trace_potential: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:34.5482913Z MODULE RotationMultiplier PASS secs=20 roots=6 replay=inherited
+2026-12-28T20:26:58.4829299Z AXIOMS FCP.RotationAlgebra.rotation_charge: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:58.4830387Z AXIOMS FCP.RotationAlgebra.rotation_eq_anticommutators: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:58.4831414Z AXIOMS FCP.RotationAlgebra.rotation_multiplier: propext, Classical.choice, Quot.sound
+2026-12-28T20:26:58.4832237Z MODULE RotationAlgebra PASS secs=24 roots=3 replay=inherited
+2026-12-28T20:27:35.1517286Z AXIOMS FCP.CoreRotation.charge_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:27:35.1518214Z AXIOMS FCP.CoreRotation.core_relations: propext, Classical.choice, Quot.sound
+2026-12-28T20:27:35.1519623Z AXIOMS FCP.CoreRotation.rotation_charge_commutator: propext, Classical.choice, Quot.sound
+2026-12-28T20:27:35.1521243Z AXIOMS FCP.CoreRotation.rotation_eq_charge_anticommutators: propext, Classical.choice, Quot.sound
+2026-12-28T20:27:35.1522839Z AXIOMS FCP.CoreRotation.rotation_multiplier_commutator: propext, Classical.choice, Quot.sound
+2026-12-28T20:27:35.1523701Z MODULE CoreRotation PASS secs=37 roots=5 replay=inherited
+2026-12-28T20:28:55.8945597Z AXIOMS FCP.SliceBound.assembled_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:28:55.8946537Z AXIOMS FCP.SliceBound.rotation_pairing: propext, Classical.choice, Quot.sound
+2026-12-28T20:28:55.8947417Z AXIOMS FCP.SliceBound.slice_frozen_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:28:55.8948259Z AXIOMS FCP.SliceBound.sym_momentum: propext, Classical.choice, Quot.sound
+2026-12-28T20:28:55.8948964Z MODULE SliceBound PASS secs=81 roots=4 replay=inherited
+2026-12-28T20:29:06.3508587Z AXIOMS FCP.WeightRestriction.generated_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:06.3509771Z AXIOMS FCP.WeightRestriction.intertwiner_eq_zero: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:06.3510655Z MODULE WeightRestriction PASS secs=10 roots=2 replay=inherited
+2026-12-28T20:29:30.7105310Z AXIOMS FCP.GeneratorRelations.bilin_commutator: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:30.7106344Z AXIOMS FCP.GeneratorRelations.fermion_commute: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:30.7107129Z AXIOMS FCP.GeneratorRelations.gen_commutator_ne: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:30.7107895Z AXIOMS FCP.GeneratorRelations.square_commute: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:30.7108571Z MODULE GeneratorRelations PASS secs=24 roots=4 replay=inherited
+2026-12-28T20:29:41.3167334Z AXIOMS FCP.CompressionBound.exists_weight_vector: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:41.3168224Z AXIOMS FCP.CompressionBound.form_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:41.3168970Z MODULE CompressionBound PASS secs=11 roots=2 replay=inherited
+2026-12-28T20:29:55.6789647Z AXIOMS FCP.TypeBound.congr_of_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:55.6790765Z AXIOMS FCP.TypeBound.type_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:29:55.6791632Z MODULE TypeBound PASS secs=14 roots=2 replay=inherited
+2026-12-28T20:32:36.1888820Z AXIOMS FCP.SliceTypeBound.assembled_type_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:36.1889939Z AXIOMS FCP.SliceTypeBound.frozenH_commute: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:36.1890843Z AXIOMS FCP.SliceTypeBound.frozenH_energy: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:36.1891738Z AXIOMS FCP.SliceTypeBound.gen_rotations: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:36.1892629Z AXIOMS FCP.SliceTypeBound.slice_type_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:36.1893414Z MODULE SliceTypeBound PASS secs=161 roots=5 replay=inherited
+2026-12-28T20:32:54.5504386Z AXIOMS FCP.SliceField.frozenEnergy_type_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:54.5506255Z AXIOMS FCP.SliceField.quad_eq_field: propext, Classical.choice, Quot.sound
+2026-12-28T20:32:54.5507447Z MODULE SliceField PASS secs=18 roots=2 replay=inherited
+2026-12-28T20:33:10.7755217Z AXIOMS FCP.FrameChange.gen_colour: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:10.7756155Z AXIOMS FCP.FrameChange.gen_space: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:10.7757149Z AXIOMS FCP.FrameChange.relations_colour: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:10.7758318Z AXIOMS FCP.FrameChange.relations_space: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:10.7758987Z MODULE FrameChange PASS secs=16 roots=4 replay=inherited
+2026-12-28T20:33:28.6131840Z AXIOMS FCP.FrameExp.exists_turn: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:28.6132685Z AXIOMS FCP.FrameExp.exp_turn: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:28.6133365Z MODULE FrameExp PASS secs=18 roots=2 replay=inherited
+2026-12-28T20:33:53.5467250Z AXIOMS FCP.FrameWeights.turned_weights: propext, Classical.choice, Quot.sound
+2026-12-28T20:33:53.5467946Z MODULE FrameWeights PASS secs=25 roots=1 replay=inherited
+2026-12-28T20:35:37.6322864Z AXIOMS FCP.FrameSlice.fgen: propext, Classical.choice, Quot.sound
+2026-12-28T20:35:37.6324029Z AXIOMS FCP.FrameSlice.frame_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:35:37.6325093Z AXIOMS FCP.FrameSlice.frelations: propext, Classical.choice, Quot.sound
+2026-12-28T20:35:37.6325739Z MODULE FrameSlice PASS secs=104 roots=3 replay=inherited
+2026-12-28T20:36:29.6571949Z AXIOMS FCP.FrameField.direction_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:29.6572834Z AXIOMS FCP.FrameField.eps_rotate: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:29.6573645Z AXIOMS FCP.FrameField.field_valley: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:29.6574376Z AXIOMS FCP.FrameField.frame_field: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:29.6575334Z AXIOMS FCP.FrameField.frame_quad: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:29.6576090Z MODULE FrameField PASS secs=52 roots=5 replay=inherited
+2026-12-28T20:36:50.2904449Z AXIOMS FCP.RotationalEnergyBound.normalForm_card_le_three: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:50.2907030Z AXIOMS FCP.RotationalEnergyBound.rotational_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:50.2908134Z AXIOMS FCP.RotationalEnergyBound.rotational_bound_normalForm: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:50.2909253Z AXIOMS FCP.RotationalEnergyBound.rotational_bound_sharp: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:50.2910325Z AXIOMS FCP.RotationalEnergyBound.rotational_bound_three: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:50.2911327Z AXIOMS FCP.RotationalEnergyBound.wedge_cauchy: propext, Classical.choice, Quot.sound
+2026-12-28T20:36:50.2912174Z MODULE RotationalEnergyBound PASS secs=21 roots=6 replay=inherited
+2026-12-28T20:37:05.3209431Z AXIOMS FCP.RotationalSourceBinding.source_potential: propext, Classical.choice, Quot.sound
+2026-12-28T20:37:05.3211386Z AXIOMS FCP.RotationalSourceBinding.source_rotational_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:37:05.3212691Z MODULE RotationalSourceBinding PASS secs=15 roots=2 replay=inherited
+2026-12-28T20:37:23.1985989Z AXIOMS FCP.ValleyChart.chart_integrable: propext, Classical.choice, Quot.sound
+2026-12-28T20:37:23.1987374Z AXIOMS FCP.ValleyChart.integral_chart: propext, Classical.choice, Quot.sound
+2026-12-28T20:37:23.1988480Z MODULE ValleyChart PASS secs=18 roots=2 replay=inherited
+2026-12-28T20:37:44.9594322Z MODULE ValleyForm PASS secs=22 roots=0 replay=inherited
+2026-12-28T20:38:02.0111566Z AXIOMS FCP.ColourNet.V_ge_net: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:02.0112266Z AXIOMS FCP.ColourNet.cone_of_ge: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:02.0112894Z AXIOMS FCP.ColourNet.exists_net: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:02.0113827Z AXIOMS FCP.ColourNet.exists_rotation: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:02.0114846Z MODULE ColourNet PASS secs=17 roots=4 replay=inherited
+2026-12-28T20:38:23.8976815Z AXIOMS FCP.PotentialCalc.V_D2: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8977622Z AXIOMS FCP.PotentialCalc.V_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8978311Z AXIOMS FCP.PotentialCalc.dt_le: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8979017Z AXIOMS FCP.PotentialCalc.dt_nonneg: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8979748Z AXIOMS FCP.PotentialCalc.euler: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8980463Z AXIOMS FCP.PotentialCalc.gradient: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8981194Z AXIOMS FCP.PotentialCalc.laplace: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:23.8981810Z MODULE PotentialCalc PASS secs=22 roots=7 replay=inherited
+2026-12-28T20:38:40.9189369Z AXIOMS FCP.Levels.filter_eval: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:40.9191633Z AXIOMS FCP.Levels.filter_lowest: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:40.9192851Z AXIOMS FCP.Levels.levels: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:40.9193484Z MODULE Levels PASS secs=17 roots=3 replay=inherited
+2026-12-28T20:38:59.0013584Z AXIOMS FCP.PairLevels.levels: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:59.0014388Z AXIOMS FCP.PairLevels.lowest: propext, Classical.choice, Quot.sound
+2026-12-28T20:38:59.0015452Z MODULE PairLevels PASS secs=18 roots=2 replay=inherited
+2026-12-28T20:39:18.9089686Z AXIOMS FCP.PhaseCalc.G_D2: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:18.9090531Z AXIOMS FCP.PhaseCalc.scalar_identity: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:18.9091308Z AXIOMS FCP.PhaseCalc.u_D2: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:18.9126560Z AXIOMS FCP.PhaseCalc.ρ_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:18.9128920Z MODULE PhaseCalc PASS secs=20 roots=4 replay=inherited
+2026-12-28T20:39:40.3596569Z AXIOMS FCP.PointwiseHamiltonian.averaged_square: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:40.3597782Z MODULE PointwiseHamiltonian PASS secs=21 roots=1 replay=inherited
+2026-12-28T20:39:58.7796689Z AXIOMS FCP.MultiplierSize.multiplier_size: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:58.7797746Z AXIOMS FCP.MultiplierSize.rotationMultiplier_apply: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:58.7798815Z AXIOMS FCP.MultiplierSize.rotationMultiplier_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:58.7799883Z AXIOMS FCP.MultiplierSize.rotationMultiplier_symmetric: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:58.7800895Z AXIOMS FCP.MultiplierSize.rotation_symmetric: propext, Classical.choice, Quot.sound
+2026-12-28T20:39:58.7801693Z MODULE MultiplierSize PASS secs=18 roots=5 replay=inherited
+2026-12-28T20:40:09.8385993Z AXIOMS FCP.CutoffIdentity.cutoff_identity: propext, Classical.choice, Quot.sound
+2026-12-28T20:40:09.8386725Z MODULE CutoffIdentity PASS secs=11 roots=1 replay=inherited
+2026-12-28T20:41:06.8704902Z AXIOMS FCP.CoreEstimate.cutoff_estimate: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:06.8706222Z AXIOMS FCP.CoreEstimate.rotation_apply: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:06.8707446Z AXIOMS FCP.CoreEstimate.rotation_realCutoff: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:06.8708408Z MODULE CoreEstimate PASS secs=57 roots=3 replay=inherited
+2026-12-28T20:41:37.3826356Z AXIOMS FCP.AngularCutoff.angular_gram: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:37.3827248Z AXIOMS FCP.AngularCutoff.cut_class: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:37.3828551Z AXIOMS FCP.AngularCutoff.rotation_cutoff: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:37.3829842Z MODULE AngularCutoff PASS secs=31 roots=3 replay=inherited
+2026-12-28T20:41:58.7882313Z AXIOMS FCP.ColourPartition.cell_angular: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:58.7883463Z AXIOMS FCP.ColourPartition.exists_partition: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:58.7884470Z AXIOMS FCP.ColourPartition.gradient_bounded: propext, Classical.choice, Quot.sound
+2026-12-28T20:41:58.7902431Z MODULE ColourPartition PASS secs=21 roots=3 replay=inherited
+2026-12-28T20:42:15.1919992Z AXIOMS FCP.ValleyBound.coreForm_density: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:15.1920833Z AXIOMS FCP.ValleyBound.density_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:15.1921575Z AXIOMS FCP.ValleyBound.pointwise: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:15.1922290Z AXIOMS FCP.ValleyBound.valley_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:15.1922925Z MODULE ValleyBound PASS secs=16 roots=4 replay=inherited
+2026-12-28T20:42:30.0138968Z AXIOMS FCP.CellBound.cell_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:30.0139583Z AXIOMS FCP.CellBound.field_sub: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:30.0140304Z MODULE CellBound PASS secs=15 roots=2 replay=inherited
+2026-12-28T20:42:47.8402191Z AXIOMS FCP.ClassBound.class_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:47.8403052Z AXIOMS FCP.ClassBound.cone_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:47.8403840Z AXIOMS FCP.ClassBound.outer_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:42:47.8404530Z MODULE ClassBound PASS secs=18 roots=3 replay=inherited
+2026-12-28T20:43:07.9451516Z AXIOMS FCP.TypeStates.exists_highest_core: propext, Classical.choice, Quot.sound
+2026-12-28T20:43:07.9452339Z AXIOMS FCP.TypeStates.level_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:43:07.9453265Z MODULE TypeStates PASS secs=20 roots=2 replay=inherited
+2026-12-28T20:43:22.8986097Z AXIOMS FCP.ClaimA.claim_a: propext, Classical.choice, Quot.sound
+2026-12-28T20:43:22.8987227Z MODULE ClaimA PASS secs=15 roots=1 replay=inherited
+2026-12-28T20:43:42.9611766Z AXIOMS FCP.LowEnergy.heavy_totallyBounded: propext, Classical.choice, Quot.sound
+2026-12-28T20:43:42.9613024Z AXIOMS FCP.LowEnergy.kin_le: propext, Classical.choice, Quot.sound
+2026-12-28T20:43:42.9614231Z AXIOMS FCP.LowEnergy.no_orthonormal_sequence: propext, Classical.choice, Quot.sound
+2026-12-28T20:43:42.9615634Z MODULE LowEnergy PASS secs=20 roots=3 replay=inherited
+2026-12-28T20:44:06.2834046Z AXIOMS FCP.WeakRotation.closedGraph_weak_rotation_zero: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:06.2835186Z AXIOMS FCP.WeakRotation.radialCutoff_scale_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:06.2836184Z AXIOMS FCP.WeakRotation.weak_rotation_zero: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:06.2836739Z MODULE WeakRotation PASS secs=23 roots=3 replay=inherited
+2026-12-28T20:44:30.3575588Z AXIOMS FCP.LocalAngularDomain.bounded_weak_rotation: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:30.3577080Z AXIOMS FCP.LocalAngularDomain.closedGraph_cutoff_rotation: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:30.3578626Z MODULE LocalAngularDomain PASS secs=24 roots=2 replay=inherited
+2026-12-28T20:44:49.6352083Z AXIOMS FCP.HeavyPositivity.heavy_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:49.6353348Z AXIOMS FCP.HeavyPositivity.heavy_positive: propext, Classical.choice, Quot.sound
+2026-12-28T20:44:49.6354455Z MODULE HeavyPositivity PASS secs=19 roots=2 replay=inherited
+2026-12-28T20:45:07.3449918Z AXIOMS FCP.MixedTypes.form_nonneg: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:07.3450854Z AXIOMS FCP.MixedTypes.meets_sup: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:07.3452154Z AXIOMS FCP.MixedTypes.shifted_nonneg: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:07.3453473Z AXIOMS FCP.MixedTypes.square_comm: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:07.3454326Z MODULE MixedTypes PASS secs=18 roots=4 replay=inherited
+2026-12-28T20:45:33.1373132Z AXIOMS FCP.HeavySpace.exists_hamiltonian: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:33.1382261Z AXIOMS FCP.HeavySpace.good_sup: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:33.1383153Z AXIOMS FCP.HeavySpace.heavy_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:33.1383861Z AXIOMS FCP.HeavySpace.heavy_totallyBounded: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:33.1386913Z MODULE HeavySpace PASS secs=26 roots=4 replay=inherited
+2026-12-28T20:45:51.1205715Z AXIOMS FCP.HeavyRaise.cyclic_meets: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:51.1206587Z AXIOMS FCP.HeavyRaise.enlarge_minor: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:51.1207389Z AXIOMS FCP.HeavyRaise.raise_minor: propext, Classical.choice, Quot.sound
+2026-12-28T20:45:51.1208086Z MODULE HeavyRaise PASS secs=18 roots=3 replay=inherited
+2026-12-28T20:46:24.9039423Z AXIOMS FCP.FiveCharges.five_eqs: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:24.9040142Z AXIOMS FCP.FiveCharges.gamma_entry: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:24.9040763Z MODULE FiveCharges PASS secs=34 roots=2 replay=inherited
+2026-12-28T20:46:43.3022783Z AXIOMS FCP.FormSpectrum.eig_complete: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:43.3023854Z AXIOMS FCP.FormSpectrum.eig_discrete: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:43.3024835Z AXIOMS FCP.FormSpectrum.eig_finite: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:43.3025927Z AXIOMS FCP.FormSpectrum.eig_ge: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:43.3027008Z AXIOMS FCP.FormSpectrum.eig_iff_seq: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:43.3028157Z AXIOMS FCP.FormSpectrum.emb_injective: propext, Classical.choice, Quot.sound
+2026-12-28T20:46:43.3029168Z MODULE FormSpectrum PASS secs=18 roots=6 replay=inherited
+2026-12-28T20:47:06.1152189Z AXIOMS FCP.HeavySpectrum.emb_compact: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:06.1153301Z AXIOMS FCP.HeavySpectrum.embedding_compact: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:06.1154512Z AXIOMS FCP.HeavySpectrum.heavy_eigenvalue_pos: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:06.1158098Z AXIOMS FCP.HeavySpectrum.heavy_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:06.1158941Z AXIOMS FCP.HeavySpectrum.heavy_positive: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:06.1159831Z AXIOMS FCP.HeavySpectrum.heavy_spectrum: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:06.1160760Z MODULE HeavySpectrum PASS secs=23 roots=6 replay=inherited
+2026-12-28T20:47:39.3751788Z AXIOMS FCP.HeavyNonzero.heavy_ne_bot: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:39.3752537Z MODULE HeavyNonzero PASS secs=33 roots=1 replay=inherited
+2026-12-28T20:47:58.5076232Z AXIOMS FCP.HeavySector.eigenspace_iff: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:58.5077032Z AXIOMS FCP.HeavySector.heavy_sector: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:58.5077707Z AXIOMS FCP.HeavySector.inD_iff: propext, Classical.choice, Quot.sound
+2026-12-28T20:47:58.5078306Z MODULE HeavySector PASS secs=19 roots=3 replay=inherited
+2026-12-28T20:48:09.5883651Z AXIOMS FCP.KernelSmoothing.smooth_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:09.5884813Z AXIOMS FCP.KernelSmoothing.smooth_equivariant: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:09.5885811Z AXIOMS FCP.KernelSmoothing.smooth_fderiv: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:09.5886656Z AXIOMS FCP.KernelSmoothing.smooth_tendsto: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:09.5887361Z MODULE KernelSmoothing PASS secs=11 roots=4 replay=inherited
+2026-12-28T20:48:31.4092088Z AXIOMS FCP.FiniteCore.exists_smoothed: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:31.4092860Z AXIOMS FCP.FiniteCore.separated_base: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:31.4093450Z MODULE FiniteCore PASS secs=22 roots=2 replay=inherited
+2026-12-28T20:48:48.7343404Z AXIOMS FCP.ChargeSymbol.commutators: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:48.7344870Z AXIOMS FCP.ChargeSymbol.exists_symbol: propext, Classical.choice, Quot.sound
+2026-12-28T20:48:48.7345637Z MODULE ChargeSymbol PASS secs=17 roots=2 replay=inherited
+2026-12-28T20:49:04.3902035Z AXIOMS FCP.PairingDerivative.pairing_constant: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:04.3903366Z AXIOMS FCP.PairingDerivative.pairing_hasDerivAt: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:04.3904528Z MODULE PairingDerivative PASS secs=16 roots=2 replay=inherited
+2026-12-28T20:49:35.2375670Z AXIOMS FCP.ZeroModeInvariance.generator_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:35.2376928Z AXIOMS FCP.ZeroModeInvariance.group_fixed: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:35.2378583Z AXIOMS FCP.ZeroModeInvariance.zero_mode_graph: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:35.2389662Z AXIOMS FCP.ZeroModeInvariance.zero_mode_rotation_invariant: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:35.2390400Z MODULE ZeroModeInvariance PASS secs=31 roots=4 replay=inherited
+2026-12-28T20:49:59.0848412Z AXIOMS FCP.Approximation.exists_approximation: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:59.0849195Z AXIOMS FCP.Approximation.graph_tendsto_zero: propext, Classical.choice, Quot.sound
+2026-12-28T20:49:59.0849811Z MODULE Approximation PASS secs=24 roots=2 replay=inherited
+2026-12-28T20:50:33.5330029Z AXIOMS FCP.HeavySplit.heavy_map: propext, Classical.choice, Quot.sound
+2026-12-28T20:50:33.5330806Z AXIOMS FCP.HeavySplit.heavy_split: propext, Classical.choice, Quot.sound
+2026-12-28T20:50:33.5331544Z AXIOMS FCP.HeavySplit.rot_invariant: propext, Classical.choice, Quot.sound
+2026-12-28T20:50:33.5332694Z AXIOMS FCP.HeavySplit.split: propext, Classical.choice, Quot.sound
+2026-12-28T20:50:33.5333597Z MODULE HeavySplit PASS secs=34 roots=4 replay=inherited
+2026-12-28T20:50:55.1478508Z AXIOMS FCP.OriginalEigenvectors.eig_iff_hamiltonian: propext, Classical.choice, Quot.sound
+2026-12-28T20:50:55.1479457Z AXIOMS FCP.OriginalEigenvectors.eig_le: propext, Classical.choice, Quot.sound
+2026-12-28T20:50:55.1480413Z MODULE OriginalEigenvectors PASS secs=22 roots=2 replay=inherited
+2026-12-28T20:51:15.9411775Z AXIOMS FCP.PhysicalNonzero.physical_infinite: propext, Classical.choice, Quot.sound
+2026-12-28T20:51:15.9412644Z AXIOMS FCP.PhysicalNonzero.physical_ne_bot: propext, Classical.choice, Quot.sound
+2026-12-28T20:51:15.9413416Z MODULE PhysicalNonzero PASS secs=21 roots=2 replay=inherited
+2026-12-28T20:51:34.9552253Z AXIOMS FCP.PhysicalSpectrum.eig_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:51:34.9553233Z AXIOMS FCP.PhysicalSpectrum.exists_eigenvectors: propext, Classical.choice, Quot.sound
+2026-12-28T20:51:34.9554214Z AXIOMS FCP.PhysicalSpectrum.physical_spectrum: propext, Classical.choice, Quot.sound
+2026-12-28T20:51:34.9555278Z MODULE PhysicalSpectrum PASS secs=19 roots=3 replay=inherited
+2026-12-28T20:52:59.5814035Z AXIOMS FCP.MixedAnticommutators.mixed_anticommutator: propext, Classical.choice, Quot.sound
+2026-12-28T20:52:59.5815206Z AXIOMS FCP.MixedAnticommutators.mixed_of_weighted: propext, Classical.choice, Quot.sound
+2026-12-28T20:52:59.5815943Z MODULE MixedAnticommutators PASS secs=85 roots=2 replay=inherited
+2026-12-28T20:53:10.5211159Z AXIOMS FCP.CliffordDimension.clifford_dvd: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:10.5212676Z AXIOMS FCP.CliffordDimension.two_mul_finrank: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:10.5213999Z MODULE CliffordDimension PASS secs=11 roots=2 replay=inherited
+2026-12-28T20:53:32.4772109Z AXIOMS FCP.ClosedMultiplet.closed_anticommute: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:32.4773024Z AXIOMS FCP.ClosedMultiplet.closed_mixed_pairing: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:32.4773864Z AXIOMS FCP.ClosedMultiplet.eigenspace_dvd: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:32.4774880Z AXIOMS FCP.ClosedMultiplet.output_mem_domain: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:32.4775594Z MODULE ClosedMultiplet PASS secs=22 roots=4 replay=inherited
+2026-12-28T20:53:53.7768611Z AXIOMS FCP.Partners.charge_step: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:53.7769979Z AXIOMS FCP.Partners.partner: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:53.7771600Z AXIOMS FCP.Partners.partner_light: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:53.7772607Z AXIOMS FCP.Partners.partner_singlet: propext, Classical.choice, Quot.sound
+2026-12-28T20:53:53.7773302Z MODULE Partners PASS secs=21 roots=4 replay=inherited
+2026-12-28T20:54:12.1070288Z AXIOMS FCP.SingletWitness.five_physical: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:12.1071287Z AXIOMS FCP.SingletWitness.repeated: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:12.1072091Z AXIOMS FCP.SingletWitness.square_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:12.1072749Z MODULE SingletWitness PASS secs=18 roots=3 replay=inherited
+2026-12-28T20:54:26.2928213Z AXIOMS FCP.CoreHamiltonian.field_apply: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:26.2929300Z AXIOMS FCP.CoreHamiltonian.square_apply: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:26.2930067Z MODULE CoreHamiltonian PASS secs=14 roots=2 replay=inherited
+2026-12-28T20:54:54.2852629Z AXIOMS FCP.FieldPowers.Z_gauge: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:54.2853249Z AXIOMS FCP.FieldPowers.Z_plane: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:54.2853828Z AXIOMS FCP.FieldPowers.field_eq: propext, Classical.choice, Quot.sound
+2026-12-28T20:54:54.2854340Z MODULE FieldPowers PASS secs=28 roots=3 replay=inherited
+2026-12-28T20:55:15.6350071Z AXIOMS FCP.SeedSum.tree_value: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:15.6350855Z MODULE SeedSum PASS secs=21 roots=1 replay=inherited
+2026-12-28T20:55:30.7349596Z AXIOMS FCP.TreeFunctional.L_tree: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:30.7350488Z AXIOMS FCP.TreeFunctional.pair_even: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:30.7351455Z AXIOMS FCP.TreeFunctional.pair_odd: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:30.7352212Z AXIOMS FCP.TreeFunctional.turned: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:30.7352868Z MODULE TreeFunctional PASS secs=15 roots=4 replay=inherited
+2026-12-28T20:55:49.8013018Z AXIOMS FCP.SingletShells.exists_power: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:49.8013791Z AXIOMS FCP.SingletShells.exists_shell: propext, Classical.choice, Quot.sound
+2026-12-28T20:55:49.8014528Z MODULE SingletShells PASS secs=19 roots=2 replay=inherited
+2026-12-28T20:56:14.9414284Z AXIOMS FCP.SeedWitness.planes_of_star: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:14.9415568Z AXIOMS FCP.SeedWitness.seed_coordinate: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:14.9416329Z AXIOMS FCP.SeedWitness.seed_five: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:14.9417054Z AXIOMS FCP.SeedWitness.suitable_of: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:14.9417689Z MODULE SeedWitness PASS secs=25 roots=4 replay=inherited
+2026-12-28T20:56:36.5127088Z AXIOMS FCP.Channel.channel: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:36.5127880Z AXIOMS FCP.Channel.ell_field: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:36.5128607Z AXIOMS FCP.Channel.ell_seed: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:36.5129178Z MODULE Channel PASS secs=22 roots=3 replay=inherited
+2026-12-28T20:56:53.5985309Z AXIOMS FCP.RankOne.exists_direction: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:53.5986243Z AXIOMS FCP.RankOne.rank_one: propext, Classical.choice, Quot.sound
+2026-12-28T20:56:53.5987228Z MODULE RankOne PASS secs=17 roots=2 replay=inherited
+2026-12-28T20:57:16.7591426Z AXIOMS FCP.Transport.same_anchor: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:16.7592274Z MODULE Transport PASS secs=23 roots=1 replay=inherited
+2026-12-28T20:57:36.5580569Z AXIOMS FCP.AnchorLevels.anchor_levels: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:36.5581599Z AXIOMS FCP.AnchorLevels.rank_one_point: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:36.5586608Z AXIOMS FCP.AnchorLevels.z₀_pos: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:36.5589467Z MODULE AnchorLevels PASS secs=20 roots=3 replay=inherited
+2026-12-28T20:57:51.8594752Z AXIOMS FCP.Levels.filter_defect: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:51.8595716Z AXIOMS FCP.Levels.filter_lipschitz: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:51.8596531Z AXIOMS FCP.Levels.ladder_lipschitz: propext, Classical.choice, Quot.sound
+2026-12-28T20:57:51.8597251Z MODULE FilterBound PASS secs=15 roots=3 replay=inherited
+2026-12-28T20:58:19.1149186Z AXIOMS FCP.FieldBound.Y_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:58:19.1149956Z AXIOMS FCP.FieldBound.near: propext, Classical.choice, Quot.sound
+2026-12-28T20:58:19.1150553Z AXIOMS FCP.FieldBound.pack: propext, Classical.choice, Quot.sound
+2026-12-28T20:58:19.1151081Z MODULE FieldBound PASS secs=27 roots=3 replay=inherited
+2026-12-28T20:58:40.7540272Z AXIOMS FCP.FilterCalc.T_calc: propext, Classical.choice, Quot.sound
+2026-12-28T20:58:40.7541089Z AXIOMS FCP.FilterCalc.filtered_calc: propext, Classical.choice, Quot.sound
+2026-12-28T20:58:40.7542140Z AXIOMS FCP.FilterCalc.ladder_calc: propext, Classical.choice, Quot.sound
+2026-12-28T20:58:40.7543067Z MODULE FilterCalc PASS secs=22 roots=3 replay=inherited
+2026-12-28T20:59:20.7342217Z AXIOMS FCP.PointEstimate.estimate: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:20.7343378Z AXIOMS FCP.PointEstimate.scalar_bound: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:20.7344297Z MODULE PointEstimate PASS secs=40 roots=2 replay=inherited
+2026-12-28T20:59:37.3857156Z AXIOMS FCP.ShellMass.good_index: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:37.3858177Z AXIOMS FCP.ShellMass.mass_lower: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:37.3859255Z AXIOMS FCP.ShellMass.moment_le: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:37.3860216Z MODULE ShellMass PASS secs=17 roots=3 replay=inherited
+2026-12-28T20:59:55.1151799Z AXIOMS FCP.Exponent.good_shell: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:55.1152597Z AXIOMS FCP.Exponent.lower: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:55.1153169Z AXIOMS FCP.Exponent.upper: propext, Classical.choice, Quot.sound
+2026-12-28T20:59:55.1153643Z MODULE Exponent PASS secs=18 roots=3 replay=inherited
+2026-12-28T21:00:10.5258718Z AXIOMS FCP.Cutoff.c''_le: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:10.5259413Z AXIOMS FCP.Cutoff.c'_deriv: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:10.5260562Z AXIOMS FCP.Cutoff.χ_bounds: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:10.5261147Z MODULE Cutoff PASS secs=15 roots=3 replay=inherited
+2026-12-28T21:00:51.6950522Z AXIOMS FCP.Trial.Data.of_pack: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:51.6951456Z AXIOMS FCP.Trial.H_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:51.6952327Z AXIOMS FCP.Trial.H_zero: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:51.6953724Z AXIOMS FCP.Trial.data_of: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:51.6954871Z AXIOMS FCP.Trial.trial_ratio: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:51.6956295Z AXIOMS FCP.Trial.Φ_smooth: propext, Classical.choice, Quot.sound
+2026-12-28T21:00:51.6957253Z MODULE Trial PASS secs=41 roots=6 replay=inherited
+2026-12-28T21:01:19.2031339Z AXIOMS FCP.Invariance.average_core_of_planes: propext, Classical.choice, Quot.sound
+2026-12-28T21:01:19.2032283Z AXIOMS FCP.Invariance.original_data: propext, Classical.choice, Quot.sound
+2026-12-28T21:01:19.2033315Z AXIOMS FCP.Invariance.Ψ_gauge: propext, Classical.choice, Quot.sound
+2026-12-28T21:01:19.2034083Z AXIOMS FCP.Invariance.Ψ_plane: propext, Classical.choice, Quot.sound
+2026-12-28T21:01:19.2034889Z MODULE Invariance PASS secs=28 roots=4 replay=inherited
+2026-12-28T21:01:36.8506709Z AXIOMS FCP.ApproxSpectrum.square_approx: propext, Classical.choice, Quot.sound
+2026-12-28T21:01:36.8508066Z AXIOMS FCP.ApproxSpectrum.surjective_of_bounded_below: propext, Classical.choice, Quot.sound
+2026-12-28T21:01:36.8509894Z MODULE ApproxSpectrum PASS secs=18 roots=2 replay=inherited
+2026-12-28T21:02:15.1505842Z AXIOMS FCP.SpectrumCriterion.criterion: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:15.1507075Z AXIOMS FCP.SpectrumCriterion.hamiltonian_criterion: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:15.1507698Z MODULE SpectrumCriterion PASS secs=38 roots=2 replay=inherited
+2026-12-28T21:02:35.7811593Z AXIOMS FCP.ValleyAlgebra.cond_dot: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:35.7812457Z AXIOMS FCP.ValleyAlgebra.cond_exp: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:35.7813240Z AXIOMS FCP.ValleyAlgebra.dot_sq: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:35.7813938Z MODULE ValleyAlgebra PASS secs=21 roots=3 replay=inherited
+2026-12-28T21:02:51.4359945Z AXIOMS FCP.ValleyTrial.trial_compact: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:51.4361215Z AXIOMS FCP.ValleyTrial.trial_contDiff: propext, Classical.choice, Quot.sound
+2026-12-28T21:02:51.4362087Z MODULE ValleyTrial PASS secs=16 roots=2 replay=inherited
+2026-12-28T21:03:10.1611371Z AXIOMS FCP.ValleyTrial.dcc_transverse: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:10.1612499Z AXIOMS FCP.ValleyTrial.trial_ray: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:10.1613452Z MODULE ValleyDeriv PASS secs=19 roots=2 replay=inherited
+2026-12-28T21:03:40.3742387Z AXIOMS FCP.ValleyVector.cond_vec: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:40.3745751Z AXIOMS FCP.ValleyVector.light_vec: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:40.3747339Z AXIOMS FCP.ValleyVector.vec_contDiff: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:40.3748570Z AXIOMS FCP.ValleyVector.vec_cov: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:40.3749558Z AXIOMS FCP.ValleyVector.vec_norms: propext, Classical.choice, Quot.sound
+2026-12-28T21:03:40.3750774Z MODULE ValleyVector PASS secs=30 roots=5 replay=inherited
+2026-12-28T21:04:04.4852434Z AXIOMS FCP.ValleyCharge.chargeAt_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:04.4853118Z AXIOMS FCP.ValleyCharge.charge_valley: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:04.4853998Z AXIOMS FCP.ValleyCharge.theta_le: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:04.4856879Z MODULE ValleyCharge PASS secs=24 roots=3 replay=inherited
+2026-12-28T21:04:26.2376282Z AXIOMS FCP.ValleyTrial.size_cross: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:26.2377159Z AXIOMS FCP.ValleyTrial.size_dgg: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:26.2378134Z AXIOMS FCP.ValleyTrial.trial_charge: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:26.2379158Z MODULE ValleyEstimate PASS secs=22 roots=3 replay=inherited
+2026-12-28T21:04:44.2496506Z AXIOMS FCP.ValleyTrial.exp_compare: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:44.2497689Z AXIOMS FCP.ValleyTrial.integral_compare: propext, Classical.choice, Quot.sound
+2026-12-28T21:04:44.2498785Z MODULE ValleyScaling PASS secs=18 roots=2 replay=inherited
+2026-12-28T21:05:01.3569555Z AXIOMS FCP.ValleyTrial.prof_cov: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:01.3571059Z AXIOMS FCP.ValleyTrial.prof_good: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:01.3572335Z AXIOMS FCP.ValleyTrial.prof_norms: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:01.3573509Z AXIOMS FCP.ValleyTrial.trial_cov: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:01.3574777Z MODULE ValleyProfile PASS secs=17 roots=4 replay=inherited
+2026-12-28T21:05:21.7721026Z AXIOMS FCP.ValleyNear.near_all: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:21.7722008Z MODULE ValleyNear PASS secs=20 roots=1 replay=inherited
+2026-12-28T21:05:42.1230775Z AXIOMS FCP.FullSpectrum.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:42.1231598Z AXIOMS FCP.FullSpectrum.original_near: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:42.1232254Z MODULE FullSpectrum PASS secs=20 roots=2 replay=inherited
+2026-12-28T21:05:56.9113837Z AXIOMS FCP.SpectrumIff.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:56.9115342Z AXIOMS FCP.SpectrumIff.regular_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:05:56.9116347Z MODULE SpectrumIff PASS secs=15 roots=2 replay=inherited
+2026-12-28T21:06:38.3912298Z AXIOMS FCP.InvariantSpectrum.core_point: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:38.3913150Z AXIOMS FCP.InvariantSpectrum.main: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:38.3914017Z AXIOMS FCP.InvariantSpectrum.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:38.3918746Z AXIOMS FCP.InvariantSpectrum.near_core: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:38.3919501Z AXIOMS FCP.InvariantSpectrum.square_value: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:38.3920310Z MODULE InvariantSpectrum PASS secs=41 roots=5 replay=inherited
+2026-12-28T21:06:50.9001916Z AXIOMS FCP.QuarterTurn.G_bracket: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9002748Z AXIOMS FCP.QuarterTurn.G_disjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9003455Z AXIOMS FCP.QuarterTurn.S_bracket: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9004166Z AXIOMS FCP.QuarterTurn.S_disjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9005154Z AXIOMS FCP.QuarterTurn.commutator_quad: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9005918Z AXIOMS FCP.QuarterTurn.commutator_quadR: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9006566Z AXIOMS FCP.QuarterTurn.exp_square: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9007152Z AXIOMS FCP.QuarterTurn.quarter: propext, Classical.choice, Quot.sound
+2026-12-28T21:06:50.9007666Z MODULE QuarterTurn PASS secs=13 roots=8 replay=inherited
+2026-12-28T21:07:06.9483869Z AXIOMS FCP.Onto.all_of_transitive: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9484462Z AXIOMS FCP.Onto.det_one: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9485558Z AXIOMS FCP.Onto.exp_G: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9486278Z AXIOMS FCP.Onto.flipU_conj: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9487032Z AXIOMS FCP.Onto.generate: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9487748Z AXIOMS FCP.Onto.iso_flip: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9488473Z AXIOMS FCP.Onto.iso_gen: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9489304Z AXIOMS FCP.Onto.iso_injective: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9489949Z AXIOMS FCP.Onto.transitive: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:06.9490453Z MODULE Onto PASS secs=16 roots=9 replay=inherited
+2026-12-28T21:07:27.6023335Z AXIOMS FCP.FermionAlgebra.K_bracket: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6024190Z AXIOMS FCP.FermionAlgebra.K_flip: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6025444Z AXIOMS FCP.FermionAlgebra.fermion_bracket: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6026802Z AXIOMS FCP.FermionAlgebra.fermion_bracket': propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6028189Z AXIOMS FCP.FermionAlgebra.fermion_disjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6029519Z AXIOMS FCP.FermionAlgebra.fermion_sign: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6030690Z AXIOMS FCP.FermionAlgebra.fermion_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6031714Z AXIOMS FCP.FermionAlgebra.spin_bracket: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6032670Z AXIOMS FCP.FermionAlgebra.spin_disjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:27.6033518Z MODULE FermionAlgebra PASS secs=21 roots=9 replay=inherited
+2026-12-28T21:07:41.2905718Z AXIOMS FCP.ReducedSpectrum.inResolventSet_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2906791Z AXIOMS FCP.ReducedSpectrum.nonreal: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2907581Z AXIOMS FCP.ReducedSpectrum.part_selfAdjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2908726Z AXIOMS FCP.ReducedSpectrum.regularOn_iff_resolvent: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2909783Z AXIOMS FCP.ReducedSpectrum.selfAdjoint_onSub: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2910630Z AXIOMS FCP.ReducedSpectrum.spectrum_onSub: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2911434Z AXIOMS FCP.ReducedSpectrum.spectrum_part: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:41.2912132Z MODULE ReducedSpectrum PASS secs=14 roots=7 replay=inherited
+2026-12-28T21:07:59.3072264Z AXIOMS FCP.FullRotations.Hinv_selfAdjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:59.3073016Z AXIOMS FCP.FullRotations.all_planes: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:59.3073588Z AXIOMS FCP.FullRotations.fixed_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:59.3074140Z AXIOMS FCP.FullRotations.full_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:59.3074983Z AXIOMS FCP.FullRotations.space_onto: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:59.3075640Z AXIOMS FCP.FullRotations.spectrum_of_main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:07:59.3076202Z MODULE FullRotations PASS secs=18 roots=6 replay=inherited
+2026-12-28T21:08:15.5286832Z AXIOMS FCP.InvariantSpectrum.main: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:15.5287770Z AXIOMS FCP.InvariantSpectrum.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:15.5288684Z AXIOMS FCP.WholeSpectrum.spectrum_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:15.5289454Z AXIOMS FCP.WholeSpectrum.wrong_level_is_false: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:15.5290273Z AXIOMS FCP.WholeSpectrum.wrong_range_is_false: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:15.5290939Z MODULE WholeSpectrum PASS secs=16 roots=5 replay=inherited
+2026-12-28T21:08:51.6347241Z AXIOMS FCP.FarTrial.far: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:51.6347954Z AXIOMS FCP.FarTrial.trial_ratio_far: propext, Classical.choice, Quot.sound
+2026-12-28T21:08:51.6348970Z MODULE FarTrial PASS secs=36 roots=2 replay=inherited
+2026-12-28T21:09:05.5783010Z AXIOMS FCP.Reducing.commutes_joint: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:05.5783946Z AXIOMS FCP.Reducing.commutes_sum: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:05.5785000Z AXIOMS FCP.Reducing.not_regular: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:05.5785779Z AXIOMS FCP.Reducing.regular_part: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:05.5786450Z MODULE Reducing PASS secs=14 roots=4 replay=inherited
+2026-12-28T21:09:25.2747582Z AXIOMS FCP.Wave.exists_pair: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:25.2748674Z AXIOMS FCP.Wave.h_deriv_le: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:25.2749518Z AXIOMS FCP.Wave.sum_lower: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:25.2750326Z MODULE Wave PASS secs=20 roots=3 replay=inherited
+2026-12-28T21:09:45.8461620Z AXIOMS FCP.Rotated.act_mul: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:45.8462373Z AXIOMS FCP.Rotated.mul_invariant: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:45.8463042Z AXIOMS FCP.Rotated.p_gauge: propext, Classical.choice, Quot.sound
+2026-12-28T21:09:45.8463612Z MODULE Rotated PASS secs=21 roots=3 replay=inherited
+2026-12-28T21:10:15.6543427Z AXIOMS FCP.Estimate.charge_norm: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:15.6544338Z AXIOMS FCP.Estimate.exists_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:15.6546376Z AXIOMS FCP.Estimate.lower: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:15.6547031Z AXIOMS FCP.Estimate.mul_sub: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:15.6547609Z MODULE Estimate PASS secs=30 roots=4 replay=inherited
+2026-12-28T21:10:54.6371390Z AXIOMS FCP.PartialWaves.T_commutes: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:54.6372184Z AXIOMS FCP.PartialWaves.act_graph: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:54.6373155Z AXIOMS FCP.PartialWaves.mem_W: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:54.6374047Z AXIOMS FCP.PartialWaves.not_regular_wave: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:54.6375058Z AXIOMS FCP.PartialWaves.product_mem: propext, Classical.choice, Quot.sound
+2026-12-28T21:10:54.6375720Z MODULE PartialWaves PASS secs=39 roots=5 replay=inherited
+2026-12-28T21:11:10.5056637Z AXIOMS FCP.Reduction.reduce: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:10.5057390Z AXIOMS FCP.Reduction.solves_of_iSup: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:10.5058027Z MODULE Reduction PASS secs=16 roots=2 replay=inherited
+2026-12-28T21:11:32.1945655Z AXIOMS FCP.ChargeClosure.DiscretePart.zero_mode: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1947251Z AXIOMS FCP.ChargeClosure.complement: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1948344Z AXIOMS FCP.ChargeClosure.discretePart: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1949207Z AXIOMS FCP.ChargeClosure.gen_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1950255Z AXIOMS FCP.ChargeClosure.gen_finite: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1951257Z AXIOMS FCP.ChargeClosure.gen_minimal: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1952119Z AXIOMS FCP.ChargeClosure.reduces_charge: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1953024Z AXIOMS FCP.ChargeClosure.reduces_hamiltonian: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1953913Z AXIOMS FCP.ChargeClosure.total_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:32.1954928Z MODULE ChargeClosure PASS secs=22 roots=9 replay=inherited
+2026-12-28T21:11:52.8070161Z AXIOMS FCP.DiscretePart.heavy_setting: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:52.8071876Z AXIOMS FCP.DiscretePart.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:52.8072957Z AXIOMS FCP.DiscretePart.zero_mode: propext, Classical.choice, Quot.sound
+2026-12-28T21:11:52.8073633Z MODULE DiscretePart PASS secs=21 roots=3 replay=inherited
+2026-12-28T21:12:37.2672157Z AXIOMS FCP.GaussianGap.difference: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:37.2672858Z AXIOMS FCP.GaussianGap.gap: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:37.2673681Z AXIOMS FCP.GaussianGap.moment_integral: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:37.2674356Z AXIOMS FCP.GaussianGap.pair_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:37.2675230Z AXIOMS FCP.GaussianGap.turn_preserving: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:37.2675827Z MODULE GaussianGap PASS secs=44 roots=5 replay=inherited
+2026-12-28T21:12:54.7059586Z AXIOMS FCP.FrozenGap.empty_comm: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:54.7060365Z AXIOMS FCP.FrozenGap.frozen_gap: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:54.7061013Z AXIOMS FCP.FrozenGap.kills: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:54.7061649Z AXIOMS FCP.FrozenGap.modes: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:54.7062270Z AXIOMS FCP.FrozenGap.no_lowest: propext, Classical.choice, Quot.sound
+2026-12-28T21:12:54.7062857Z MODULE FrozenGap PASS secs=17 roots=5 replay=inherited
+2026-12-28T21:13:09.4755951Z AXIOMS FCP.CliffordWords.four: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:09.4757444Z AXIOMS FCP.CliffordWords.joint: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:09.4758775Z AXIOMS FCP.CliffordWords.word_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:09.4759790Z AXIOMS FCP.CliffordWords.word_neg_one: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:09.4760541Z MODULE CliffordWords PASS secs=15 roots=4 replay=inherited
+2026-12-28T21:13:37.4713863Z AXIOMS FCP.LightInvariants.code: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:37.4715284Z AXIOMS FCP.LightInvariants.light: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:37.4716797Z AXIOMS FCP.LightInvariants.products: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:37.4718379Z MODULE LightInvariants PASS secs=28 roots=3 replay=inherited
+2026-12-28T21:13:55.4597773Z AXIOMS FCP.LowestLevel.half_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:55.4598682Z AXIOMS FCP.LowestLevel.half_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:55.4599369Z AXIOMS FCP.LowestLevel.heavy_generator: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:55.4600040Z AXIOMS FCP.LowestLevel.heavy_modes: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:55.4600691Z AXIOMS FCP.LowestLevel.odd_vanishes: propext, Classical.choice, Quot.sound
+2026-12-28T21:13:55.4601269Z MODULE LowestLevel PASS secs=18 roots=5 replay=inherited
+2026-12-28T21:14:10.8189291Z AXIOMS FCP.HeavyModes.comm: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:10.8190601Z AXIOMS FCP.HeavyModes.idem: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:10.8191726Z AXIOMS FCP.HeavyModes.lowest: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:10.8192642Z AXIOMS FCP.HeavyModes.symm: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:10.8193302Z MODULE HeavyModes PASS secs=15 roots=4 replay=inherited
+2026-12-28T21:14:34.0278725Z AXIOMS FCP.LevelSymmetry.biv_comm: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:34.0279671Z AXIOMS FCP.LevelSymmetry.generator_commutes: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:34.0280599Z AXIOMS FCP.LevelSymmetry.half_turn_commutes: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:34.0281454Z AXIOMS FCP.LevelSymmetry.level_comm: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:34.0282283Z AXIOMS FCP.LevelSymmetry.odd_component: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:34.0283025Z MODULE LevelSymmetry PASS secs=23 roots=5 replay=inherited
+2026-12-28T21:14:51.3425279Z AXIOMS FCP.TurnedLevel.generator_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:51.3426184Z AXIOMS FCP.TurnedLevel.number_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:51.3427075Z AXIOMS FCP.TurnedLevel.odd_component_turned: propext, Classical.choice, Quot.sound
+2026-12-28T21:14:51.3427839Z MODULE TurnedLevel PASS secs=17 roots=3 replay=inherited
+2026-12-28T21:15:14.1079389Z AXIOMS FCP.FibreGap.fibre_gap: propext, Classical.choice, Quot.sound
+2026-12-28T21:15:14.1080360Z AXIOMS FCP.FibreGap.join_preserving: propext, Classical.choice, Quot.sound
+2026-12-28T21:15:14.1081437Z MODULE FibreGap PASS secs=23 roots=2 replay=inherited
+2026-12-28T21:16:30.2344947Z AXIOMS FCP.SliceGap.field_energy: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:30.2346080Z AXIOMS FCP.SliceGap.field_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:30.2346944Z AXIOMS FCP.SliceGap.generic_gap: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:30.2347620Z AXIOMS FCP.SliceGap.slice_gap: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:30.2348232Z MODULE SliceGap PASS secs=76 roots=4 replay=inherited
+2026-12-28T21:16:50.7254950Z AXIOMS FCP.HalfTurnPhase.half_covariant: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:50.7255921Z AXIOMS FCP.HalfTurnPhase.half_vacuum: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:50.7256750Z AXIOMS FCP.HalfTurnPhase.phase: propext, Classical.choice, Quot.sound
+2026-12-28T21:16:50.7257447Z MODULE HalfTurnPhase PASS secs=20 roots=3 replay=inherited
+2026-12-28T21:17:13.4129395Z AXIOMS FCP.HalfTurnFlow.factor_prod: propext, Classical.choice, Quot.sound
+2026-12-28T21:17:13.4130275Z AXIOMS FCP.HalfTurnFlow.half_flow: propext, Classical.choice, Quot.sound
+2026-12-28T21:17:13.4131171Z AXIOMS FCP.HalfTurnFlow.skew_average: propext, Classical.choice, Quot.sound
+2026-12-28T21:17:13.4132158Z MODULE HalfTurnFlow PASS secs=23 roots=3 replay=inherited
+2026-12-28T21:17:34.2472222Z AXIOMS FCP.SliceTurn.avg_field: propext, Classical.choice, Quot.sound
+2026-12-28T21:17:34.2473426Z AXIOMS FCP.SliceTurn.avg_isometry: propext, Classical.choice, Quot.sound
+2026-12-28T21:17:34.2474443Z AXIOMS FCP.SliceTurn.combined: propext, Classical.choice, Quot.sound
+2026-12-28T21:17:34.2475840Z MODULE SliceTurn PASS secs=21 roots=3 replay=inherited
+2026-12-28T21:18:24.1317839Z AXIOMS FCP.OddAverage.avg_gen: propext, Classical.choice, Quot.sound
+2026-12-28T21:18:24.1319537Z AXIOMS FCP.OddAverage.odd_average: propext, Classical.choice, Quot.sound
+2026-12-28T21:18:24.1320662Z AXIOMS FCP.OddAverage.stable: propext, Classical.choice, Quot.sound
+2026-12-28T21:18:24.1321684Z MODULE OddAverage PASS secs=50 roots=3 replay=inherited
+2026-12-28T21:18:39.9876313Z AXIOMS FCP.GaugeHalfTurn.element_adjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:18:39.9877301Z AXIOMS FCP.GaugeHalfTurn.gauge_half: propext, Classical.choice, Quot.sound
+2026-12-28T21:18:39.9878674Z AXIOMS FCP.GaugeHalfTurn.vacuum_pair: propext, Classical.choice, Quot.sound
+2026-12-28T21:18:39.9879950Z MODULE GaugeHalfTurn PASS secs=16 roots=3 replay=inherited
+2026-12-28T21:19:00.8734408Z AXIOMS FCP.CoreGenerator.gen_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:00.8735434Z MODULE CoreGenerator PASS secs=21 roots=1 replay=inherited
+2026-12-28T21:19:19.6706961Z AXIOMS FCP.OddComponent.component_odd: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:19.6708511Z AXIOMS FCP.OddComponent.component_stable: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:19.6710234Z AXIOMS FCP.OddComponent.gauge_coordinates: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:19.6711392Z AXIOMS FCP.OddComponent.odd_module: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:19.6712319Z AXIOMS FCP.OddComponent.odd_slice: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:19.6713343Z MODULE OddComponent PASS secs=19 roots=5 replay=inherited
+2026-12-28T21:19:37.6503715Z AXIOMS FCP.ModuleAction.keeps: propext, Classical.choice, Quot.sound
+2026-12-28T21:19:37.6504443Z MODULE ModuleAction PASS secs=18 roots=1 replay=inherited
+2026-12-28T21:20:17.3025070Z AXIOMS FCP.PlaneCovariance.density_covariance: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:17.3026011Z AXIOMS FCP.PlaneCovariance.field_covariance: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:17.3026882Z AXIOMS FCP.PlaneCovariance.potential_covariance: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:17.3027737Z AXIOMS FCP.PlaneCovariance.rest_covariance: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:17.3028442Z MODULE PlaneCovariance PASS secs=40 roots=4 replay=inherited
+2026-12-28T21:20:36.9955164Z AXIOMS FCP.AllDirections.all_directions: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:36.9955889Z AXIOMS FCP.AllDirections.kept: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:36.9956505Z AXIOMS FCP.AllDirections.reach: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:36.9957103Z MODULE AllDirections PASS secs=20 roots=3 replay=inherited
+2026-12-28T21:20:57.9893257Z AXIOMS FCP.OddBound.direction_eight: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:57.9894515Z AXIOMS FCP.OddBound.d₀_value: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:57.9895575Z AXIOMS FCP.OddBound.energy_one: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:57.9896365Z AXIOMS FCP.OddBound.odd_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:20:57.9897054Z MODULE OddBound PASS secs=21 roots=4 replay=inherited
+2026-12-28T21:21:18.0125472Z AXIOMS FCP.GaugeCut.form_cut: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:18.0126441Z AXIOMS FCP.GaugeCut.moment_cut: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:18.0127109Z AXIOMS FCP.GaugeCut.reverse: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:18.0127795Z AXIOMS FCP.GaugeCut.to_axis: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:18.0128314Z MODULE GaugeCut PASS secs=20 roots=4 replay=inherited
+2026-12-28T21:21:40.8279178Z AXIOMS FCP.ExtraCut.cone_angular: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:40.8279880Z AXIOMS FCP.ExtraCut.exists_cut: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:40.8280719Z AXIOMS FCP.ExtraCut.kept_share: propext, Classical.choice, Quot.sound
+2026-12-28T21:21:40.8281466Z MODULE ExtraCut PASS secs=23 roots=3 replay=inherited
+2026-12-28T21:22:05.7912183Z AXIOMS FCP.OddClass.odd_class_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:05.7913469Z AXIOMS FCP.OddClass.odd_cone: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:05.7914478Z AXIOMS FCP.OddClass.odd_direction: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:05.7915333Z MODULE OddClass PASS secs=25 roots=3 replay=inherited
+2026-12-28T21:22:31.6839709Z AXIOMS FCP.OddSpace.odd_map: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:31.6840722Z AXIOMS FCP.OddSpace.space_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:31.6841795Z AXIOMS FCP.OddSpace.totallyBounded: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:31.6842798Z MODULE OddSpace PASS secs=26 roots=3 replay=inherited
+2026-12-28T21:22:49.3887654Z AXIOMS FCP.VectorFamily.isVec_of_planes: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:49.3888431Z AXIOMS FCP.VectorFamily.top_space: propext, Classical.choice, Quot.sound
+2026-12-28T21:22:49.3889049Z MODULE VectorFamily PASS secs=18 roots=2 replay=inherited
+2026-12-28T21:23:08.2833063Z AXIOMS FCP.OddFamily.L_cross_smooth: propext, Classical.choice, Quot.sound
+2026-12-28T21:23:08.2834285Z AXIOMS FCP.OddFamily.cross_colour: propext, Classical.choice, Quot.sound
+2026-12-28T21:23:08.2857313Z AXIOMS FCP.OddFamily.cross_space: propext, Classical.choice, Quot.sound
+2026-12-28T21:23:08.2857865Z AXIOMS FCP.OddFamily.v_invariant: propext, Classical.choice, Quot.sound
+2026-12-28T21:23:08.2858317Z MODULE OddFamily PASS secs=19 roots=4 replay=inherited
+2026-12-28T21:23:39.8534746Z AXIOMS FCP.OddTurn.v_isVec: propext, Classical.choice, Quot.sound
+2026-12-28T21:23:39.8535552Z MODULE OddTurn PASS secs=32 roots=1 replay=inherited
+2026-12-28T21:24:12.8504129Z AXIOMS FCP.OddSpectrum.odd_positive: propext, Classical.choice, Quot.sound
+2026-12-28T21:24:12.8505429Z AXIOMS FCP.OddSpectrum.odd_spectrum: propext, Classical.choice, Quot.sound
+2026-12-28T21:24:12.8506330Z AXIOMS FCP.OddSpectrum.odd_split: propext, Classical.choice, Quot.sound
+2026-12-28T21:24:12.8507058Z MODULE OddSpectrum PASS secs=33 roots=3 replay=inherited
+2026-12-28T21:24:37.0373470Z AXIOMS FCP.OddNonzero.odd_infinite: propext, Classical.choice, Quot.sound
+2026-12-28T21:24:37.0374829Z AXIOMS FCP.OddNonzero.odd_levels: propext, Classical.choice, Quot.sound
+2026-12-28T21:24:37.0375578Z AXIOMS FCP.OddNonzero.odd_ne_bot: propext, Classical.choice, Quot.sound
+2026-12-28T21:24:37.0376201Z MODULE OddNonzero PASS secs=24 roots=3 replay=inherited
+2026-12-28T21:25:03.0283877Z AXIOMS FCP.OddLevel.generated_single: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:03.0285051Z AXIOMS FCP.OddLevel.level_map: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:03.0286044Z AXIOMS FCP.OddLevel.level_of_hw: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:03.0286742Z AXIOMS FCP.OddLevel.phys_infinite: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:03.0287417Z AXIOMS FCP.OddLevel.phys_ne_bot: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:03.0288081Z AXIOMS FCP.OddLevel.sq_hw: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:03.0288644Z MODULE OddLevel PASS secs=26 roots=6 replay=inherited
+2026-12-28T21:25:21.2060166Z AXIOMS FCP.EigenSplit.commutes: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:21.2060942Z AXIOMS FCP.EigenSplit.regular_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:21.2061897Z AXIOMS FCP.EigenSplit.spectrum_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:25:21.2062526Z MODULE EigenSplit PASS secs=18 roots=3 replay=inherited
+2026-12-28T21:26:03.5684184Z AXIOMS FCP.OddTarget.F_infinite: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5685502Z AXIOMS FCP.OddTarget.Hodd_selfAdjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5686429Z AXIOMS FCP.OddTarget.Hodd_spectrum: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5687387Z AXIOMS FCP.OddTarget.S_rotation: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5688477Z AXIOMS FCP.OddTarget.proj_commutes: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5689846Z AXIOMS FCP.OddTarget.span_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5691089Z AXIOMS FCP.OddTarget.target: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5692028Z AXIOMS FCP.OddTarget.weak_mem: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:03.5692992Z MODULE OddTarget PASS secs=42 roots=8 replay=inherited
+2026-12-28T21:26:24.2678481Z AXIOMS FCP.OddStatements.T1: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2679447Z AXIOMS FCP.OddStatements.T2: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2680304Z AXIOMS FCP.OddStatements.T3: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2681205Z AXIOMS FCP.OddStatements.T4: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2681956Z AXIOMS FCP.OddStatements.T5: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2682524Z AXIOMS FCP.OddStatements.T6: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2683050Z AXIOMS FCP.OddStatements.T7: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2683659Z AXIOMS FCP.OddStatements.mem_core: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2684467Z AXIOMS FCP.OddStatements.mem_space: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:24.2685441Z MODULE OddStatements PASS secs=21 roots=9 replay=inherited
+2026-12-28T21:26:42.3903680Z AXIOMS FCP.ThirtySixPlanes.existsUnique_plane: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:42.3905116Z AXIOMS FCP.ThirtySixPlanes.invariant_iff_planes: propext, Classical.choice, Quot.sound
+2026-12-28T21:26:42.3906242Z MODULE ThirtySixPlanes PASS secs=18 roots=2 replay=inherited
+2026-12-28T21:27:18.6106853Z AXIOMS FCP.EvenWaves.Hwave_selfAdjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:18.6107775Z AXIOMS FCP.EvenWaves.near: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:18.6108460Z AXIOMS FCP.EvenWaves.orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:18.6109159Z AXIOMS FCP.EvenWaves.spectrum_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:18.6109946Z AXIOMS FCP.EvenWaves.zero_wave: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:18.6110547Z MODULE EvenWaves PASS secs=36 roots=5 replay=inherited
+2026-12-28T21:27:43.8549788Z AXIOMS FCP.WeightSlice.exists_flip: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:43.8550629Z AXIOMS FCP.WeightSlice.exists_ne_zero: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:43.8551974Z AXIOMS FCP.WeightSlice.exists_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:43.8553141Z AXIOMS FCP.WeightSlice.stable_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:27:43.8554101Z MODULE WeightSlice PASS secs=25 roots=4 replay=inherited
+2026-12-28T21:28:05.3607605Z AXIOMS FCP.TopWeight.top_unique: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:05.3608478Z AXIOMS FCP.TopWeight.transfer: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:05.3609222Z MODULE TopWeight PASS secs=22 roots=2 replay=inherited
+2026-12-28T21:28:34.4511626Z AXIOMS FCP.TopSpan.last_mem: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:34.4512943Z AXIOMS FCP.TopSpan.orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:34.4514080Z MODULE TopSpan PASS secs=29 roots=2 replay=inherited
+2026-12-28T21:28:54.0364302Z AXIOMS FCP.SectorAlgebra.irreducible: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:54.0365712Z AXIOMS FCP.SectorAlgebra.like_relations: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:54.0366567Z AXIOMS FCP.SectorAlgebra.rep_iso: propext, Classical.choice, Quot.sound
+2026-12-28T21:28:54.0367278Z MODULE SectorAlgebra PASS secs=20 roots=3 replay=inherited
+2026-12-28T21:29:13.2514800Z AXIOMS FCP.OrbitAlgebra.orbit: propext, Classical.choice, Quot.sound
+2026-12-28T21:29:13.2515792Z MODULE OrbitAlgebra PASS secs=19 roots=1 replay=inherited
+2026-12-28T21:29:32.3082505Z AXIOMS FCP.GenRot.gen_rot: propext, Classical.choice, Quot.sound
+2026-12-28T21:29:32.3083301Z MODULE GenRot PASS secs=19 roots=1 replay=inherited
+2026-12-28T21:30:02.1903403Z AXIOMS FCP.TurnDerivative.generator: propext, Classical.choice, Quot.sound
+2026-12-28T21:30:02.1904987Z MODULE TurnDerivative PASS secs=30 roots=1 replay=inherited
+2026-12-28T21:30:30.8305441Z AXIOMS FCP.TurnRot.turn_deriv: propext, Classical.choice, Quot.sound
+2026-12-28T21:30:30.8306105Z MODULE TurnRot PASS secs=29 roots=1 replay=inherited
+2026-12-28T21:30:56.5948931Z AXIOMS FCP.OrbitSpan.group_mem: propext, Classical.choice, Quot.sound
+2026-12-28T21:30:56.5949775Z AXIOMS FCP.OrbitSpan.group_one: propext, Classical.choice, Quot.sound
+2026-12-28T21:30:56.5950455Z AXIOMS FCP.OrbitSpan.orbit: propext, Classical.choice, Quot.sound
+2026-12-28T21:30:56.5951106Z AXIOMS FCP.OrbitSpan.orbit_one: propext, Classical.choice, Quot.sound
+2026-12-28T21:30:56.5951699Z MODULE OrbitSpan PASS secs=26 roots=4 replay=inherited
+2026-12-28T21:31:15.0363870Z AXIOMS FCP.OrbitLevel.best_relations: propext, Classical.choice, Quot.sound
+2026-12-28T21:31:15.0365234Z AXIOMS FCP.OrbitLevel.level_of_relations: propext, Classical.choice, Quot.sound
+2026-12-28T21:31:15.0366035Z MODULE OrbitLevel PASS secs=18 roots=2 replay=inherited
+2026-12-28T21:31:39.9016842Z AXIOMS FCP.PairAction.relation: propext, Classical.choice, Quot.sound
+2026-12-28T21:31:39.9017752Z AXIOMS FCP.PairAction.two_group: propext, Classical.choice, Quot.sound
+2026-12-28T21:31:39.9018700Z MODULE PairAction PASS secs=25 roots=2 replay=inherited
+2026-12-28T21:32:04.0010701Z AXIOMS FCP.RotationSector.Hsector_selfAdjoint: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0011665Z AXIOMS FCP.RotationSector.W_le: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0012456Z AXIOMS FCP.RotationSector.mem_V: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0013271Z AXIOMS FCP.RotationSector.proj_commutes: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0014137Z AXIOMS FCP.RotationSector.spectrum_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0015207Z AXIOMS FCP.RotationSector.stable: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0026318Z AXIOMS FCP.RotationSector.strictly_larger: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:04.0027025Z MODULE RotationSector PASS secs=24 roots=7 replay=inherited
+2026-12-28T21:32:28.4320922Z AXIOMS FCP.EvenReference.exact_turn: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:28.4321877Z AXIOMS FCP.EvenReference.exists_reference: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:28.4322747Z AXIOMS FCP.EvenReference.rot_fixed: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:28.4323475Z MODULE EvenReference PASS secs=24 roots=3 replay=inherited
+2026-12-28T21:32:46.9469403Z AXIOMS FCP.EvenTarget.core_relations: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:46.9470475Z AXIOMS FCP.EvenTarget.weak_mem: propext, Classical.choice, Quot.sound
+2026-12-28T21:32:46.9471576Z MODULE EvenTarget PASS secs=19 roots=2 replay=inherited
+2026-12-28T21:33:10.7940617Z AXIOMS FCP.EvenSpan.V_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:33:10.7941623Z AXIOMS FCP.EvenSpan.V_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T21:33:10.7942397Z AXIOMS FCP.EvenSpan.core_level: propext, Classical.choice, Quot.sound
+2026-12-28T21:33:10.7943082Z MODULE EvenSpan PASS secs=24 roots=3 replay=inherited
+2026-12-28T21:33:27.3823235Z AXIOMS FCP.SameLevel.phys_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:33:27.3823967Z MODULE SameLevel PASS secs=17 roots=1 replay=inherited
+2026-12-28T21:34:03.7553012Z AXIOMS FCP.Sector.K_even: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7553933Z AXIOMS FCP.Sector.K_odd: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7555312Z AXIOMS FCP.Sector.K_orthogonal: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7556525Z AXIOMS FCP.Sector.exists_top: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7557426Z AXIOMS FCP.Sector.isotypic: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7558135Z AXIOMS FCP.Sector.rep_finite: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7559412Z AXIOMS FCP.Sector.rep_irreducible: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7560322Z AXIOMS FCP.Sector.weak_mem: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:03.7561147Z MODULE Sector PASS secs=36 roots=8 replay=inherited
+2026-12-28T21:34:28.5561053Z AXIOMS FCP.SectorStatements.K_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5562133Z AXIOMS FCP.SectorStatements.S1: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5562841Z AXIOMS FCP.SectorStatements.S2: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5563681Z AXIOMS FCP.SectorStatements.S3: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5564986Z AXIOMS FCP.SectorStatements.S4: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5566075Z AXIOMS FCP.SectorStatements.S5: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5566881Z AXIOMS FCP.SectorStatements.S6a: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5567569Z AXIOMS FCP.SectorStatements.S6b: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5568387Z AXIOMS FCP.SectorStatements.S6c: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5569365Z AXIOMS FCP.SectorStatements.S7a: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5570081Z AXIOMS FCP.SectorStatements.S7b: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5570759Z AXIOMS FCP.SectorStatements.S7c: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5571401Z AXIOMS FCP.SectorStatements.S7d: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5572011Z AXIOMS FCP.SectorStatements.isEigen_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5572656Z AXIOMS FCP.SectorStatements.part_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5573295Z AXIOMS FCP.SectorStatements.rho_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5573928Z AXIOMS FCP.SectorStatements.spectrum_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5574772Z AXIOMS FCP.SectorStatements.top_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:34:28.5575384Z MODULE SectorStatements PASS secs=25 roots=18 replay=inherited
+2026-12-28T21:35:29.1690125Z AXIOMS FCP.PartSpectrum.generated_eq: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1691094Z AXIOMS FCP.PartSpectrum.inside: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1691754Z AXIOMS FCP.PartSpectrum.inside_all: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1692431Z AXIOMS FCP.PartSpectrum.levels_finite: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1693103Z AXIOMS FCP.PartSpectrum.levels_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1693784Z AXIOMS FCP.PartSpectrum.levels_positive: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1694460Z AXIOMS FCP.PartSpectrum.outside: propext, Classical.choice, Quot.sound
+2026-12-28T21:35:29.1695331Z MODULE PartSpectrum PASS secs=61 roots=7 replay=own
+2026-12-28T21:36:45.1233808Z AXIOMS FCP.ExtendedPart.contains_heavy: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1235388Z AXIOMS FCP.ExtendedPart.contains_sector: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1236587Z AXIOMS FCP.ExtendedPart.finite_family: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1237322Z AXIOMS FCP.ExtendedPart.main_theorem: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1238454Z AXIOMS FCP.ExtendedPart.odd_setting: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1239445Z AXIOMS FCP.ExtendedPart.odd_uniform: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1240323Z AXIOMS FCP.ExtendedPart.setting_sup: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1241409Z AXIOMS FCP.ExtendedPart.zero_mode: propext, Classical.choice, Quot.sound
+2026-12-28T21:36:45.1242339Z MODULE ExtendedPart PASS secs=76 roots=8 replay=own
+2026-12-28T21:37:44.3097462Z AXIOMS FCP.SpinSplit.weight_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:37:44.3100513Z AXIOMS FCP.SpinSplit.weight_split: propext, Classical.choice, Quot.sound
+2026-12-28T21:37:44.3101836Z MODULE SpinSplit PASS secs=59 roots=2 replay=own
+2026-12-28T21:38:55.7297782Z AXIOMS FCP.AngularGrowth.centrifugal: propext, Classical.choice, Quot.sound
+2026-12-28T21:38:55.7298656Z AXIOMS FCP.AngularGrowth.coercive: propext, Classical.choice, Quot.sound
+2026-12-28T21:38:55.7299382Z AXIOMS FCP.AngularGrowth.growth: propext, Classical.choice, Quot.sound
+2026-12-28T21:38:55.7300098Z AXIOMS FCP.AngularGrowth.level_bound: propext, Classical.choice, Quot.sound
+2026-12-28T21:38:55.7300818Z AXIOMS FCP.AngularGrowth.radius: propext, Classical.choice, Quot.sound
+2026-12-28T21:38:55.7301427Z MODULE AngularGrowth PASS secs=71 roots=5 replay=own
+2026-12-28T21:40:08.9868366Z AXIOMS FCP.PartStatements.D1: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9869571Z AXIOMS FCP.PartStatements.D2: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9870451Z AXIOMS FCP.PartStatements.D3: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9871168Z AXIOMS FCP.PartStatements.D4: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9872201Z AXIOMS FCP.PartStatements.D5: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9872942Z AXIOMS FCP.PartStatements.D6: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9873655Z AXIOMS FCP.PartStatements.D7: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9874370Z AXIOMS FCP.PartStatements.D8: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9875250Z AXIOMS FCP.PartStatements.D9: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9875879Z AXIOMS FCP.PartStatements.eigen_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9876546Z AXIOMS FCP.PartStatements.heavy_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9877211Z AXIOMS FCP.PartStatements.isProj_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9877900Z AXIOMS FCP.PartStatements.mem_generated: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9878588Z AXIOMS FCP.PartStatements.mem_levels: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9879248Z AXIOMS FCP.PartStatements.odd_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9879916Z AXIOMS FCP.PartStatements.reduces_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9880593Z AXIOMS FCP.PartStatements.stable_iff: propext, Classical.choice, Quot.sound
+2026-12-28T21:40:08.9881168Z MODULE PartStatements PASS secs=73 roots=17 replay=own
+2026-12-28T21:40:09.4354395Z REPLAY own=5 inherited=168
+2026-12-28T21:40:09.4355022Z BFSS_DPO1_BUILD_PASS
+2026-12-28T21:40:34.7985615Z CONTROL complement_without_zero REJECTED as expected
+2026-12-28T21:41:00.0395115Z CONTROL finitely_many_levels REJECTED as expected
+2026-12-28T21:41:25.1806875Z CONTROL even_sectors_inside REJECTED as expected
+2026-12-28T21:41:50.5027417Z CONTROL zero_energy_inside REJECTED as expected
+2026-12-28T21:42:15.8623299Z CONTROL faster_growth REJECTED as expected
+2026-12-28T21:42:15.8623888Z BFSS_DPO1_CONTROLS_PASS
+2026-12-28T21:42:15.8773409Z BFSS_DPO1_STRICT_PASS
+2026-12-28T21:42:15.8981173Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-28T21:42:15.8981624Z with:
+2026-12-28T21:42:15.8981943Z   name: bfss-dpo1-receipt-427767b269d67f477b724666c0060c1cc83701de-1
+2026-12-28T21:42:15.8982823Z   path: /home/runner/work/_temp/bfss-dpo1/*.log
+/home/runner/work/_temp/bfss-dpo1/*.txt
+/home/runner/work/_temp/bfss-dpo1/*.json
+/home/runner/work/_temp/bfss-dpo1/logs/
+
+2026-12-28T21:42:15.8983612Z   if-no-files-found: warn
+2026-12-28T21:42:15.8983867Z   retention-days: 90
+2026-12-28T21:42:15.8984111Z   compression-level: 6
+2026-12-28T21:42:15.8984346Z   overwrite: false
+2026-12-28T21:42:15.8984833Z   include-hidden-files: false
+2026-12-28T21:42:15.8985100Z env:
+2026-12-28T21:42:15.8985315Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-28T21:42:15.8985625Z   Q: research/multiplets-20261227/qualify_dpo1.py
+2026-12-28T21:42:15.8985953Z ##[endgroup]
+2026-12-28T21:42:16.2140749Z (node:47876) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T21:42:16.2142393Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T21:42:16.2555164Z With the provided path, there will be 199 files uploaded
+2026-12-28T21:42:16.2559692Z Artifact name is valid!
+2026-12-28T21:42:16.2560303Z Root directory input is valid!
+2026-12-28T21:42:16.6576357Z Beginning upload of artifact content to blob storage
+2026-12-28T21:42:16.8803373Z (node:47876) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T21:42:17.4305668Z Uploaded bytes 378080
+2026-12-28T21:42:17.5167742Z Finished uploading artifact content to blob storage!
+2026-12-28T21:42:17.5168625Z SHA256 digest of uploaded artifact zip is 662f44297ac4e836f5f04c95fa22ebe5260a7eb448242b4bb4434e5e5839e53e
+2026-12-28T21:42:17.5170640Z Finalizing artifact upload
+2026-12-28T21:42:17.9059203Z Artifact bfss-dpo1-receipt-427767b269d67f477b724666c0060c1cc83701de-1.zip successfully finalized. Artifact ID 18089412765
+2026-12-28T21:42:17.9061006Z Artifact bfss-dpo1-receipt-427767b269d67f477b724666c0060c1cc83701de-1 has been successfully uploaded! Final size is 378080 bytes. Artifact ID is 18089412765
+2026-12-28T21:42:17.9065970Z Artifact download URL: https://github.com/etblink/math/actions/runs/52367252743/artifacts/18089412765
+2026-12-28T21:42:17.9439761Z Post job cleanup.
+2026-12-28T21:42:18.0366080Z [command]/usr/bin/git version
+2026-12-28T21:42:18.0407611Z git version 2.56.1
+2026-12-28T21:42:18.0445986Z Temporarily overriding HOME='/home/runner/work/_temp/f4400be8-ed85-48f5-85fe-7da21aee0ce6' before making global git config changes
+2026-12-28T21:42:18.0447746Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T21:42:18.0452679Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math/math
+2026-12-28T21:42:18.0496582Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T21:42:18.0535457Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T21:42:18.1376938Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T21:42:18.1439052Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T21:42:18.2005446Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T21:42:18.2047352Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T21:42:18.2817594Z Cleaning up orphan processes
+2026-12-28T21:42:18.3537214Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -37,13 +37,13 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 | Same on `W_m` (not rotation-stable) | Q | [EPW1](partial-waves-20261226/EPW1_GREEN_2026_12_26.md) |
 | **On the whole sector `(ℓ,0,0,0)`: `[0, ∞)` for even `ℓ`, discrete and positive for odd `ℓ`; sectors orthogonal** | Q | [SEC1](rotation-sectors-20261226/SEC1_GREEN_2026_12_27.md); [ODS1](rotation-sectors-20261226/ODS1_GREEN_2026_12_27.md) |
 | `K` is the sum of the multiplets `S ⊗ R` with `R ≠ (ℓ,0,0,0)` | A, one author | light types |
-| `K⁺`: `K` and the odd sectors: still discrete | L | [record](multiplets-20261227/README.md) |
-| Multiplets with `R = (ℓ,0,0,0)`, even `ℓ`, and zero energy | open | same |
+| **`K⁺`: `K` with all odd sectors: still discrete and positive, one bound; rest `[0, ∞)`** | Q | [DPO1](multiplets-20261227/DPO1_GREEN_2026_12_28.md) |
+| Multiplets with `R = (ℓ,0,0,0)`, even `ℓ`, and zero energy | open | [plan](multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md) |
 
 ## Next
 
-1. [DPO1](multiplets-20261227/DPO1_CONTRACT_2026_12_28.md): dispatch; then the open row.
-2. New gates follow `qualify_sec1.py`.
+1. The open row: test step E1d first.
+2. New gates follow `qualify_dpo1.py`.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything

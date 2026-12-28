@@ -2,7 +2,7 @@
 
 **The heavy and the odd rotation types of the relative SU(2) BFSS Hamiltonian generate, under the supercharges, a reducing subspace with purely discrete positive spectrum; on its complement the spectrum is the set `[0, ∞)`. All odd sectors `(n,0,0,0)` share one positive lower bound, and their energies grow at least like `n^(2/3)`.**
 
-**Status: approved, rehearsed locally, ready for manual dispatch. Not qualified.** One job. Sentinel `BFSS_DPO1_STRICT_PASS`, 173 `MODULE … PASS` lines, 5 `CONTROL … REJECTED as expected` lines.
+**Status: GREEN, run 52367252743, see [the record](DPO1_GREEN_2026_12_28.md), which is authoritative.** One job. Sentinel `BFSS_DPO1_STRICT_PASS`, 173 `MODULE … PASS` lines, 5 `CONTROL … REJECTED as expected` lines.
 
 This is the [proposal](CONTRACT_PROPOSAL_DPO1_2026_12_28.md) that the owner approved on 2026-12-28 at commit `05a446190df0a58daeedd46b896372ce97c429e5`. F1 to F5 are unchanged in substance.
 
