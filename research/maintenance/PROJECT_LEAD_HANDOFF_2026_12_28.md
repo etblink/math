@@ -1,0 +1,27 @@
+# Project Lead handoff — December 28, 2026
+
+Continues the [December 23 handoff](PROJECT_LEAD_HANDOFF_2026_12_23.md), through section 46. Incoming Mathematics Project Lead: ChatGPT, appointed by the owner on December 28. Frozen takeover baseline `05e302ec0b0ff86bf55dc306370a91f0621137c7` on canonical main.
+
+## Authority and aim
+
+The [operating procedure](PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md), [truth-first charter](../methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) and original FCP mission remain in force. Seek truth about physical reality and preserve results, including failures. The [foundational distinction question](../foundations/FOUNDATIONAL_DISTINCTION_STARTING_POINT_2026_11_23.md) asks for the minimal conditions under which physical distinctions can arise. BFSS is one research model. Spin(9), Hopf structures, IBI, Standard Model comparisons and alternative accounts remain distinct research interests. This is a handoff, not authorization of a new track or qualification-policy change.
+
+## Reconciliation
+
+Read AGENTS.md, operating procedure, December 23 handoff's latest sections, roadmap, current state, corrected even-label proof, outside assessment and formalization design. GitHub main matched the owner-supplied pin at takeover. The latest 12 workflow runs listed by GitHub were all completed successfully, ending with DPO1 run 52367252743 (tested `427767b269d67f477b724666c0060c1cc83701de`). The [DPO1 qualification record](../multiplets-20261227/DPO1_GREEN_2026_12_28.md) remains controlling. No fresh proof/receipt re-verification; no changed qualifications. Provider artifact metadata checked for DPO1, SEC1, ODS1 and RIS1: receipt artifacts were unexpired, with expiries respectively 2027-03-28, 2027-03-27, 2027-03-27 and 2027-03-26 UTC. This is a metadata check, not a new verification of the ZIP bytes or of every donor's expiry.
+
+- The original paired relative SU(2) zero-mode existence theorem remains open at native Lean standard. The reviewed A+C argument gives squared overlap ≥ about 0.00445; BW and BX are conditional Q endpoints. O5 remains deferred for measured cost; BY's seed uniqueness is not ground-state uniqueness.
+- CLA4 establishes the positive normalizable eigenstates question from the November 9 roadmap (Q). CLA6 establishes the full spectral set [0,∞) (Q). ZMI1 restricts any zero states to the invariant sector (Q).
+- SEC1 and DPO1 remain Q within their stated hypotheses and boundaries. Full even multiplet labels including label 0 remain A, with corrected passages not reread independently. No spectral-type or physical promotion.
+- The earlier review and its scripts are preserved in the repository. Do not duplicate those checks without a new reason.
+
+## New session result and priority
+
+[Exact proposed stage 1–2 statement obligations](../multiplets-20261227/STATEMENT_OBLIGATIONS_STAGES_1_2_2026_12_28.md) are ready for an outside design reading. This is a documentary proposal, not a new mathematical acceptance. Key refinements are common good-shell quantifiers, a separate upper bound for finite mixed polynomial/word trial functions, a required quantitative lower bound of their actual source norms, explicit second highest-weight equations, and the direct EPW1 weak spectral criterion. No new Lean source, workflow, gate, or computational result. The current scratch session lacks a Lean/lake executable and donor checkout; the source comparison used pinned GitHub reads instead. RSKA V7 has not been replayed here and its mathematical frontier has not changed. No review request has been sent externally.
+
+Next, in order:
+1. Owner routes the statement-design packet for an outside reading (different reader where practical). Resolve corrections before formalizing the statements. No gate prepared.
+2. Begin the bounded first-order source binding/cancellation stage only when the design has been checked; prefer existing RIS1/EPW1 donors. Check provider replay-input availability and establish a reproducible pinned Lean environment before claiming local evidence. Report measured feasibility and stop conditions before any contract.
+3. Once S1–S2 are assessed, explicitly reassess the cost of Stage 3 against the remaining zero-mode premise O5 and the foundational purpose. Seek the smallest informative question and the weakest assumptions for any proposed wider mathematical transfer. No owner decision to change the active track is being presumed.
+
+No upstream contribution or external communication made; no CI dispatch. Keep the existing evidence and negative results intact. 

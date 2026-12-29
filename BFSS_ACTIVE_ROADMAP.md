@@ -1,6 +1,6 @@
 # Current research roadmap
 
-Dated entries run to December 23, 2026 Pacific. Canonical branch `main`. For the present position read [current state](research/CURRENT_STATE.md), one page. New Project Leads: then the [operating procedure](research/maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and the [latest handoff](research/maintenance/PROJECT_LEAD_HANDOFF_2026_12_23.md).
+Dated entries run to December 23, 2026 Pacific. Canonical branch `main`. For the present position read [current state](research/CURRENT_STATE.md), one page. New Project Leads: then the [operating procedure](research/maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and the [latest handoff](research/maintenance/PROJECT_LEAD_HANDOFF_2026_12_28.md).
 
 Our aim is to discover which mathematical and physical claims withstand scrutiny and which fail. The current BFSS investigation asks whether a fixed, literal trial has strictly positive squared overlap with the kernel of the original paired `SU(2)` Hamiltonian. Standard Model evidence remains an empirical benchmark. SCC/QIT, Hopf, IBI and cross-framework comparisons remain part of the research program. [Truth-first charter](research/methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) · [Research guide](research/README.md)
 

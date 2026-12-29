@@ -2,6 +2,10 @@
 
 **Owner authorization:** 2026-11-28, full authorization to consolidate into main and undertake focused housekeeping. Maintenance takes priority over new mathematics. This is a repository-management record, not a new theorem qualification.
 
+## December 28 Project Lead handover
+
+[Incoming Lead checkpoint](PROJECT_LEAD_HANDOFF_2026_12_28.md) and [proposed stage 1–2 statement review](../multiplets-20261227/STATEMENT_OBLIGATIONS_STAGES_1_2_2026_12_28.md). Documentation only, no new qualification or gate.
+
 ## December 23 housekeeping audit
 
 [Report](housekeeping-20261223/REPORT.md) and [data guide](housekeeping-20261223/README.md). Joins 755 accepted runs to their receipts, tested commits, sources and axiom reports; preserves 224 job logs that had no other copy in Git; adds RSKA V7 and the one-page [current state](../CURRENT_STATE.md); restores the unmerged [foundations](../foundations/README.md) folder. No Lean, workflow, contract or qualification status changed.

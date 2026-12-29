@@ -1,6 +1,6 @@
 # Current state
 
-**As of 2026-12-28.** One page, replaced in place. History belongs in dated records.
+**2026-12-28.** History in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q.
 
@@ -42,8 +42,8 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. Last row in Lean: plan beside the proof.
-2. New gates: `qualify_dpo1.py`.
+1. [S1–2 review](multiplets-20261227/STATEMENT_OBLIGATIONS_STAGES_1_2_2026_12_28.md).
+2. Gate donor: `qualify_dpo1.py`.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
@@ -60,11 +60,11 @@ Also search `preprints/` and [foundations](foundations/README.md).
 **Do not repeat:** enclosures, packed integers or degenerate fixtures as shortcuts to O5 ([record](computational/python-first-20261124/bfss-physical-implication/FIXED52_PACKED_BENCHMARK_AND_STRUCTURAL_INQUIRIES_2026_12_21.md)) ·
 gauge-invariant cut-offs for fixed-colour cells · the centrality-first W0C2B2 proof · G18HBD42 as one composite proof ([diagnosis](computational/python-first-20261124/bfss-physical-implication/G18HBD42_R6_RED_DIAGNOSIS_2026_12_02.md)).
 
-## Where to go
+## Links
 
 | You want | Read |
 |---|---|
 | to run a session, dispatch a gate or write a receipt | [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) |
-| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_23.md); [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
+| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_28.md); [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
 | the receipt, commit, sources or failures behind a result | [qualification ledger](maintenance/housekeeping-20261223/README.md) |
 | Hopf, quantum information, Standard Model or other tracks | [research library](README.md) |
