@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [S1/S2 (A+C)](multiplets-20261227/FIRST_ORDER_AND_ANCHOR_NORM_2026_12_28.md).
+1. [S1 all words (A+C)](multiplets-20261227/S1_ALL_WORDS_2026_12_28.md).
 2. Gate donor: `qualify_dpo1.py`.
 3. O5 stays deferred.
 
