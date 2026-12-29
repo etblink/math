@@ -347,3 +347,9 @@ Continues the [December 19 handoff](PROJECT_LEAD_HANDOFF_2026_12_19.md) (section
 - [Proof](../multiplets-20261227/EVEN_LABELS_PROOF_2026_12_28.md) (**A**, one author, unread) of the [obligation](../multiplets-20261227/PROOF_OBLIGATION_EVEN_LABELS_2026_12_28.md), label 0 included. Main idea: `N_β = Σ x_i^A(γ^iθ^A)_β/r` is an exact Clifford algebra at every `x`, and `Q_β(Wf) = kN_βWf + O(1/L)`. Only first commutators with one charge occur.
 - [Numerical test](../multiplets-20261227/experiments/README.md): the error is `const/r`, the control grows.
 - **Next:** outside reading (request in `reviews/`). Then Lean, starting with Lemma 1: `ValleyVector`, `RankOne`, `AnchorLevels`, `FieldBound` are donors. Step 4 (labels) needs `U_S` as a polynomial in the charges and is the harder part. For the types `(ℓ,1,0,0)` alone it may be avoided. No gate is prepared.
+
+## 46. The even labels read from outside (2026-12-28)
+
+- [Assessment](../multiplets-20261227/reviews/ASSESSMENT_EVEN_LABELS_2026_12_28.md): theorem sound, corrections made, status **A**. The RIS1 proof text had a wrong shell index; Lean was right.
+- [Plan for Lean](../multiplets-20261227/FORMALIZATION_PLAN_EVEN_LABELS_2026_12_28.md). **Start:** the obligation with exact statements for stages 1 and 2. Stage 2 uses an explicit trial function made of the `N`'s and needs no spin group or Haar average.
+- No gate is prepared.

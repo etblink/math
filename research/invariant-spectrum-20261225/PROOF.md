@@ -76,7 +76,7 @@ This is where the space and colour dependence enter together: `r‖(T − e_0)Z�
 Let `a_j = ∫_{2^j ≤ r < 2^{j+1}} e^{−2G}`. `G` is homogeneous of degree 3.
 
 1. *Moments* (**L**, `moment_le`). `(1+G)⁴ e^{−2G} ≤ 16 e^{−G}`, and `x ↦ 2x` gives `∫_{shell j+1} (1+G)⁴ e^{−2G} ≤ 16·2²⁷ a_j`.
-2. *Lower bound* (**L** in the form `mass_lower`). On the ball of radius `2^{−j}` about `(3/2) 2^{j+1} e⊗q` the function `G` is bounded by a constant. So `a_j ≥ c 2^{−27j}`.
+2. *Lower bound* (**L** in the form `mass_lower`). On the ball of radius `2^{−j}` about `(3/2) 2^j e⊗q` the function `G` is bounded by a constant. (Corrected 2026-12-28: the centre had `2^{j+1}`, which lies in the next shell. The Lean text has the right pairing, `ball_shell`.) So `a_j ≥ c 2^{−27j}`.
 3. *Good shells* (**L**, `good_index`). A sequence with `a_j ≥ c 2^{−27j}` satisfies `a_{j−2} + a_{j−1} ≤ 2⁵⁶ a_j` for arbitrarily large `j`: otherwise it would decay faster.
 
 Take `L = 2^j` with `j` good, `C₀ = 2⁵⁶ + 1`. The support of `f` lies in the shells `j−1, j, j+1`, so
