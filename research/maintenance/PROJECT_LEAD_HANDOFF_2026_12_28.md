@@ -33,3 +33,7 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 ## December 29 — mixed-type integration
 
 [Combined research record](../multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md): assistant's additive branch has five locally strict Lean modules (L), including literal polynomial covariance, highest-weight equations, gauge binding and eight-polarization cover. Source digests and exact sphere moments independently checked; the local replay is the assistant's evidence. Using the polynomial `r² A_m` removes the inverse-radius factor from the trial construction. The global norm argument, core/isotypic comparison and two-charge spectral consumer yield a second analytical derivation (A) of the half-line spectral set for mixed types, with no new qualification. Next bounded formal target is the transverse anchor Gram identity; S1 and the spectral consumer remain separate. O5 and zero-energy existence remain open. No gate dispatched.
+
+## December 29 — charge estimate and zero modes
+
+[Local resolvent note](../zero-modes-20261223/LOCAL_RESOLVENT_2026_12_29.md) (A) derives a weaker sufficient integrated charge rate from the Hamiltonian trial and a finite-μ singlet test from weighted range duality. No evaluated witness. Keep the anchor formalization separate and prefer direct O5 over a tiny-shift solve on current evidence.
