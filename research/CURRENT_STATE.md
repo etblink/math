@@ -1,6 +1,6 @@
 # Current state
 
-**2026-12-28.** History in dated records.
+**2026-12-29.** History in dated records.
 Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
 Only a receipt confers Q.
 
@@ -42,7 +42,7 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [S2 (A)](multiplets-20261227/ISOTYPIC_AND_ESCAPING_WITNESSES_2026_12_28.md).
+1. [Mixed type (A/L)](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
 2. Gate donor: `qualify_dpo1.py`.
 3. O5 stays deferred.
 
