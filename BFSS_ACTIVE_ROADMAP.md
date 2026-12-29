@@ -110,6 +110,8 @@ The [December 11 reuse review](research/maintenance/rska-pilot/QUALIFIED_REUSE_R
 
 The separate independent arithmetic certification is open. G18HBD42 remains stopped. The [scoped release](research/maintenance/MAINTENANCE_EXIT_NETWORK_REVIEW_2026_12_05.md) and historical RED evidence continue to govern reuse.
 
+**2026-12-29 — mixed type.** [Anchor Gram, rank-one transport and cover](research/multiplets-claude-20261229/ANCHOR_GRAM_IDENTITY_2026_12_29.md) now L; [uniform-continuity good-shell route](research/multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md) A. Next bind the original trial norm lower bound, S1 and spectral consumer separately. O5 remains the existence priority ([profile variation A+C](research/zero-modes-20261223/FIXED52_PROFILE_VARIATION_2026_12_29.md)). No gate or new Q.
+
 ## Find source and evidence
 
 - The [current network](research/maintenance/rska-pilot/NETWORK_GUIDE_2026_12_05.md) indexes the later trial and color receipts. The [atlas guide](research/maintenance/knowledge-atlas/README.md) leads to [Atlas V7](research/maintenance/knowledge-atlas/ATLAS_INDEX_V7.json) and the [physical-existence supplement](research/maintenance/knowledge-atlas/PHYSICAL_EXISTENCE_RANGE_DUALITY_001.json), which indexes named declarations, prerequisites, qualification receipts, and failed runs. The [infinitesimal rotation supplement](research/maintenance/knowledge-atlas/G18HBD65_ROTATION_GENERATOR_001.json) records G18HBD65 and its exact donor links.

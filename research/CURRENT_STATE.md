@@ -42,8 +42,8 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [Mixed type (A/L)](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
-2. Gate donor: `qualify_dpo1.py`.
+1. [Mixed type (anchor L, shell A)](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
+2. Donor: `qualify_dpo1.py`.
 3. O5 stays deferred.
 
 ## Before you derive or prove anything
