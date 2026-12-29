@@ -25,3 +25,7 @@ Next, in order:
 3. Once S1–S2 are assessed, explicitly reassess the cost of Stage 3 against the remaining zero-mode premise O5 and the foundational purpose. Seek the smallest informative question and the weakest assumptions for any proposed wider mathematical transfer. No owner decision to change the active track is being presumed.
 
 No upstream contribution or external communication made; no CI dispatch. Keep the existing evidence and negative results intact. 
+
+## Continuation — first-order cancellation and mixed-type norm
+
+[Research checkpoint](../multiplets-20261227/FIRST_ORDER_AND_ANCHOR_NORM_2026_12_28.md): after owner authorized continuation and asked to avoid unnecessary governance, developed the arbitrary-direction CAR annihilator, a polynomial second-order remainder for S1a, paper good-shell bounds, and the exact 28-vector transverse Gram identity (A). The literal gamma frame checks passed (C); script, pinned input and output are linked in the checkpoint. This replaces the need to numerically construct a Fock vector for anchor nonvanishing. The finite signed-rotation binding of the mixed-type multiplier and the highest-weight and reducing-sector proof remain open. Source-core bindings and independent rereading are pending; no Lean run, proof gate or status change. The original stage statements remain the target. Start from the checkpoint instead of repeating these computations.
