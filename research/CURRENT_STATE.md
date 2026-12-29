@@ -6,15 +6,14 @@ Only a receipt confers Q.
 
 ## The question
 
-Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** An audited computer-assisted argument (A + C) gives a squared overlap of at least
-about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no gap (Q).
+Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** Audited computer-assisted overlap (A+C) ≥0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no gap (Q).
 
 ## Track 1: existence through the 52-term trial
 
 | | Status | Record |
 |---|---|---|
 | Zero-energy vector exists **if** seven finite identities ("O5") hold for the seed | Q | [FIXED52-BW](computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) |
-| Weakest endpoint: `66·literalA < 25·literalMass` suffices | Q | [FIXED52-BX](computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md) |
+| Qualified endpoint: `66·literalA < 25·literalMass` suffices | Q | [FIXED52-BX](computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md) |
 | The seed is the unique invariant fermion vector, up to scale | Q | [FIXED52-BY](computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md) |
 | **O5 itself** | A + C, not native Lean. **The only open premise.** Deferred: cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
 
@@ -42,9 +41,8 @@ about 0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has
 
 ## Next
 
-1. [Mixed type (anchor L, shell A)](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
-2. Donor: `qualify_dpo1.py`.
-3. O5 stays deferred.
+1. [Mixed type (L/A)](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
+2. [Sharper Hardy (A+C)](zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). O5 deferred.
 
 ## Before you derive or prove anything
 
