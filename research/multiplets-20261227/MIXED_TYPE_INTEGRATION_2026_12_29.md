@@ -64,3 +64,66 @@ Set T=2 N₀ R₀>0 (the positive constants in `Exponent`), b=a/T. On the middle
 For the invariant trial f_L, χ=1 on the middle shell and f_L(x)=e^(−G) times the phase of modulus one times Zp(u). Write U_i(x)=Φ M j (pol i zv) (pol i wv) f_L(x). The literal value law plus `multiplier_scale` imply (1/8)Σ_i ‖U_i(x)‖²=r^(2k) e^(−2G) F(u). Normalize the average by L^(2k). It is ≥ e^(−2G)(a−bG): use r/L≥1 and F≥0 before multiplying, and split according to the sign of a−bG. Apply the actual `Exponent.lower` signature with real-valued Φ(x)=sqrt((1/8)Σ_i ‖U_i(x)‖²)/L^k (or a finite Hilbert product). Squared norm is integrable since all U_i are smooth compactly supported. The result is ≥ (a/2) M_j. Here M_j denotes the middle-shell mass (use a distinct name for its shell index in Lean). The eight integrated norms are equal by `MixedTypeCore.quarter_norm`, using `Invariance.Ψ_plane` to discharge the literal plane invariance. `Exponent.upper` on f_L yields the same constant as above: ‖U_8‖≥c_m L^k‖f_L‖>0 with c_m²=a/(2D N₀(R₀+1)). No composition in Lean yet. The compactness route only asks for an existential large L; if an effective L is subsequently needed, keep the older Lipschitz route.
 
 **Next bounded task:** prove the abstract uniform-continuity-to-linear-penalty lemma, then bind continuity of F (generic finite sums of coordinate products first), `RankOne.rank_one`, the actual `Φ_apply` and `multiplier_scale`, `Exponent.lower/upper`, and equal integrated norms. End with the source trial's positive quantitative S2a lower bound for every fixed m≥1 on all sufficiently large good shells. Do not redo Gram or covariance, or introduce a derivative estimate solely for this bound. Keep first-order S1, isotypic identification/reducing property and two-charge spectral consumer separate. No conclusion about label 0 or zero-energy existence. O5 remains the existence priority; no new gate. The dependency-indexed network was not regenerated in this scratch session; use the exact checkpoint and declaration names above until it can be regenerated.
+
+## December 29 continuation — S2a integrated; direct Hamiltonian alternative (A+C)
+
+Integrated the assistant's six-file additive [good-shell contribution](../multiplets-claude-shell-20261229/GOOD_SHELL_LOWER_BOUND_2026_12_29.md) at `347911b3fd7f02b5d0838e8883852e4cc78c7034`, based on `e1e24b612f8ff916399a871bcdddfc70e3a15f3a`, onto main `252c02d60f966c278a2e46a7461750d4875b854a`. The other main changes since the common ancestor are documentation and the separate projected Hardy checkpoint; no source conflict. The original subtree and both source SHA-256 digests match the local receipt. I read ShellPenalty, ShellLower (in particular lower_trial, S2a, exists_trial), the receipt and replay script. The two new modules have reported strict compile and leanchecker exit 0; the 800 donors are reused in this run (772 previous clean replay, 28 additional donor compiles), seven altered-statement controls were rejected, and the reported axiom list is standard. I did not run Lean or replay donors. The archive 17327040900 remains a reproduction dependency; the receipt lists one directly imported module without source, not a claim about the complete transitive archive. No gate, qualification change or network rebuild.
+
+**S2a is L.** At Lean index j (physical m=j+1), with d=2j+4, the literal original mixed multiplier B=Φx M j zv wv satisfies, on every sufficiently far good shell L and all frequencies τ, `‖Bf‖ ≥ cS j · L^d · ‖f‖ > 0`. More useful for the following route is the absolute squared norm bound `ShellLower.lower_trial`:
+
+    ‖Bf‖² ≥ α_j L^(2d) M_shell,     α_j = z₀² / 8^(2j) > 0.
+
+Here M_shell is Exponent.mass G at the middle shell. L₁ is not effective. `exists_trial` proves nonvanishing and invariant core membership for both f and its image; it does not by itself express the Good hypothesis in its conclusion. For subsequent estimates choose j_shell via good_shell and then use S2a/lower_trial on that very shell, not independent existential trials. A stale comment in shell_values mentions r^(2k); the actual equation uses the homogeneous degree 2d, with the phase norm independent of frequency.
+
+### Direct residual identity: no S1 or reciprocal-radius multiplier needed for S2
+
+This is a new A derivation with an exact coefficient check C, not a new Lean theorem. Source donors: RIS1's [CoreHamiltonian](../invariant-spectrum-20261225/lean/CoreHamiltonian.lean) (field_apply, freq, square_apply), [InvariantSpectrum](../invariant-spectrum-20261225/lean/InvariantSpectrum.lean) (square_value), [Trial](../invariant-spectrum-20261225/lean/Trial.lean) (H_bound), [PhaseCalc](../invariant-spectrum-20261225/lean/PhaseCalc.lean) (G_gradient, ρ_bound), [PointEstimate](../invariant-spectrum-20261225/lean/PointEstimate.lean) (sum_u₁, estimate), FilterCalc.filtered_calc, Exponent.upper, MixedType.K_apply/K_car/Φ_apply, and the literal polynomial of MixedAlgebra. In the following notation Y is the original massless fermion field and K_a is the principal symbol (not the unrelated originalTrialK indexed by colour and space).
+
+Write θ_r for spin-colour Majoranas, with {θ_r,θ_s}=δ_rs I. Let F=freq(x) be the real skew source frequency and v_a the real coefficient column of K_a(x). Then
+
+    Y=(i/2) Σ_rs F_rs θ_r θ_s,      K_a=Σ_t (v_a)_t θ_t.
+    [θ_r θ_s, θ_t]=δ_st θ_r−δ_rt θ_s.
+    [Y,K_a]=i Σ_r (F v_a)_r θ_r.
+
+This uses the *ordinary* commutator of a quadratic and a linear fermion field. Put γ_C=γ(x_C) for the three spatial column vectors. By the source gamma symmetry and paired_structureConstant, the b-colour block of F v_a / √2 is the a-spin column of the following matrix:
+
+    b=0: [γ_2,γ_1];  b=1: [γ_0,γ_2];  b=2: [γ_1,γ_0].
+
+Indeed freq/√2 has block (b,A) equal to Σ_C ε(C,b,A) γ_C, and v_a in block A is γ_A e_a. The fixed orientation matters for the signed identity. For each pair of real vectors U,W the Clifford relation gives, with C=[γ(U),γ(W)],
+
+    Cᵀ C = 4 (‖U‖²‖W‖²−(U·W)²) I.
+
+To see this, C=2(γ(U)γ(W)−(U·W)I), Cᵀ=−C, and (γ(U)γ(W)−(U·W)I)²=((U·W)²−‖U‖²‖W‖²)I. Summing the three block Gram identities gives ‖F v_a‖²=8V(x), where V is PotentialCalc.V. CAR for one real coefficient vector yields the exact vectorwise norm
+
+    ‖[Y(x),K_a(x)] w‖² = 4 V(x) ‖w‖².
+
+In particular the commutator vanishes on all rank-one points; no seed, spectral projection, frozen transverse cancellation or exterior cubic calculation is required. This is stronger than the needed bound. It is sign-sensitive at coefficient level, not at norm level.
+
+I ran [mixed_hamiltonian_commutator.py](checks/mixed_hamiltonian_commutator.py) with the literal source gamma Git blob b9b8192055c70f0d001d7982669b9823c55562ed; [output](checks/mixed_hamiltonian_commutator_2026_12_29.json). Checks: 81 gamma Clifford identities, 27 basis and 351 pair-sum points determining the homogeneous quadratic signed block identity, 80 deterministic integer rank-one cases and 80 general integer cases. These also check the coefficient Gram at those points; the degree-four all-point claim follows from the paper Clifford argument, not interpolation at the quadratic points. Reversed signed blocks, wrong Gram normalization and lost antisymmetry are caught. The norm on the full fermion carrier follows analytically from CAR, not a Fock matrix evaluation. NumPy int64 operands are small (coordinates at most 3 in the general cases, at most 9 in the rank-one cases).
+
+### Direct escaping witnesses
+
+Fix physical m≥1, d=2m+2 and τ=√(2E). f is the original RIS1 Ψ(τ,L), B is the literal polynomial mixed multiplier of degree d, and u=Bf. All operator-valued polynomials here are finite sums of products of fixed bounded linear maps with scalar polynomial coefficients (regard the literal module endomorphism as that bounded map, not as a normed arbitrary endomorphism). By the definition of B, it is a finite sum p_ab(x) K_a(x) K_b(x), with p_ab homogeneous of degree d−2. K_car gives ‖K_a(x)‖≤r/√2, and the ordinary product commutator identity gives
+
+    ‖[Y,B](x)‖ ≤ C_m r^(d−1) √V(x).
+
+The polynomial derivatives have bounds ‖B‖≤C r^d, ‖∂_p B‖≤C r^(d−1), ‖∂_p² B‖≤C r^(d−2), by termwise differentiation (or compactness on the unit sphere and homogeneity). No quantitative polynomial coefficients need to be extracted. For the original trial, `PointEstimate.sum_u₁`, FilterCalc.filtered_calc and the uniform seed bound give on L/2≤r≤4L, L≥2,
+
+    ‖f(x)‖ ≤ C e^(−G),   Σ_p ‖∂_p f(x)‖ ≤ Cτ e^(−G)(1+G)√L.
+
+The latter uses c=Cutoff.c τ L, |c|≤1, |c′|≤|τ|+a₁ and seed derivative ≤16 size/r as in PointEstimate. Next apply the literal original Schrödinger identity to f and u (both invariant core by the imported results). The scalar bosonic potential commutes with B. The ordinary second derivative product rule yields
+
+    (H−E)u = B(H−E)f − Σ_p (∂_p B)(∂_p f)
+               − (1/2) (Σ_p ∂_p² B) f + [Y,B] f.
+
+The error from each term is bounded by C_{m,τ} L^(d−1/2) e^(−G)(1+G)² on the support: for the first term use Trial.H_bound, for the second and third the displayed derivative bounds, for the last V=2μ r G and √G≤1+G. Off the closed shell all terms vanish, including at the outer boundary by continuity. Exponent.upper then gives on every good shell with L≥2
+
+    ‖(H−E)u‖² ≤ C'_{m,τ} L^(2d−1) M_shell.
+
+Divide by the *absolute* ShellLower.lower_trial on the same shell (no empty-word charge estimate and no f norm lower bound needed):
+
+    ‖(H−E)u‖ / ‖u‖ ≤ sqrt(C'_{m,τ}/α_j) / √L.
+
+The invariant core lies in the square domain of the original charge, with its evaluation given by square_value. Thus u is already in the original H₀ domain; no two-charge domain repair is needed. On paper the HW2 and isotypic/reducing argument earlier in this note identifies each u with the mixed type (2m,1,0,0), and the escaping supports make u/‖u‖ weakly null. This gives the same [0,∞) spectral set (indeed singular witnesses) with a direct O(L^(-1/2)) Hamiltonian residual. The source bridge to the closed isotypic sector and formal composition are still open; the standard compact representation/highest-weight argument is still A. This does not prove S1's first-order assertion and is not a result for label 0, a zero eigenvector or the continuous spectral type.
+
+**Next assignment:** if the first-order work is not nearly complete, try the direct Hamiltonian alternative first. Prove the small general CAR commutator and three colour-block coefficient identity, then the polynomial derivative/product rule and shell bound, reusing `ShellLower.lower_trial`. An inequality in place of the sharp commutator norm is enough; avoid expanding the Fock carrier. Start abstractly, bind original N=2 at the end as before. Preserve the S1 analytical notes: useful independently for charge asymptotics and the even-label route, but no longer an S2 prerequisite on this argument. Finish the isotypic binding after residuals. No need to repeat the anchor or shell work; no gate proposal. The zero-mode existence and projected Hardy investigations remain separate.

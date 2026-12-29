@@ -41,8 +41,8 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Mixed type (L/A)](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
-2. [Sharper Hardy (A+C)](zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). O5 deferred.
+1. [Mixed type: S2a L; direct H A+C](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
+2. [Hardy (A+C)](zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). O5 deferred.
 
 ## Before you derive or prove anything
 
