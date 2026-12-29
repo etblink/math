@@ -39,3 +39,5 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 [Local resolvent note](../zero-modes-20261223/LOCAL_RESOLVENT_2026_12_29.md) (A) derives a weaker sufficient integrated charge rate from the Hamiltonian trial and a finite-μ singlet test from weighted range duality. No evaluated witness. Keep the anchor formalization separate and prefer direct O5 over a tiny-shift solve on current evidence.
 
 [Further resolvent and Riemann reuse](../zero-modes-20261223/RIEMANN_REUSE_AND_LOG_SPECTRAL_MOMENT_2026_12_29.md) (A): sharper two-sided compact-probe bound, finite form/Gram certificate and positive-energy logarithmic spectral moment. External Riemann proof methods are analogical; no arithmetic-to-BFSS map. Exact finite controls pass, no BFSS evaluation or Lean run. O5 remains the main existence route.
+
+[External witness screen](../zero-modes-20261223/EXTERNAL_WITNESS_SCREEN_2026_12_29.md) (A) rules out definite configuration inversion parity for exact zero modes and for passing the weighted trial test. Mixed trials admit an exact scale optimization. No direct transfer found or change of qualification.
