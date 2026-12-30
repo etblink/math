@@ -121,3 +121,7 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 ## December 30 — complete mass/y reconstruction
 
 [Triangle moments and parity](../../../zero-modes-claude-triangle-20261230/TRIANGLE_MOMENTS_AND_PARITY_2026_12_30.md) (L), [joint Phi/H3 compression](../../../zero-modes-20261223/FIXED52_TRIANGLE_MIXED_CORES_2026_12_30.md) (A+C). All 272 unordered mass/y records and 696 rational coefficients reproduced from literal diagonal reduced fields, with raw/tensor agreement. Native mixed coefficient binding still required; remaining derivative/insertion families open. Do not start full O5 or a gate.
+
+## December 30 — remaining derivative and insertion families reconstructed
+
+[Derivative checkpoint](../../../zero-modes-20261223/FIXED52_TRIANGLE_DERIVATIVES_2026_12_30.md). All seven frozen O5 families now have exact source-based polynomial reconstructions: 1312 records, 4111 nonzero rational coefficients. New ν/t/v use the same 18 triangle tensors; τ/β use exact sparse bilinear angular transitions and generic diagonal interpolation, including excluded holdouts. Status A+C only, no new L premises, no full O5, no zero mode, no gate. Next native binding after mixed cores; reuse the preserved scripts and receipts, not the legacy full-carrier approach.

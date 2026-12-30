@@ -179,3 +179,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 30 — all three core families on the triangle tensors
 
 [Triangle/parity proof](research/zero-modes-claude-triangle-20261230/TRIANGLE_MOMENTS_AND_PARITY_2026_12_30.md) (L): 636 of 1024 mass/y/tau/beta ordered premises hold. [New mixed-core checkpoint](research/zero-modes-20261223/FIXED52_TRIANGLE_MIXED_CORES_2026_12_30.md) (A+C): all 19 cubic coefficient vectors of Phi/H3 stay in the prior 226 triangle sectors, and jointly with S reduce to the same 18 real tensor representatives (23,266 dimensions); the expanded Phi hopping graph consists of four octahedral components. Exact raw/tensor computations agree on 448 core Gram values, reconstructing all 272 mass/y records, 696 nonzero rational coefficients. Next native coefficient bindings and consumer proof, not full O5. Other families and existence open.
+
+## December 30 — complete seven-family derivative reconstruction
+
+[Derivative checkpoint](research/zero-modes-20261223/FIXED52_TRIANGLE_DERIVATIVES_2026_12_30.md). All seven frozen O5 families now have exact source-based polynomial reconstructions: 1312 records, 4111 nonzero rational coefficients. New ν/t/v use the same 18 triangle tensors; τ/β use exact sparse bilinear angular transitions and generic diagonal interpolation, including excluded holdouts. Status A+C only, no new L premises, no full O5, no zero mode, no gate. Next native binding after mixed cores; reuse the preserved scripts and receipts, not the legacy full-carrier approach.

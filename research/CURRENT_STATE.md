@@ -39,7 +39,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [triangle/parity (L)](zero-modes-claude-triangle-20261230/TRIANGLE_MOMENTS_AND_PARITY_2026_12_30.md), [all mass/y (A+C)](zero-modes-20261223/FIXED52_TRIANGLE_MIXED_CORES_2026_12_30.md).
+1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [triangle/parity (L)](zero-modes-claude-triangle-20261230/TRIANGLE_MOMENTS_AND_PARITY_2026_12_30.md), [all seven reconstructions (A+C)](zero-modes-20261223/FIXED52_TRIANGLE_DERIVATIVES_2026_12_30.md).
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
