@@ -146,3 +146,8 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 29 — scalar-family alternative and angular refinement (A+C)
 
 [Checkpoint](research/zero-modes-20261223/SCALAR_FAMILY_ANGULAR_HARDY_2026_12_29.md): five-family weighted formula removes t and nu by scalar-profile IBP; rank-three spatial Gram angular averaging yields K<7/3 with an exact 64-bin rational bound. A degree-16 radial-enriched parity-mixture trial has A/M≈0.428030<3/7, verified exactly in both five- and seven-family summations on frozen reconstruction data. It fails 20/47. Neither the angular bound nor the changed trial is native Lean; no new source/occupation evaluation, no zero-mode existence theorem, no gate. Next independently check and formalize the angular estimate and assess cost of the reduced scalar certificate against the prior literal trial.
+
+
+## December 29 — rank-three angular endpoint (L)
+
+[Assistant report](research/zero-modes-claude-angular-20261229/ANGULAR_HARDY_LEAN_2026_12_29.md): `AngularEndpoint.kernel_of_seven_thirds` proves the conditional endpoint, using cubic and finite moment majorants; `ColumnBound κ` consumer is generic. Four hashes match, donor reuse, no independent Lean replay or Q promotion. Trial source binding remains open.

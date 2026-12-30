@@ -41,7 +41,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy (L), scalar trial/angular refinement (A+C)](zero-modes-20261223/SCALAR_FAMILY_ANGULAR_HARDY_2026_12_29.md). O5 open.
+1. [Hardy `7A<3M` (L)](zero-modes-claude-angular-20261229/ANGULAR_HARDY_LEAN_2026_12_29.md). O5 open.
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything

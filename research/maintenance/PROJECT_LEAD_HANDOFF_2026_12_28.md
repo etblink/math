@@ -74,3 +74,8 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 ## December 29 — scalar-family alternative and angular refinement (A+C)
 
 [Checkpoint](../zero-modes-20261223/SCALAR_FAMILY_ANGULAR_HARDY_2026_12_29.md) and adjacent reproducible scripts: after integrating projected Hardy (L), Lead derived five-scalar-family IBP (no t or nu) for a shared profile per parity and a rank≤3 angular cutoff bound giving K<7/3. Exact rational candidate 0.4280299008<3/7, above 20/47, with positive mass and agreement against the original seven-family sum on inherited data. No independent literal contractions or Lean replay. Next independently check and formalize the angular cutoff, then assess the genuinely smaller source certificate. Preserve original O5 path; costs not yet benchmarked. No Q change or CI.
+
+
+## December 29 — rank-three angular endpoint (L)
+
+[Assistant report](../zero-modes-claude-angular-20261229/ANGULAR_HARDY_LEAN_2026_12_29.md) `1bebdddb`, 12 additive files on exact prior `main`. Four source hashes checked; final report reuses 511 donors. `7A<3M` conditional endpoint and generic `ColumnBound κ` transfer now local Lean. No Lead Lean replay or Q. Next sharper pointwise factor, then changed trial binding and source certification.
