@@ -101,9 +101,10 @@ def h3V (X : Fin 3 → ℤ) (k j : ℕ) : ℤ :=
   tz X 1 0 * uV 0 1 k j + tz X 2 0 * uV 0 2 k j + tz X 0 1 * uV 1 0 k j + tz X 2 1 * uV 1 2 k j + tz X 0 2 * uV 2 0 k j + tz X 1 2 * uV 2 1 k j
 
 /-- **`H₃` at a diagonal point.** -/
-theorem h3_array (hT : Maj T) (hF : Full T (gv B f₀ z1 (.b 0))) (X : Fin 3 → ℤ) (x : TrialCoordinates) (hx : ∀ i a, x i a = if i = sp a then (X a : ℝ) else 0) :
-    h3Operator (fun a i => (KC T (i, a)).restrictScalars ℝ) x (gv B f₀ z1 (.b 0)) = exV B (fun _ => ((-(416 / (55 * Real.sqrt 2)) : ℝ) : ℂ)) (h3V X) := by
-  have c := contraction_apply hT (fun a => (X a : ℝ)) x hx _ (dd_all h hK hB hF) (ee_all h hK hB hF)
+theorem h3_array (hT : Maj T) (hF : Full T (gv B f₀ z1 (.b 0))) (X : Fin 3 → ℤ) (x : TrialCoordinates) (hx : ∀ i a, x i a = if i = sp a then (X a : ℝ) else 0)
+    (Kr : TrialColor → SpaceIndex → V →L[ℝ] V) (hr : ∀ a i u, Kr a i u = Kv T (i, a) u) :
+    h3Operator Kr x (gv B f₀ z1 (.b 0)) = exV B (fun _ => ((-(416 / (55 * Real.sqrt 2)) : ℝ) : ℂ)) (h3V X) := by
+  have c := contraction_apply hT (fun a => (X a : ℝ)) x hx _ (dd_all h hK hB hF) (ee_all h hK hB hF) Kr hr
   unfold h3Operator
   rw [_root_.smul_apply]
   refine (congrArg (fun y => (1 / (2 * Real.sqrt 2 * 330) : ℝ) • y) c).trans ?_

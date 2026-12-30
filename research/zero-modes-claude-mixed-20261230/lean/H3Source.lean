@@ -162,14 +162,14 @@ theorem m3_harmonic {T : Idx → V →L[ℂ] V} (hT : Maj T) {c d : Fin 3} (h : 
 
 /-- **The contraction on a vector killed by the traceless bilinears.** -/
 theorem contraction_apply {T : Idx → V →L[ℂ] V} (hT : Maj T) (X : Fin 3 → ℝ) (x : TrialCoordinates) (hx : ∀ i a, x i a = if i = sp a then X a else 0) (w : V)
-    (hD : ∀ c d : Fin 3, c ≠ d → ∑ i, dd T c d i w = 0) (hE : ∀ c d : Fin 3, c ≠ d → ∑ i, ee T c d i w = 0) :
-    h3Contraction (fun a i => (KC T (i, a)).restrictScalars ℝ) (orderedH3Tensor x) w = -(3 / 2 : ℝ) • ∑ c, ∑ d, (if d = c then 0 else tc X d c) • ∑ i, rr T c d (sp c) i w := by
-  have a (a b c : Fin 3) (k : Fin 9) : M3 (fun a i => (KC T (i, a)).restrictScalars ℝ) a b c k w = m3 T a b c k w := by
-    have kk (p) (u : V) : ((KC T p).restrictScalars ℝ) u = Kv T p u := FCP.LowRecords.KC_Kv T p u
+    (hD : ∀ c d : Fin 3, c ≠ d → ∑ i, dd T c d i w = 0) (hE : ∀ c d : Fin 3, c ≠ d → ∑ i, ee T c d i w = 0)
+    (Kr : TrialColor → SpaceIndex → V →L[ℝ] V) (hr : ∀ a i u, Kr a i u = Kv T (i, a) u) :
+    h3Contraction Kr (orderedH3Tensor x) w = -(3 / 2 : ℝ) • ∑ c, ∑ d, (if d = c then 0 else tc X d c) • ∑ i, rr T c d (sp c) i w := by
+  have a (a b c : Fin 3) (k : Fin 9) : M3 Kr a b c k w = m3 T a b c k w := by
     unfold M3 m3
     rw [_root_.sum_apply]
     refine sum_congr rfl fun i _ => ?_
-    simp only [_root_.add_apply, mul_apply_eq_comp, kk]
+    simp only [_root_.add_apply, mul_apply_eq_comp, hr]
   rw [contraction_eq _ X x hx, _root_.sum_apply, smul_sum]
   refine sum_congr rfl fun c _ => ?_
   rw [_root_.sum_apply]
