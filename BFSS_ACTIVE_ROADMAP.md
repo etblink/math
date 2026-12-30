@@ -136,3 +136,8 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 29 — whole mixed sector (L); zero-mode priority
 
 [Mixed sector report](research/multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md) integrated unchanged: for every n≥0 the original self-adjoint part on the complete HW2 sector (2(n+1),1) has spectral set [0,∞), with orthogonality to every SEC1 Kℓ. Three source digests checked, donor reuse not an independent clean replay. [Integration and zero-threshold deduction](research/multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md#december-29--whole-mixed-sector-integrated-l-zero-threshold-without-zero-eigenvector-a) (A from Q+L): ZMI1 + EPW1 + SEC1 put every zero eigenvector in K0, so no mixed sector has a nonzero zero eigenvector; 0 is a continuous-spectrum point there, not a claim about spectral type at positive energy. Next focus: [projected Hardy estimate](research/zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md) (A+C) and conditional original weighted endpoint K=47/20. O5 remains open; invariant zero-mode existence unresolved. No gate, CI or Q change.
+
+
+## December 29 — improved projected Hardy endpoint (L)
+
+[Assistant report](research/zero-modes-claude-hardy-20261229/PROJECTED_HARDY_LEAN_2026_12_29.md) integrated unchanged, six source hashes and receipt checked. Literal sufficient endpoint `47·literalA < 20·literalMass` is L, with no additional numerical evaluation of H. O5/literal margin remains native-open. New conditional ratio threshold 20/47≈0.42553 (previous 25/66≈0.37879); inherited unregulated reference 0.37449. [Review](research/zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). No clean Lead replay, qualification change, gate or expensive O5 job.

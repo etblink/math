@@ -15,7 +15,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 | Zero-energy vector exists **if** seven finite identities ("O5") hold for the seed | Q | [FIXED52-BW](computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) |
 | Qualified endpoint: `66·literalA < 25·literalMass` suffices | Q | [FIXED52-BX](computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md) |
 | The seed is the unique invariant fermion vector, up to scale | Q | [FIXED52-BY](computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md) |
-| **O5 itself** | A + C, not native Lean. **The only open premise.** Deferred: cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
+| **O5 itself** | A + C, not native Lean. Open premise: cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
 
 ## Track 2: rotation sectors
 
@@ -41,8 +41,8 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy (A+C)](zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). O5 deferred.
-2. [Whole mixed sectors: spectrum L](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
+1. [Hardy (L): `47 A < 20 M`]( zero-modes-claude-hardy-20261229/PROJECTED_HARDY_LEAN_2026_12_29.md). O5 open.
+2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
 
