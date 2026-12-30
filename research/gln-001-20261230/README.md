@@ -4,6 +4,8 @@
 
 **Follow-up.** [Exact weight in the diagonal Yukawa kernel](YUKAWA_KERNEL.md) gives the common witness, two pointwise projections, the Gaussian Foundations source trail and a counterexample to recovery from twelve moments.
 
+**Regularity follow-up.** [Smooth Yukawa kernel fields and the kinetic obstruction](SMOOTH_KERNEL.md) records the degree-216 polynomial construction, the rank jump and a no-go bound for pointwise kernel trials in the weighted existence criterion.
+
 ## Question and origin
 
 The starting point is the [pinned GL(n) challenge](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L19942-L19965). In `GeneralLinearForms.MainStatements₂.Artin.Gives`, the unramified field relates a Satake multiset to unitary eigenvalues. The factor field relates power sums to sums of traces. See also [powerSum](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L19680) and the unique-existence clause of [Results.cusp_forms_equiv_irreducible_representations](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37650-L37656).
