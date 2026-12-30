@@ -1,0 +1,204 @@
+{
+ "status": "LOCAL_PASS_NOT_QUALIFIED",
+ "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+ "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "archive": {
+  "artifact": 17327040900,
+  "run": 50520343201,
+  "sha256": "be88ab591dcae427270ee570f88312e7a6c5bda02ed1d45e3f3439d94efccafc",
+  "modules": 6182,
+  "imported_directly_without_source": []
+ },
+ "donors_from_checkout": 782,
+ "donors_reused_from_OBJ": 782,
+ "donor_sources_sha256": "60afd3bab221382abd4f3027a83873c0e4ce4eff2a235e2a03f1a7f225ef44de",
+ "sources_sha256": {
+  "AnchorSwap": "c64ed59ea8d37bd48038284e1ccac2db31c50e7b85079e191cb27c2db4ac1cf4",
+  "ListSquares": "7ecc09ef11be20a5a4e076f6c687b3cfcc1893868f9fe2d68c9078c4757f0e69",
+  "SwapRecords": "77e7474bea65e2e0cf34544c49db5ba0581f30215c07de719c11167a84887c95",
+  "SeedTable": "77f2bfa351e5b952feac7b459f30a48fcd8862de16f5682dbd8a43946e17fd84",
+  "SeedSquares": "03a2f3ae854f219d3357bad7b19f2f652278874fe1d298c648a40e6deeccd2ad",
+  "AnchorMoment": "d57e80217b0036e570846e3af350c6df6e11e7f7432d744bc0031da88280e131",
+  "DegreeOne": "639208d6d5cdfc4cd406f34360c62309b07be9b48efa26325080274c09169267"
+ },
+ "axioms": {
+  "FCP.AnchorSwap.packedAxisEight_swap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.ListSquares.nsq_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.ListSquares.sum_blocks": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.SwapRecords.out_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.SeedTable.recs_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.SeedSquares.seed_squares": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.SeedSquares.swap_squares": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.AnchorMoment.packed_norm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.AnchorMoment.packed_swap_norm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.AnchorMoment.seed_unit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.AnchorMoment.anchor_Y": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.DegreeOne.field_gram": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.DegreeOne.mass_identity": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FCP.DegreeOne.tau_identity": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "leanchecker": {
+  "AnchorSwap": 0,
+  "ListSquares": 0,
+  "SwapRecords": 0,
+  "SeedTable": 0,
+  "SeedSquares": 0,
+  "AnchorMoment": 0,
+  "DegreeOne": 0
+ },
+ "controls_rejected": [
+  {
+   "file": "AnchorSwap",
+   "altered": "if j < 4 then 1 else 1",
+   "errors": [
+    "unsolved goals"
+   ]
+  },
+  {
+   "file": "AnchorSwap",
+   "altered": "(bt m.val (3 * j.val + 1) + bt m.val (3 * j.val + 2)) : ℤ) : ℂ) * c (swp j m) := by",
+   "errors": [
+    "'change' tactic failed, pattern"
+   ]
+  },
+  {
+   "file": "ListSquares",
+   "altered": "  | _ + 1, [r] => 2 * sq r.2\n",
+   "errors": [
+    "unsolved goals",
+    "This simp argument is unused:"
+   ]
+  },
+  {
+   "file": "SwapRecords",
+   "altered": "else some (flip2 a b r.1, if r.1.testBit b then 2 * g * r.2 else 2 * g * r.2)\n",
+   "errors": [
+    "unsolved goals"
+   ]
+  },
+  {
+   "file": "SwapRecords",
+   "altered": "(highPair 0 1 1 b ++",
+   "errors": [
+    "Tactic `rfl` failed: The left-hand side"
+   ]
+  },
+  {
+   "file": "SeedTable",
+   "altered": "tab.length = 255",
+   "errors": [
+    "Tactic `decide` proved that the proposition",
+    "Type mismatch"
+   ]
+  },
+  {
+   "file": "SeedSquares",
+   "altered": "swapT b = 564481 :=\n  step4 0 0 564481 ",
+   "errors": [
+    "Tactic `decide` proved that the proposition",
+    "Application type mismatch: The argument"
+   ]
+  },
+  {
+   "file": "AnchorMoment",
+   "altered": "0 8 s₀‖ ^ 2 = 80 / 3 := by",
+   "errors": [
+    "unsolved goals",
+    "unsolved goals"
+   ]
+  },
+  {
+   "file": "AnchorMoment",
+   "altered": "anchorRay s₀‖ ^ 2 = 160 / 3 := by",
+   "errors": [
+    "unsolved goals"
+   ]
+  },
+  {
+   "file": "DegreeOne",
+   "altered": "0, 26 * (((cs",
+   "errors": [
+    "Tactic `decide` failed for proposition",
+    "unsolved goals"
+   ]
+  },
+  {
+   "file": "DegreeOne",
+   "altered": "if i = k then (-1 : ℝ) else 1) • valley 1 (axis i) q := by",
+   "errors": [
+    "'change' tactic failed, pattern",
+    "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+   ]
+  },
+  {
+   "file": "DegreeOne",
+   "altered": "2 * frz BFSSFixed52TrialRows.rec_mass true l r x := by",
+   "errors": [
+    "unsolved goals"
+   ]
+  }
+ ],
+ "reuse_note": "Not a clean replay: OBJ already held compiled donors from earlier local replays and from this session. The candidate files were compiled again. Donor .olean files were not rebuilt; their sources are hashed.",
+ "source_closure": {
+  "SeedSquares": "239 modules outside Mathlib; without source in the checkout: 0",
+  "AnchorMoment": "770 modules outside Mathlib; without source in the checkout: 2 (diagnostics.BFSSFixed52GlobalAudit, diagnostics.Fixed52ExchangeChunks.GlobalConsumer)",
+  "DegreeOne": "799 modules outside Mathlib; without source in the checkout: 2 (diagnostics.BFSSFixed52GlobalAudit, diagnostics.Fixed52ExchangeChunks.GlobalConsumer)"
+ }
+}
