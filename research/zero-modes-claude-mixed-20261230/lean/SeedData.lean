@@ -2,7 +2,7 @@ import SeedArrays
 
 /-! LOCAL CANDIDATE, not qualified. The seven stored arrays of the literal seed.
 
-Digits of 112 bits with offset `2^56`. The command `seed_data` writes the arrays as natural number literals, once whole
+Digits of 56 bits with offset `2^54`. The command `seed_data` writes the arrays as natural number literals, once whole
 (`X0 … X6`) and once in chunks (`C0 … C6`); it is not trusted: `whole` compares the two, `seed_digits`, `seed_small`
 bound the digits, `seed_dots` and `seed_cross` are the two totals `8072064` that identify the arrays with the seed
 (`seed_EV`). -/
@@ -105,8 +105,8 @@ namespace FCP.BlockArrays
 open FCP.DigitArrays FCP.TensorTree FCP.SeedTensor
 open Finset
 
-abbrev W : ℕ := 112
-abbrev B : ℕ := 56
+abbrev W : ℕ := 56
+abbrev B : ℕ := 54
 
 /-- Leaves of a tree with their positions. -/
 def leaves (g : ℤ) : List ℕ → ℕ → T → List (ℕ × ℤ) → List (ℕ × ℤ)

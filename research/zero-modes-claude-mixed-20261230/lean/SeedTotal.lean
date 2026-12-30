@@ -1,4 +1,5 @@
 import SeedData
+import DigitGroups
 
 /-! LOCAL CANDIDATE, not qualified. The arrays of `SeedData` are the literal seed (`seed_EV`).
 
@@ -13,17 +14,12 @@ open Finset
 noncomputable section
 
 /-- Inner product of the arrays `X` and (reversed) `Y`, with values up to `2^e`, `2^e'` (`e' ≤ e`). -/
-def dott (k e X Y : ℕ) : ℤ := dotN W (DD (nn k)) (2 ^ e) (re W (DD (nn k)) (2 ^ B) (2 ^ e) X) (re W (DD (nn k)) (2 ^ B) (2 ^ e) Y)
+def dott (k e X Y : ℕ) : ℤ := dotL W (DD (nn k)) 16 (2 ^ e) (re W (DD (nn k)) (2 ^ B) (2 ^ e) X) (re W (DD (nn k)) (2 ^ B) (2 ^ e) Y)
 def rvv (k X : ℕ) : ℕ := revN W (nn k) (2 ^ B) X
 
 theorem DD_pos : ∀ k < 7, 0 < DD (nn k) := by decide
-theorem room {k e : ℕ} (hk : k < 7) (he : e ≤ 46) : DD (nn k) * (2 * 2 ^ e * (2 * 2 ^ e + 1)) + 1 < 2 ^ W := by
-  have a : ∀ k < 7, DD (nn k) ≤ 160000 := by decide
-  have b : 2 ^ e ≤ 2 ^ 46 := Nat.pow_le_pow_right (by norm_num) he
-  calc _ ≤ 160000 * (2 * 2 ^ 46 * (2 * 2 ^ 46 + 1)) + 1 := by
-        have := a k hk
-        gcongr
-    _ < 2 ^ W := by decide
+theorem room {k : ℕ} (hk : k < 7) : DD (nn k) * (2 ^ 16 * 2 ^ 16) < 2 ^ W ∧ DD (nn k) * 2 ^ 16 + 1 < 2 ^ W := by
+  revert k; decide
 
 /-- A stored reversed array. -/
 def Rev (k m : ℕ) (v : ℕ → ℤ) (Y : ℕ) : Prop := ∃ v', Rep W (DD (nn k)) (2 ^ B) m v' Y ∧ ∀ j < DD (nn k), v' j = v (DD (nn k) - 1 - j)
@@ -33,7 +29,8 @@ theorem dott_rep {k e m m' : ℕ} (hk : k < 7) (he : e ≤ 46) {u v : ℕ → �
     ∑ j ∈ range (DD (nn k)), u j * v j = dott k e X Y := by
   obtain ⟨v', hv, r⟩ := hY
   have hb : 2 ^ e ≤ 2 ^ B := Nat.pow_le_pow_right (by norm_num) (he.trans (by decide))
-  exact dot_rep ⟨by decide, (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by norm_num) he)).trans_lt (by decide)⟩ (DD_pos k hk) (re_rep (by decide) hX hm hb) (re_rep (by decide) hv hm' hb) hm hm' r (room hk he)
+  have h2 : 2 * 2 ^ e ≤ 2 ^ 47 := by rw [← pow_succ']; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+  exact dotL_rep ⟨by decide, h2.trans_lt (by decide)⟩ (DD_pos k hk) (re_rep (by decide) hX hm hb) (re_rep (by decide) hv hm' hb) hm hm' r (by decide) (room hk).1 (h2.trans_lt (by decide)) (room hk).2
 
 theorem seed_dots : dott 0 7 (XX 0) (rvv 0 (XX 0)) + dott 1 7 (XX 1) (rvv 1 (XX 1)) + dott 2 7 (XX 2) (rvv 2 (XX 2)) + dott 3 7 (XX 3) (rvv 3 (XX 3)) +
     dott 4 7 (XX 4) (rvv 4 (XX 4)) + dott 5 7 (XX 5) (rvv 5 (XX 5)) + dott 6 7 (XX 6) (rvv 6 (XX 6)) = 8072064 := by decide +kernel
