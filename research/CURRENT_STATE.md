@@ -41,7 +41,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy (L), reduced trial (A+C)](zero-modes-20261223/SHARPER_HARDY_AND_REDUCED_TRIAL_2026_12_29.md). O5 open.
+1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). Original trial target; source O5 open.
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
