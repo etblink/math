@@ -17,7 +17,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 | The seed is the unique invariant fermion vector, up to scale | Q | [FIXED52-BY](computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md) |
 | **O5 itself** | A + C, not native Lean. **The only open premise.** Deferred: cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
 
-## Track 2: rotation sectors (active)
+## Track 2: rotation sectors
 
 | | Status | Record |
 |---|---|---|
@@ -41,8 +41,8 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Mixed: residual L; isotypic A+C](multiplets-20261227/MIXED_TYPE_INTEGRATION_2026_12_29.md).
-2. [Hardy (A+C)](zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). O5 deferred.
+1. [Hardy (A+C)](zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). O5 deferred.
+2. [Whole mixed sectors: spectrum L](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
 
