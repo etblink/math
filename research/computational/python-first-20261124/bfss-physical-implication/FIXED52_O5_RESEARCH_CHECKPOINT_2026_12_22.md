@@ -117,3 +117,7 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 ## December 30 continuation
 
 [Casimir/Ward source identities](../../../zero-modes-claude-ward-20261230/CASIMIR_WARD_AND_LOW_DEGREE_SOURCE_IDENTITIES_2026_12_30.md) (L) and [literal eight-triangle packed moments](../../../zero-modes-20261223/FIXED52_TRIANGLE_PACKED_MOMENTS_2026_12_30.md) (A+C). The original consumer bridge is available; pure-S moment polynomials through degree 12 reproduce all 110 unordered mass/y records exactly using 18 signed real tensor representatives. This does not remove the remaining O5 premises, especially Phi/H3 and derivative insertions. Original trial remains the target. Next native m6 pilot; do not launch full O5.
+
+## December 30 — complete mass/y reconstruction
+
+[Triangle moments and parity](../../../zero-modes-claude-triangle-20261230/TRIANGLE_MOMENTS_AND_PARITY_2026_12_30.md) (L), [joint Phi/H3 compression](../../../zero-modes-20261223/FIXED52_TRIANGLE_MIXED_CORES_2026_12_30.md) (A+C). All 272 unordered mass/y records and 696 rational coefficients reproduced from literal diagonal reduced fields, with raw/tensor agreement. Native mixed coefficient binding still required; remaining derivative/insertion families open. Do not start full O5 or a gate.

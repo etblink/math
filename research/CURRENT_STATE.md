@@ -39,13 +39,13 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [Ward (L)](zero-modes-claude-ward-20261230/CASIMIR_WARD_AND_LOW_DEGREE_SOURCE_IDENTITIES_2026_12_30.md), [triangle moments (A+C)](zero-modes-20261223/FIXED52_TRIANGLE_PACKED_MOMENTS_2026_12_30.md).
+1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [triangle/parity (L)](zero-modes-claude-triangle-20261230/TRIANGLE_MOMENTS_AND_PARITY_2026_12_30.md), [all mass/y (A+C)](zero-modes-20261223/FIXED52_TRIANGLE_MIXED_CORES_2026_12_30.md).
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 464 records, 
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations; 464 records
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo
