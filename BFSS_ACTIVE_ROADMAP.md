@@ -166,3 +166,8 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 29 — exact packed anchor pilot (A+C)
 
 [Record](research/zero-modes-20261223/FIXED52_PACKED_ANCHOR_PILOT_2026_12_29.md): eight signed swaps reduce the literal axis-eight operator to invariant cubes (39,856 possible masks across 2,392 cubes). Exact normalized moment 80/3; 55 mass and 55 frozen y rank-one values reproduced from seed and manifest, and three degree-zero tau predictions. Six degree-two mass/zero-degree tau identities targeted via invariant linear Gram; still not bound in Lean. No full O5 shortcut, no new gate or Q change. Next bounded native seed-to-source proof.
+
+
+## December 30 — first literal source identities (L), Casimir/Ward reductions (A+C)
+
+[Assistant anchor](research/zero-modes-claude-anchor-20261229/ANCHOR_MOMENT_AND_FIRST_SOURCE_IDENTITIES_2026_12_29.md), `4368e385c064cd2cd45e8083262407d64f3882e4`, integrated unchanged. Seven source hashes match receipt; native packed certificate 243 s/1.3 GB reported, normalized first moment and six degree-one global mass/tau identities L. [Lead continuation](research/zero-modes-20261223/FIXED52_CASIMIR_WARD_REDUCTIONS_2026_12_30.md): direct literal gamma coefficient check, 18 degree-two and cross-degree frozen predictions, and 32 ordered beta dependencies on mass via ℬ(Yseed)=−16Yseed. General weighted-correction identity and t→shifted-nu relation are analytical leads, not measured savings. No new Q; original rowPair binding, fourth moment, high-degree source identities and literal margin remain open. No full O5 run.

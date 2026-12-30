@@ -110,3 +110,6 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 
 
 **Update (2026-12-29):** [bounded literal packed-anchor pilot](../../../zero-modes-20261223/FIXED52_PACKED_ANCHOR_PILOT_2026_12_29.md) (A+C). Reuses FIXED52-E, packed seed records and carrier, AL/gauge covariance and BY invariance; 110 exact frozen mass/y rank-one check values, 3 trace predictions, six proposed global low-degree mass/tau identities. Not a workaround to the full-fixture rank obstruction in §4 or kernel cache limits in §3. No native source identity in this pilot yet; no general O5 run.
+
+
+**Update (2026-12-30):** [first source identities L](../../../zero-modes-claude-anchor-20261229/ANCHOR_MOMENT_AND_FIRST_SOURCE_IDENTITIES_2026_12_29.md) and [Casimir/Ward reductions A+C](../../../zero-modes-20261223/FIXED52_CASIMIR_WARD_REDUCTIONS_2026_12_30.md). Six global mass/tau identities, but original rowPair consumer not bound. Lead independently checked all 194,580 quartic and 729 correction coefficient sites against literal gamma. New right-degree-one beta dependencies on mass (32 ordered records), low-degree mass/tau/y predictions. General t shifts may increase core cost. None circumvents generic fixture rank or memory obstructions; full O5 remains open.
