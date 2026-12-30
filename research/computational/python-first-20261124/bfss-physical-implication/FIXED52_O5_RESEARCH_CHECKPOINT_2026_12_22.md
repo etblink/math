@@ -113,3 +113,7 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 
 
 **Update (2026-12-30):** [first source identities L](../../../zero-modes-claude-anchor-20261229/ANCHOR_MOMENT_AND_FIRST_SOURCE_IDENTITIES_2026_12_29.md) and [Casimir/Ward reductions A+C](../../../zero-modes-20261223/FIXED52_CASIMIR_WARD_REDUCTIONS_2026_12_30.md). Six global mass/tau identities, but original rowPair consumer not bound. Lead independently checked all 194,580 quartic and 729 correction coefficient sites against literal gamma. New right-degree-one beta dependencies on mass (32 ordered records), low-degree mass/tau/y predictions. General t shifts may increase core cost. None circumvents generic fixture rank or memory obstructions; full O5 remains open.
+
+## December 30 continuation
+
+[Casimir/Ward source identities](../../../zero-modes-claude-ward-20261230/CASIMIR_WARD_AND_LOW_DEGREE_SOURCE_IDENTITIES_2026_12_30.md) (L) and [literal eight-triangle packed moments](../../../zero-modes-20261223/FIXED52_TRIANGLE_PACKED_MOMENTS_2026_12_30.md) (A+C). The original consumer bridge is available; pure-S moment polynomials through degree 12 reproduce all 110 unordered mass/y records exactly using 18 signed real tensor representatives. This does not remove the remaining O5 premises, especially Phi/H3 and derivative insertions. Original trial remains the target. Next native m6 pilot; do not launch full O5.

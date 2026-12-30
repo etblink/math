@@ -1,12 +1,10 @@
 # Current state
 
-**2026-12-30.** History in dated records.
-Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation.
-Only a receipt confers Q.
+**2026-12-30.** Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation. Only a receipt confers Q.
 
 ## The question
 
-Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** Audited computer-assisted overlap (A+C) ≥0.00445. No uniqueness or physical conclusion is claimed anywhere. `H` has no gap (Q).
+Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** Audited computer-assisted overlap (A+C) ≥0.00445. No uniqueness or physical conclusion. `H` has no gap (Q).
 
 ## Track 1: existence through the 52-term trial
 
@@ -15,7 +13,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 | Zero-energy vector exists **if** seven finite identities ("O5") hold for the seed | Q | [FIXED52-BW](computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) |
 | Qualified endpoint: `66·literalA < 25·literalMass` suffices | Q | [FIXED52-BX](computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md) |
 | The seed is the unique invariant fermion vector, up to scale | Q | [FIXED52-BY](computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md) |
-| **O5 itself** | A + C, not native Lean. Open premise: cost. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
+| **O5 itself** | A + C, not native Lean. Cost open. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
 
 ## Track 2: rotation sectors
 
@@ -41,13 +39,13 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [Casimir/Ward](zero-modes-20261223/FIXED52_CASIMIR_WARD_REDUCTIONS_2026_12_30.md).
+1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [Ward (L)](zero-modes-claude-ward-20261230/CASIMIR_WARD_AND_LOW_DEGREE_SOURCE_IDENTITIES_2026_12_30.md), [triangle moments (A+C)](zero-modes-20261223/FIXED52_TRIANGLE_PACKED_MOMENTS_2026_12_30.md).
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
 
 ```sh
-node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 464 records, by substring
+node research/maintenance/rska-pilot/network.mjs find "part of a name"   # 8,907 declarations and 464 records, 
 node research/maintenance/rska-pilot/network.mjs frontier                # open obligations with donors
 node research/maintenance/rska-pilot/network.mjs negative PE-FIXED52-BY  # failed attempts for one result
 node research/maintenance/rska-pilot/network.mjs evidence "literal text" # every research and contributions memo

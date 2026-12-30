@@ -133,3 +133,7 @@ cmp /tmp/ward.json research/zero-modes-20261223/checks/fixed52_casimir_ward.json
 ```
 
 Next bounded Lean task: formalize the CAR Lie identity and Casimir/double commutators, source-scale C/S generators, fourth packed anchor norm using the established block certificate, and degree-two plus cross-degree predictions. Then bind §3's 729-site coefficient identity and right-one beta as a dependency theorem. Link these actual `gM,gT,bG,yG` forms to the original O5 `rowPair` consumer, not just the alternative reduced trial. Stop at these targets, measure costs, and preserve any obstruction. The formula in §4 is a research lead, not a requirement. No full O5, no gate, no CI. Do not change qualification labels.
+
+## Continuation — December 30
+
+The requested native CAR/Casimir, fourth moment, 18 record identities, Ward and consumer bridge are now L; see [Assistant report](../zero-modes-claude-ward-20261230/CASIMIR_WARD_AND_LOW_DEGREE_SOURCE_IDENTITIES_2026_12_30.md). The higher moments are now derived independently by exact [diagonal triangle compression](FIXED52_TRIANGLE_PACKED_MOMENTS_2026_12_30.md) (A+C), with all 110 pure-S mass/y polynomial records reproduced. Next native task and limitations there; do not repeat the preceding pilot.
