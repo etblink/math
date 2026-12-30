@@ -69,3 +69,8 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 ## December 29 — projected Hardy endpoint complete locally
 
 [Report](../zero-modes-claude-hardy-20261229/PROJECTED_HARDY_LEAN_2026_12_29.md) (L), `df3dc4a25a953d25b258486cc588dc89a66af8a5`, integrated unchanged. Six source digests checked, 23 standard-axiom roots and six leanchecker exits zero reported; donor reuse, no independent Lean replay. `kernel_of_literal_margin`: 47·literalA<20·literalMass ⇒ original nonzero kernel vector. The strict inequality is the only remaining literal premise, not proved here; O5 stays A+C. Stronger unregulated threshold 20/47 permits larger error, not automatically cheaper contractions. Archive expiry unchanged; source-less modules only in literal consumer. [Review](../zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). No new gate or Q change.
+
+
+## December 29 — scalar-family alternative and angular refinement (A+C)
+
+[Checkpoint](../zero-modes-20261223/SCALAR_FAMILY_ANGULAR_HARDY_2026_12_29.md) and adjacent reproducible scripts: after integrating projected Hardy (L), Lead derived five-scalar-family IBP (no t or nu) for a shared profile per parity and a rank≤3 angular cutoff bound giving K<7/3. Exact rational candidate 0.4280299008<3/7, above 20/47, with positive mass and agreement against the original seven-family sum on inherited data. No independent literal contractions or Lean replay. Next independently check and formalize the angular cutoff, then assess the genuinely smaller source certificate. Preserve original O5 path; costs not yet benchmarked. No Q change or CI.

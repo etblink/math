@@ -141,3 +141,8 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 29 — improved projected Hardy endpoint (L)
 
 [Assistant report](research/zero-modes-claude-hardy-20261229/PROJECTED_HARDY_LEAN_2026_12_29.md) integrated unchanged, six source hashes and receipt checked. Literal sufficient endpoint `47·literalA < 20·literalMass` is L, with no additional numerical evaluation of H. O5/literal margin remains native-open. New conditional ratio threshold 20/47≈0.42553 (previous 25/66≈0.37879); inherited unregulated reference 0.37449. [Review](research/zero-modes-20261223/PROJECTED_HARDY_2026_12_29.md). No clean Lead replay, qualification change, gate or expensive O5 job.
+
+
+## December 29 — scalar-family alternative and angular refinement (A+C)
+
+[Checkpoint](research/zero-modes-20261223/SCALAR_FAMILY_ANGULAR_HARDY_2026_12_29.md): five-family weighted formula removes t and nu by scalar-profile IBP; rank-three spatial Gram angular averaging yields K<7/3 with an exact 64-bin rational bound. A degree-16 radial-enriched parity-mixture trial has A/M≈0.428030<3/7, verified exactly in both five- and seven-family summations on frozen reconstruction data. It fails 20/47. Neither the angular bound nor the changed trial is native Lean; no new source/occupation evaluation, no zero-mode existence theorem, no gate. Next independently check and formalize the angular estimate and assess cost of the reduced scalar certificate against the prior literal trial.
