@@ -7,7 +7,7 @@
    tr((P1 L P1)^m) = 2 tr((16 r2 + 9 T + 144 Q)^m), m = 1..4: so the block on P1 has each number 16 r2 + 9 T + 144 q_t twice. L has nonzero cross blocks in general (counted).
 2. (exact) the signed quadrature on the 9 + 72 + 336 directions e_i, (e_i +- e_j)/sqrt2, (e_i +- e_j +- e_k)/sqrt3 with weights 19/1287, -16/1287, 3/572 has the sphere moments of order 0, 2, 4, 6.
 3. (floating) the norm of the operator 2 i sum_a Xi_a tau_a at X is at most r * (sum of the square roots of the 16 eigenvalues of L)/112, the bound from Cauchy-Schwarz after diagonalizing L; largest relative loss seen.
-4. (floating quadrature) averages of the profile of the three groups, and of the sharper profile with the rank bound q_4 = 0, q_1 = q_2 = q_3 = T/3."""
+4. (floating quadrature) averages of the profile of the three groups, and of the sharper profile with the rank bound q_4 = 0, q_1 = q_2 = q_3 = T/3; the operator norm of 3 stays below the sharper profile at 3000 random points."""
 import itertools, json, random, subprocess, sys
 from fractions import Fraction as F
 from math import sqrt
@@ -72,6 +72,12 @@ out["largest_relative_loss_in_60_random_points"] = round(err, 4)
 h1 = lambda y: (sqrt(2916 * (1 - y)) + sqrt(3904 - 2880 * y) + sqrt(4 + 252 * y)) / 112
 h2 = lambda y: (54 * sqrt(1 - y) + 2 * sqrt(25 - 9 * y) + 6 * sqrt(73 - 57 * y) + 2 * sqrt(1 + 63 * y)) / 112
 x, w = np.polynomial.legendre.leggauss(400); t = (x + 1) / 2; S = 5 / 14 + 1 / sqrt(7)
+excess = -1.0
+for _ in range(3000):
+    X = rng.normal(size=(9, 3)); X /= np.linalg.norm(X)
+    M = np.einsum('aji,bjk->aibk', np.einsum('ka,kij->aij', X, gf), np.einsum('ka,kij->aij', X, Cf) / 112).reshape(48, 48)
+    excess = max(excess, np.abs(np.linalg.eigvalsh(1j * (M - M.T) / 2)).sum() - h2(float((X[8] ** 2).sum())))
+assert excess < 1e-9; out["points_with_norm_below_sharper_profile"] = 3000
 for name, h in (("three_groups", h1), ("sharper", h2)):
     c = 105 / 16 * sum(wi * ti * ti * (1 - ti * ti) ** 2 * h(ti * ti / 3) for wi, ti in zip(w, t)); K = (2 * S / (2 - c)) ** 2
     out[name] = {"average": round(c, 8), "K": round(K, 6), "1/K": round(1 / K, 6), "floor_at_0.42802990": round(1 - K * 0.42802990081263265, 6)}

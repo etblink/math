@@ -57,7 +57,7 @@ This is again concave and depends on `y` alone, so the same averaging applies. N
 | sharper `h₂` | 1.027556 | 2.28577 | 0.43749 | 0.0216 |
 | `23/10`, a possible target | | 2.30000 | 0.43478 | 0.0155 |
 
-In 3,000 random points the exact operator norm of the pairing never exceeded `h₂`. So `23A < 10M` looks provable, with about twelve times the slack that `7/3` leaves the new trial. In Lean only `point_le` and the majorant change. The missing step is the block identity on the rank 8 group for all `X`, or a trace inequality in its place.
+At 3,000 random points the operator norm of the pairing (N) never exceeded `h₂`. So `23A < 10M` looks provable, with about twelve times the slack that `7/3` leaves the new trial. In Lean only `point_le` and the majorant change. The missing step is the block identity on the rank 8 group for all `X`, or a trace inequality in its place.
 
 ## Checks
 
@@ -68,7 +68,7 @@ Ten altered statements are rejected, none by a time-out:
 - False for a stated reason (A): rank four instead of three (four equal eigenvalues); the factor `1` for `5/3` in the cubic trace bound (rank one); `6` for `8` in the third invariant; the direction identity without `|n|^{2k}` (`n = 0`); `2917` for `2916` in the table; `23/10` for the constant of this cubic; `7A < 4M` in the last deduction, which uses only the constant `7/3`.
 - Shows only that this proof does not give it: `ColumnBound (9/4)`.
 
-The Python check verifies exactly the signed 417-point rule of degree six and the block traces above.
+The averages of the majorants are in [`majorants.py`](checks/majorants.py) (N). [`pointwise.py`](checks/pointwise.py) verifies exactly the signed 417-point rule of degree six and the block traces above.
 
 **Reproducibility limits.** Not a clean replay: all 511 donors were reused from earlier local runs. The four files need no module without source in the checkout.
 
