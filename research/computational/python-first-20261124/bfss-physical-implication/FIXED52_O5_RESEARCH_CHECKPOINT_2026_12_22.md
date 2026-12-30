@@ -107,3 +107,6 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 - Lean was used where it adds verification value: checker soundness, endpoint implications and rank lifting. Analysis and inexpensive Python decided the questions about routes.
 
 **Update (2026-12-22, later):** seed characterization is now a local Lean theorem (uniqueness **L**, existence **Q**); see [FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md](FIXED52_NATIVE_SEED_UNIQUENESS_LOCAL_2026_12_22.md). Native O5 is unchanged and still deferred.
+
+
+**Update (2026-12-29):** [bounded literal packed-anchor pilot](../../../zero-modes-20261223/FIXED52_PACKED_ANCHOR_PILOT_2026_12_29.md) (A+C). Reuses FIXED52-E, packed seed records and carrier, AL/gauge covariance and BY invariance; 110 exact frozen mass/y rank-one check values, 3 trace predictions, six proposed global low-degree mass/tau identities. Not a workaround to the full-fixture rank obstruction in §4 or kernel cache limits in §3. No native source identity in this pilot yet; no general O5 run.

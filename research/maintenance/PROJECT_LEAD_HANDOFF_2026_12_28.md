@@ -89,3 +89,8 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 ## December 29 — sharp Hardy and reduced trial integrated (L)
 
 [Assistant report](../zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md), `1977a7deb7aac2336c3754c3c0c4576f1c6f14a9`, exact parent prior main; 24 additive files. 13 Lean source digests match local receipt (29 roots, 18 controls, 721 reused donors), no Lead Lean replay. `SharpFixed52.kernel_of_literal_margin` condition 23A<10M; actual source identities and inequality open. `ReducedSource.Source` explicitly hypotheses all 193 identities; scalar integration and domain/Haar binding open. Prefer original fixed 52 because both need same 12 cores and reduced saves only 26% estimated applications for ~29× less slack. Next cheap source-binding pilot, no full O5, no new gate/Q.
+
+
+## December 29 — direct native packed anchor pilot (A+C)
+
+[Record](../zero-modes-20261223/FIXED52_PACKED_ANCHOR_PILOT_2026_12_29.md); reproducible pinned-input Python, two identical runs. Eight-swap formula pairs the literal sixteen gamma terms, preserving 2,392 cubes and at most 256 masks/cube. Exact B-seed norm² 430510080; normalized Y moment 80/3. 110 rank-one mass/y checks and three trace predictions match frozen data. Six global low-degree identities via finite coordinate symmetry are analytical pending native binding. Prior degenerate-fixture/packing O5 negative evidence stands. Prioritize original FIXED52, bounded anchor certificate and six identities; no Lead Lean replay, full O5, gate or Q change.

@@ -161,3 +161,8 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 29 — sharp Hardy and five-family identity (L)
 
 [Assistant report](research/zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md) integrated unchanged: `ColumnBound (23/10)`, original conditional endpoint and reduced literal identity. 13 source hashes checked; reused donors, no independent Lead Lean replay. Original trial is preferred (0.13868 slack versus 0.00485, already in domain); 41-row trial uses all twelve cores, operator-count model only 26% reduction. Next shared cheap-fixture source-binding pilot, no expensive contractions or Q change.
+
+
+## December 29 — exact packed anchor pilot (A+C)
+
+[Record](research/zero-modes-20261223/FIXED52_PACKED_ANCHOR_PILOT_2026_12_29.md): eight signed swaps reduce the literal axis-eight operator to invariant cubes (39,856 possible masks across 2,392 cubes). Exact normalized moment 80/3; 55 mass and 55 frozen y rank-one values reproduced from seed and manifest, and three degree-zero tau predictions. Six degree-two mass/zero-degree tau identities targeted via invariant linear Gram; still not bound in Lean. No full O5 shortcut, no new gate or Q change. Next bounded native seed-to-source proof.
