@@ -151,3 +151,8 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 29 — rank-three angular endpoint (L)
 
 [Assistant report](research/zero-modes-claude-angular-20261229/ANGULAR_HARDY_LEAN_2026_12_29.md): `AngularEndpoint.kernel_of_seven_thirds` proves the conditional endpoint, using cubic and finite moment majorants; `ColumnBound κ` consumer is generic. Four hashes match, donor reuse, no independent Lean replay or Q promotion. Trial source binding remains open.
+
+
+## December 29 — sharper first-moment bound and 41-row alternative (A+C)
+
+[Lead checkpoint](research/zero-modes-20261223/SHARPER_HARDY_AND_REDUCED_TRIAL_2026_12_29.md): all 45 quadratic coefficient sites certify the rank-eight block factorization on the literal gamma coefficients. Rank-nullity yields a rank-2/6 split, and the existing first moment with a rational affine upper bound suffices for K<23/10. No cubic required. New conditional scalar-only 11-section, 41-row trial with degree14 ratio≈0.432673<10/23, degree16 backup≈0.431357, exact 5/7-family comparisons agree on inherited coefficients. 193 selected records, 1035 nonzero entries vs 4111 archived; cost unmeasured. No new native Lean or source contractions. Next formalize this column bound, then bind trial and benchmark reduced source certificate. Keep original FIXED52 route.

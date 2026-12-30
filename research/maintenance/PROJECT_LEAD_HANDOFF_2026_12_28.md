@@ -79,3 +79,8 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 ## December 29 — rank-three angular endpoint (L)
 
 [Assistant report](../zero-modes-claude-angular-20261229/ANGULAR_HARDY_LEAN_2026_12_29.md) `1bebdddb`, 12 additive files on exact prior `main`. Four source hashes checked; final report reuses 511 donors. `7A<3M` conditional endpoint and generic `ColumnBound κ` transfer now local Lean. No Lead Lean replay or Q. Next sharper pointwise factor, then changed trial binding and source certification.
+
+
+## December 29 — sharper Hardy and reduced scalar certificate (A+C)
+
+[Lead checkpoint](../zero-modes-20261223/SHARPER_HARDY_AND_REDUCED_TRIAL_2026_12_29.md). Assistant's angular L integrated `f6760152`. Lead exact integer coefficient identity removes need for sampled trace matching; pointwise rank-nullity gives split 2+6, existing ninth-axis moment and rational affine majorant prove proposed K<23/10 on paper. Bounded support reduction gives 11 sections, 41 original rows, single Gaussian profile per parity, 193 selected records and 1035 archived nonzero entries. Fixed degree14 and degree16 exact ratios reproduce under old seven-family and new five-family integrators. Not native identity evidence or measured runtime. Next `ColumnBound (23/10)`, then changed trial binding and source certificate comparison. No new gate or Q.

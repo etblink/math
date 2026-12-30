@@ -110,3 +110,6 @@ The fifth-family replay is fixed rational arithmetic, not a search. Both exact i
 ## December 29 — angular endpoint now in local Lean (L)
 
 [Assistant report](../zero-modes-claude-angular-20261229/ANGULAR_HARDY_LEAN_2026_12_29.md), exact commit `1bebdddbdd5dcea2e63b4ba28ea21ae8e9eb8b35`, parent baseline `f7187e8fdf19c1dea65e3c835f19b2e83a6a71b8`. Four Lean source SHA-256 digests independently match the reported receipt. Assistant reports local strict compile, leanchecker exit 0, 19 standard-axiom roots, ten rejected controls; final replay reused 511 donors. The transitive source closure is reported complete (521 non-Mathlib modules). No independent Lead Lean run. `AngularEndpoint.kernel_of_seven_thirds` is conditional on a normalized Haar-fixed original charge-domain trial with the actual weighted graph identity at every positive regulator, M>0, and 7A<3M; no source evaluation or changed trial binding. Transfer now parametric in `ColumnBound κ` and nonnegative κ. The cubic and finite moment donor avoid sphere measure. No Q change, and no zero mode established by this result alone.
+
+
+Follow-up: [Sharper pointwise Hardy and 41-row scalar trial](SHARPER_HARDY_AND_REDUCED_TRIAL_2026_12_29.md) (A+C). The proposed 23/10 target needs only a first-moment affine majorant after an exact rank-two block-factorization check; new trial sources still unbound.
