@@ -125,7 +125,7 @@ The generators reproduce their 95 files byte for byte, and `fit_core_tables.py` 
 
 ## Open, and recommendation
 
-- **Independent review of the composition is the next step.** All seven families and the wrapper are local evidence from the same two agents. I recommend a full build of the closure of `Fixed52End` from source on another machine, with `leanchecker` on every module and not only on the new ones.
+- **Independent review of the composition is the next step.** All seven families and the wrapper are my own local evidence. I recommend a full build of the closure of `Fixed52End` from source on another machine, with `leanchecker` on every module and not only on the new ones.
 - **Archive.** Before it expires, the modules without source in the checkout should get a source or a permanent copy.
 - **Review the definitions separately.** The conclusion is only as good as `originalMinimalPhysicalNormalizedHamiltonian`, `pairedAlgebraData` and `pairedGaugeData`. I took them from the consumer.
 - **Memory for a hosted build (H).** The consumer's `TrialSums` files need up to 11.4 GB and the new files up to 6.4 GB. They need one job at a time on a 16 GB machine.
