@@ -82,13 +82,13 @@ Two cores, 15 GB. Wall time in the replay with two workers, and peak anonymous m
 
 From the Project Lead, 2026-12-30: **decompose the mathematics before raising the resource limits.** In practice: split a large theorem into smaller obligations, prove abstract lemmas before the concrete BFSS case, make types, coercions and arguments explicit, reuse existing declarations, and isolate the one declaration that times out.
 
-This assignment agrees with it. No file here raises the heartbeat limit. Every timeout and memory failure in the `2^24`-dimensional space went away when the step was stated for a general space and applied once: `Cd_gen` for the `v` arrays, `pf_smul` for its rows, `tB_diag` for `t`.
+This assignment agrees with it. No file here raises the heartbeat limit. Most timeouts and memory failures in the `2^24`-dimensional space went away when the step was stated for a general space and applied once: `Cd_gen` for the `v` arrays, `pf_smul` for its rows, `tB_diag` for `t`.
 
 ## Replay and dependencies
 
 [Receipt](LOCAL_RECEIPT_2026_12_30.json): 41 files compiled strictly in one run, `leanchecker` returns 0 for each. A traversal of all 9,818 constants of these files, 797,678 with their dependencies, finds only `propext`, `Classical.choice`, `Quot.sound`. The 934 donor modules were reused from earlier replays of the same sources. One directly imported module, and one more behind it, exist only in the archived build, as before; the archive expires on 2027-03-19.
 
-14 altered statements and 3 altered tables are rejected. A rejection means that the given proof does not prove the altered statement. It does not by itself show that the statement is false: four of the 14 (the sign in `cv_diag` and the three premise factors) stop at a step whose form no longer matches. The other ten fail at a remaining goal, a contradiction or a kernel decision.
+14 altered statements and 3 altered tables are rejected. A rejection means that the given proof does not prove the altered statement. It does not by itself show that the statement is false: four of the 14 (the sign in `cv_diag` and the three premise factors) stop at a step whose form no longer matches. The other ten fail at a remaining goal, a missing contradiction, a kernel decision or a wrong computed number.
 
 Donors reused: `RadialGram`, `Transport` (reduced trial); `ColourSpin`, `CasimirAlgebra`, `CarBilinear`, `GramAction`, `FieldPackage`, `ConsumerBridge` (Ward); `TriangleGauge`, `PackedColumns`, `InvariantPowers`, `SeedMoments`, `SectionParity`, `BetaParity` (triangles); the array engine, `Point***`, `CoreShape`, `CoreValue`, `CorePoly`, `MixedRecords` (mixed cores); `B_apply`, `inner_CVn` and the bridges of the archived consumer. No mass, Yukawa, mixed-core, tensor or parity proof is repeated.
 
@@ -109,7 +109,7 @@ Ordered pairs out of 256 per family, all with `N = 1`:
 
 ## Open, and recommendation
 
-`main` moved to `43218d24` while this work ran. I have read [your angular note](../zero-modes-20261223/FIXED52_ANGULAR_BLOCKS_2026_12_30.md) but not checked it, and I did no angular contraction.
+`main` moved to `43218d24` while this work ran. I have read your angular note `FIXED52_ANGULAR_BLOCKS_2026_12_30.md` (on `main`, not in this branch) but not checked it, and I did no angular contraction.
 
 - **Your divergence bridge has part of its input now.** It needs equivariance of the fields `U` and `W`, "including `B`". `gn_Co` and `gt_Co` prove this for the row planes `(i,8)` and colour half turns, which are the generators used in `MatField`. The `ν` and `t` polynomials it uses are native. Still missing are the reconstruction of the vector field from its symmetric contraction and the divergence formula itself (A).
 - **I would benchmark the rectangular form first** (H): one spare row, `k = 2` and `k = 3`, both incoming occupations, as you propose. A new packed operator with `20²·15²` outputs is smaller than the arrays used here.
