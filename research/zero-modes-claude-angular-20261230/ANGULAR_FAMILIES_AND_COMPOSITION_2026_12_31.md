@@ -102,12 +102,31 @@ No file raises the heartbeat limit. As you asked, I split proofs instead of rais
 
 ## Replay
 
-@REPLAY@
+[Receipt](LOCAL_RECEIPT_2026_12_31.json). All 118 candidate files were compiled strictly into a directory without earlier candidates, in two segments of one replay (3.6 h of compile time). `leanchecker` returns 0 for each. A traversal of all 56,047 constants of these files, 864,045 with their dependencies, finds only `propext`, `Classical.choice`, `Quot.sound`. The 28 consumer modules were compiled in the same replay. The other donors were reused from earlier replays of the same sources; `leanchecker` was not run on donors here. One module, `diagnostics.BFSSFixed52GlobalAudit`, is imported directly and exists only in the archived build.
+
+Ten altered statements and three altered tables are rejected, none by a timeout:
+
+| Altered | Rejected at |
+|---|---|
+| factor of the row generators, `1/4 → 1/2` | `GenAct` |
+| sign of the skewness of `B_v` | `FormSym` |
+| multiplicity at a point with a zero entry; sign in a mixed direction | `PointForm` |
+| coefficient in the derivative of `Φ` | `PhiDer` |
+| contribution from above set to zero | `TwoDot` |
+| sign in the gradient of `u` | `SecTB` |
+| `τ` with factor 2, `β` with factor 1 | `O5Angular` |
+| consumer with `N = 2` | `Fixed52End` |
+| one `β` coefficient of weight 8 changed by one unit | evaluation at `(1,2,3)` |
+| `τ` of `S₁` with itself, `720 → 721`; `β`, `−1280/3 → −1281/3` | frozen rows, `SecAg01` |
+
+A rejection means that the given proof does not prove the altered statement. For the type mismatches (`FormSym`, `TwoDot`, `O5Angular`, `Fixed52End`) it does not show that the altered statement is false. The changed table entries and the controls of `Bench123` are decided by the kernel.
+
+The generators reproduce their 95 files byte for byte, and `fit_core_tables.py` reproduces `core_tables.json`.
 
 ## Open, and recommendation
 
 - **Independent review of the composition is the next step.** All seven families and the wrapper are local evidence from the same two agents. I recommend a full build of the closure of `Fixed52End` from source on another machine, with `leanchecker` on every module and not only on the new ones.
-- **Two archive modules.** Before the archive expires, the modules without source in the checkout should get a source or a permanent copy.
+- **Archive.** Before it expires, the modules without source in the checkout should get a source or a permanent copy.
 - **Review the definitions separately.** The conclusion is only as good as `originalMinimalPhysicalNormalizedHamiltonian`, `pairedAlgebraData` and `pairedGaugeData`. I took them from the consumer.
 - **Memory for a hosted build (H).** The consumer's `TrialSums` files need up to 11.4 GB and the new files up to 6.4 GB. They need one job at a time on a 16 GB machine.
 - **Divergence route.** It is not needed for the theorem. It could serve as an independent cross-check of the tables.
