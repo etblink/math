@@ -1,0 +1,1032 @@
+# **Independent mathematical report: massive SU(2) BFSS odd-sector estimate**
+
+## **1. Main result**
+
+**The proposed inequality is true with the gamma matrices, color normalization, mass coefficients and fermion grading specified in the question.**
+
+In fact, a stronger, angular-momentum-resolved inequality holds. Let \\(J\_{ij}\\) denote the total orbital-plus-fermionic spatial rotation generator, with the sign convention defined below. On the \\(G\\)-fixed physical subspace, write
+
+\\[ K=J\_{01}=J\_{34}=J\_{56}=J\_{78}. \\]
+
+Then the following quadratic-form inequality holds:
+
+\\[ \boxed{ D_u(h,m)^2\ \geq\ 4m|K| } \\]
+
+Consequently, on the odd \\(G\\)-fixed physical subspace,
+
+\\[ \boxed{ \\|D_u(h,m)f\\|^2\geq 2m\\|f\\|^2. } \\]
+
+The argument is independent of the size of \\(h\\). It does not require perturbation theory, a semiclassical approximation, or a lower bound on the interaction potential.
+
+The coefficient \\(2\\) is also **optimal as a uniform constant over all&#x20;**\\(h,m>0\\). There is a gauge-invariant odd state in the free massive limit whose selected charge-square expectation is exactly \\(2m\\), and whose expectation approaches that value as \\(h\downarrow0\\).
+
+The essential mechanism is comparison with two other positive charge squares. The relevant interaction terms are identical in all three squares, whereas the rotation terms differ by precisely the amounts needed to exploit the half-integral angular momentum of odd states.
+
+The investigation below uses direct Clifford algebra calculations and operator arguments. I have not consulted the project's existing proof.
+
+## **2. Conventions and infinitesimal generators**
+
+Work initially on the smooth compactly supported core
+
+\\[ \mathscr C=C_c^\infty(\mathbb R^{27};\mathcal F), \\]
+
+where \\(\mathcal F\\) is the complex irreducible fermionic Fock space of dimension \\(2^{24}\\).
+
+Write
+
+\\[ f\_{ABC}=\sqrt2\\,\varepsilon\_{ABC}, \qquad F\_{ij}^A=f\_{ABC}x_i^Bx_j^C, \\]
+
+so that \\(F\_{ij}=[x_i,x_j]\\). For real spinors \\(a,b\\), the normalization of the Majorana operators gives
+
+\\[ \\{\theta^A(a),\theta^B(b)\\} =\delta\_{AB}a^tb, \qquad \theta^A(a)^2=\frac12|a|^2I. \\]
+
+The factor \\(1/2\\) in this last equation is important for the final spectral constant.
+
+### **2.1. Gauge generators**
+
+Define the orbital and fermionic color generators by
+
+\\[ \mathcal G\_{\mathrm{orb}}^C =\sum_i f\_{CAB}x_i^Ap_i^B, \\]
+
+\\[ \mathcal G\_{\mathrm f}^C =-\frac i2\sum\_{\alpha,A,B} f\_{CAB}\theta\_\alpha^A\theta\_\alpha^B. \\]
+
+The total generator is
+
+\\[ \mathcal G^C =\mathcal G\_{\mathrm{orb}}^C+\mathcal G\_{\mathrm f}^C. \\]
+
+These conventions make the bosonic and fermionic color variables transform in the same adjoint representation. In particular, the physical condition on smooth vectors is
+
+\\[ \mathcal G^Cf=0. \\]
+
+The charge is gauge invariant.
+
+### **2.2. Spatial rotation generators**
+
+For \\(i\<j\\), set
+
+\\[ O\_{ij}=x_i\cdot p_j-x_j\cdot p_i, \\]
+
+\\[ S\_{ij} =-\frac i4\sum_A (\theta^A)^t\gamma_i\gamma_j\theta^A, \\]
+
+and
+
+\\[ J\_{ij}=O\_{ij}+S\_{ij}. \\]
+
+For a real antisymmetric matrix \\(M\\), the Clifford relations imply
+
+\\[ \left[ \frac i2\theta^tM\theta,\theta(a) \right] =i\theta(Ma). \\]
+
+Consequently, for rotations preserving the splitting of the spatial coordinates into the first three and the last six,
+
+\\[ [J\_{ij},D_v] =-\frac i2D\_{\gamma_i\gamma_jv}. \\]
+
+Thus the rotation covariance convention used here is
+
+\\[ e^{itJ\_{ij}}D_ve^{-itJ\_{ij}} =D\_{\exp(t\gamma_i\gamma_j/2)v}. \\]
+
+These sign choices determine all the rotation terms appearing below.
+
+## **3. General massive charge-square identity**
+
+For a real unit spinor \\(v\\), introduce the real bilinears
+
+\\[ q_i(v)=v^t\gamma_i v, \\]
+
+\\[ c\_{ij}(v) =-s_jv^t\gamma_i\gamma_jTv, \qquad i\<j. \\]
+
+The general identity obtained from the supplied charge is
+
+\\[ \boxed{ D_v(h,m)^2 = H(h,m) +h\sum_iq_i(v)x_i\cdot\mathcal G +m\sum\_{i\<j}c\_{ij}(v)J\_{ij}. } \tag{1} \\]
+
+Here the spinor-independent Hamiltonian expression is
+
+\\[ \begin{aligned} H(h,m)={}& \frac12\sum_i|p_i|^2 +\frac{h^2}{2}\sum\_{i\<j}|F\_{ij}|^2\\\ &+\frac{m^2}{2}\sum_i s_i^2|x_i|^2 -6hm\\,F\_{01}\cdot x_2\\\ &+\frac{ih}{2}\sum\_{i,A,B,C} f\_{CAB}x_i^C (\theta^A)^t\gamma_i\theta^B\\\ &+\frac{3im}{4}\sum_A (\theta^A)^tT\theta^A. \end{aligned} \tag{2} \\]
+
+In particular, on the physical core, the gauge term in (1) vanishes.
+
+The identity (1) is initially an identity of differential expressions on smooth vectors. No equality between unbounded self-adjoint operators with unspecified domains is being asserted at this stage.
+
+### **3.1. Kinetic square**
+
+Decompose the charge as
+
+\\[ D_v=P_v+hV_v+mM_v. \\]
+
+The kinetic term is
+
+\\[ P_v=\sum\_{i,A}\theta^A(\gamma_iv)p_i^A. \\]
+
+The spinors \\(\gamma_i v\\) are orthonormal, since
+
+\\[ v^t\gamma_i\gamma_jv=\delta\_{ij}. \\]
+
+It follows that
+
+\\[ P_v^2=\frac12\sum_i|p_i|^2. \\]
+
+### **3.2. Quartic interaction**
+
+The interaction square is
+
+\\[ V_v^2 =\frac12\sum\_{\substack{i\<j\\\k\<l}} (B\_{ij}^tB\_{kl})F\_{ij}\cdot F\_{kl}. \\]
+
+The diagonal contributions yield
+
+\\[ \frac12\sum\_{i\<j}|F\_{ij}|^2. \\]
+
+For pairs sharing exactly one index, the spinor inner product vanishes by antisymmetry. For four distinct indices, the remaining contributions are proportional to
+
+\\[ F\_{ij}\cdot F\_{kl} -F\_{ik}\cdot F\_{jl} +F\_{il}\cdot F\_{jk}. \\]
+
+This expression vanishes by the vector-product identity in three color dimensions. Therefore
+
+\\[ \boxed{ V_v^2=\frac12\sum\_{i\<j}|F\_{ij}|^2. } \\]
+
+In particular, the quartic interaction is independent of the selected spinor.
+
+### **3.3. Kinetic-interaction cross term**
+
+The relevant scalar spinor identity is
+
+\\[ A_i^tB\_{jk} =-\delta\_{ij}q_k+\delta\_{ik}q_j. \\]
+
+The first-order differential part of \\(\\{P_v,V_v\\}\\) consequently becomes
+
+\\[ \sum_i q_i x_i\cdot\mathcal G\_{\mathrm{orb}}. \\]
+
+The derivative of the interaction produces the fermionic term. For a fixed spatial index \\(k\\), define
+
+\\[ N_k=\sum\_{j\ne k} (\gamma_jv)(\gamma_j\gamma_kv)^t. \\]
+
+The required identity is
+
+\\[ \boxed{ \operatorname{Sym}N_k =\frac12(q_kI-\gamma_k). } \tag{3} \\]
+
+There is a simple analytical proof of (3). Decompose \\(v=v\_++v\_-\\) into the two eigenspaces of \\(\gamma_k\\). For each nonzero \\(v\_\pm\\), the eight spinors
+
+\\[ \gamma_jv\_\pm,\qquad j\ne k, \\]
+
+are mutually orthogonal and span the opposite eigenspace of \\(\gamma_k\\). The mixed terms cancel upon symmetrization. Hence
+
+\\[ \operatorname{Sym}N_k =|v\_+|^2\frac{I-\gamma_k}{2} -|v\_-|^2\frac{I+\gamma_k}{2}, \\]
+
+which is (3).
+
+The derivative contribution is therefore
+
+\\[ \sum_kq_kx_k\cdot\mathcal G\_{\mathrm f} +\frac i2\sum\_{k,A,B,C} f\_{CAB}x_k^C(\theta^A)^t\gamma_k\theta^B. \\]
+
+Combining both parts gives
+
+\\[ \boxed{ \\{P_v,V_v\\} = \sum_iq_ix_i\cdot\mathcal G +\frac i2\sum\_{i,A,B,C} f\_{CAB}x_i^C(\theta^A)^t\gamma_i\theta^B. } \\]
+
+This fixes both the sign of the Yukawa term and the normalization of the gauge term.
+
+### **3.4. Pure mass square**
+
+From the Clifford relations,
+
+\\[ T^t=-T,\qquad T^2=-I,\qquad T^tT=I. \\]
+
+Consequently,
+
+\\[ L_i^tL_j=s_is_j\delta\_{ij}. \\]
+
+This gives
+
+\\[ \boxed{ M_v^2=\frac12\sum_i s_i^2|x_i|^2. } \\]
+
+The bosonic oscillator frequencies are thus \\(2m\\) in the first three directions and \\(m\\) in the last six.
+
+### **3.5. Interaction-mass cross term**
+
+For \\(i\<j\\),
+
+\\[ B\_{ij}^tL_k =s_kv^t\gamma_i\gamma_j\gamma_kTv. \\]
+
+The terms with a repeated spatial index vanish because
+
+\\[ F\_{ij}\cdot x_i=F\_{ij}\cdot x_j=0. \\]
+
+For a triple of distinct indices, cyclically combining the contributions produces the coefficient
+
+\\[ s_i+s_j+s_k. \\]
+
+If exactly one of the indices belongs to the first three coordinates, this coefficient is zero. If exactly two or none belong to the first three coordinates, the spinor matrix is antisymmetric and has zero expectation in a real spinor.
+
+The only surviving triple is \\((0,1,2)\\). Since
+
+\\[ s_0+s_1+s_2=6, \qquad \gamma_0\gamma_1\gamma_2T=-I, \\]
+
+we obtain
+
+\\[ \boxed{ \\{V_v,M_v\\}=-6F\_{01}\cdot x_2. } \\]
+
+This is the spinor-independent cubic Myers term.
+
+As a normalization check, the complete bosonic potential can be expressed as a sum of squares:
+
+\\[ \begin{aligned} U(h,m)={}& \frac12\sum\_{0\leq i\<j\leq2} |hF\_{ij}-2m\varepsilon\_{ijk}x_k|^2\\\ &+\frac{h^2}{2} \sum\_{\substack{i\<j\\\j\geq3}}|F\_{ij}|^2 +\frac{m^2}{2}\sum\_{i=3}^8|x_i|^2. \end{aligned} \\]
+
+Here the \\(k\\) in the first term is summed over the first three coordinates.
+
+### **3.6. Kinetic-mass cross term**
+
+The orbital contribution follows from
+
+\\[ A_i^tL_j=s_jv^t\gamma_i\gamma_jTv. \\]
+
+The diagonal entries vanish. The entries with one index in each spatial block also vanish, because \\(\gamma_i\gamma_jT\\) is then antisymmetric.
+
+For the remaining pairs, the resulting first-order term is
+
+\\[ \sum\_{i\<j}c\_{ij}(v)O\_{ij}. \\]
+
+It remains to calculate
+
+\\[ -i\sum\_{i,A}\theta^A(A_i)\theta^A(L_i). \\]
+
+Define the real antisymmetric matrix
+
+\\[ W(v)=\sum_i \left(A_iL_i^t-L_iA_i^t\right). \\]
+
+The finite Clifford identity required here is
+
+\\[ \boxed{ 2W(v) =-3|v|^2T+\sum\_{i\<j}c\_{ij}(v)\gamma_i\gamma_j. } \tag{4} \\]
+
+I verified (4) exactly for the supplied gamma representation by quadratic polarization. The reproducible computation is included in Section 10.
+
+Because \\(A_i^tL_i=0\\),
+
+\\[ -i\sum\_{i,A}\theta^A(A_i)\theta^A(L_i) =-\frac i2\sum_A(\theta^A)^tW(v)\theta^A. \\]
+
+Substitution of (4) gives
+
+\\[ \frac{3i}{4}\sum_A(\theta^A)^tT\theta^A +\sum\_{i\<j}c\_{ij}(v)S\_{ij}. \\]
+
+Therefore,
+
+\\[ \boxed{ \\{P_v,M_v\\} =\frac{3i}{4}\sum_A(\theta^A)^tT\theta^A +\sum\_{i\<j}c\_{ij}(v)J\_{ij}. } \\]
+
+This completes the derivation of (1) and (2).
+
+## **4. The decisive three-charge comparison**
+
+### **4.1. Spinor coefficients**
+
+Denote the four commuting plane generators by
+
+\\[ (J_1,J_2,J_3,J_4) =(J\_{01},J\_{34},J\_{56},J\_{78}). \\]
+
+For the specified spinor \\(u\\), exact integer arithmetic gives
+
+\\[ \gamma_0\gamma_1u =\gamma_3\gamma_4u =\gamma_5\gamma_6u =\gamma_7\gamma_8u =-Tu. \tag{5} \\]
+
+This independently checks the claim that the sum-zero torus fixes \\(u\\).
+
+The corresponding rotation coefficients are
+
+\\[ (c\_{01},c\_{34},c\_{56},c\_{78}) =(-2,1,1,1), \\]
+
+and every other \\(c\_{ij}\\) vanishes.
+
+Now choose two auxiliary real unit spinors:
+
+\\[ v\_+=\gamma_0u, \qquad v\_-=\gamma_0\gamma_3u. \\]
+
+Their coefficients are as follows.
+
+| Spinor     | \\(c\_{01}\\) | \\(c\_{34}\\) | \\(c\_{56}\\) | \\(c\_{78}\\) | Sum |
+| ---------- | ------------- | ------------- | ------------- | ------------- | --- |
+| \\(u\\)    | −2            | 1             | 1             | 1             | 1   |
+| \\(v\_+\\) | 2             | 1             | 1             | 1             | 5   |
+| \\(v\_-\\) | −2            | 1             | −1            | −1            | −3  |
+
+Again, all coefficients outside these four planes vanish.
+
+Consequently, the three identities on the physical core are
+
+\\[ \boxed{ D_u^2=H+m(-2J_1+J_2+J_3+J_4) } \tag{6} \\]
+
+\\[ \boxed{ D\_{v\_+}^2=H+m(2J_1+J_2+J_3+J_4) } \tag{7} \\]
+
+\\[ \boxed{ D\_{v\_-}^2=H+m(-2J_1+J_2-J_3-J_4). } \tag{8} \\]
+
+### **4.2. Cancellation of the entire interaction**
+
+Subtracting these equations gives
+
+\\[ \boxed{ D\_{v\_+}^2-D_u^2=4mJ_1 } \tag{9} \\]
+
+and
+
+\\[ \boxed{ D_u^2-D\_{v\_-}^2=2m(J_3+J_4). } \tag{10} \\]
+
+All kinetic, quartic, cubic, Yukawa and spinor-independent mass terms cancel.
+
+The resulting identities do not involve \\(h\\).
+
+One important point is that the auxiliary charges **do not need to preserve the&#x20;**\\(G\\)**-fixed subspace**. Their squared norms can be used on a \\(G\\)-fixed vector simply because each charge is defined on the larger physical Hilbert space and has a nonnegative squared norm.
+
+Requiring every auxiliary spinor to be \\(G\\)-fixed would unnecessarily discard the comparisons that prove the estimate.
+
+## **5. Proof of the spectral inequality**
+
+### **5.1. Torus weights**
+
+Since \\(G\\) is generated by rotations whose four coefficients sum to zero, its fixed vectors have equal weights for the four plane rotations.
+
+In other words, on a joint weight space contained in the \\(G\\)-fixed subspace,
+
+\\[ J_1f=J_2f=J_3f=J_4f=kf. \\]
+
+The rotation part of the three charge squares reduces to
+
+\\[ D_u^2=H+mk, \\]
+
+\\[ D\_{v\_+}^2=H+5mk, \\]
+
+\\[ D\_{v\_-}^2=H-3mk. \\]
+
+### **5.2. The two signs of the common weight**
+
+Suppose first that \\(k\geq0\\). Equation (10) implies
+
+\\[ \begin{aligned} \\|D_uf\\|^2 &=\\|D\_{v\_-}f\\|^2+4mk\\|f\\|^2\\\ &\geq4mk\\|f\\|^2. \end{aligned} \\]
+
+If \\(k\leq0\\), equation (9) instead gives
+
+\\[ \begin{aligned} \\|D_uf\\|^2 &=\\|D\_{v\_+}f\\|^2-4mk\\|f\\|^2\\\ &\geq-4mk\\|f\\|^2. \end{aligned} \\]
+
+Combining the two cases,
+
+\\[ \boxed{ \\|D_uf\\|^2\geq4m|k|\\|f\\|^2. } \tag{11} \\]
+
+The mechanism can also be visualized through the three rotation coefficients:
+
+The selected coefficient lies exactly midway between two auxiliary coefficients. Positivity of the appropriate auxiliary charge gives the bound for either sign of the weight.
+
+### **5.3. Fermion parity forces a nonzero weight**
+
+By the specified lifted spin action,
+
+\\[ e^{2\pi iJ_a}=\Pi \qquad(a=1,2,3,4). \\]
+
+The orbital rotation has integral weights. Thus, on odd vectors,
+
+\\[ e^{2\pi ik}=-1, \\]
+
+which implies
+
+\\[ k\in\mathbb Z+\frac12. \\]
+
+In particular,
+
+\\[ |k|\geq\frac12. \\]
+
+Substitution into (11) proves
+
+\\[ \boxed{ \\|D_u(h,m)f\\|^2 \geq2m\\|f\\|^2. } \\]
+
+This proof does not use any additional constraint on the magnitude or sign of the common weight.
+
+### **5.4. Vectors containing multiple weights**
+
+The Hamiltonian expression \\(H\\) is invariant under the spatial rotations in the first three and last six directions. Equations (6) and the commutativity of the four plane generators therefore imply that the selected charge-square form is diagonal in the joint torus weights.
+
+Writing the Fourier decomposition as
+
+\\[ f=\sum_k f_k, \\]
+
+we obtain on the smooth \\(G\\)-fixed physical core
+
+\\[ \begin{aligned} \\|D_uf\\|^2 &=\sum_k\\|D_uf_k\\|^2\\\ &\geq4m\sum_k|k|\\|f_k\\|^2. \end{aligned} \\]
+
+Equivalently,
+
+\\[ \boxed{ \\|D_uf\\|^2 \geq4m\big\\||K|^{1/2}f\big\\|^2. } \tag{12} \\]
+
+It is essential to use the weight decomposition here. Replacing \\(|K|\\) by \\(|\langle K\rangle|\\) would produce an inadequate estimate: positive and negative half-integral weights could cancel in expectation.
+
+## **6. What rotation symmetry and positivity do and do not establish**
+
+Several approaches that appear plausible initially are insufficient.
+
+| Approach                             | Result                                                            |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| Positivity of \\(D_u^2\\) alone      | Gives only the trivial bound zero.                                |
+| Positivity of the bosonic potential  | Does not control the fermionic terms sufficiently.                |
+| Positivity of \\(H\\)                | Insufficient for the target constant and for negative \\(k\\).    |
+| Half-integral rotation weights alone | Excludes \\(k=0\\), but does not establish a charge-energy bound. |
+| Comparison with only \\(D\_{v\_+}\\) | Controls negative \\(k\\), not positive \\(k\\).                  |
+| Comparison with only \\(D\_{v\_-}\\) | Controls positive \\(k\\), not negative \\(k\\).                  |
+| Both auxiliary charge squares        | Establishes the full uniform estimate.                            |
+
+For example, even if one has independently established \\(H\geq0\\), the identity
+
+\\[ D_u^2=H+mK \\]
+
+does not immediately give the desired estimate. On the positive-weight sector it gives only
+
+\\[ D_u^2\geq mK, \\]
+
+and on the negative-weight sector its right-hand side need not even be positive.
+
+The successful argument yields substantially more information about \\(H\\):
+
+\\[ H\geq \begin{cases} 3mk,&k\geq0,\\\ 5m|k|,&k\leq0. \end{cases} \\]
+
+This asymmetric Hamiltonian estimate becomes symmetric after adding \\(mk\\).
+
+### **6.1. Why a naive interaction estimate is not useful**
+
+Although the bosonic potential is nonnegative, the Yukawa term is linear in the spatial coordinates and indefinite on the fermionic space.
+
+In addition, along commuting matrix configurations, the quartic term vanishes. Therefore one should not expect a straightforward pointwise comparison of the Yukawa term with the quartic potential to provide the desired sharp estimate uniformly in \\(h\\).
+
+The auxiliary-charge method completely avoids this difficulty by canceling the interaction exactly.
+
+## **7. Counterexample search and optimality of the constant**
+
+The established inequality rules out counterexamples under the stated domain and symmetry conditions. A separate question is whether a stronger uniform constant, such as \\(3m\\) or \\(4m\\), could hold because of gauge invariance.
+
+The free massive limit provides a negative answer.
+
+### **7.1. Free massive Hamiltonian**
+
+Set \\(h=0\\), retaining \\(m>0\\).
+
+Because \\(T\\) is an orthogonal complex structure on the real 16-dimensional spinor space, choose eight orthogonal real two-dimensional \\(T\\)-invariant planes. On each such plane, choose an orthonormal basis \\(e_1,e_2\\) with
+
+\\[ Te_1=-e_2,\qquad Te_2=e_1. \\]
+
+Define the fermionic annihilation operator
+
+\\[ b=\frac{\theta(e_1)+i\theta(e_2)}{\sqrt2}. \\]
+
+Then
+
+\\[ i\theta(e_1)\theta(e_2)=b^\dagger b-\frac12. \\]
+
+The fermionic mass term is
+
+\\[ H\_{\mathrm f}(0,m) =\frac{3m}{2} \sum\_{\text{24 modes}} \left(b^\dagger b-\frac12\right). \\]
+
+The bosonic zero-point energy is \\(18m\\), while the fermionic vacuum energy is \\(-18m\\). They cancel exactly.
+
+Thus, in terms of oscillator occupation numbers,
+
+\\[ \boxed{ H(0,m) =m\left(2N\_{\mathrm{first}} +N\_{\mathrm{last}}+\frac32N_T\right). } \tag{13} \\]
+
+Here \\(N_T\\) is the fermion number in the \\(T\\)-adapted polarization.
+
+### **7.2. Rotation weights of the fermions**
+
+The matrices \\(T\\) and the four plane products commute. A simultaneous \\(T\\)-invariant spinor plane can therefore be labeled by signs
+
+\\[ \gamma\_{i_a}\gamma\_{j_a}v=r_aTv, \qquad r_a\in\\{-1,1\\}. \\]
+
+On such a fermionic mode,
+
+\\[ S_a=-\frac{r_a}{2} \left(b^\dagger b-\frac12\right). \\]
+
+Its creation operator carries the weight
+
+\\[ -\frac{r_a}{2}. \\]
+
+For each spatial plane, the positive and negative signs are balanced among the eight complex spinor modes. Hence the \\(T\\)-adapted fermionic vacuum has zero rotation weight.
+
+This also gives an independent check of the parity identification in this polarization:
+
+\\[ e^{2\pi iJ_a}=(-1)^{N_T}. \\]
+
+The assumed ordinary parity identification makes the \\(T\\)-vacuum even.
+
+### **7.3. An explicit gauge-invariant odd trial state**
+
+Choose
+
+\\[ w=\gamma_3u. \\]
+
+Exact computation gives its sign pattern
+
+\\[ (r_1,r_2,r_3,r_4)=(1,-1,1,1). \\]
+
+The associated fermion creation operator therefore has weights
+
+\\[ \left(-\frac12,\frac12,-\frac12,-\frac12\right). \\]
+
+A bosonic oscillator excitation in the coordinate
+
+\\[ z^A=x_3^A-ix_4^A \\]
+
+has weights
+
+\\[ (0,-1,0,0) \\]
+
+and energy \\(m\\).
+
+Let \\(\Omega\\) denote the product of the bosonic Gaussian vacuum and the \\(T\\)-adapted fermionic vacuum. Define
+
+\\[ \boxed{ f_0=\sum\_{A=1}^3 (x_3^A-ix_4^A)b_A^\dagger(w)\Omega. } \tag{14} \\]
+
+Here \\(b_A^\dagger(w)\\) is the creation operator associated with the spinor plane spanned by \\(w,Tw\\) in color \\(A\\).
+
+This is a nonzero vector. Both the bosonic excitation and the fermionic excitation transform as color vectors, and their contraction is a gauge singlet. The vacuum itself is gauge invariant.
+
+The state has the following quantum numbers:
+
+| Quantity         | Value      |
+| ---------------- | ---------- |
+| Fermion parity   | Odd        |
+| \\(J\_{01}\\)    | \\(-1/2\\) |
+| \\(J\_{34}\\)    | \\(-1/2\\) |
+| \\(J\_{56}\\)    | \\(-1/2\\) |
+| \\(J\_{78}\\)    | \\(-1/2\\) |
+| \\(H(0,m)\\)     | \\(5m/2\\) |
+| \\(D_u(0,m)^2\\) | \\(2m\\)   |
+
+In particular, \\(f_0\\) is \\(G\\)-fixed, and
+
+\\[ \begin{aligned} D_u(0,m)^2f_0 &=(H(0,m)+mK)f_0\\\ &=\left(\frac52m-\frac12m\right)f_0\\\ &=2mf_0. \end{aligned} \\]
+
+So the bound is exactly attained in the free massive model.
+
+### **7.4. Consequence for strictly positive&#x20;**\\(h\\)
+
+Although \\(h=0\\) is outside the open parameter range of the question, \\(f_0\\) is a Schwartz vector and belongs to the closed charge domain for every fixed \\(h,m\\).
+
+We have
+
+\\[ D_u(h,m)f_0=D_u(0,m)f_0+hV_uf_0. \\]
+
+The two terms on the right are orthogonal by bosonic reflection parity: the free charge reverses bosonic reflection parity, while \\(V_u\\) preserves it.
+
+Consequently,
+
+\\[ \frac{\\|D_u(h,m)f_0\\|^2}{\\|f_0\\|^2} = 2m+h^2\frac{\\|V_uf_0\\|^2}{\\|f_0\\|^2}. \tag{15} \\]
+
+The coefficient of \\(h^2\\) is finite.
+
+For fixed \\(m>0\\), taking \\(h\downarrow0\\) gives
+
+\\[ \lim\_{h\downarrow0} \frac{\\|D_u(h,m)f_0\\|^2} {m\\|f_0\\|^2} =2. \\]
+
+Therefore,
+
+\\[ \boxed{ \inf\_{\substack{h,m>0\\\ 0\ne f\in\mathcal D\_{\mathrm{phys},G,\mathrm{odd}}}} \frac{\\|D_u(h,m)f\\|^2}{m\\|f\\|^2} =2. } \tag{16} \\]
+
+This is an exact optimality argument, not floating-point evidence.
+
+It refutes every proposed stronger constant \\(C>2\\) uniform over the full positive parameter range. It does not establish whether the optimal constant is strictly larger than \\(2\\) for a particular fixed positive \\(h,m\\).
+
+## **8. Closed charge domains and the unbounded-operator argument**
+
+The finite Clifford algebra calculation alone cannot justify a spectral inequality on an arbitrary closed operator domain. A graph-core argument is needed.
+
+In the present finite-dimensional configuration space, that argument can be supplied directly.
+
+### **8.1. The maximal distributional domain**
+
+For fixed \\(v,h,m\\), write
+
+\\[ D_v=P_v+\mathcal V_v(x), \\]
+
+where \\(P_v\\) is a constant-coefficient first-order elliptic operator and \\(\mathcal V_v\\) is a smooth Hermitian matrix-valued polynomial of degree at most two.
+
+Define
+
+\\[ \mathcal D\_{\max}(D_v) = \\{f\in L^2:D_vf\in L^2 \text{ distributionally}\\}. \\]
+
+The principal part satisfies
+
+\\[ P_v^2=-\frac12\Delta. \\]
+
+Suppose \\(f\in\mathcal D\_{\max}(D_v)\\). For every smooth compactly supported scalar cutoff \\(\chi\\),
+
+\\[ P_v(\chi f) =\chi D_vf-\chi\mathcal V_vf+[P_v,\chi]f. \\]
+
+Every term on the right belongs to \\(L^2\\). The constant-coefficient elliptic estimate for \\(P_v\\) then implies
+
+\\[ \chi f\in H^1. \\]
+
+Thus
+
+\\[ f\in H^1\_{\mathrm{loc}}. \\]
+
+### **8.2. Cutoff approximation in graph norm**
+
+Take smooth radial cutoffs \\(\chi_R\\) satisfying
+
+\\[ 0\leq\chi_R\leq1,\qquad \chi_R\longrightarrow1, \\]
+
+with
+
+\\[ \\|\nabla\chi_R\\|\_\infty=O(R^{-1}). \\]
+
+Since the multiplication part commutes with \\(\chi_R\\),
+
+\\[ D_v(\chi_Rf)=\chi_RD_vf+[P_v,\chi_R]f. \\]
+
+The Clifford relations give the pointwise commutator bound
+
+\\[ \\|[P_v,\chi_R]\\|\_{\mathrm{op}} \leq\frac{|\nabla\chi_R|}{\sqrt2}. \\]
+
+Hence
+
+\\[ \chi_Rf\longrightarrow f, \qquad D_v(\chi_Rf)\longrightarrow D_vf \\]
+
+in \\(L^2\\).
+
+Each \\(\chi_Rf\\) has compact support and belongs to \\(H^1\\). Ordinary mollification therefore approximates it by smooth compactly supported functions in graph norm, since the polynomial multiplication coefficients are bounded on every compact set.
+
+It follows that
+
+\\[ \boxed{ \overline{D_v|\_{\mathscr C}} =D\_{v,\max}. } \\]
+
+Formal symmetry then also implies essential self-adjointness of the full charge on \\(\mathscr C\\).
+
+### **8.3. Imposing the physical symmetries**
+
+Let \\(P\_{\mathrm{gauge}}\\) and \\(P_G\\) denote the compact-group averaging projections, and let
+
+\\[ P\_{\mathrm{odd}}=\frac{1-\Pi}{2}. \\]
+
+The selected charge commutes with the gauge and \\(G\\)-averaging projections and anticommutes with \\(\Pi\\).
+
+Consequently, these projections are bounded for the charge graph norm. Averaging over the compact groups preserves smoothness and compact support.
+
+Applying the projections to graph-approximating sequences establishes that
+
+\\[ \mathscr C\_{\mathrm{phys},G,\mathrm{odd}} =P\_{\mathrm{gauge}}P_GP\_{\mathrm{odd}}\mathscr C \\]
+
+is a graph core for the closed restricted charge.
+
+Strictly speaking, the odd-sector charge is a closed operator from the odd sector to the even sector. It is the full charge on both parity sectors that is self-adjoint.
+
+### **8.4. Passing the inequality to the closed domain**
+
+Let \\(f\\) belong to the closed odd physical \\(G\\)-fixed charge domain. Choose a sequence \\(f_n\\) in the projected smooth core satisfying
+
+\\[ f_n\longrightarrow f, \qquad D_uf_n\longrightarrow D_uf. \\]
+
+For every \\(n\\),
+
+\\[ \\|D_uf_n\\|^2\geq2m\\|f_n\\|^2. \\]
+
+Passing to the limit proves
+
+\\[ \\|D_uf\\|^2\geq2m\\|f\\|^2. \\]
+
+The stronger form inequality (12) extends as well. Applying it to \\(f_n-f_l\\) shows that \\(|K|^{1/2}f_n\\) is Cauchy. Closedness of \\(|K|^{1/2}\\) then gives
+
+\\[ f\in\mathcal D(|K|^{1/2}) \\]
+
+and
+
+\\[ \boxed{ \\|D_uf\\|^2 \geq4m\big\\||K|^{1/2}f\big\\|^2. } \tag{17} \\]
+
+### **8.5. A domain subtlety avoided by this proof**
+
+It was not necessary to prove an operator-domain inclusion of the form
+
+\\[ \mathcal D(D_u)\subseteq\mathcal D(D\_{v\_\pm}). \\]
+
+Such an inclusion does not follow from the formal charge-square identities alone.
+
+Instead, the comparisons were applied on a common smooth core, where all the charges are defined. The resulting inequality involves only the selected charge and therefore passes to its closed graph domain.
+
+This distinction is particularly important for any subsequent rigorous formalization of the argument.
+
+## **9. Precise consequences for the massive kernel**
+
+### **9.1. Absence of odd zero modes**
+
+The immediate conclusion is
+
+\\[ \boxed{ \ker D_u(h,m)\cap \mathcal H\_{\mathrm{phys},G,\mathrm{odd}} =\\{0\\}, \qquad h,m>0. } \\]
+
+Equivalently, every vector in the selected massive \\(G\\)-fixed physical kernel has even fermion parity.
+
+The corresponding odd-sector positive operator has the spectral lower bound
+
+\\[ \sigma\\!\left((D_u^{\mathrm{odd}})^\* D_u^{\mathrm{odd}}\right) \subseteq[2m,\infty). \\]
+
+No discreteness assumption about that spectrum is required.
+
+### **9.2. The kernel has zero common angular momentum**
+
+The stronger inequality gives
+
+\\[ D_uf=0\quad\Longrightarrow\quad |K|^{1/2}f=0. \\]
+
+Thus every \\(G\\)-fixed physical zero mode satisfies
+
+\\[ J\_{01}f=J\_{34}f=J\_{56}f=J\_{78}f=0. \\]
+
+In particular, such a kernel vector is fixed by the entire four-plane rotation torus, not merely the sum-zero subgroup.
+
+Schematic kernel containment. The estimate does not establish that the possible even kernel is nonempty.
+
+### **9.3. Relation to the simultaneous massive supercharge kernel**
+
+A further consequence can be established for the natural closed realizations described above.
+
+Let \\(f\\) belong to the selected \\(G\\)-fixed physical kernel. We have just proved that \\(f\\) has zero weight for all four plane rotations.
+
+Approximate \\(f\\) in selected-charge graph norm by smooth physical vectors \\(f_n\\) of zero torus weight. Such a sequence is available by averaging over the full four-plane torus; the selected charge-square form is invariant under that torus.
+
+For every real unit spinor \\(v\\), the expectation of the rotation term vanishes on \\(f_n\\):
+
+\\[ \left\langle f_n, \sum\_{i\<j}c\_{ij}(v)J\_{ij}f_n \right\rangle=0. \\]
+
+For the four plane generators this follows directly from their zero weights. For the other generators it follows by averaging over the four-plane torus: the non-Cartan components of the rotation Lie algebra average to zero.
+
+The charge-square identities therefore yield
+
+\\[ \\|D_vf_n\\|^2 =\langle f_n,Hf_n\rangle =\\|D_uf_n\\|^2\longrightarrow0. \\]
+
+By closedness of \\(D_v\\),
+
+\\[ D_vf=0. \\]
+
+Hence the selected \\(G\\)-fixed kernel consists of simultaneous zero modes of every massive charge.
+
+The converse holds even without initially imposing \\(G\\)-invariance. Indeed, let \\(f\\) be a physical simultaneous zero mode. Subtracting charge squares distributionally gives, from \\(v\_+\\),
+
+\\[ J_1f=0. \\]
+
+Using the three auxiliary spinors
+
+\\[ \gamma_0\gamma_3u,\qquad \gamma_0\gamma_5u,\qquad \gamma_0\gamma_7u \\]
+
+gives respectively
+
+\\[ (J_3+J_4)f=0,\quad (J_2+J_4)f=0,\quad (J_2+J_3)f=0. \\]
+
+These imply that every \\(J_a\\) annihilates \\(f\\). Distributional annihilation by the rotation generators implies invariance under their one-parameter unitary groups, so \\(f\\) is \\(G\\)-fixed.
+
+Thus, with these natural closed charge realizations,
+
+\\[ \boxed{ \ker(D_u|\_{\mathrm{phys},G}) = \bigcap\_{v\in\mathbb R^{16}} \ker(D_v|\_{\mathrm{phys}}). } \tag{18} \\]
+
+In particular, the simultaneous massive supercharge kernel is even.
+
+### **9.4. Relation to the massive Hamiltonian kernel**
+
+On the physical core, averaging (1) over an orthonormal spinor basis \\(e\_\alpha\\) gives
+
+\\[ \langle f,Hf\rangle =\frac1{16}\sum\_{\alpha=1}^{16} \\|D\_{e\_\alpha}f\\|^2. \\]
+
+The spinor-dependent gauge and rotation coefficients average to zero by the corresponding gamma-matrix trace identities.
+
+This defines a nonnegative Hamiltonian quadratic form. The natural closed form is obtained by completing the common smooth physical core under the finite sum of charge graph norms. The cutoff and mollification argument above applies to this finite family of charges simultaneously.
+
+For the Hamiltonian associated with this closed form,
+
+\\[ \ker H =\bigcap\_{\alpha=1}^{16}\ker D\_{e\_\alpha}. \\]
+
+By linearity in the spinor and the maximal distributional realization, this is the simultaneous kernel in (18).
+
+Therefore the massive Hamiltonian kernel, in this precise sense, is also entirely even.
+
+### **9.5. What has not been established**
+
+The argument does **not** determine whether the even kernel exists, its dimension, or whether its vectors can be continued to the massless model.
+
+Nor does it prove absence of odd zero modes of the selected charge on the full physical Hilbert space without the \\(G\\)-fixed condition. The equal-weight condition is essential to the estimate derived here.
+
+Finally, the estimate degenerates as \\(m\downarrow0\\). Uniformity in \\(h\\) must not be confused with a nonvanishing massless spectral gap.
+
+## **10. Reproducible exact Clifford computation**
+
+The nontrivial finite matrix identity (4), the selected spinor coefficients, and the auxiliary spinor coefficients were verified using integer arithmetic.
+
+There is no need to construct the \\(2^{24}\\)-dimensional Fock matrices. All the relevant calculations take place in the real 16-dimensional spinor representation.
+
+### **10.1. Why finitely many tests prove the general identity**
+
+Both sides of (4) are homogeneous quadratic matrix-valued polynomials in \\(v\\).
+
+A homogeneous quadratic polynomial in 16 variables is determined by its values at
+
+\\[ e_a,\qquad 1\leq a\leq16, \\]
+
+and
+
+\\[ e_a+e_b,\qquad 1\leq a\<b\leq16. \\]
+
+These are
+
+\\[ 16+\binom{16}{2}=136 \\]
+
+tests.
+
+Vanishing at the first set establishes that every diagonal quadratic coefficient vanishes. Vanishing at the second then establishes that every mixed coefficient vanishes.
+
+Thus the following computation constitutes an exhaustive finite verification of the identity in the supplied representation, rather than sampling of spinors.
+
+### **10.2. Verification script**
+
+```python
+import numpy as np
+from itertools import combinations
+from functools import reduce
+
+# Integer arithmetic throughout.
+I = np.eye(2, dtype=np.int64)
+J = np.array([[0, 1], [-1, 0]], dtype=np.int64)
+X = np.array([[0, 1], [1, 0]], dtype=np.int64)
+Z = np.diag([1, -1]).astype(np.int64)
+
+letters = dict(I=I, J=J, X=X, Z=Z)
+
+words = """
+JIIJ JIJX JXJZ JZJZ JJIZ
+JJXX JJZX XIII ZIII
+""".split()
+
+g = [
+    reduce(np.kron, [letters[c] for c in word])
+    for word in words
+]
+
+E = np.eye(16, dtype=np.int64)
+T = g[0] @ g[1] @ g[2]
+s = [2] * 3 + [-1] * 6
+
+pairs = list(combinations(range(9), 2))
+planes = [(0, 1), (3, 4), (5, 6), (7, 8)]
+
+# Verify the Clifford representation.
+for i in range(9):
+    assert np.array_equal(g[i].T, g[i])
+
+    for j in range(9):
+        assert np.array_equal(
+            g[i] @ g[j] + g[j] @ g[i],
+            2 * int(i == j) * E
+        )
+
+assert np.array_equal(T.T, -T)
+assert np.array_equal(T @ T, -E)
+
+
+def c(w, i, j):
+    return -s[j] * int(
+        w @ g[i] @ g[j] @ T @ w
+    )
+
+
+def check_mass_identity(w):
+    W = np.zeros((16, 16), dtype=np.int64)
+
+    for i in range(9):
+        a = g[i] @ w
+        b = g[i] @ T @ w
+
+        W += s[i] * (
+            np.outer(a, b) - np.outer(b, a)
+        )
+
+    R = sum(
+        c(w, i, j) * (g[i] @ g[j])
+        for i, j in pairs
+    )
+
+    assert np.array_equal(
+        2 * W,
+        -3 * int(w @ w) * T + R
+    )
+
+
+# Exhaustive quadratic polarization.
+for i in range(16):
+    check_mass_identity(E[:, i])
+
+for i, j in combinations(range(16), 2):
+    check_mass_identity(E[:, i] + E[:, j])
+
+
+# The integer vector w equals 2u.
+w = np.array([
+    1, 0, 0, 0,
+    1, 0, 0, 0,
+    0, 0, -1, 0,
+    0, 0, -1, 0
+], dtype=np.int64)
+
+cases = [
+    # Spinor numerator, r signs, c coefficients.
+    (
+        w,
+        [-1, -1, -1, -1],
+        [-2, 1, 1, 1]
+    ),
+    (
+        g[0] @ w,
+        [1, -1, -1, -1],
+        [2, 1, 1, 1]
+    ),
+    (
+        g[0] @ g[3] @ w,
+        [-1, -1, 1, 1],
+        [-2, 1, -1, -1]
+    ),
+    (
+        g[3] @ w,
+        [1, -1, 1, 1],
+        [2, 1, -1, -1]
+    ),
+]
+
+for z, r, C in cases:
+    assert z @ z == 4
+
+    for (i, j), ra in zip(planes, r):
+        assert np.array_equal(
+            g[i] @ g[j] @ z,
+            ra * T @ z
+        )
+
+    # z = 2v, so its quadratic coefficients
+    # are four times the unit-spinor coefficients.
+    assert [
+        c(z, i, j) for i, j in planes
+    ] == [4 * a for a in C]
+
+    assert all(
+        c(z, i, j) == 0
+        for i, j in pairs
+        if (i, j) not in planes
+    )
+
+print("136 quadratic tests and all spinor checks passed.")
+```
+
+### **10.3. Actual computation result**
+
+I executed the calculation successfully. Its output was
+
+```plaintext
+136 quadratic tests and all spinor checks passed.
+```
+
+All arithmetic was performed on small signed integers. The gamma matrices are signed permutation matrices, and the integer sizes occurring in these tests are far below the overflow limit of signed 64-bit arithmetic.
+
+No approximate eigenvalue calculation, numerical optimization or tolerance-based comparison was used.
+
+## **11. Uniformity, assumptions and remaining limitations**
+
+The following distinction summarizes the status of the investigation.
+
+| Statement                                      | Status                                     |
+| ---------------------------------------------- | ------------------------------------------ |
+| Massive charge-square identity                 | Established                                |
+| Mass and Yukawa signs and normalizations       | Established                                |
+| Selected and auxiliary spinor coefficients     | Verified exactly                           |
+| Weight-resolved bound \\(D_u^2\geq4m\|K\|\\)   | Established as a quadratic-form inequality |
+| Proposed odd-sector bound                      | Established                                |
+| Uniformity over all \\(h>0\\)                  | Established                                |
+| Optimality of the uniform coefficient \\(2\\)  | Established                                |
+| Extension to the natural closed charge domain  | Established by graph approximation         |
+| Absence of odd massive simultaneous zero modes | Established                                |
+| Existence or dimension of the even kernel      | Undetermined                               |
+| Strict improvement for fixed \\(h>0\\)         | Undetermined                               |
+| Nonzero massless gap                           | Not established                            |
+
+The mathematical assumptions used are the standard irreducible Majorana Fock representation, the specified lifted rotation action and parity identification, the gauge-equivariant physical Hilbert space, and the natural closed differential-operator realizations.
+
+I have chosen to work in the unreduced configuration space \\(\mathbb R^{27}\\), imposing gauge invariance by compact-group projection, rather than introducing coordinates on a potentially singular gauge quotient. This avoids additional boundary-condition questions at singular gauge orbits.
+
+The one general Clifford identity proved computationally rather than by a purely handwritten Clifford expansion is (4). Its verification is exact and exhaustive by polarization. This is not a numerical assumption or an unresolved algebraic conjecture.
+
+No Lean formalization or qualification has been initiated.
+
+## **12. Final assessment**
+
+The central inequality is established. The most economical version of its proof consists of the two identities
+
+\\[ D\_{\gamma_0u}^2-D_u^2=4mJ\_{01}, \\]
+
+\\[ D_u^2-D\_{\gamma_0\gamma_3u}^2 =2m(J\_{56}+J\_{78}) \\]
+
+on the physical smooth core.
+
+On the \\(G\\)-fixed sector, these become
+
+\\[ D\_{\gamma_0u}^2=D_u^2+4mK, \qquad D\_{\gamma_0\gamma_3u}^2=D_u^2-4mK. \\]
+
+Positivity of the auxiliary charge squares on each common-weight space gives
+
+\\[ D_u^2\geq4m|K|. \\]
+
+Odd fermion parity forces \\(|K|\geq\tfrac12\\), proving
+
+\\[ \boxed{ \forall h,m>0,\qquad \\|D_u(h,m)f\\|^2\geq2m\\|f\\|^2. } \\]
+
+Graph-core density extends the result to the natural closed charge domain.
+
+The explicit free-limit gauge-singlet state also establishes that the factor \\(2\\) cannot be increased uniformly over the specified parameter range.
+
+**The decisive observation is not positivity of the interacting Hamiltonian in isolation, but the cancellation of the entire interaction between appropriately chosen positive charge squares.**
