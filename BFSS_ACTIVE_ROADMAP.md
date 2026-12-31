@@ -229,3 +229,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — BMN literal spin algebra and two massive vacuum lines (A+C)
 
 [Operator dictionary and vacuum calculation](research/zero-modes-20261223/BMN_LITERAL_OPERATOR_AND_VACUA_2026_12_31.md): explicit rational unit spinor for the fixing torus; exact polarization checks of the mass terms (136 spinor tests), positive native grading sign and exact nontrivial-vacuum fermion frequencies. SU(2) potential coercivity and both normal oscillator ground-energy cancellations derived analytically. The core/closed-domain bindings, small-coupling localization and large-coupling confinement/profile arguments remain open. No Lean run, gate or qualification change.
+
+## December 31 — SU(2) separated valley correction and annular profile (A+C)
+
+[Level-two correction and local norm capture](research/zero-modes-20261223/BMN_SEPARATED_LEVEL_TWO_2026_12_31.md): exact scalar-block slice reduction puts the entire leading residual at oscillator excitation number two, giving the explicit correction E A/(2ω), no general reduced inverse. Anchor square, Weyl and grading signs checked exactly; nonzero uncorrected radial residual recorded. Analytical local lift, gluing and fixed-annulus norm-capture arguments still need native graph and covariance bindings. Uniform massive tightness at infinity and the small-coupling index localization remain open. No new Lean evidence, gate or qualification.
