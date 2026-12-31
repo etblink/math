@@ -213,3 +213,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — additive kernel projection candidates (H, with A+C)
 
 [Projection candidates](research/zero-modes-20261231-projection-candidate/README.md) retain the range residual, with an independent scalar check and a unit-trial stability estimate. First build only the quarter endpoint after the existing source replay. No new Lean evidence, gate or qualification.
+
+## December 31 — literal trial localization (A+C)
+
+[Gaussian tail and localization](research/zero-modes-20261223/FIXED52_LOCALIZATION_2026_12_31.md). All 348 mass coefficients parsed with exact envelope arithmetic. The trial's probability outside radius 7 is below 1/3000 and its second moment below 43. Combined with the analytical projection floor this gives a local mass estimate on the distinguished zero mode. No numerical solve, new Lean evidence or qualification.
