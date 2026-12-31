@@ -14,6 +14,8 @@ Then, as needed, [research/README.md](research/README.md), [BFSS_ACTIVE_ROADMAP.
 
 **December 19, 2026 Project Lead procedure:** incoming Project Leads should read the [operating procedure](research/maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) (session start, evidence labels, gate lifecycle, trigger and artifact-expiry safety, handoff protocol) and the latest dated `research/maintenance/PROJECT_LEAD_HANDOFF_*.md` before working. The owner has delegated working style to the Project Lead on condition that each session leaves a dated handoff.
 
+**Proof-engineering rule (2026-12-30): decompose the mathematics before raising resource limits.** Isolate the failing declaration, split it into smaller obligations, prove abstract lemmas before concrete BFSS binding, make arguments and coercions explicit, and reuse donor declarations. Increase limits only for a measured bottleneck after testing decomposition; preserve failed approaches and measured costs.
+
 Before any subsequent proof, identify exact mathematical differences from existing qualified results, reuse donors, preserve negative evidence, and update the concise roadmap and dependency-indexed knowledge catalogue. No destructive history rewrite, bulk file renaming or evidence deletion. No changes to original community manuscript rules below. No implied physical validity from mathematical qualification.
 
 

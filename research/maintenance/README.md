@@ -194,3 +194,7 @@ Owner imported 18 exact original FCP archives in [commit 634065bb9a5f](https://g
 ### Maintenance exit and scoped release (2026-11-28)
 
 [Current decision](MAINTENANCE_EXIT_SCOPED_RELEASE_2026_11_28.md): general freeze explicitly ended for analytical and bounded local exact computational research. Prior dated freeze statements are historical. 178/178 atlas source paths, 8/8 evidence-record paths, 35/35 RSKA replay pins resolve/match; editorial graph acyclic, reviewed live navigation resolved. Native gate staging and CI remain separately gated; no active workflows, no upstream merge. Residual evidence/technical obligations explicitly retained. First scientific priority: compact-plane source-to-domain/Hardy premise audit, then independent reduced witness exact work. No scientific status promotion or new experiment in this release review.
+
+### December 30 — directional integration and endpoint reuse
+
+[Directional integration and final consumer](../zero-modes-20261223/FIXED52_DIRECTIONAL_AND_ENDPOINT_2026_12_30.md): Assistant `1e4a1045ee4e78e8b48634c9f9d5dca688a8fd17` (L), all 41 source hashes match receipt; ν/t/v fully closed and 8 additional beta premises. 1,568/1,792 ordered premises, only 112 tau and 112 beta open. BW already supplies the exact existence implication and scalar margin conditional on O5; checked current source pins and rational chunk sums (C). Next benchmark the spare-row two-incoming-level map, then discharge tau/beta and compose BW directly. No independent Lead Lean replay, no new Q, no existence or gate.

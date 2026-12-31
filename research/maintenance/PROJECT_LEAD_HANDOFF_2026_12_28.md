@@ -119,3 +119,7 @@ No upstream contribution or external communication made; no CI dispatch. Keep th
 ## December 30 — shared angular calculation
 
 [Angular block reduction](../zero-modes-20261223/FIXED52_ANGULAR_BLOCKS_2026_12_30.md). The same four-block calculation reconstructs all 392 archived τ/β records. A second route recovers all 512 ordered entries from 20 τ and 30 β inputs plus the directional and moment data. Both incoming occupation levels matter. The ordered rectangular pilot agrees with sorted coordinates in the two largest groups. A+C only. No new native premises or gate. Finish ν/t/v before benchmarking the native angular calculation.
+
+## December 30 — directional integration and endpoint audit
+
+[Directional integration and final consumer](../zero-modes-20261223/FIXED52_DIRECTIONAL_AND_ENDPOINT_2026_12_30.md): Assistant `1e4a1045ee4e78e8b48634c9f9d5dca688a8fd17` (L), all 41 source hashes match receipt; ν/t/v fully closed and 8 additional beta premises. 1,568/1,792 ordered premises, only 112 tau and 112 beta open. BW already supplies the exact existence implication and scalar margin conditional on O5; checked current source pins and rational chunk sums (C). Next benchmark the spare-row two-incoming-level map, then discharge tau/beta and compose BW directly. No independent Lead Lean replay, no new Q, no existence or gate.
