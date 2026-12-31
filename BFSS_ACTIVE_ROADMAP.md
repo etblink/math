@@ -201,3 +201,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — unconditional local existence (L)
 
 [FIXED52 local existence and model audit](research/zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md): Assistant `e202c86e4004e5e811b02105d8dfeb0f43eba3a1` (L), 118 source hashes and recorded checker exits match; all seven families, 1792 ordered O5 premises, and unconditional `FCP.Fixed52End.fixed52_nonzero_kernel`. No remaining O5 hypothesis. Lead compared 14 model/consumer source blobs to BW and reviewed statements; no independent Lean replay. Next: archive custody/source regeneration and independent full closure review/replay. BU artifact expires 2027-03-19. No new Q or gate, no physical claim.
+
+## December 31 — FIXED52 source regeneration checked (C)
+
+[Comparison and replay accounting](research/zero-modes-20261223/FIXED52_RECOVERY_COMPARISON_2026_12_31.md). All 6,107 required generated modules reproduced byte for byte. Author replay ongoing at the checkpoint. Independent Lean replay and BU archive custody remain open. Existence stays L.

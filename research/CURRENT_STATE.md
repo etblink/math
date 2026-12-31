@@ -40,7 +40,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Local existence (L)](zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md): archive custody, source recovery, independent replay/review, then qualification.
+1. [Source recovery](zero-modes-20261223/FIXED52_RECOVERY_COMPARISON_2026_12_31.md) checked. Archive custody and independent Lean review/replay pending.
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
