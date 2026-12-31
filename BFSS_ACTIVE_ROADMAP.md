@@ -245,3 +245,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — end-to-end uniqueness review and a shorter upper bound (A+C)
 
 [Critical review and exact controls](research/zero-modes-20261223/BMN_UNIQUENESS_REVIEW_2026_12_31.md). The BMN generator is the negative of CoreRotation.rotation for the same upper-entry convention. Two auxiliary spinors give squared-norm shifts ±4m times the common torus rotation form. Circle Fourier decomposition gives the proposed odd bound 2m for every h>0. This would replace large-h odd concentration, profile exhaustion and uniform tightness in the upper bound. The small-h rank upper bound and a single projected separated trial with limiting quotient at most pi²/8 suffice. Earlier calculations retained. Both previous receipts reproduced. New direct vacuum differentiation detects a sign error invisible to the second moment. Self-review only. The massive square, torus action, domain and projected overlap need independent checking before formalization. No new L or Q.
+
+## December 31 — massless dimension comparison (A)
+
+[Closed range, kernel injections and Bessel test](research/zero-modes-20261223/BMN_RANK_TRANSFER_2026_12_31.md). Conditional on the reviewed massive estimates, rank propagation uses a finite chain of kernel injections. The final comparison accepts small state overlaps and requires no output cross estimates. No Lean or qualification change.
