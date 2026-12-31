@@ -153,11 +153,15 @@ theorem al12_get {f : Fin 2 → ℕ → Bool} (h : al12 f = true) : ∀ i, ∀ k
   intro i; fin_cases i
   · exact all6 (P := fun k => f 0 k = true) a0 a1 a2 a3 a4 a5
   · exact all6 (P := fun k => f 1 k = true) b0 b1 b2 b3 b4 b5
-def twC (L : OL) (κ : ℕ → Bool) (C R : Ar) : Bool := okKb L κ && al12 fun h k => spB h k L (κ k) (κ (k + 1)) (C k) (C (k + 1)) (R (6 * h.val + k))
-theorem tw_F {L : OL} {κ : ℕ → Bool} {a : Co2} {X : Fin 3 → ℤ} {C R : Ar} (h : StA (ca a X) C) (c : twC L κ C R = true) : F2 κ (2 * (rN * cN a)) (LQ (Q2 th) L (crC a (Lp (rX X)))) R := by
-  unfold twC at c; rw [Bool.and_eq_true] at c
-  have hL : okK L κ := fun e he K hK => eq_of_beq (al7_get (List.all_eq_true.mp c.1 e he) K hK)
-  have o (i : Fin 2) (k : ℕ) (hk : k < 6) := sp_out (E := Eb) hk (h k (by omega)) (h (k + 1) (by omega)) (al12_get c.2 i k hk)
+/-- The check of one half and one level. -/
+def tw1 (L : OL) (κ : ℕ → Bool) (C R : Ar) (h : Fin 2) (k : ℕ) : Bool := spB h k L (κ k) (κ (k + 1)) (C k) (C (k + 1)) (R (6 * h.val + k))
+theorem all12 {P : Fin 2 → ℕ → Prop} (a0 : P 0 0) (a1 : P 0 1) (a2 : P 0 2) (a3 : P 0 3) (a4 : P 0 4) (a5 : P 0 5) (b0 : P 1 0) (b1 : P 1 1) (b2 : P 1 2) (b3 : P 1 3) (b4 : P 1 4) (b5 : P 1 5) : ∀ i, ∀ k < 6, P i k := by
+  intro i; fin_cases i
+  · exact all6 (P := P 0) a0 a1 a2 a3 a4 a5
+  · exact all6 (P := P 1) b0 b1 b2 b3 b4 b5
+theorem tw_F {L : OL} {κ : ℕ → Bool} {a : Co2} {X : Fin 3 → ℤ} {C R : Ar} (h : StA (ca a X) C) (u : okKb L κ = true) (c : ∀ i, ∀ k < 6, tw1 L κ C R i k = true) : F2 κ (2 * (rN * cN a)) (LQ (Q2 th) L (crC a (Lp (rX X)))) R := by
+  have hL : okK L κ := fun e he K hK => eq_of_beq (al7_get (List.all_eq_true.mp u e he) K hK)
+  have o (i : Fin 2) (k : ℕ) (hk : k < 6) := sp_out (E := Eb) hk (h k (by omega)) (h (k + 1) (by omega)) (c i k hk)
   choose O o1 o2 o3 using o
   let O' : Fin 2 → ℕ → ℕ → ℤ := fun i k => if hk : k < 6 then O i k hk else fun _ => 0
   have e (i k) (hk : k < 6) : O' i k = O i k hk := dite_eq_left hk
