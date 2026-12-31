@@ -198,3 +198,7 @@ Owner imported 18 exact original FCP archives in [commit 634065bb9a5f](https://g
 ### December 30 — directional integration and endpoint reuse
 
 [Directional integration and final consumer](../zero-modes-20261223/FIXED52_DIRECTIONAL_AND_ENDPOINT_2026_12_30.md): Assistant `1e4a1045ee4e78e8b48634c9f9d5dca688a8fd17` (L), all 41 source hashes match receipt; ν/t/v fully closed and 8 additional beta premises. 1,568/1,792 ordered premises, only 112 tau and 112 beta open. BW already supplies the exact existence implication and scalar margin conditional on O5; checked current source pins and rational chunk sums (C). Next benchmark the spare-row two-incoming-level map, then discharge tau/beta and compose BW directly. No independent Lead Lean replay, no new Q, no existence or gate.
+
+### December 31 — unconditional local existence (L)
+
+[FIXED52 local existence and model audit](../zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md): Assistant `e202c86e4004e5e811b02105d8dfeb0f43eba3a1` (L), 118 source hashes and recorded checker exits match; all seven families, 1792 ordered O5 premises, and unconditional `FCP.Fixed52End.fixed52_nonzero_kernel`. No remaining O5 hypothesis. Lead compared 14 model/consumer source blobs to BW and reviewed statements; no independent Lean replay. Next: archive custody/source regeneration and independent full closure review/replay. BU artifact expires 2027-03-19. No new Q or gate, no physical claim.

@@ -1,10 +1,10 @@
 # Current state
 
-**2026-12-30.** Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation. Only a receipt confers Q.
+**2026-12-31.** Labels: **Q** qualified in CI with a GREEN receipt · **L** local strict Lean, not qualified · **A** analytical · **C** exact finite computation. Only a receipt confers Q.
 
 ## The question
 
-Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Open as a theorem.** Audited computer-assisted overlap (A+C) ≥0.00445. No uniqueness or physical conclusion. `H` has no gap (Q).
+Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero-energy state? **Unconditional local theorem (L); independent replay/review and qualification open.** No uniqueness or physical conclusion. `H` has no gap (Q).
 
 ## Track 1: existence through the 52-term trial
 
@@ -13,7 +13,8 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 | Zero-energy vector exists **if** seven finite identities ("O5") hold for the seed | Q | [FIXED52-BW](computational/python-first-20261124/bfss-physical-implication/FIXED52_BW_INTEGRATED_GREEN_2026_12_21.md) |
 | Qualified endpoint: `66·literalA < 25·literalMass` suffices | Q | [FIXED52-BX](computational/python-first-20261124/bfss-physical-implication/FIXED52_BX_AUX_ENDPOINT_GREEN_2026_12_21.md) |
 | The seed is the unique invariant fermion vector, up to scale | Q | [FIXED52-BY](computational/python-first-20261124/bfss-physical-implication/FIXED52_BY_GREEN_2026_12_23.md) |
-| **O5 itself** | L: 1,568/1,792; τ/β open. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
+| **O5 itself** | L: all 1,792/1,792. | [checkpoint](computational/python-first-20261124/bfss-physical-implication/FIXED52_O5_RESEARCH_CHECKPOINT_2026_12_22.md) |
+| **Nonzero zero-energy vector (no O5 hypotheses)** | L | [FIXED52 end](zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md) |
 
 ## Track 2: rotation sectors
 
@@ -39,7 +40,7 @@ Does the original paired SU(2) BFSS Hamiltonian have a nonzero normalizable zero
 
 ## Next
 
-1. [Hardy `23A<10M` (L)](zero-modes-claude-reduced-20261229/SHARP_HARDY_AND_REDUCED_TRIAL_LEAN_2026_12_29.md). O5 open; [mass/y (L)](zero-modes-claude-mixed-20261230/MIXED_CORES_AND_RECORDS_2026_12_30.md), [ν/t/v (L), next τ/β → BW](zero-modes-20261223/FIXED52_DIRECTIONAL_AND_ENDPOINT_2026_12_30.md).
+1. [Local existence (L)](zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md): archive custody, source recovery, independent replay/review, then qualification.
 2. [Mixed spectra (L)](multiplets-claude-sector-20261229/MIXED_SECTOR_SPECTRUM_2026_12_29.md).
 
 ## Before you derive or prove anything
@@ -61,6 +62,6 @@ gauge-invariant cut-offs for fixed-colour cells · the centrality-first W0C2B2 p
 | You want | Read |
 |---|---|
 | to run a session, dispatch a gate or write a receipt | [operating procedure](maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) |
-| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_28.md); [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
+| how we got here, day by day | [handoff](maintenance/PROJECT_LEAD_HANDOFF_2026_12_31.md); [earlier](maintenance/PROJECT_LEAD_HANDOFF_2026_12_19.md) · [roadmap](../BFSS_ACTIVE_ROADMAP.md) |
 | the receipt, commit, sources or failures behind a result | [qualification ledger](maintenance/housekeeping-20261223/README.md) |
 | Hopf, quantum information, Standard Model or other tracks | [research library](README.md) |

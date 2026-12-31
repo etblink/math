@@ -1,10 +1,12 @@
 # Current research roadmap
 
-Dated entries run to December 23, 2026 Pacific. Canonical branch `main`. For the present position read [current state](research/CURRENT_STATE.md), one page. New Project Leads: then the [operating procedure](research/maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and the [latest handoff](research/maintenance/PROJECT_LEAD_HANDOFF_2026_12_28.md).
+Dated entries run to December 23, 2026 Pacific. Canonical branch `main`. For the present position read [current state](research/CURRENT_STATE.md), one page. New Project Leads: then the [operating procedure](research/maintenance/PROJECT_LEAD_OPERATING_PROCEDURE_2026_12_19.md) and the [latest handoff](research/maintenance/PROJECT_LEAD_HANDOFF_2026_12_31.md).
 
 Our aim is to discover which mathematical and physical claims withstand scrutiny and which fail. The current BFSS investigation asks whether a fixed, literal trial has strictly positive squared overlap with the kernel of the original paired `SU(2)` Hamiltonian. Standard Model evidence remains an empirical benchmark. SCC/QIT, Hopf, IBI and cross-framework comparisons remain part of the research program. [Truth-first charter](research/methodology/TRUTH_FIRST_FOUNDATIONAL_RESEARCH_CHARTER_2026_11_18.md) · [Research guide](research/README.md)
 
 ## Current evidence
+
+**LOCAL LEAN (L), December 31:** all seven O5 families and the unconditional BW consumer pass local strict Lean. Independent source-first replay and qualification remain open. [Latest result and audit](research/zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md). Earlier paragraphs below are historical milestones.
 
 **AUDITED_COMPUTER_ASSISTED_ARGUMENT.** With the original positive regulator `epsilon = 1/4` and weight `r² + 1/16`, the reviewed analytical premises and accepted exact finite certificates give a lower bound of approximately `0.0044495397` for the squared kernel projection of the normalized trial. The literal numerical premise now has an independent source binding and an exact weighted moment replay. Integrated native Lean qualification and external acceptance remain open. [Final analytical audit](research/computational/python-first-20261124/bfss-physical-implication/local-exact/FINAL_ANALYTICAL_AUDIT.md)
 
@@ -195,3 +197,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 30 — directional families closed (L)
 
 [Directional integration and final consumer](research/zero-modes-20261223/FIXED52_DIRECTIONAL_AND_ENDPOINT_2026_12_30.md): Assistant `1e4a1045ee4e78e8b48634c9f9d5dca688a8fd17` (L), all 41 source hashes match receipt; ν/t/v fully closed and 8 additional beta premises. 1,568/1,792 ordered premises, only 112 tau and 112 beta open. BW already supplies the exact existence implication and scalar margin conditional on O5; checked current source pins and rational chunk sums (C). Next benchmark the spare-row two-incoming-level map, then discharge tau/beta and compose BW directly. No independent Lead Lean replay, no new Q, no existence or gate.
+
+## December 31 — unconditional local existence (L)
+
+[FIXED52 local existence and model audit](research/zero-modes-20261223/FIXED52_LOCAL_EXISTENCE_2026_12_31.md): Assistant `e202c86e4004e5e811b02105d8dfeb0f43eba3a1` (L), 118 source hashes and recorded checker exits match; all seven families, 1792 ordered O5 premises, and unconditional `FCP.Fixed52End.fixed52_nonzero_kernel`. No remaining O5 hypothesis. Lead compared 14 model/consumer source blobs to BW and reviewed statements; no independent Lean replay. Next: archive custody/source regeneration and independent full closure review/replay. BU artifact expires 2027-03-19. No new Q or gate, no physical claim.
