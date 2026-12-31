@@ -183,3 +183,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 30 — complete seven-family derivative reconstruction
 
 [Derivative checkpoint](research/zero-modes-20261223/FIXED52_TRIANGLE_DERIVATIVES_2026_12_30.md). All seven frozen O5 families now have exact source-based polynomial reconstructions: 1312 records, 4111 nonzero rational coefficients. New ν/t/v use the same 18 triangle tensors; τ/β use exact sparse bilinear angular transitions and generic diagonal interpolation, including excluded holdouts. Status A+C only, no new L premises, no full O5, no zero mode, no gate. Next native binding after mixed cores; reuse the preserved scripts and receipts, not the legacy full-carrier approach.
+
+## December 30 — mixed-core native binding and consumer dependencies
+
+[Continuation](research/zero-modes-20261223/FIXED52_CONSUMER_DEPENDENCIES_2026_12_30.md). Assistant's mixed-core branch `089109138d885207d8bc5750890c21fca3d8f92f` integrated unchanged (L): all 512 ordered mass/Yukawa premises, 156 new; 62 source hashes and 18 joint tensor digests match the receipts. 792/1024 of the first four families now proved. New A+C dependency audit: ν product rule from proved mass halves directed checks; skew t cancels same-width pairs in the weighted energy. Full consumer first; aggregate fallback only if needed. Next ν/t/v and remaining degree-one β Ward pairs. Tau/beta angular work and literal margin remain open. No independent Lead Lean replay, gate, new Q, or zero mode.
