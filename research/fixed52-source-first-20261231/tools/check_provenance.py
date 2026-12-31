@@ -2,7 +2,7 @@
 """Compares the Git blobs of all generator inputs with the trees of the qualified historical candidates (GitHub API, read only). Writes data/provenance.json.
 
     python3 -I tools/check_provenance.py          # needs an authenticated `gh`"""
-import json, subprocess
+import base64, json, re, subprocess
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]
 g = {"__file__": str(HERE / "tools/recover_sources.py"), "__name__": "x"}
@@ -25,5 +25,9 @@ for name, commit, run, what in GATES:
         t.update({f"{d}/{x['path']}": x["sha"] for x in r["tree"]})
     e = {"gate": name, "commit": commit, "run": run, "produced": what, "same": sorted(Path(p).name for p in cur if t.get(p) == cur[p]), "different": {Path(p).name: t[p] for p in cur if p in t and t[p] != cur[p]},
          "not_yet_present": sorted(Path(p).name for p in cur if p not in t), "workflows": {Path(p).name: s for p, s in t.items() if p.startswith(".github/") and f"-fixed52-{name.split()[0].lower()}-" in p and not p.endswith("a-literal-first-jet-strict.yml")}}
+    e["commands"] = {}                                                # the generation commands in the tested workflow files, for the record
+    for f, b in e["workflows"].items():
+        text = base64.b64decode(json.loads(subprocess.check_output(["gh", "api", f"repos/etblink/math/git/blobs/{b}"]))["content"]).decode()
+        e["commands"][f] = list(dict.fromkeys(l.strip().replace("research/computational/python-first-20261124/bfss-physical-implication/", "") for l in text.splitlines() if re.search(r"\b(python3|node)\b.*(generate_|qualify_|assemble_|recover_|transfer_)", l)))
     out.append(e); print(name, len(e["same"]), "different", e["different"], "workflows", e["workflows"], flush=True)
 (HERE / "data/provenance.json").write_text(json.dumps({"current_blobs": cur, "gates": out}, indent=1) + "\n")

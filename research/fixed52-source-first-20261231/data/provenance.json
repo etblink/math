@@ -48,6 +48,12 @@
    ],
    "workflows": {
     "bfss-fixed52-ae-byte-shards-strict.yml": "6c95e7d5abe428c97153430923a28dfa5659fdc5"
+   },
+   "commands": {
+    "bfss-fixed52-ae-byte-shards-strict.yml": [
+     "python3 local-exact/generate_fixed52_byte_shard.py --repo . --output \"$E/generated\" --shard \"$SHARD\" | tee \"$E/generation.log\"",
+     "python3 local-exact/generate_fixed52_byte_shard.py --repo . --output \"$RUNNER_TEMP/ae-replay\" --shard \"$SHARD\" --reverse | tee -a \"$E/generation.log\""
+    ]
    }
   },
   {
@@ -79,6 +85,14 @@
    ],
    "workflows": {
     "bfss-fixed52-af-cross-shard-replay-strict.yml": "c6601decf95ac0776ed43cda2ef0a360d7bffa6d"
+   },
+   "commands": {
+    "bfss-fixed52-af-cross-shard-replay-strict.yml": [
+     "python3 local-exact/generate_fixed52_byte_shard.py --repo . --output \"$E/generated\" --shard \"$SHARD\" | tee \"$E/generation.log\"",
+     "python3 local-exact/generate_fixed52_byte_shard.py --repo . --output \"$replay_dir\" --shard \"$SHARD\" --reverse | tee -a \"$E/generation.log\"",
+     "python3 local-exact/transfer_fixed52_byte_shards.py pack --lean lean --evidence \"$E\" --shard \"$SHARD\" | tee \"$E/transfer-package.log\"",
+     "python3 local-exact/transfer_fixed52_byte_shards.py replay --lean lean --evidence \"$E\" --received \"$RUNNER_TEMP/fixed52-af-received\" --sha \"$GITHUB_SHA\" 2>&1 | tee \"$E/replay.log\""
+    ]
    }
   },
   {
@@ -110,6 +124,12 @@
    ],
    "workflows": {
     "bfss-fixed52-ag-remaining-shards-strict.yml": "b5d79a47a19511e55f905e961ddb24fb1dbed4cb"
+   },
+   "commands": {
+    "bfss-fixed52-ag-remaining-shards-strict.yml": [
+     "python3 local-exact/generate_fixed52_byte_shard.py --repo . --output \"$E/generated\" --shard \"$SHARD\" | tee \"$E/generation.log\"",
+     "python3 local-exact/generate_fixed52_byte_shard.py --repo . --output \"$replay_dir\" --shard \"$SHARD\" --reverse | tee -a \"$E/generation.log\""
+    ]
    }
   },
   {
@@ -141,6 +161,9 @@
    ],
    "workflows": {
     "bfss-fixed52-ah-paired-replay-strict.yml": "43c15b0498d4d981beabe83be3a774233c05d3ab"
+   },
+   "commands": {
+    "bfss-fixed52-ah-paired-replay-strict.yml": []
    }
   },
   {
@@ -172,6 +195,12 @@
    ],
    "workflows": {
     "bfss-fixed52-ai-block-check-strict.yml": "71897c5428d0edfff5430d7b91d61d53c21fc85f"
+   },
+   "commands": {
+    "bfss-fixed52-ai-block-check-strict.yml": [
+     "python3 local-exact/generate_fixed52_block_checks.py --repo . --output \"$E/generated\" | tee \"$E/generation.log\"",
+     "python3 local-exact/generate_fixed52_block_checks.py --repo . --output \"$RUNNER_TEMP/ai-regenerated\" | tee -a \"$E/generation.log\""
+    ]
    }
   },
   {
@@ -203,6 +232,11 @@
    ],
    "workflows": {
     "bfss-fixed52-aj-global-assembly-strict.yml": "e892017e7959257cb294a59651a3686da110a4b9"
+   },
+   "commands": {
+    "bfss-fixed52-aj-global-assembly-strict.yml": [
+     "python3 local-exact/assemble_fixed52_global.py --lean lean --received \"$RUNNER_TEMP/fixed52-aj-received\" --evidence \"$E\" 2>&1 | tee \"$E/reconciliation.log\""
+    ]
    }
   },
   {
@@ -234,6 +268,11 @@
    ],
    "workflows": {
     "bfss-fixed52-al-haar-fixedness-strict.yml": "48d22eeb473cc2e5d3508bea6f414b9f963ab258"
+   },
+   "commands": {
+    "bfss-fixed52-al-haar-fixedness-strict.yml": [
+     "python3 local-exact/assemble_fixed52_global.py --lean lean --received \"$RUNNER_TEMP/fixed52-aj-received\" --evidence \"$E\" 2>&1 | tee \"$E/reconciliation.log\""
+    ]
    }
   },
   {
@@ -265,6 +304,14 @@
    ],
    "workflows": {
     "bfss-fixed52-ao-template-library-strict.yml": "53af0f5e7fc0617874dec7259ff5116f439dd41b"
+   },
+   "commands": {
+    "bfss-fixed52-ao-template-library-strict.yml": [
+     "node local-exact/generate_fixed52_color_template_library.mjs lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean \"$E/generated\"",
+     "node local-exact/generate_fixed52_color_template_library.mjs lean/OAI/MathematicalPhysics/BFSS/Contrib/Kotler/BFSSFixed52SeedData.lean \"$RUNNER_TEMP/ao-regenerated\"",
+     "python3 -u local-exact/qualify_fixed52_color_template_library.py compile \"$E\" 2>&1 | tee \"$E/compile-summary.log\"",
+     "python3 -u local-exact/qualify_fixed52_color_template_library.py replay \"$E\" 2>&1 | tee \"$E/qualification.log\""
+    ]
    }
   },
   {
@@ -296,6 +343,15 @@
    ],
    "workflows": {
     "bfss-fixed52-aw-partition-shards-strict.yml": "3cbf596ee92eca1e3c4bd8b3c985117fedbaede3"
+   },
+   "commands": {
+    "bfss-fixed52-aw-partition-shards-strict.yml": [
+     "node local-exact/generate_fixed52_color_template_library.mjs \"$S\" \"$E/generated\"",
+     "node local-exact/generate_fixed52_color_template_library.mjs \"$S\" \"$E/generated-repeat\"",
+     "python3 local-exact/qualify_fixed52_color_partition_shards.py prepare \"$E\" \"$SHARD\"",
+     "python3 local-exact/qualify_fixed52_color_partition_shards.py compile \"$RUNNER_TEMP/bfss-fixed52-aw-partition-shards\" \"$SHARD\"",
+     "python3 local-exact/qualify_fixed52_color_partition_shards.py replay \"$E\" \"$SHARD\" | tee \"$E/generated-qualification.log\""
+    ]
    }
   },
   {
@@ -327,6 +383,11 @@
    ],
    "workflows": {
     "bfss-fixed52-ax-global-assembly-strict.yml": "7275e25d7f38eb175953970035288a5d36a2cb57"
+   },
+   "commands": {
+    "bfss-fixed52-ax-global-assembly-strict.yml": [
+     "python3 local-exact/qualify_fixed52_color_global_assembly.py assemble \"$E\" | tee \"$E/ax-global-qualification.log\""
+    ]
    }
   },
   {
@@ -360,6 +421,22 @@
    "workflows": {
     "bfss-fixed52-ba-exchange-shards-strict.yml": "884211e3ec763ab7e71293c27f02b5e7db229783",
     "bfss-fixed52-ba-r2-exchange-recovery-strict.yml": "bcf8dee513137ec21961a3b4adfba9e0120e963d"
+   },
+   "commands": {
+    "bfss-fixed52-ba-exchange-shards-strict.yml": [
+     "python3 local-exact/qualify_fixed52_exchange_shards.py prepare \"$E\" \"$SHARD\"",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 0",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 1",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 2",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 3",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 4",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py qualify \"$E\" \"$SHARD\" | tee \"$E/ba-qualification.log\""
+    ],
+    "bfss-fixed52-ba-r2-exchange-recovery-strict.yml": [
+     "python3 local-exact/recover_fixed52_exchange_shards.py recover \"$E\" \"$SHARD\"",
+     "python3 local-exact/recover_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\"",
+     "python3 local-exact/recover_fixed52_exchange_shards.py qualify \"$E\" \"$SHARD\" | tee \"$E/ba-qualification.log\""
+    ]
    }
   },
   {
@@ -393,6 +470,27 @@
     "bfss-fixed52-ba-exchange-shards-strict.yml": "884211e3ec763ab7e71293c27f02b5e7db229783",
     "bfss-fixed52-ba-r2-exchange-recovery-strict.yml": "bcf8dee513137ec21961a3b4adfba9e0120e963d",
     "bfss-fixed52-ba-r3-shard1-recovery-strict.yml": "33101a3c5afa3979f1d8c7a4944e1419ebb0006e"
+   },
+   "commands": {
+    "bfss-fixed52-ba-exchange-shards-strict.yml": [
+     "python3 local-exact/qualify_fixed52_exchange_shards.py prepare \"$E\" \"$SHARD\"",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 0",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 1",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 2",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 3",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\" 4",
+     "python3 local-exact/qualify_fixed52_exchange_shards.py qualify \"$E\" \"$SHARD\" | tee \"$E/ba-qualification.log\""
+    ],
+    "bfss-fixed52-ba-r2-exchange-recovery-strict.yml": [
+     "python3 local-exact/recover_fixed52_exchange_shards.py recover \"$E\" \"$SHARD\"",
+     "python3 local-exact/recover_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\"",
+     "python3 local-exact/recover_fixed52_exchange_shards.py qualify \"$E\" \"$SHARD\" | tee \"$E/ba-qualification.log\""
+    ],
+    "bfss-fixed52-ba-r3-shard1-recovery-strict.yml": [
+     "python3 local-exact/recover_fixed52_exchange_shards.py recover \"$E\" \"$SHARD\"",
+     "python3 local-exact/recover_fixed52_exchange_shards.py compile \"$E\" \"$SHARD\"",
+     "python3 local-exact/recover_fixed52_exchange_shards.py qualify \"$E\" \"$SHARD\" | tee \"$E/ba-qualification.log\""
+    ]
    }
   },
   {
@@ -423,6 +521,12 @@
    "not_yet_present": [],
    "workflows": {
     "bfss-fixed52-bb-global-exchange-strict.yml": "33963a75cb6fc2253a0c92e26f682f7b7938a376"
+   },
+   "commands": {
+    "bfss-fixed52-bb-global-exchange-strict.yml": [
+     "python3 local-exact/qualify_fixed52_exchange_global.py restore \"$E\" | tee \"$E/bb-restoration.log\"",
+     "python3 local-exact/qualify_fixed52_exchange_global.py qualify \"$E\" | tee \"$E/bb-qualification.log\""
+    ]
    }
   },
   {
@@ -453,6 +557,15 @@
    "not_yet_present": [],
    "workflows": {
     "bfss-fixed52-bu-combined-endpoint-strict.yml": "9b96d5d76f9e3d618f3cac98205b39951c590aee"
+   },
+   "commands": {
+    "bfss-fixed52-bu-combined-endpoint-strict.yml": [
+     "python3 -m py_compile \"local-exact/qualify_fixed52_combined_endpoint.py\"",
+     "python3 -I \"local-exact/qualify_fixed52_combined_endpoint.py\" custody \"$BU\" \"$RUNNER_TEMP/fixed52-aj-received\" 2>&1 | tee \"$BU/custody-restore.log\"",
+     "python3 local-exact/assemble_fixed52_global.py --lean lean --received \"$RUNNER_TEMP/fixed52-aj-received\" --evidence \"$E\" 2>&1 | tee \"$E/reconciliation.log\"",
+     "python3 -I \"local-exact/qualify_fixed52_combined_endpoint.py\" restore \"$BU\" \"$E\" 2>&1 | tee \"$BU/bt-restore.log\"",
+     "python3 -I \"local-exact/qualify_fixed52_combined_endpoint.py\" qualify \"$BU\" \"$E\" 2>&1 | tee \"$BU/bu-qualification.log\""
+    ]
    }
   }
  ]
