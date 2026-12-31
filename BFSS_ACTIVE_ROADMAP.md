@@ -205,3 +205,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — FIXED52 source regeneration checked (C)
 
 [Comparison and replay accounting](research/zero-modes-20261223/FIXED52_RECOVERY_COMPARISON_2026_12_31.md). All 6,107 required generated modules reproduced byte for byte. Author replay ongoing at the checkpoint. Independent Lean replay and BU archive custody remain open. Existence stays L.
+
+## December 31 — FIXED52 trial overlap (A+C)
+
+[Projection, exact scalars and resolvent](research/zero-modes-20261223/FIXED52_OVERLAP_AND_RESOLVENT_2026_12_31.md). The analytical squared overlap bound exceeds 1397/10000 at regulator 1/64. The bound uses a new scalar refinement beyond the local existence root. First expose RD0's decomposition at the BW quarter floor. Keep the author's source replay separate. No change in qualification.
