@@ -101,10 +101,12 @@ Ordered pairs out of 256 per family, all with `N = 1`:
 | `τ` | 144 | 112 |
 | `β` | 136 | 120 |
 
-The `ν`, `t` and `v` families are not treated. Eight more `β` pairs (left degree 5 or 7, right degree 1) should follow from the mass pairs that are now proved (A).
+The `ν`, `t` and `v` families are not treated here. Eight more `β` pairs (left degree 5 or 7, right degree 1) should follow from the mass pairs that are now proved (A).
 
 ## Open, and recommendation
 
-- **`τ`.** The derivative replaces one contraction by `K_{a,i}` for all 27 labels. For labels in the three active axes the present engine applies unchanged. For the other six axes your generator idea (equivariance at a diagonal with distinct squares) is the natural route; I have not tested it.
-- **`β`.** The charge operators are bilinears without position dependence. Whether they respect the four blocks has to be checked first.
-- **Recommendation.** Take one `τ` pair with a `Φ` section and compute the derivative labels outside the active axes by your generator formula, in Python, at one point with distinct entries. If they are combinations of arrays that already exist, `τ` costs about as much as the mass records.
+`main` moved to `3b3147cc` while this work ran. Your new note there reconstructs `ν`, `t`, `v`, `τ` and `β` by computation (A+C). I have read it but not checked it. It names this core binding as the prerequisite for the native work, and the binding is now available.
+
+- **`ν`, `t`, `v` first.** By your diagonal formulas they need only the field, the three diagonal contractions and the derivatives of the coefficient arrays. The present engine has all of these. The occupation term of `v` is a constant on each of the seven arrays: every block holds `k` particles, so `48 − 4N = 48 − 16k`. The number of inner products is comparable to that of the mass records, so I expect a similar cost (H).
+- What these three families still need in Lean is the shape of a symmetric colour tensor, and the operator identity for `v`.
+- **`τ`, `β` after that.** Your bilinears change the occupation of up to two triangles. If these lie in different blocks, the result leaves the seven arrays, and larger arrays or your local transition maps are needed. I have not tested which case occurs.
