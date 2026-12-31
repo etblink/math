@@ -199,6 +199,6 @@ def genT(out):
     w.end(out)
 if __name__=='__main__':
     out=Path(sys.argv[1]); genT(out)
-    BP={'001':2,'011':2,'111':3,'012':2,'112':3,'013':2,'122':3,'113':2,'023':1,'123':1}; CP={'001':4,'011':4,'111':5,'012':4,'112':4,'013':2,'122':3,'113':1,'023':1,'123':1}
+    BP={'001':2,'011':2,'111':3,'012':2,'112':3,'013':2,'122':5,'113':3,'023':1,'123':1}; CP={'001':4,'011':4,'111':5,'012':4,'112':4,'013':2,'122':3,'113':1,'023':1,'123':1}
     for p in (sys.argv[2:] or ORDER): genA(p,out); genB(p,out,parts=BP[p]); genC(p,out,CP[p],BP[p])
     for p in ORDER: P,a,b,c=use(p); print(p,len(P),'tau',sum(t[0]=='tau' for t in P),'cores V',len(a|c),'W',len(b),'R',len(c),'items',len(items(tuple(map(int,p)))[1]))

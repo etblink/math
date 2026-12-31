@@ -5,7 +5,7 @@ import SecEnd
 set_option maxRecDepth 100000
 
 namespace FCP.SecTB
-open FCP.ConsumerBridge FCP.DirTables
+open FCP.ConsumerBridge FCP.DirTables FCP.MixedRecords
 theorem p17_01 : agTb1 (1, 7) (0, 1) = true := by decide +kernel
 theorem p17_02 : agTb1 (1, 7) (0, 2) = true := by decide +kernel
 theorem p17_03 : agTb1 (1, 7) (0, 3) = true := by decide +kernel
