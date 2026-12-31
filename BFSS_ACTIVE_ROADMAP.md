@@ -217,3 +217,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — literal trial localization (A+C)
 
 [Gaussian tail and localization](research/zero-modes-20261223/FIXED52_LOCALIZATION_2026_12_31.md). All 348 mass coefficients parsed with exact envelope arithmetic. The trial's probability outside radius 7 is below 1/3000 and its second moment below 43. Combined with the analytical projection floor this gives a local mass estimate on the distinguished zero mode. No numerical solve, new Lean evidence or qualification.
+
+## December 31 — uniqueness via central parity (A+C)
+
+[Native full-turn sign and L² index route](research/zero-modes-20261223/ZERO_MODE_PARITY_AND_INDEX_2026_12_31.md): the literal 48-Majorana full turn gives occupation parity with positive overall sign, verified by exact finite arithmetic for all eight star planes. ZMI1 implies every zero mode is even by the analytical core/L² transfer. The distinguished FIXED52 trial localization does not bound kernel dimension. Published uniqueness uses the non-Fredholm L² index of one; the native model/domain binding and index theorem remain open. No Lead Lean run, qualification change or gate; source-first replay stays separate.
