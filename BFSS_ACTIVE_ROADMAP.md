@@ -221,3 +221,7 @@ FPQ-1T R1 [GREEN_QUALIFIED](research/formal-papers-qualification/FPQ1T_R1_GREEN_
 ## December 31 — uniqueness via central parity (A+C)
 
 [Native full-turn sign and L² index route](research/zero-modes-20261223/ZERO_MODE_PARITY_AND_INDEX_2026_12_31.md): the literal 48-Majorana full turn gives occupation parity with positive overall sign, verified by exact finite arithmetic for all eight star planes. ZMI1 implies every zero mode is even by the analytical core/L² transfer. The distinguished FIXED52 trial localization does not bound kernel dimension. Published uniqueness uses the non-Fredholm L² index of one; the native model/domain binding and index theorem remain open. No Lead Lean run, qualification change or gate; source-first replay stays separate.
+
+## December 31 — SU(2) massive upper bound under investigation (A)
+
+[Gemini assessment and odd concentration estimate](research/zero-modes-20261223/BMN_ODD_CONCENTRATION_2026_12_31.md). Conditional on the BMN form and domain bindings, the existing single-plane estimate and central parity exclude odd norm concentration at all shrinking radii. Fixed-annulus norm capture, large-radius tightness, massive index and corrected separated lift still need native proofs. No uniqueness or qualification change.
