@@ -184,7 +184,9 @@ elab "joint_data " c:term " := " F:term ", " e:term : command => liftTermElabM d
   let Fe ← elabT F (← mkArrow nat (← mkArrow nat nat))
   let ee ← elabT e (Lean.mkConst ``Ex)
   let ce ← elabT c int
-  let cz ← unsafe evalExpr Int int ce
+  let cv ← ofExceptKernelException (Kernel.whnf (← getEnv) (← getLCtx) ce)
+  let ca ← ev cv.appArg!
+  let cz : Int := if cv.isAppOf ``Int.negSucc then -(ca : Int) - 1 else ca
   let list (ty : Expr) (xs : List Expr) : Expr := xs.foldr (mkApp3 (Lean.mkConst ``List.cons [.zero]) ty) (mkApp (Lean.mkConst ``List.nil [.zero]) ty)
   let intE (v : Int) : Expr := match v with | .ofNat n => mkApp (Lean.mkConst ``Int.ofNat) (mkRawNatLit n) | .negSucc n => mkApp (Lean.mkConst ``Int.negSucc) (mkRawNatLit n)
   let add (s : String) (ty v : Expr) : TermElabM Unit := addDecl <| .defnDecl { name := ns ++ Name.mkSimple s, levelParams := [], type := ty, value := v, hints := .abbrev, safety := .safe }
