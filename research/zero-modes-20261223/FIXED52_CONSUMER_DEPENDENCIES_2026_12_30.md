@@ -59,3 +59,7 @@ Same receipt successfully reproduced with locally materialized pinned inputs. Th
 Work from the integrated main. Take nu/t/v and the small additional beta Ward corollary. Start with the actual definitions, reuse the array engine (bounded symbolic carrier, late N=2 binding), prove derivative of homogeneous section arrays and global colour covariance/shape; use the product-rule and skew reductions above before independent evaluations. For v prove the literal diagonal operator identity with both repeated-axis and occupation terms, retaining the normalization. Bind native all-pair premises to the original consumer; use the aggregate fallback only if measured cost justifies it. Do not repeat mass/y, source coefficient, tensor or parity work. Stop before expensive angular Tau/Beta evaluation, report cost and exact declarations. Keep source, receipt, controls and failures in one branch; no gate.
 
 Lead will retain the separate angular-transition and minimum sufficient weighted-energy research. No qualification or existence claim.
+
+## December 30 — shared angular calculation
+
+[Angular block reduction](FIXED52_ANGULAR_BLOCKS_2026_12_30.md). The same four-block calculation reconstructs all 392 archived τ/β records. A second route recovers all 512 ordered entries from 20 τ and 30 β inputs plus the directional and moment data. Both incoming occupation levels matter. The ordered rectangular pilot agrees with sorted coordinates in the two largest groups. A+C only. No new native premises or gate. Finish ν/t/v before benchmarking the native angular calculation.

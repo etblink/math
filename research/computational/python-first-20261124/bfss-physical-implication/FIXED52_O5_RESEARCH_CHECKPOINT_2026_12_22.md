@@ -129,3 +129,7 @@ The [knowledge-atlas technique record](../../../maintenance/knowledge-atlas/FIXE
 ## December 30 — mixed-core native binding and consumer dependencies
 
 [Continuation](../../../zero-modes-20261223/FIXED52_CONSUMER_DEPENDENCIES_2026_12_30.md). Assistant's mixed-core branch `089109138d885207d8bc5750890c21fca3d8f92f` integrated unchanged (L): all 512 ordered mass/Yukawa premises, 156 new; 62 source hashes and 18 joint tensor digests match the receipts. 792/1024 of the first four families now proved. New A+C dependency audit: ν product rule from proved mass halves directed checks; skew t cancels same-width pairs in the weighted energy. Full consumer first; aggregate fallback only if needed. Next ν/t/v and remaining degree-one β Ward pairs. Tau/beta angular work and literal margin remain open. No independent Lead Lean replay, gate, new Q, or zero mode.
+
+## December 30 — shared angular calculation
+
+[Angular block reduction](../../../zero-modes-20261223/FIXED52_ANGULAR_BLOCKS_2026_12_30.md). The same four-block calculation reconstructs all 392 archived τ/β records. A second route recovers all 512 ordered entries from 20 τ and 30 β inputs plus the directional and moment data. Both incoming occupation levels matter. The ordered rectangular pilot agrees with sorted coordinates in the two largest groups. A+C only. No new native premises or gate. Finish ν/t/v before benchmarking the native angular calculation.
