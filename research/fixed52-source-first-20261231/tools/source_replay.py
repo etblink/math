@@ -9,7 +9,8 @@ OUT           work directory: src/ (sources), obj/ (objects made here), log.json
 --budget=MB   memory for the running jobs together (default 12000); --workers=N (default 2)
 --minutes=N   start nothing new after N minutes, exit code 3; call again with the same OUT to continue
 --phase=P     build, check, scan or all (default). `check`: stock leanchecker on every project module, not only on new ones
---only=REGEX  with --phase=check: a part of the modules (for several machines)
+--only=REGEX  with --phase=build: the matching modules and what they import; with --phase=check: the matching modules. For several machines. To join two work
+              directories, copy obj/ of one over the other and append its log.jsonl; the next start verifies every key and every object digest again
 --unpack      take the generated sources from data/generated_sources.tar.xz instead of running the generators (no node needed)
 --learn       a module of policy S that fails is compiled again without warningAsError and logged as W (used once to write the policy column)
 
@@ -225,9 +226,12 @@ def check_done(m, code, text, sec, mb):
 
 checked = lambda m: log["check"].get(m, {}).get("key") == KEY[m] and log["check"][m]["object"] == log["build"][m]["object"]
 if PHASE in ("build", "all"):
-    run_all("build", [m for m in order if m not in good], lambda m: all(d in good for d in deps[m]), build_cmd, build_done)
+    want = {m for m in order if ONLY.search(m)}
+    for m in reversed(order):
+        if m in want: want.update(deps[m])
+    run_all("build", [m for m in order if m in want and m not in good], lambda m: all(d in good for d in deps[m]), build_cmd, build_done)
 if PHASE in ("check", "all"):
-    assert len(good) == len(T), "build first"
+    assert all(m in good for m in order if ONLY.search(m)), "build first"
     run_all("check", [m for m in order if ONLY.search(m) and not checked(m)], lambda m: True, lambda m: [LEAN / "leanchecker", "-v", m], check_done)
 if PHASE in ("scan", "all"):
     assert len(good) == len(T), "build first"
