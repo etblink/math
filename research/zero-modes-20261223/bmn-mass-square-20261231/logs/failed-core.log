@@ -1,0 +1,28 @@
+BMNMassCore.lean:61:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+BMNMassCore.lean:73:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  m * m * (1 / 2)
+in the target expression
+  Q * Q + m • (L * Q) + m • (Q * L + (m * (1 / 2)) • V) = Q * Q + m • C + (m ^ 2 / 2) • V
+
+R : Type u_1
+inst✝¹ : Ring R
+inst✝ : Algebra ℂ R
+Q L C V : R
+m : ℂ
+hc : Q * L + L * Q = C
+hv : L * L = (1 / 2) • V
+⊢ Q * Q + m • (L * Q) + m • (Q * L + (m * (1 / 2)) • V) = Q * Q + m • C + (m ^ 2 / 2) • V
+BMNMassCore.lean:71:62: error: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNMassCore.mass_square_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCore.mass_cross_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCore.massive_square_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
