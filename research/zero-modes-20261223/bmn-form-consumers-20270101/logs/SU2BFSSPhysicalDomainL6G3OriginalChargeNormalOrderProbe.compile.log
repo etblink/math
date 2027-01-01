@@ -1,0 +1,27 @@
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceFermionAction_CAR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceCoefficient_comm_fermion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceCharge_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceAllSpinorCharge_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceAllSpinorCoefficient_comm_fermion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OAI.MathematicalPhysics.BFSS.Contrib.Kotler.OperatorDependencies.SU2BFSSPhysicalDomainL6G3OriginalChargeNormalOrderProbe.0.FCP.BFSSSU2PhysicalDomainL6G3.carNormalOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceCharge_normalOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BFSSSU2PhysicalDomainL6G3.sourceAllSpinorCharge_normalOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@sourceAllSpinorCharge_normalOrder : ∀ {N : ℕ} (M : AlgebraData N) (w : SpinIndex → ℝ),
+  sourceAllSpinorCharge M w * sourceAllSpinorCharge M w =
+    (1 / 2) • ∑ p, sourceAllSpinorCoefficient M w p * sourceAllSpinorCoefficient M w p +
+      (1 / 2) •
+        ∑ p,
+          ∑ q,
+            M.fermionAction p.1 p.2 * M.fermionAction q.1 q.2 *
+              (sourceAllSpinorCoefficient M w p * sourceAllSpinorCoefficient M w q -
+                sourceAllSpinorCoefficient M w q * sourceAllSpinorCoefficient M w p)
