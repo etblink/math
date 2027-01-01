@@ -46,3 +46,20 @@ donors, CAR and derivative product-rule binding on the actual core, torus
 representation/central turn and actual Parseval of the charge output, and
 closed-domain realization. This is not a substitute for those obligations.
 The source-only FIXED52 existence replay is unaffected.
+
+## Literal real gamma binding (subsequent checkpoint)
+BMNR1Binding.lean now passes strict compile (16 printed declarations). In
+particular gamma_entry is rfl to the imported FCP.BFSSGamma9.gamma, gamma_act
+holds for every integer column, the real Gram, rotation, cyclic and
+skew-contraction identities follow, and unitV_norm proves the exact factor
+1/2 normalization. literal_gamma_row and literal_gammaTwo_row are bound to
+the actual AlgebraData.gamma and gammaTwo definitions, assuming M.gamma is
+the original G. The latter proves the minus sign of the ordered product on
+distinct indices, not merely a guessed convention.
+The original Core and SU2RealGammaProbe were fetched at the baseline and
+compiled unchanged from their exact source blobs (see donors.log).
+The source declarations concreteAlgebraData_gamma and pairedAlgebraData_gamma
+identify G in the paired model; those two additional modules were read but are
+not compiled in this run, so the final concrete M consumer is not yet composed.
+No full charge square, gauge-generator cancellation, or odd gap on the
+literal closed Hilbert space is claimed.
