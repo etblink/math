@@ -81,6 +81,7 @@ const read = name => JSON.parse(readFileSync(resolve(here, name), "utf8"));
 const legacy = read("network-extension.json");
 const v6 = read("network-current.json");
 const v7 = read("network-v7.json");
+const recovery = read("network-recovery-candidate.json");
 const [cmd = "report", arg, alt] = process.argv.slice(2);
 const drift = [];
 
@@ -265,6 +266,7 @@ function run() {
   const history = snapshot(legacy);
   const added = snapshot(v6);
   const newest = snapshot(v7);
+  snapshot(recovery);
   const meta = {baseline: v7.baseline, previous_baseline: v6.baseline, historical_baseline: legacy.baseline,
     view: "pinned snapshots", working_tree_drift: drift};
   if (cmd === "drift") return meta;
@@ -273,7 +275,7 @@ function run() {
   verifyReceipts(newest, v7, verifyReceipts(added, v6, new Set()));
   const combined6 = merge(legacy, v6);
   const combined = merge(combined6, v7);
-  const g = network(...data, combined);
+  const g = network(...data, merge(combined, {...recovery, frontier: v7.frontier}));
   const queries = {
     lookup: () => g.lookup(arg), search: () => g.search(arg), reuse: () => g.reuse(arg),
     find: () => find(arg, [...g.map.values()]),
@@ -292,6 +294,12 @@ function run() {
     history: () => suite(...data, legacy)
   };
   if (cmd === "check") {
+    const beforeRecovery = network(...data, combined);
+    for (const [key, ids] of beforeRecovery.keys) for (const id of ids) if (!g.keys.get(key)?.has(id)) throw Error("recovery lookup regression " + key);
+    for (const [id, record] of beforeRecovery.map) {
+      if (JSON.stringify(record) !== JSON.stringify(g.map.get(id)) || JSON.stringify(beforeRecovery.closure(id)) !== JSON.stringify(g.closure(id))) throw Error("recovery scope or dependency regression " + id);
+    }
+    for (const r of recovery.records) for (const alias of r.aliases || []) if (!g.lookup(alias).some(x => x.record.id === r.id)) throw Error("recovery alias missing " + alias);
     const previous = network(...data, legacy);
     const report = suite(...data, legacy);
     const {practical_queries, preserved_v1, preserved_v2, preserved_v3, route_review, ...core} = read("network-results.json");
