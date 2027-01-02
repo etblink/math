@@ -1,0 +1,26 @@
+RealBridge.lean:4:0: error: automatically included section variable(s) unused in theorem `FCP.BMNMassCov.gamma_real`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RealBridge.lean:15:58: error: unsolved goals
+I : Type u_1
+C : Type u_2
+A : Type u_3
+inst✝⁶ : Fintype I
+inst✝⁵ : DecidableEq I
+inst✝⁴ : Fintype C
+inst✝³ : Ring A
+inst✝² : Algebra ℂ A
+inst✝¹ : Algebra ℝ A
+inst✝ : IsScalarTower ℝ ℂ A
+S : Matrix I I ℝ
+U : A
+q : C → I → A
+h : ∀ (c : C) (b : I), U * q c b = ∑ a, S.map Complex.ofReal a b • (q c a * U)
+c : C
+b : I
+⊢ ∑ a, S a b • (q c a * U) = ∑ x, S x b • (q c x * U)
+'FCP.BMNMassCov.gamma_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.theta_real' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

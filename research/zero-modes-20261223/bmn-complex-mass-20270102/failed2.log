@@ -1,0 +1,21 @@
+RealBridge.lean:19:42: error(lean.unknownIdentifier): Unknown constant `Complex.algebraMap_apply`
+RealBridge.lean:15:58: error: unsolved goals
+I : Type u_1
+C : Type u_2
+A : Type u_3
+inst✝⁴ : Fintype I
+inst✝³ : Ring A
+inst✝² : Algebra ℂ A
+inst✝¹ : Algebra ℝ A
+inst✝ : IsScalarTower ℝ ℂ A
+S : Matrix I I ℝ
+U : A
+q : C → I → A
+h : ∀ (c : C) (b : I), U * q c b = ∑ a, S.map Complex.ofReal a b • (q c a * U)
+c : C
+b a : I
+a✝ : a ∈ Finset.univ
+⊢ ↑(S a b) • (q c a * U) = S a b • (q c a * U)
+'FCP.BMNMassCov.gamma_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.theta_real' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.complex_mass_column' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
