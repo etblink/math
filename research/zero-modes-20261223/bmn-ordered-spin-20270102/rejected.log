@@ -1,0 +1,59 @@
+Ordered.lean:26:6: error: unsolved goals
+case pos.e_a.inl
+A : Type u_1
+inst✝¹ : Ring A
+inst✝ : Algebra ℝ A
+i j : Fin 9
+d : Fin 16 → A
+h : i < j
+p : Fin 16
+L : List (Fin 16)
+ih :
+  (List.map (term d)
+        (List.filterMap (fun p => if p < partner i j p then some (p, partner i j p, decide (coeff i j p < 0)) else none)
+          L)).sum =
+    (List.map (fun p => upper i j d p + upper i j d p) L).sum
+a : p < partner i j p
+e : coeff i j p = 1
+⊢ √2 • √2 • (d p * d (partner i j p)) = d p * d (partner i j p) + d p * d (partner i j p)
+
+case pos.e_a.inr
+A : Type u_1
+inst✝¹ : Ring A
+inst✝ : Algebra ℝ A
+i j : Fin 9
+d : Fin 16 → A
+h : i < j
+p : Fin 16
+L : List (Fin 16)
+ih :
+  (List.map (term d)
+        (List.filterMap (fun p => if p < partner i j p then some (p, partner i j p, decide (coeff i j p < 0)) else none)
+          L)).sum =
+    (List.map (fun p => upper i j d p + upper i j d p) L).sum
+a : p < partner i j p
+e : coeff i j p = -1
+⊢ -(√2 • √2 • (d p * d (partner i j p))) = -(d p * d (partner i j p)) + -(d p * d (partner i j p))
+Ordered.lean:30:37: error: This simp argument is unused:
+  smul_mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [term, upper, a, entry, e, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2), two_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Ordered.lean:31:12: error: This simp argument is unused:
+  Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [term, upper, a, entry, e, smul_mul_smul_comm, two_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Ordered.lean:31:57: error: This simp argument is unused:
+  two_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [term, upper, a, entry, e, smul_mul_smul_comm, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNFinite.upper_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.ordered' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
