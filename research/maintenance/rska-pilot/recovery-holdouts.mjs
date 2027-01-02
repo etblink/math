@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const cli=fileURLToPath(new URL('./network.mjs',import.meta.url));
-const query=(cmd,arg)=>JSON.parse(execFileSync(process.execPath,[cli,cmd,arg],{encoding:'utf8',maxBuffer:16*1024*1024}));
+const query=(cmd,arg)=>JSON.parse(execFileSync(process.execPath,[cli,cmd,arg],{encoding:'utf8',maxBuffer:16*1024*1024})).result;
 const cases=[
  ['lookup','ABC-INTAKE-01','INT-ABC-ABSOLUTE-SHTUKA','DEFERRED_RESEARCH_INTENT'],
  ['lookup','RH-CI','INT-ARITHMETIC-QUANTITATIVE-CLOSURE','DEFERRED_RESEARCH_INTENT'],
