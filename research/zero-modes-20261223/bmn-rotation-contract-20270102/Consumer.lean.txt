@@ -1,0 +1,37 @@
+import CARPlane
+set_option autoImplicit false
+namespace BMNReview
+open FCP.BMNFinite
+noncomputable section
+variable {A : Type*} [Ring A] [Algebra ℝ A]
+
+def U (L : List A) (t : ℝ) : A :=
+  (L.map fun K => Real.cos (t / 4) • (1 : A) + Real.sin (t / 4) • K).prod
+
+theorem addition (L : List A) (hc : L.Pairwise Commute)
+    (hs : ∀ K ∈ L, K*K = -1) (s t : ℝ) :
+    U L (s+t) = U L s * U L t := action_add L hc hs s t
+
+theorem turn (L : List A) : U L (2*Real.pi) = L.prod := action_full L
+
+theorem twice (L : List A) : U L (4*Real.pi) = (-1 : A)^L.length :=
+  action_double_full L
+
+theorem unitary [StarRing A] [StarModule ℝ A] (L : List A) (hc : L.Pairwise Commute)
+    (hs : ∀ K ∈ L, K*K = -1) (hk : ∀ K ∈ L, star K = -K) (t : ℝ) :
+    U L t * star (U L t) = 1 ∧ star (U L t) * U L t = 1 :=
+  action_unitary L hc hs hk t
+
+theorem sign (K a : A) (hs : K*K = -1) (ha : K*a = -(a*K)) (t : ℝ) :
+    (Real.cos (t/4) • (1:A) + Real.sin (t/4) • K) * a *
+      (Real.cos (-t/4) • (1:A) + Real.sin (-t/4) • K) =
+      Real.cos (t/2) • a + Real.sin (t/2) • (K*a) :=
+  factor_conjugate K a hs ha t
+
+#print axioms addition
+#print axioms turn
+#print axioms twice
+#print axioms unitary
+#print axioms sign
+end
+end BMNReview
