@@ -1,0 +1,22 @@
+import PairedMassConsumer
+import NativeClosedGraph
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD20PairedPlaneL2Action
+namespace FCP.BMNMassCov
+noncomputable section
+open OAI.BFSSQuantum
+open FCP.BFSSSU2GaugeG1A FCP.BFSSP3AuxHardyG18HBD7
+open FCP.BFSSP3AuxHardyG18HBD11 FCP.BFSSP3AuxHardyG18HBD20
+set_option maxRecDepth 4096 in
+theorem paired_native_graph_pullback_closed (t r : ℝ) {p : MassGraphCarrier 2}
+    (hp : p ∈ nativeClosedGraph pairedAlgebraData r) :
+    nativeGraphPullback (realSpinPlaneRotation pairedAlgebraData 7 t)
+      (pairedPlaneL2Action 7 t) p ∈ nativeClosedGraph pairedAlgebraData r := by
+  apply nativeGraphPullback_closed pairedAlgebraData r
+    (realSpinPlaneRotation pairedAlgebraData 7 t)
+    (pairedPlaneCoreAction 7 t) (pairedPlaneL2Action 7 t)
+    (pairedPlaneL2Action_symm_core 7 t) _ hp
+  intro a f
+  exact paired_native_deformed_covariance t r a f
+#print axioms paired_native_graph_pullback_closed
+end
+end FCP.BMNMassCov
