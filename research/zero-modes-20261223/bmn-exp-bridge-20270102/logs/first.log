@@ -1,0 +1,83 @@
+ExpBridge.lean:20:0: error: automatically included section variable(s) unused in theorem `FCP.BMNFinite.complexRep_continuous`:
+  [CompleteSpace A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ExpBridge.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Complex.exp (?x * Complex.I)
+in the target expression
+  (complexRep K hK) (exp (↑(t / 4) * Complex.I)) = exp ((complexRep K hK) (↑(t / 4) * Complex.I))
+
+A : Type u_1
+inst✝² : NormedRing A
+inst✝¹ : NormedAlgebra ℝ A
+inst✝ : CompleteSpace A
+K : A
+hK : K * K = -1
+t : ℝ
+this : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+h : (complexRep K hK) (exp (↑(t / 4) * Complex.I)) = exp ((complexRep K hK) (↑(t / 4) * Complex.I))
+⊢ factor K t = exp ((t / 4) • K)
+ExpBridge.lean:47:66: error: Application type mismatch: The argument
+  H
+has type
+  List.Pairwise Commute L
+of sort `Prop` but is expected to have type
+  A
+of sort `Type u_1` in the application
+  hc.left H
+ExpBridge.lean:47:69: error: unsolved goals
+A : Type u_1
+inst✝² : NormedRing A
+inst✝¹ : NormedAlgebra ℝ A
+inst✝ : CompleteSpace A
+t : ℝ
+this : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+K J : A
+L : List A
+ih' :
+  (List.Pairwise Commute L → (∀ K ∈ L, K * K = -1) → action L t = exp ((t / 4) • L.sum)) →
+    (∀ a' ∈ L, Commute K a') ∧ List.Pairwise Commute L → (∀ K_1 ∈ K :: L, K_1 * K_1 = -1) → Commute K L.sum
+ih : List.Pairwise Commute (J :: L) → (∀ K ∈ J :: L, K * K = -1) → action (J :: L) t = exp ((t / 4) • (J :: L).sum)
+hc : (∀ a' ∈ J :: L, Commute K a') ∧ List.Pairwise Commute (J :: L)
+hs : ∀ K_1 ∈ K :: J :: L, K_1 * K_1 = -1
+H : List.Pairwise Commute L
+hH : ∀ K ∈ L, K * K = -1
+⊢ sorry () = J ∨ sorry () ∈ L
+ExpBridge.lean:48:29: error: unsolved goals
+A : Type u_1
+inst✝² : NormedRing A
+inst✝¹ : NormedAlgebra ℝ A
+inst✝ : CompleteSpace A
+t : ℝ
+this : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+K J : A
+L : List A
+ih' :
+  (List.Pairwise Commute L → (∀ K ∈ L, K * K = -1) → action L t = exp ((t / 4) • L.sum)) →
+    (∀ a' ∈ L, Commute K a') ∧ List.Pairwise Commute L → (∀ K_1 ∈ K :: L, K_1 * K_1 = -1) → Commute K L.sum
+ih : List.Pairwise Commute (J :: L) → (∀ K ∈ J :: L, K * K = -1) → action (J :: L) t = exp ((t / 4) • (J :: L).sum)
+hc : (∀ a' ∈ J :: L, Commute K a') ∧ List.Pairwise Commute (J :: L)
+hs : ∀ K_1 ∈ K :: J :: L, K_1 * K_1 = -1
+H : A
+hH : H ∈ K :: L
+⊢ H = K ∨ H = J ∨ H ∈ L
+ExpBridge.lean:47:78: error: This simp argument is unused:
+  hH
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ExpBridge.lean:48:38: error: This simp argument is unused:
+  hH
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNFinite.complexRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNFinite.complexRep_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNFinite.factor_exp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.action_exp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

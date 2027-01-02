@@ -1,0 +1,42 @@
+-- Proposed native consumer; only execute after original import cone is present.
+import SourceExp
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD21PairedClosedGraphPullback
+
+namespace FCP.BMNFinite
+noncomputable section
+open OAI.BFSSQuantum
+open FCP.BFSSSU2GaugeG1A
+open FCP.BFSSS1V0
+open FCP.BFSSSource48NormalizedFockGamma
+open FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector
+open FCP.BFSSP3AuxHardyG18HBD21
+open scoped BigOperators
+
+def pairedSourceEquiv : Index ≃ Source48Label :=
+  (Equiv.prodComm (Fin 3) (Fin 16)).trans pairedLabelEquiv
+
+theorem pairedSource_coeff (p q : Index) :
+    FCP.BFSSP3AuxHardyG18G.planeMatrix pairedAlgebraData 7
+      (pairedSourceEquiv p) (pairedSourceEquiv q) =
+    sourceCoeff78 pairedAlgebraData p q := by
+  change FCP.BFSSP3AuxHardyG18G.planeMatrix pairedAlgebraData 7
+      (pairedLabelEquiv (p.2,p.1)) (pairedLabelEquiv (q.2,q.1)) = _
+  rw [FCP.BFSSP3AuxHardyG18G.planeMatrix_paired_entry]
+  rfl
+
+theorem pairedSource_majorana (p : Index) :
+    sourceNormalizedGamma (pairedSourceEquiv p) = sourceMajorana pairedAlgebraData p := by
+  rfl
+
+theorem pairedSource_fiber (t : ℝ) (v : Fermion 2) :
+    FCP.BFSSP3AuxHardyG18G.planeFiber pairedAlgebraData 7 t v =
+      sourceSpin pairedAlgebraData 7 8 t v := by
+  rw [FCP.BFSSP3AuxHardyG18G.planeFiber_apply, sourceSpin_transport_exp pairedAlgebraData
+    (by rfl) pairedSourceEquiv
+    (fun p q => FCP.BFSSP3AuxHardyG18G.planeMatrix pairedAlgebraData 7 p q)
+    sourceNormalizedGamma pairedSource_coeff pairedSource_majorana]
+  rfl
+
+#print axioms pairedSource_fiber
+end
+end FCP.BMNFinite

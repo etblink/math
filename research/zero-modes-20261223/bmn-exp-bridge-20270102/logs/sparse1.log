@@ -1,0 +1,24 @@
+Sparse.lean:21:0: error: automatically included section variable(s) unused in theorem `FCP.BMNFinite.contraction_reindex`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Sparse.lean:44:24: error(lean.unknownIdentifier): Unknown identifier `j`
+Sparse.lean:44:52: error(lean.unknownIdentifier): Unknown identifier `j`
+Sparse.lean:47:4: error: unsolved goals
+A : Type u_1
+inst✝³ : Ring A
+inst✝² : Algebra ℝ A
+κ : Type u_3
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+d : κ × Fin 2 → A
+ha : ∀ (k : κ), d (k, 1) * d (k, 0) = -(d (k, 0) * d (k, 1))
+k : κ
+a✝ : k ∈ Finset.univ
+⊢ ((if k = sorry () then 1 / 2 else 0) / 4) • (d (k, 0) * d (sorry (), 1)) = (1 / 8) • (d (k, 0) * d (k, 1))
+Sparse.lean:52:24: error(lean.unknownIdentifier): Unknown identifier `j`
+Sparse.lean:52:52: error(lean.unknownIdentifier): Unknown identifier `j`
+'FCP.BMNFinite.contraction_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNFinite.half_contraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
