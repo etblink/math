@@ -1,0 +1,36 @@
+Joint.lean:11:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √2 • ?y
+in the target expression
+  √2 • ↑(√2 / 2) • T = T
+
+T : Op
+⊢ √2 • ↑(√2 / 2) • T = T
+Joint.lean:22:99: error: unsolved goals
+m : Mode
+h : ∀ (j : Fin 8), oddSpin j = spinPairEquiv.symm (j, 1)
+⊢ -Complex.I • annihilator (colorModeEquiv (m.2, m.1)) = -(Complex.I • annihilator (colorModeEquiv (m.2, m.1)))
+Joint.lean:26:28: error: This simp argument is unused:
+  neg_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeIndex, star_smul, creator_adjoint, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNFinite.paired_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.paired_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.paired_volume' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.paired_turn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Joint.lean:81:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Joint.lean:97:11: error: This simp argument is unused:
+  ← Finset.prod_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNFinite.number_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNFinite.parity_ket' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

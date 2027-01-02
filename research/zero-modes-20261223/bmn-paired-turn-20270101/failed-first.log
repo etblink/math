@@ -1,0 +1,29 @@
+PairedTurn.lean:11:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?x • ?y
+in the target expression
+  √2 • ↑(√2 / 2) • T = T
+
+T : Op
+⊢ √2 • ↑(√2 / 2) • T = T
+PairedTurn.lean:22:99: error: unsolved goals
+m : Mode
+h : ∀ (j : Fin 8), oddSpin j = spinPairEquiv.symm (j, 1)
+⊢ -Complex.I • annihilator (colorModeEquiv (m.2, m.1)) = -(Complex.I • annihilator (colorModeEquiv (m.2, m.1)))
+PairedTurn.lean:26:28: error: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeIndex, star_smul, creator_adjoint, smul_sub, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PairedTurn.lean:26:61: error: This simp argument is unused:
+  smul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeIndex, star_smul, Complex.star_def, creator_adjoint, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNFinite.paired_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.paired_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.paired_volume' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.paired_turn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
