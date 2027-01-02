@@ -1,0 +1,23 @@
+GaugeBind.lean:40:2: error: Type mismatch
+  e
+has type
+  9 * ∑ x, adj M g x b * adj M g x a = ↑(if b = a then Finset.univ else ∅).card
+but is expected to have type
+  ∑ c, adj M g c a * adj M g c b = if a = b then 1 else 0
+M : AlgebraData 2
+G : M.GaugeData
+g : ↥(GaugeGroup 2)
+a b : ColorIndex 2
+e : 9 * ∑ x, adj M g x b * adj M g x a = ↑(if b = a then Finset.univ else ∅).card
+⊢ ∑ c, adj M g c a * adj M g c b = if a = b then 1 else 0
+GaugeBind.lean:50:2: error: Type mismatch: After simplification, term
+  congrArg (fun z => ↑z) hr
+ has type
+  ∑ x, ↑(adj M g b x) * ↑(adj M g e x) = ↑(if b = e then 1 else 0)
+but is expected to have type
+  ∑ a, ↑(adj M g b a) * ↑(adj M g e a) = if b = e then 1 else 0
+'FCP.BMNFinite.row_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNFinite.columns' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.rows' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNFinite.invariant_rotation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
