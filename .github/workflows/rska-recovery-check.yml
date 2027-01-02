@@ -1,7 +1,7 @@
 name: RSKA recovery native check
 on:
   push:
-    branches: [research/rska-coverage-recovery-20270102, research/rska-recovery-increment2-20270102, research/rska-recovery-increment3-20270102]
+    branches: ['research/rska-recovery-increment*', 'research/rska-coverage-recovery-20270102']
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,6 @@ jobs:
       - name: Recovered witness lookup
         run: |
           node research/maintenance/rska-pilot/network.mjs lookup VID-M09
-          for id in CF-016 CF-022 CF-023 CF-017 CF-045 CF-028 CF-031 CF-044 CF-038 CF-053; do
+          for id in CF-016 CF-022 CF-023 CF-017 CF-045 CF-028 CF-031 CF-044 CF-038 CF-053 UNI-02 UNI-03 UNI-04 UNI-11 RH-CI; do
             node research/maintenance/rska-pilot/network.mjs lookup "$id" | grep -q 'AN-'
           done
