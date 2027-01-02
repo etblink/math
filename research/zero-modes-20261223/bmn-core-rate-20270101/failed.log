@@ -1,0 +1,84 @@
+CoreRate.lean:11:13: error(lean.unknownIdentifier): Unknown constant `PiLp.sum_apply`
+CoreRate.lean:11:59: error: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+CoreRate.lean:20:4: error: `simp` made no progress
+CoreRate.lean:11:28: error: This simp argument is unused:
+  PiLp.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.sum_apply, PiLp.smul_apply, EuclideanSpace.single_apply, Prod.mk.injEq, smul_eq_mul, vel,
+    WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:11:43: error: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.sum_apply, PiLp.sub_apply, EuclideanSpace.single_apply, Prod.mk.injEq, smul_eq_mul, vel,
+    WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:11:59: error: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.sum_apply, PiLp.sub_apply, PiLp.smul_apply, Prod.mk.injEq, smul_eq_mul, vel, WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:12:4: error: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.sum_apply, PiLp.sub_apply, PiLp.smul_apply, EuclideanSpace.single_apply, smul_eq_mul, vel,
+    WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:12:18: error: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.sum_apply, PiLp.sub_apply, PiLp.smul_apply, EuclideanSpace.single_apply, Prod.mk.injEq, vel,
+    WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:15:26: error: This simp argument is unused:
+  h.ne.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h.ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:17:21: error: This simp argument is unused:
+  h.ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h.ne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:18:14: error: This simp argument is unused:
+  Ne.symm a
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, l, Ne.symm l]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:18:24: error: This simp argument is unused:
+  Ne.symm l
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, l, Ne.symm a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CoreRate.lean:35:15: error(lean.unknownIdentifier): Unknown identifier `c`
+CoreRate.lean:35:41: error(lean.unknownIdentifier): Unknown identifier `c`
+'FCP.BMNFinite.vel_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.coreRate_apply' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNFinite.rate_invariant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
