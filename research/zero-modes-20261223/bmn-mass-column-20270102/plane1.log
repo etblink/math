@@ -1,0 +1,46 @@
+PlaneWeights.lean:28:4: error: unsolved goals
+case neg
+i j : Axis
+h : ¬(i = 7 ∧ j = 8)
+h' : ¬(i = 8 ∧ j = 7)
+⊢ ((if 7 = i ∧ 8 = j then 1 else 0) - if 8 = i ∧ 7 = j then 1 else 0) * weight j =
+    weight i * ((if 7 = i ∧ 8 = j then 1 else 0) - if 8 = i ∧ 7 = j then 1 else 0)
+PlaneWeights.lean:28:40: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plane, Matrix.single_apply, h']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PlaneWeights.lean:28:43: error: This simp argument is unused:
+  h'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plane, Matrix.single_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PlaneWeights.lean:36:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  single ?m.55 ?m.56 ?m.54 * single ?m.60 ?m.61 ?d
+in the target expression
+  single 7 8 1 * single k k 1 - single 8 7 1 * single k k 1 = 0
+
+t : ℝ
+k : Axis
+h7 : k ≠ 7
+h8 : k ≠ 8
+j : Axis
+P : Matrix Axis Axis ℝ := single k k 1
+⊢ single 7 8 1 * single k k 1 - single 8 7 1 * single k k 1 = 0
+PlaneWeights.lean:36:54: error: Application type mismatch: The argument
+  Ne.symm h8
+has type
+  8 ≠ k
+of sort `Prop` but is expected to have type
+  ?m.46
+of sort `Type ?u.37` in the application
+  @single_mul_single_of_ne ?m.45 ?m.46 ?m.47 ?m.48 ?m.49 ?m.50 ?m.51 ?m.52 ?m.53 ?m.54 ?m.55 ?m.56 (Ne.symm h8)
+'FCP.BMNMassCov.plane_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.rotation_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.plane_weight_commute' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.rotation_weight_commute' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.rotation_fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

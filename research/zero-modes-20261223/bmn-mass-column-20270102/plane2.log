@@ -1,0 +1,24 @@
+PlaneWeights.lean:30:19: error: This simp argument is unused:
+  Matrix.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plane, hn, hn']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PlaneWeights.lean:45:4: error: Type mismatch: After simplification, term
+  Eq.symm (SemiconjBy.eq he)
+ has type
+  @Eq (Matrix Axis Axis ℝ) (exp (t • plane) * P) P
+but is expected to have type
+  @Eq (Matrix Axis Axis ℝ) (exp (t • plane) * P) P
+PlaneWeights.lean:47:2: error: Type mismatch: After simplification, term
+  he
+ has type
+  rotation t j k = if k = j then 1 else 0
+but is expected to have type
+  rotation t j k = if j = k then 1 else 0
+'FCP.BMNMassCov.plane_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.rotation_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.plane_weight_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.rotation_weight_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.rotation_fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
