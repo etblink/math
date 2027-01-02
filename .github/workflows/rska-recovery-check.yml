@@ -1,7 +1,11 @@
 name: RSKA recovery native check
 on:
   push:
-    branches: ['research/rska-recovery-increment*', 'research/rska-coverage-recovery-20270102']
+    branches: ['main', 'research/rska-recovery-increment*', 'research/rska-coverage-recovery-20270102']
+    paths:
+      - 'research/maintenance/rska-pilot/**'
+      - '.github/workflows/rska-recovery-check.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,9 +20,5 @@ jobs:
         run: node research/maintenance/rska-pilot/network.mjs drift
       - name: Native graph check
         run: node research/maintenance/rska-pilot/network.mjs check
-      - name: Recovered witness lookup
-        run: |
-          node research/maintenance/rska-pilot/network.mjs lookup VID-M09
-          for id in CF-016 CF-022 CF-023 CF-017 CF-045 CF-028 CF-031 CF-044 CF-038 CF-053 UNI-02 UNI-03 UNI-04 UNI-11 RH-CI; do
-            node research/maintenance/rska-pilot/network.mjs lookup "$id" | grep -q 'AN-'
-          done
+      - name: Recovery retrieval holdouts
+        run: node research/maintenance/rska-pilot/recovery-holdouts.mjs
