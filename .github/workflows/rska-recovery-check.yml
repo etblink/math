@@ -1,0 +1,18 @@
+name: RSKA recovery native check
+on:
+  push:
+    branches: [research/rska-coverage-recovery-20270102]
+permissions:
+  contents: read
+jobs:
+  native-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Native graph check
+        run: node research/maintenance/rska-pilot/network.mjs check
+      - name: Recovered witness lookup
+        run: node research/maintenance/rska-pilot/network.mjs lookup VID-M09
