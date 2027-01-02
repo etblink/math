@@ -1,0 +1,25 @@
+NativeMass.lean:23:77: error: unsolved goals
+N : ℕ
+M : AlgebraData N
+a b : SpinIndex
+i : SpaceIndex
+⊢ weight i * ∑ x, M.gamma i b x * ∑ x_1, M.gamma 0 x x_1 * ∑ x, M.gamma 1 x_1 x * M.gamma 2 x a =
+    weight i * (M.gamma i * (M.gamma 0 * M.gamma 1 * M.gamma 2)) b a
+NativeMass.lean:25:13: error: This simp argument is unused:
+  ← Matrix.mulVec_mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, dotProduct, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+    ite_true]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NativeMass.lean:43:2: error: 'change' tactic failed, pattern
+  ↑(nativeRow M a i b) • (M.theta b c) (↑(y.ofLp (i, c)) • f y) =
+    (weight i * y.ofLp (i, c) * (M.gamma i * polarization M.gamma) b a) • (M.theta b c) (f y)
+is not definitionally equal to target
+  (evalC y) ((M.fermionAction b c) ((↑(nativeRow M a i b) • position i c) f)) =
+    (weight i * y.ofLp (i, c) * (M.gamma i * polarization M.gamma) b a) • ((M.fermionAction b c) f) y
+'FCP.BMNMassCov.nativeRow_entry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.native_mass_eval' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

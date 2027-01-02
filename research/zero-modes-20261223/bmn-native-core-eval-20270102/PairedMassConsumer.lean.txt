@@ -1,0 +1,41 @@
+import NativeCoreTransport
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD19PairedChargeCovariance
+namespace FCP.BMNMassCov
+noncomputable section
+open OAI.BFSSQuantum
+open FCP.BFSSSU2GaugeG1A FCP.BFSSP3AuxHardyG18G
+open FCP.BFSSP3AuxHardyG18HBD3 FCP.BFSSP3AuxHardyG18HBD5
+open FCP.BFSSP3AuxHardyG18HBD7 FCP.BFSSP3AuxHardyG18HBD8
+open FCP.BFSSP3AuxHardyG18HBD11 FCP.BFSSP3AuxHardyG18HBD19
+open scoped BigOperators Matrix.Norms.Operator
+
+theorem native_rotation_eq (t : ℝ) : rotation t = realSpatialPlaneRotation 7 t := rfl
+
+set_option maxRecDepth 4096 in
+theorem paired_native_deformed_covariance (t r : ℝ) (a : SpinIndex) (f : SmoothCore 2) :
+    pairedPlaneCoreAction 7 t
+      (pairedAlgebraData.charge a f + (r : ℂ) • nativeOrdered pairedAlgebraData a f) =
+      ∑ n, (realSpinPlaneRotation pairedAlgebraData 7 t n a : ℂ) •
+        (pairedAlgebraData.charge n (pairedPlaneCoreAction 7 t f) +
+         (r : ℂ) • nativeOrdered pairedAlgebraData n (pairedPlaneCoreAction 7 t f)) := by
+  apply native_deformed_covariance pairedAlgebraData (realSpinPlaneRotation pairedAlgebraData 7 t) t
+    (pairedPlaneCoreAction 7 t).toLinearMap
+    (planeFiber pairedAlgebraData 7 t).toContinuousLinearEquiv.toContinuousLinearMap.toLinearMap
+    (orbitalPlaneIsometry 7 t)
+  · intro i
+    have h := finite_source_gamma_intertwining pairedAlgebraData 7 (by decide) t i
+    rw [← realSpinPlaneRotation_map, ← realSpatialPlaneRotation_map] at h
+    rw [native_rotation_eq]
+    exact h
+  · intro c b f
+    have h := pairedPlaneCoreAction_fermionAction 7 t b c f
+    rw [← realSpinPlaneRotation_map] at h
+    exact h
+  · intro y i c
+    rw [orbitalPlaneIsometry_apply, native_rotation_eq]
+    rfl
+  · exact pairedPlaneCoreAction_apply 7 t
+  · exact pairedCharge_covariance 7 (by decide) t
+#print axioms paired_native_deformed_covariance
+end
+end FCP.BMNMassCov
