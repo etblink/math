@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Pin drift diagnostics
+        run: node research/maintenance/rska-pilot/network.mjs drift
       - name: Native graph check
         run: node research/maintenance/rska-pilot/network.mjs check
       - name: Recovered witness lookup
