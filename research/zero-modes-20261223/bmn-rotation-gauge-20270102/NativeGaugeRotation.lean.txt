@@ -1,0 +1,55 @@
+import GaugeRotation
+import OAI.MathematicalPhysics.BFSS.GaugeCore
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.P3AuxHardyG18HBD4PairedThetaConjugation
+namespace FCP.BMNGauge
+noncomputable section
+open OAI.BFSSQuantum OAI.BFSSQuantum.AlgebraData
+open FCP.BFSSSU2GaugeG1A FCP.BFSSS1V0 FCP.BFSSSource48NormalizedFockGamma
+open FCP.BFSSP3AuxHardyG18G FCP.BFSSP3AuxHardyG18HBD4
+open FCP.BFSSP3M4LB1SOriginalSource48SkewMatrixFockBivector
+open scoped BigOperators
+set_option maxRecDepth 4096 in
+theorem paired_fiber_gauge_commutes (G : pairedAlgebraData.GaugeData)
+    (g : GaugeGroup 2) (i : SpaceIndex) (t : ℝ) (v : Fermion 2) :
+    G.fermion g (planeFiber pairedAlgebraData i t v) =
+      planeFiber pairedAlgebraData i t (G.fermion g v) := by
+  let U : Fermion 2 →L[ℂ] Fermion 2 :=
+    (G.fermion g).toContinuousLinearEquiv.toContinuousLinearMap
+  let Uinv : Fermion 2 →L[ℂ] Fermion 2 :=
+    (G.fermion g).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hU : IsUnit U := by
+    refine ⟨⟨U, Uinv, ?_, ?_⟩, rfl⟩
+    · ext z
+      exact (G.fermion g).apply_symm_apply z
+    · ext z
+      exact (G.fermion g).symm_apply_apply z
+  let R : Matrix (ColorIndex 2) (ColorIndex 2) ℝ :=
+    fun d c => pairedAlgebraData.adjointCoefficient g c d
+  have hq : ∀ a c, U * sourceNormalizedGamma (pairedLabelEquiv (a,c)) =
+      colorColumn R (fun a c => sourceNormalizedGamma (pairedLabelEquiv (a,c))) a c * U := by
+    intro a c
+    apply ContinuousLinearMap.ext
+    intro z
+    simp only [colorColumn, normalized_paired_theta, Finset.sum_mul, mul_smul_comm,
+      smul_mul_assoc, _root_.sum_apply, IsSMulApply.smul_apply, mul_apply_eq_comp,
+      Complex.coe_smul, U, R]
+    rw [map_smul, G.fermion_adjoint]
+    simp only [Finset.smul_sum, smul_comm]
+  have hcar (c d : ColorIndex 2) :
+      sourceNormalizedGamma (pairedLabelEquiv ((0 : SpinIndex),c)) *
+        sourceNormalizedGamma (pairedLabelEquiv ((0 : SpinIndex),d)) +
+      sourceNormalizedGamma (pairedLabelEquiv ((0 : SpinIndex),d)) *
+        sourceNormalizedGamma (pairedLabelEquiv ((0 : SpinIndex),c)) =
+      if c = d then (2 : ℝ) • (1 : Fermion 2 →L[ℂ] Fermion 2) else 0 := by
+    simpa [Equiv.apply_eq_iff_eq, Complex.coe_smul] using
+      sourceNormalizedGamma_pairwise_CAR (pairedLabelEquiv ((0 : SpinIndex),c))
+        (pairedLabelEquiv ((0 : SpinIndex),d))
+  have h := labeled_rotation_gauge pairedLabelEquiv
+    (pairedAlgebraData.sourceSpinPlaneGenerator i 8) sourceNormalizedGamma R U hU
+    (0 : SpinIndex) 2 (by norm_num) hcar hq t
+  change Commute U (NormedSpace.exp ((t : ℂ) • planeK pairedAlgebraData i)) at h
+  rw [planeFiber_apply, planeFiber_apply]
+  exact congrArg (fun L : Fermion 2 →L[ℂ] Fermion 2 => L v) h.eq
+#print axioms paired_fiber_gauge_commutes
+end
+end FCP.BMNGauge

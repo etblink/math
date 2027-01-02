@@ -1,0 +1,53 @@
+GaugeCAR.lean:31:2: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    R x✝
+GaugeCAR.lean:58:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Matrix.transpose ?M ?i ?j
+in the target expression
+  ∑ j, R.transpose c j * R j e = 1 c e
+
+C : Type u_1
+A : Type u_2
+inst✝⁴ : Fintype C
+inst✝³ : DecidableEq C
+inst✝² : Ring A
+inst✝¹ : Algebra ℝ A
+inst✝ : Nontrivial A
+R : Matrix C C ℝ
+q : C → A
+U : A
+lam : ℝ
+hlam : lam ≠ 0
+hU : IsUnit U
+hcar : ∀ (d b : C), q d * q b + q b * q d = if d = b then lam • 1 else 0
+hq : ∀ (c : C), U * q c = mix R q c * U
+c e : C
+ht : ∀ (d b : C), U * (q d * q b) = mix R q d * mix R q b * U
+h : (if c = e then lam • 1 else 0) = (lam * ∑ d, R d c * R d e) • 1
+hs : (if c = e then lam else 0) = lam * ∑ d, R d c * R d e
+⊢ ∑ j, R.transpose c j * R j e = 1 c e
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    R.transpose c
+GaugeCAR.lean:53:30: error: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_smul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GaugeCAR.lean:53:46: error: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FCP.BMNGauge.mix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNGauge.mix_car' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNGauge.gauge_orthogonal_of_car' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
