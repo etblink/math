@@ -1,0 +1,18 @@
+LiteralDeformed.lean:27:2: error: Tactic `rfl` failed: The left-hand side
+  ∑ y, ∑ x_1, (↑m * ↑(massMatrix M.gamma (fun i => x.ofLp (i, y)) x_1 a)) • (M.theta x_1 y) (f x)
+is not definitionally equal to the right-hand side
+  ∑ x_1, ∑ x_2, (m * massMatrix M.gamma (fun i => x.ofLp (i, x_1)) x_2 a) • ((M.fermionAction x_2 x_1) f) x
+
+case e_a
+N : ℕ
+M : AlgebraData N
+h m : ℝ
+a : SpinIndex
+f : SmoothCore N
+x : Boson N
+⊢ ∑ y, ∑ x_1, (↑m * ↑(massMatrix M.gamma (fun i => x.ofLp (i, y)) x_1 a)) • (M.theta x_1 y) (f x) =
+    ∑ x_1, ∑ x_2, (m * massMatrix M.gamma (fun i => x.ofLp (i, x_1)) x_2 a) • ((M.fermionAction x_2 x_1) f) x
+'FCP.BMNMassCov.native_matrix_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.native_potential_eval_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.literal_deformed_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FCP.BMNMassCov.literal_deformed_eq_of_base' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

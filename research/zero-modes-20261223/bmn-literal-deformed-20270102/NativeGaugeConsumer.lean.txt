@@ -1,0 +1,79 @@
+import LiteralFullBinding
+import OAI.MathematicalPhysics.BFSS.Contrib.Kotler.BFSSUGC1FullCoreGaugeAction
+namespace FCP.BMNMassCov
+noncomputable section
+open OAI OAI.BFSSQuantum OAI.BFSSQuantum.AlgebraData
+open FCP.BFSSUGC0 FCP.BFSSUGC1
+open MeasureTheory
+variable {N : ℕ}
+
+theorem deformed_charge_contracted (M : AlgebraData N) (h m : ℝ)
+    (a : SpinIndex) (f : SmoothCore N) (x : Boson N) :
+    M.deformedCoreCharge h m a f x =
+      (∑ p : SpaceIndex × ColorIndex N,
+        M.kineticSkewLinear a (EuclideanSpace.single p 1)
+          (fderiv ℝ (f : Boson N → Fermion N) x (EuclideanSpace.single p 1))) +
+      M.deformedPotentialMultiplier h m x a (f x) := by
+  change MixedEnergy.firstOrder (M.kineticSkewSymbol a) f x +
+    MixedEnergy.field (M.deformedRealField h m a)
+      (M.deformedRealField_contDiff h m a) f x = _
+  rw [MixedEnergy.firstOrder_apply]
+  simp only [MixedEnergy.delta_apply, MixedEnergy.field_apply, ← M.kineticSkewLinear_basis]
+  rfl
+
+theorem deformed_charge_related (M : AlgebraData N) (G : M.GaugeData)
+    (g : GaugeGroup N) (h m : ℝ) (a : SpinIndex) (f k : SmoothCore N)
+    (hr : ∀ y : Boson N, k (G.boson g y) = G.fermion g (f y)) (x : Boson N) :
+    M.deformedCoreCharge h m a k (G.boson g x) =
+      G.fermion g (M.deformedCoreCharge h m a f x) := by
+  rw [deformed_charge_contracted M h m a k (G.boson g x),
+    deformed_charge_contracted M h m a f x, map_add]
+  congr 1
+  · exact related_kinetic M G g a f k hr x
+  · rw [hr x]
+    exact (G.deformedPotentialMultiplier_covariant g h m x a (f x)).symm
+
+theorem deformed_charge_gauge_commutes (M : AlgebraData N) (G : M.GaugeData)
+    (g : GaugeGroup N) (h m : ℝ) (a : SpinIndex) (f : SmoothCore N) :
+    M.deformedCoreCharge h m a (core_action M G g f) =
+      core_action M G g (M.deformedCoreCharge h m a f) := by
+  apply TestFunction.ext
+  intro x
+  obtain ⟨y, rfl⟩ := (G.boson g).surjective x
+  rw [core_action_related M G g (M.deformedCoreCharge h m a f) y]
+  exact deformed_charge_related M G g h m a f (core_action M G g f)
+    (core_action_related M G g f) y
+
+theorem deformed_mem_invariantCore (M : AlgebraData N) (G : M.GaugeData)
+    (h m : ℝ) (a : SpinIndex) (f : G.invariantCore) :
+    M.deformedCoreCharge h m a f.val ∈ G.invariantCore := by
+  let k := M.deformedCoreCharge h m a f.val
+  change coreToL2 k ∈ (⨅ g : GaugeGroup N,
+    LinearMap.ker (G.bosonPullback g - G.fiberAction g))
+  rw [Submodule.mem_iInf]
+  intro g
+  change (G.bosonPullback g - G.fiberAction g) (coreToL2 k) = 0
+  apply sub_eq_zero.mpr
+  apply Lp.ext_iff.mpr
+  have hcomp := Lp.coeFn_compMeasurePreserving (coreToL2 k) (G.boson g).measurePreserving
+  have hfiber := ContinuousLinearMap.coeFn_compLp
+    (G.fermion g).toContinuousLinearEquiv.toContinuousLinearMap (coreToL2 k)
+  have hraw := (coreToL2_ae k).comp_tendsto
+    (G.boson g).measurePreserving.quasiMeasurePreserving.tendsto_ae
+  filter_upwards [hcomp, hfiber, hraw, coreToL2_ae k] with x hc hf hr hv
+  calc
+    (G.bosonPullback g (coreToL2 k) : Boson N → Fermion N) x =
+      (coreToL2 k : Boson N → Fermion N) (G.boson g x) := hc
+    _ = k (G.boson g x) := hr
+    _ = G.fermion g (k x) :=
+      deformed_charge_related M G g h m a f.val f.val
+        (G.invariantCore_equivariant f g) x
+    _ = G.fermion g ((coreToL2 k : Boson N → Fermion N) x) := by rw [← hv]
+    _ = (G.fiberAction g (coreToL2 k) : Boson N → Fermion N) x := hf.symm
+
+#print axioms deformed_charge_contracted
+#print axioms deformed_charge_related
+#print axioms deformed_charge_gauge_commutes
+#print axioms deformed_mem_invariantCore
+end
+end FCP.BMNMassCov
