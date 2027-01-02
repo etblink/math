@@ -1,0 +1,15 @@
+PlaneTable.lean:137:16: error: unsolved goals
+case cons
+A : Type u_1
+inst✝ : Ring A
+d : Fin 16 → A
+p : Fin 16 × Fin 16 × Bool
+L : List (Fin 16 × Fin 16 × Bool)
+ih : (factors d L).prod = signed (negative L) (word d (labels L))
+⊢ signed (p.2.2 ^^ negative L) (d p.1 * (d p.2.1 * word d (labels L))) =
+    signed (p.2.2 ^^ List.foldr (fun p b => p.2.2 ^^ b) false L)
+      (d p.1 * (d p.2.1 * word d (List.flatMap (fun p => [p.1, p.2.1]) L)))
+'FCP.BMNFinite.table_normal' depends on axioms: [propext]
+'FCP.BMNFinite.table_entries' depends on axioms: [propext]
+'FCP.BMNFinite.factors_word' depends on axioms: [propext, sorryAx]
+'FCP.BMNFinite.exact_plane_volume' depends on axioms: [propext, sorryAx]
